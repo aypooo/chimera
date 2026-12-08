@@ -278,3 +278,5 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .race-harpy { background: var(--harpy); --rc: var(--harpy); } .race-lizard { background: var(--lizard); --rc: var(--lizard); }
 .pcard.race-harpy { border-color: var(--harpy); } .pcard.race-lizard { border-color: var(--lizard); }
 .modsline { color: #8fd0ff; font-size: 12px; }
+.part.displace { outline: 3px dashed #e05a5a; } .part.shaped.displace .pc { outline: 3px dashed #e05a5a; }
+.part .joint { width: 10px !important; height: 10px !important; border-radius: 50%; opacity: .85; }

@@ -3,7 +3,7 @@ import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, bounds, expansionZone, expand,
   socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage, bodyBalance,
-  partCells, partShape, rotations, rotOf, sizeBonus, attachedSet,
+  partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
@@ -17,7 +17,7 @@ const isNarrow = () => window.innerWidth < 900;
 
 // 화면 폭에 맞춰 그리드 칸 크기 조절 (폰에서 7칸이 한 줄에 들어가게)
 function fitCell() {
-  const cols = D.body.torsoSize[0] + D.body.openRadius * 2 + 2; // 확장할 여유 2칸
+  const cols = 4; // 예전 기준(몸통 2칸 + 여유 2칸)과 같은 크기
   const avail = Math.min(window.innerWidth, document.documentElement.clientWidth) - 52;
   CELL = Math.max(34, Math.min(48, Math.floor(avail / cols)));
 }
@@ -216,12 +216,21 @@ function placeAt(g, p, fit) {
 }
 
 // 들고 있는 것을 놓을 때 일어날 일 (미리보기와 실제 동작이 같은 판단을 쓴다)
+function curTorso() { return S.body.parts.find((p) => D.parts[p.id].slot === 'torso') || null; }
+
 function planDrop(g, x, y) {
   const G = gridOf(g);
   const q = occupancy(D, G)[y]?.[x];
   if (!S.held) return null;
   if (q && canAbsorb(S.held, q)) return { type: 'absorb', q };
   if (isOrgan(D, S.held) && g === 'body') return q ? { type: 'socket', q } : null;
+  // 몸통은 몸통 자리에 놓으면 교체: 몸통 칸이 새 몸통 크기에 맞춰 바뀐다
+  if (g === 'body' && D.parts[S.held.id].slot === 'torso') {
+    const old = curTorso();
+    const onTorso = (q && D.parts[q.id].slot === 'torso') || G.cells[y]?.[x]?.zone === 'torso';
+    if (!onTorso && old) return null;
+    return { type: 'torso', q: old, tp: torsoPlan(D, G, S.held, old) };
+  }
   const fit = findFit(g, S.held, x, y);
   if (fit) return { type: 'place', fit };
   if (q && (g === 'stage' || zoneFor(D, q) === zoneFor(D, S.held))) {
@@ -250,6 +259,7 @@ function cellClick(g, x, y) {
     if (plan.type === 'absorb') { absorbInto(S.held, plan.q); return; }
     if (plan.type === 'socket') { socketInsert(plan.q, plan.q.organs.length); return; }
     if (plan.type === 'place') { placeAt(g, S.held, plan.fit); S.held = null; render(); return; }
+    if (plan.type === 'torso') { swapTorso(S.held, plan.q); return; }
     if (plan.type === 'swap') {
       const q2 = plan.q;
       removePart(G, q2);
@@ -274,6 +284,25 @@ function cellClick(g, x, y) {
     }
   }
   if (q) { removePart(G, q); S.held = q; hover = { g, x: q.x, y: q.y }; render(); }
+}
+
+// 몸통 교체: 장기 옮기기 → 몸통 칸 다시 잡기 → 밀려난 파츠와 옛 몸통은 임시 칸으로
+function swapTorso(nt, old) {
+  S.held = null;
+  if (old && socketType(D, old) === socketType(D, nt)) {
+    while (old.organs.length && nt.organs.length < socketCount(D, S.body, nt)) nt.organs.push(old.organs.shift());
+  }
+  const displaced = replaceTorso(D, S.body, nt, old);
+  let lost = 0, kept = 0;
+  for (const p of [...(old ? [old] : []), ...displaced]) {
+    if (stashPart(p)) kept++;
+    else if (!S.held) S.held = p;
+    else { lost++; spillOrgans(p); }
+  }
+  hover = null;
+  const [w, h] = partSize(D, nt);
+  toast(`몸통 교체: 몸통 칸 ${w}×${h}${displaced.length ? `, 자리를 내준 파츠 ${displaced.length}개는 임시 칸으로` : ''}${lost ? ` (${lost}개는 자리가 없어 사라짐)` : ''}`);
+  render();
 }
 
 function absorbInto(p, q) {
@@ -550,13 +579,17 @@ function gridHtml(g) {
   const plan = S.held && hover && hover.g === g ? planDrop(g, hover.x, hover.y) : null;
   const ghost = new Map(); // "x,y" -> ok
   if (S.held && hover && hover.g === g && !(holdingOrgan && g === 'body')) {
-    if (plan?.fit) {
+    if (plan?.type === 'torso') {
+      for (const [dx, dy] of plan.tp.cells) ghost.set(`${plan.tp.x + dx},${plan.tp.y + dy}`, true);
+    } else if (plan?.fit) {
       for (const [dx, dy] of partShape(D, S.held.id, plan.fit.rot).cells) ghost.set(`${plan.fit.x + dx},${plan.fit.y + dy}`, true);
     } else if (!plan) ghost.set(`${hover.x},${hover.y}`, false);
   }
   // 불 켜기: 몸 판에서 들고 있는 파츠를 몸통에 이어지게 놓을 수 있는 칸 (회전 포함)
   const can = new Set();
-  if (g === 'body' && S.held && !holdingOrgan) {
+  if (g === 'body' && S.held && D.parts[S.held.id].slot === 'torso') {
+    G.cells.forEach((row, y) => row.forEach((c, x) => { if (c?.zone === 'torso') can.add(`${x},${y}`); }));
+  } else if (g === 'body' && S.held && !holdingOrgan) {
     const p = S.held, r0 = p.rot;
     for (const rot of rotations(D, p)) {
       p.rot = rot;
@@ -590,6 +623,8 @@ function gridHtml(g) {
     const fits = holdingOrgan && d.sockets?.type === D.parts[S.held.id].socket && g === 'body';
     let hl = '';
     if (plan && plan.q === q) hl = plan.type === 'absorb' ? ' absorb' : ' swap-now';
+    else if (plan?.type === 'torso' && plan.tp.displaced.includes(q)) hl = ' displace';
+    else if (S.held && g === 'body' && D.parts[S.held.id].slot === 'torso' && d.slot === 'torso') hl = ' can-swap';
     else if (S.held && !holdingOrgan && g === 'body') hl = canAbsorb(S.held, q) ? ' can-absorb' : zoneFor(D, q) === zoneFor(D, S.held) && findFit(g, S.held, q.x, q.y, q) ? ' can-swap' : '';
     if (S.levelPick && g === 'body' && live.has(q)) hl += ' pickable';
     let socks = '';
@@ -602,13 +637,11 @@ function gridHtml(g) {
     const reward = S.rewardOut?.uid === q.uid ? ' reward-part' : '';
     const shp = partShape(D, q.id, rotOf(q));
     const art = artSvg(D, q.id, visualRot(g, q, shp));
-    // 연결점 표시: 몸통에 닿아야 하는 변
+    // 연결점 표시: 이 칸이 몸통에 (어느 방향으로든) 닿아야 작동
     let joint = '';
     if (shp.attach) {
-      const [ax, ay, adx, ady] = shp.attach;
-      const jx = (ax + 0.5 + adx * 0.5) * CELL - 2, jy = (ay + 0.5 + ady * 0.5) * CELL - 2;
       const on = g === 'body' && live?.has(q);
-      joint = `<i class="joint${on ? ' on' : ''}${adx ? ' v' : ' h'}" style="left:${jx}px;top:${jy}px" title="연결점: 이 변이 몸통에 닿아야 작동"></i>`;
+      joint = shp.attach.map(([ax, ay]) => `<i class="joint${on ? ' on' : ''}" style="left:${(ax + 0.5) * CELL - 2}px;top:${(ay + 0.5) * CELL - 2}px" title="연결점: 이 칸이 몸통에 닿아야 작동"></i>`).join('');
     }
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';

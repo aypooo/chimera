@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import {
   createBody, computePlayer, makePart, canPlace, placePart, removePart, partSize,
-  connectedSet, expansionZone, expand, socketCount, zoneFor, rotations,
+  connectedSet, expansionZone, expand, socketCount, zoneFor, rotations, replaceTorso,
 } from '../src/body.js';
 import { Battle, playerUnit, enemyUnit } from '../src/combat.js';
 import { generateDoors, generateRewards } from '../src/map.js';
@@ -26,6 +26,13 @@ function equipRandomly(body, p) {
     const full = body.parts.filter((q) => D.parts[q.id].sockets?.type === D.parts[p.id].socket && q.organs.length);
     if (full.length && Math.random() < 0.5) { const h = pick(full); h.organs[Math.floor(Math.random() * h.organs.length)] = p; return 'swap'; }
     return 'discard';
+  }
+  if (D.parts[p.id].slot === 'torso') { // 몸통은 반반 확률로 교체(밀려난 파츠는 버림)
+    if (Math.random() < 0.5) return 'discard';
+    const old = body.parts.find((q) => D.parts[q.id].slot === 'torso');
+    if (old && D.parts[old.id].sockets?.type === D.parts[p.id].sockets?.type) p.organs.push(...old.organs.slice(0, D.parts[p.id].sockets?.count || 0));
+    replaceTorso(D, body, p, old);
+    return 'torso';
   }
   // 몸에 이어지는 빈자리
   const spots = [];

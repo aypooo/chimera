@@ -272,6 +272,10 @@ export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const inner = ART_IMAGES[id]
     ? `<image href="${ART_IMAGES[id]}" width="${W}" height="${H}" preserveAspectRatio="none"/>`
     : (ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H));
-  const body = flip ? `<g transform="translate(${W} 0) scale(-1 1)">${inner}</g>` : inner;
-  return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true"><g transform="${tf}">${body}</g></svg>`;
+  // 머리는 칸보다 작게(아래쪽 목에 붙게), 몸통은 칸보다 조금 크게 그린다
+  const slot = D.parts[id].slot;
+  const sized = slot === 'head' ? `<g transform="translate(${W * 0.17} ${H * 0.28}) scale(0.66)">${inner}</g>`
+    : slot === 'torso' ? `<g transform="translate(${-W * 0.07} ${-H * 0.06}) scale(1.14 1.12)">${inner}</g>` : inner;
+  const body = flip ? `<g transform="translate(${W} 0) scale(-1 1)">${sized}</g>` : sized;
+  return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true" style="overflow:visible"><g transform="${tf}">${body}</g></svg>`;
 }

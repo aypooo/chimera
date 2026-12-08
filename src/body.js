@@ -24,28 +24,27 @@ export function partShape(D, id, rot) {
     [w, h] = def.size;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells.push([x, y]);
   }
-  // 연결점: [x, y, dx, dy] = 이 칸의 (dx,dy) 쪽 변이 몸통에 닿아야 작동한다
+  // 연결점 칸: 이 칸들 중 하나가 어느 방향으로든 몸통에 닿으면 작동한다
   let at = attachOf(def, w, h);
   if (rot & 4) { // 좌우 반전
     cells = cells.map(([x, y]) => [w - 1 - x, y]);
-    if (at) at = [w - 1 - at[0], at[1], -at[2], at[3]];
+    if (at) at = at.map(([x, y]) => [w - 1 - x, y]);
   }
-  for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x), 방향 (dx,dy) → (-dy,dx)
+  for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
     cells = cells.map(([x, y]) => [h - 1 - y, x]);
-    if (at) at = [h - 1 - at[1], at[0], -at[3], at[2]];
+    if (at) at = at.map(([x, y]) => [h - 1 - y, x]);
     [w, h] = [h, w];
   }
   const out = { w, h, cells, bent: !!def.shape, attach: at };
   shapeCache.set(key, out);
   return out;
 }
-const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-// 기본 연결점: 팔·다리는 위쪽 끝(어깨·엉덩이), 머리는 아래(목). parts.json의 attach: [x, y, "up"|"down"|"left"|"right"]로 바꿀 수 있다.
+// 기본 연결점 칸: 팔·다리는 위쪽 끝 칸(어깨·엉덩이), 머리는 아래 줄(목). parts.json의 attach: [x, y]로 바꿀 수 있다.
 function attachOf(def, w, h) {
   if (def.slot === 'torso' || def.slot === 'organ') return null;
-  if (def.attach) { const [x, y, d] = def.attach; return [x, y, ...DIRV[d]]; }
-  if (def.slot === 'head') return [Math.floor(w / 2), h - 1, 0, 1];
-  return [Math.floor((w - 1) / 2), 0, 0, -1];
+  if (def.attach) return [[def.attach[0], def.attach[1]]];
+  if (def.slot === 'head') return Array.from({ length: w }, (_, x) => [x, h - 1]);
+  return [[Math.floor((w - 1) / 2), 0]];
 }
 
 export const partCells = (D, p) => partShape(D, p.id, rotOf(p)).cells;
@@ -58,7 +57,7 @@ export function rotations(D, p) {
   const seen = new Set(), out = [];
   for (let r = 0; r < 8; r++) {
     const s = partShape(D, p.id, r);
-    const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}|${s.attach}`;
+    const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}|${(s.attach || []).map((c) => c.join(',')).sort().join(';')}`;
     if (!seen.has(k)) { seen.add(k); out.push(r); }
   }
   return out;
@@ -67,15 +66,15 @@ export function rotations(D, p) {
 // 몸통 칸(몸통 파츠 전용)을 판 가운데에 두고, 둘레 openRadius칸까지 자유 칸으로 연다.
 export function createBody(D) {
   const [W, H] = D.body.size;
-  const [tw, th] = D.body.torsoSize;
+  const st = D.body.startingParts.find((s) => D.parts[s.id].slot === 'torso');
+  const tShape = partShape(D, st.id, 0);
+  const [tw, th] = [tShape.w, tShape.h];
   const r = D.body.openRadius;
   const tx = Math.floor((W - tw) / 2), ty = Math.floor((H - th) / 2);
   const cells = Array.from({ length: H }, () => Array(W).fill(null));
   for (let y = ty - r; y < ty + th + r; y++)
-    for (let x = tx - r; x < tx + tw + r; x++) {
-      const torso = x >= tx && x < tx + tw && y >= ty && y < ty + th;
-      cells[y][x] = { zone: torso ? 'torso' : 'open', extra: false };
-    }
+    for (let x = tx - r; x < tx + tw + r; x++) cells[y][x] = { zone: 'open', extra: false };
+  for (const [dx, dy] of tShape.cells) cells[ty + dy][tx + dx] = { zone: 'torso', extra: false };
   // openRadius가 0이면 시작 파츠가 차지한 칸(시작 몸 모양)만 열어 둔다
   if (r === 0)
     for (const s of D.body.startingParts) {
@@ -92,6 +91,37 @@ export function createBody(D) {
     placePart(D, body, p, tx + s.x, ty + s.y);
   }
   return body;
+}
+
+// 몸통 교체: 몸통 칸은 살점과 상관없이 새 몸통 크기에 맞춰 늘고 준다.
+// 위쪽 끝(머리 쪽)은 그대로 두고 가로는 가운데를 맞춘다. 새 몸통 자리를 차지하던 파츠는 displaced로 돌려준다.
+export function torsoPlan(D, body, newT, oldT) {
+  const ns = partShape(D, newT.id, 0);
+  let ax, ay;
+  if (oldT) {
+    const [ow] = partSize(D, oldT);
+    ax = oldT.x + Math.floor((ow - ns.w) / 2); ay = oldT.y;
+  } else [ax, ay] = body.torsoAt;
+  ax = Math.max(0, Math.min(body.w - ns.w, ax)); ay = Math.max(0, Math.min(body.h - ns.h, ay));
+  const foot = new Set(ns.cells.map(([dx, dy]) => `${ax + dx},${ay + dy}`));
+  const displaced = body.parts.filter((p) => p !== oldT && D.parts[p.id].slot !== 'torso' && partCells(D, p).some(([dx, dy]) => foot.has(`${p.x + dx},${p.y + dy}`)));
+  return { x: ax, y: ay, cells: ns.cells, displaced };
+}
+export function replaceTorso(D, body, newT, oldT) {
+  const plan = torsoPlan(D, body, newT, oldT);
+  if (oldT) {
+    for (const [dx, dy] of partCells(D, oldT)) { const c = body.cells[oldT.y + dy][oldT.x + dx]; if (c) c.zone = 'open'; }
+    removePart(body, oldT);
+  }
+  for (const p of plan.displaced) removePart(body, p);
+  for (const [dx, dy] of plan.cells) {
+    const x = plan.x + dx, y = plan.y + dy;
+    body.cells[y][x] = { zone: 'torso', extra: false };
+  }
+  newT.rot = 0;
+  placePart(D, body, newT, plan.x, plan.y);
+  body.torsoAt = [plan.x, plan.y];
+  return plan.displaced;
 }
 
 // 파츠가 놓일 칸 종류: 몸통 파츠는 몸통 칸, 나머지는 자유 칸
@@ -188,12 +218,16 @@ export function connectedSet(D, body) {
   }
   return seen;
 }
-// 연결점이 닿는 칸의 파츠가 몸통이면 true
+// 연결점 칸 중 하나라도 상하좌우로 몸통 파츠에 닿으면 true (방향 무관)
 export function attachTouches(D, p, occ) {
   const at = partShape(D, p.id, rotOf(p)).attach;
   if (!at || p.x === null) return false;
-  const q = occ[p.y + at[1] + at[3]]?.[p.x + at[0] + at[2]];
-  return !!q && D.parts[q.id].slot === 'torso';
+  for (const [ax, ay] of at)
+    for (const [ox, oy] of DIRS) {
+      const q = occ[p.y + ay + oy]?.[p.x + ax + ox];
+      if (q && D.parts[q.id].slot === 'torso') return true;
+    }
+  return false;
 }
 
 // 몸에 붙어 있는 파츠: 몸통에서 변으로 이어진 사슬 전부(작동 여부와 별개). 확정 때 이 밖의 파츠만 사라진다.
@@ -255,7 +289,7 @@ export function partStats(D, p) {
 export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
   const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0 };
-  if (!S || def.slot === 'organ' || def.slot === 'torso') return none;
+  if (!S || def.slot === 'organ' || def.slot === 'torso' || def.slot === 'head') return none;
   const cells = partShape(D, id, 0).cells.length;
   const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell + 1e-9) : 0;
