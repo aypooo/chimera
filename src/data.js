@@ -3,14 +3,22 @@ const FILES = ['config', 'body', 'parts', 'traits', 'enemies', 'environments'];
 export const CONFIG_KEY = 'chimera.config.override';
 
 export async function loadData() {
-  const entries = await Promise.all(
+  // 한 파일 번들(tools/bundle.mjs)로 만든 경우 데이터가 페이지에 들어 있다
+  const entries = globalThis.CHIMERA_DATA ? Object.entries(structuredClone(globalThis.CHIMERA_DATA)) : await fetchAll();
+  return finish(Object.fromEntries(entries));
+}
+
+async function fetchAll() {
+  return Promise.all(
     FILES.map(async (f) => {
       const res = await fetch(`data/${f}.json`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`data/${f}.json 로드 실패 (${res.status})`);
       return [f, await res.json()];
     })
   );
-  const data = Object.fromEntries(entries);
+}
+
+function finish(data) {
   data.defaultConfig = structuredClone(data.config);
   const saved = localStorage.getItem(CONFIG_KEY);
   if (saved) {

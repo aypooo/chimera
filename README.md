@@ -11,6 +11,7 @@
 - `npx serve .`
 - VS Code의 Live Server 확장
 - GitHub Pages: 저장소 Settings → Pages → Branch `main` / root. 그러면 링크만으로 폰에서도 열립니다.
+- 서버 없이 바로: `node tools/bundle.mjs`로 만든 `chimera-play.html` 한 파일은 더블클릭으로 열립니다(데이터·코드가 모두 들어 있음).
 
 ## 한 판의 흐름 (1층)
 
@@ -35,6 +36,7 @@
 
 - 화면 오른쪽 위 **수치 조절**: `config.json`의 모든 숫자를 게임 안에서 바로 바꿀 수 있고 브라우저에 저장됩니다. `JSON 복사`로 바꾼 값을 그대로 `data/config.json`에 붙여 넣으면 됩니다.
 - 파츠·적·특성·환경은 `data/parts.json`, `data/enemies.json`, `data/traits.json`, `data/environments.json`을 직접 고칩니다. 각 파일 맨 위 `_comment`에 필드 설명이 있습니다.
+- `node tools/bundle.mjs`: 수치를 고친 뒤 한 파일짜리 `chimera-play.html`을 다시 만듭니다.
 - `node tools/sim.mjs 300`: 시작 신체로 각 적과 300번씩 싸운 승률·평균 전투 시간·남은 체력을 출력합니다. 수치를 바꾼 뒤 감을 잡는 용도입니다.
 
 ## 코드 구조
