@@ -299,3 +299,6 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 :root { --wolf: #8c8f9e; --golem: #a3927a; --manticore: #c8553d; }
 .race-wolf { background: var(--wolf); --rc: var(--wolf); } .race-golem { background: var(--golem); --rc: var(--golem); } .race-manticore { background: var(--manticore); --rc: var(--manticore); }
 .pcard.race-wolf { border-color: var(--wolf); } .pcard.race-golem { border-color: var(--golem); } .pcard.race-manticore { border-color: var(--manticore); }
+:root { --imp: #c0406e; --dryad: #7fae5a; --naga: #4a7fc0; }
+.race-imp { background: var(--imp); --rc: var(--imp); } .race-dryad { background: var(--dryad); --rc: var(--dryad); } .race-naga { background: var(--naga); --rc: var(--naga); }
+.pcard.race-imp { border-color: var(--imp); } .pcard.race-dryad { border-color: var(--dryad); } .pcard.race-naga { border-color: var(--naga); }

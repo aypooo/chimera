@@ -577,7 +577,11 @@
       ]
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "sockets": {
+      "type": "head",
+      "count": 1
+    }
   },
   "spider_gland": {
     "name": "거미 독샘",
@@ -747,7 +751,11 @@
       ]
     },
     "grade": "chief",
-    "rank": "D"
+    "rank": "D",
+    "sockets": {
+      "type": "head",
+      "count": 1
+    }
   },
   "harpy_heart": {
     "name": "하피 심장",
@@ -856,7 +864,11 @@
       ]
     },
     "grade": "chief",
-    "rank": "D"
+    "rank": "D",
+    "sockets": {
+      "type": "head",
+      "count": 1
+    }
   },
   "lizard_heart": {
     "name": "리자드맨 심장",
@@ -1255,5 +1267,511 @@
     ],
     "grade": "normal",
     "rank": "B"
+  },
+  "orc_brain": {
+    "traits": [],
+    "name": "오크 뇌",
+    "race": "orc",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 1,
+      "int": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "spider_eyes": {
+    "traits": [],
+    "name": "거미 겹눈",
+    "race": "insect",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 1,
+      "int": 1
+    },
+    "scout": true,
+    "grade": "transcend",
+    "rank": "B"
+  },
+  "harpy_eye": {
+    "traits": [],
+    "name": "하피 매눈",
+    "race": "harpy",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 1,
+      "int": 1
+    },
+    "scout": true,
+    "grade": "chief",
+    "rank": "D"
+  },
+  "lizard_brain": {
+    "traits": [
+      "regen"
+    ],
+    "name": "리자드맨 뇌",
+    "race": "lizard",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "grade": "chief",
+    "rank": "D"
+  },
+  "wolf_nose": {
+    "traits": [],
+    "name": "늑대인간 후각",
+    "race": "wolf",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 1,
+      "int": 1
+    },
+    "scout": true,
+    "grade": "elite",
+    "rank": "D"
+  },
+  "golem_rune": {
+    "traits": [],
+    "name": "골렘 룬석",
+    "race": "golem",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2,
+      "dur": 1
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "manticore_brain": {
+    "traits": [
+      "frenzy"
+    ],
+    "name": "맨티코어 뇌",
+    "race": "manticore",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "grade": "elite",
+    "rank": "B"
+  },
+  "skull_ember": {
+    "traits": [
+      "undead"
+    ],
+    "name": "해골 혼불",
+    "race": "skeleton",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "dur": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "imp_arm": {
+    "traits": [],
+    "name": "임프 팔",
+    "race": "imp",
+    "slot": "arm",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "agi": 1
+    },
+    "skill": {
+      "name": "화염구",
+      "type": "magic",
+      "cd": 2.6,
+      "power": 1.0,
+      "effects": [
+        {
+          "type": "bleed",
+          "dps": 1,
+          "dur": 2
+        }
+      ]
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "imp_head": {
+    "traits": [],
+    "name": "임프 머리",
+    "race": "imp",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "불씨 저주",
+      "type": "magic",
+      "cd": 4.0,
+      "power": 0.8,
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 2,
+          "dur": 3
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "imp_wing": {
+    "traits": [],
+    "name": "임프 날개",
+    "race": "imp",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ],
+    "stats": {
+      "int": 1
+    },
+    "mods": {
+      "evaAdd": 3,
+      "speedMult": 1.03
+    },
+    "_note": "작은 날개: 회피 +3, 충전 +3%",
+    "grade": "normal",
+    "rank": "D"
+  },
+  "imp_heart": {
+    "traits": [],
+    "name": "임프 심장",
+    "race": "imp",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "imp_ember": {
+    "traits": [],
+    "name": "임프 불씨샘",
+    "race": "imp",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "dryad_arm": {
+    "traits": [
+      "regen"
+    ],
+    "name": "드라이어드 덩굴팔",
+    "race": "dryad",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "skill": {
+      "name": "가시덩굴",
+      "type": "magic",
+      "cd": 3.0,
+      "power": 0.9,
+      "effects": [
+        {
+          "type": "bleed",
+          "dps": 2,
+          "dur": 3
+        }
+      ]
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "dryad_head": {
+    "traits": [],
+    "name": "드라이어드 머리",
+    "race": "dryad",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "dryad_torso": {
+    "traits": [
+      "regen"
+    ],
+    "name": "드라이어드 고목 몸통",
+    "race": "dryad",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1,
+      "dur": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "dryad_leg": {
+    "traits": [],
+    "name": "드라이어드 뿌리다리",
+    "race": "dryad",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 1,
+      "int": 1,
+      "agi": -1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "dryad_seed": {
+    "traits": [
+      "regen"
+    ],
+    "name": "세계수 씨앗",
+    "race": "dryad",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "naga_tail": {
+    "traits": [],
+    "name": "나가 꼬리",
+    "race": "naga",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "mods": {
+      "penaltyRelief": 0.4
+    },
+    "skill": {
+      "name": "휘감기",
+      "type": "phys",
+      "cd": 4.5,
+      "power": 0.6,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 0.8
+        }
+      ]
+    },
+    "_note": "꼬리: 체형 페널티 40% 감소",
+    "grade": "normal",
+    "rank": "C"
+  },
+  "naga_arm": {
+    "traits": [],
+    "name": "나가 팔",
+    "race": "naga",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 2
+    },
+    "skill": {
+      "name": "물의 창",
+      "type": "magic",
+      "cd": 2.8,
+      "power": 1.2
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "naga_head": {
+    "traits": [],
+    "name": "나가 머리",
+    "race": "naga",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 2
+    },
+    "skill": {
+      "name": "매혹의 노래",
+      "type": "magic",
+      "cd": 6.0,
+      "power": 0.5,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 1.2
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "naga_heart": {
+    "traits": [],
+    "name": "나가 심장",
+    "race": "naga",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "naga_pearl": {
+    "traits": [
+      "agile"
+    ],
+    "name": "나가의 진주",
+    "race": "naga",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "grade": "elite",
+    "rank": "C"
   }
 }

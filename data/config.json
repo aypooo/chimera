@@ -63,9 +63,9 @@
   "levelStatBonus": 0,
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
-  "enemyScalePerFight": 0.008,
+  "enemyScalePerFight": 0.02,
   "enemyFloorMult": 1.0,
-  "enemyStatMult": 0.68,
+  "enemyStatMult": 0.7,
   "eliteChance": 0.25,
   "stageSize": [
     4,
@@ -93,10 +93,10 @@
     },
     "rankMult": {
       "D": 1,
-      "C": 1.5,
-      "B": 2.0,
-      "A": 3.0,
-      "S": 4.5
+      "C": 2.0,
+      "B": 3.0,
+      "A": 4.5,
+      "S": 6.5
     },
     "partMult": {
       "normal": 1,
@@ -133,14 +133,14 @@
     ],
     "rankChance": {
       "C": [
-        0.25,
-        0.5,
-        0.75
+        0.08,
+        0.15,
+        0.25
       ],
       "B": [
-        0.04,
-        0.1,
-        0.18
+        0.01,
+        0.03,
+        0.05
       ]
     }
   },
@@ -277,6 +277,44 @@
         "speed": 1.05,
         "text": "회피 +4, 충전 +5%"
       }
+    ],
+    "imp": [
+      {
+        "at": 2,
+        "matk": 1.1,
+        "text": "마공 +10%"
+      },
+      {
+        "at": 4,
+        "speed": 1.08,
+        "text": "충전 +8%"
+      }
+    ],
+    "dryad": [
+      {
+        "at": 2,
+        "heal": 0.06,
+        "text": "전투 후 회복 +6%p"
+      },
+      {
+        "at": 4,
+        "matk": 1.1,
+        "mdef": 1.15,
+        "text": "마공 +10%, 마방 +15%"
+      }
+    ],
+    "naga": [
+      {
+        "at": 2,
+        "matk": 1.12,
+        "text": "마공 +12%"
+      },
+      {
+        "at": 4,
+        "mdef": 1.2,
+        "eva": 3,
+        "text": "마방 +20%, 회피 +3"
+      }
     ]
   },
   "floorCount": 3,
@@ -296,15 +334,7 @@
       "fight",
       "fight",
       "fight",
-      "fight",
       "altar",
-      "fight",
-      "fight",
-      "fight",
-      "fight",
-      "fight",
-      "altar",
-      "fight",
       "fight",
       "fight",
       "fight",
@@ -314,16 +344,7 @@
       "fight",
       "fight",
       "fight",
-      "fight",
       "altar",
-      "fight",
-      "fight",
-      "fight",
-      "fight",
-      "fight",
-      "altar",
-      "fight",
-      "fight",
       "fight",
       "fight",
       "boss"

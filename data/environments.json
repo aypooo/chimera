@@ -113,5 +113,35 @@
     "bias": 0.7,
     "mods": {},
     "effectText": "특별한 효과 없음 · 높은 랭크의 맨티코어가 사냥하는 곳"
+  },
+  "volcano": {
+    "name": "화산 균열",
+    "text": "갈라진 땅 틈으로 불씨가 튑니다.",
+    "raceBias": "imp",
+    "bias": 0.7,
+    "mods": {
+      "speedMult": 1.05
+    },
+    "effectText": "모두 충전 속도 +5%"
+  },
+  "oldgrove": {
+    "name": "고대의 숲",
+    "text": "이끼 낀 나무들이 숨을 쉬는 것 같습니다.",
+    "raceBias": "dryad",
+    "bias": 0.7,
+    "mods": {
+      "healMult": 1.3
+    },
+    "effectText": "회복 +30%"
+  },
+  "sunkentemple": {
+    "name": "가라앉은 신전",
+    "text": "발목까지 물이 찰랑입니다.",
+    "raceBias": "naga",
+    "bias": 0.7,
+    "mods": {
+      "evaAdd": -5
+    },
+    "effectText": "모두 회피 -5"
   }
 }
