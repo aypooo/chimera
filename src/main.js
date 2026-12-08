@@ -19,8 +19,8 @@ const isNarrow = () => window.innerWidth < 900;
 function fitCell(cols = viewCols) {
   // 판 전체(몸 + 둘레의 임시 보관 바닥)가 한 줄에 들어가게
   const ww = Math.min(window.innerWidth, document.documentElement.clientWidth);
-  const pw = isNarrow() ? ww - 40 : Math.min(ww * 0.55, 620); // 넓은 화면은 왼쪽 열(장비창) 폭 기준
-  CELL = Math.max(24, Math.min(46, Math.floor(pw / Math.max(1, cols))));
+  const pw = isNarrow() ? ww - 32 : Math.min(ww * 0.55, 700); // 넓은 화면은 왼쪽 열(장비창) 폭 기준
+  CELL = Math.max(28, Math.min(64, Math.floor(pw / Math.max(1, cols))));
 }
 let viewCols = 12;
 
@@ -157,7 +157,7 @@ function onBattleEvent(type, data) {
 // ---------- 그리드 조작 ----------
 // 판은 하나(S.body). 몸 둘레의 열리지 않은 칸이 임시 보관 바닥이다. hover = { g: 'body', x, y }
 let view = { x0: 0, y0: 0, w: 1, h: 1 }; // 몸 판에서 화면에 그리는 범위
-const VIEW_PAD = 2; // 몸 둘레로 보여 줄 보관 바닥 폭
+const VIEW_PAD = 1; // 몸 둘레로 보여 줄 보관 바닥 폭
 const gridOf = () => S.body;
 const allParts = () => S.body.parts.flatMap((p) => [p, ...p.organs]);
 const calcView = () => bounds(S.body, VIEW_PAD, (p) => partSize(D, p));
