@@ -80,7 +80,7 @@ function run() {
     const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, scale)), D.environments[door.envId]);
     while (!b.result && b.time < 180) b.update(0.05);
     if (b.result !== 'win') return { won: false, fight };
-    wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * D.config.postBattleHealPct));
+    wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
     fight++;
     const rs = generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0));
     const r = pick([...rs, null]);

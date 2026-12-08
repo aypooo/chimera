@@ -1,7 +1,7 @@
 import { loadData, CONFIG_KEY } from './data.js';
 import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
-  computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
+  computePlayer, partTraits, bounds, expansionZone, expand,
   socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage, bodyBalance,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet,
   partStats,
@@ -136,7 +136,7 @@ function endBattle() {
   const b = S.battle;
   const p = profile();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
-  S.wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct || 0)));
+  S.wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
   S.fightIndex++;
   S.fightsWon++;
   const plunder = Math.min(2, p.traits.plunder || 0);
@@ -577,7 +577,6 @@ function gridHtml(g) {
   const parts = [...G.parts].map((q) => { // 복사본: 미리보기 계산이 판을 잠시 건드림
     const d = D.parts[q.id];
     const [w, h] = partSize(D, q);
-    const adj = g === 'body' && D.config.adjacencySynergy && d.skill ? adjacencyCount(D, G, q) : 0;
     const n = socketCount(D, G, q);
     const fits = holdingOrgan && d.sockets?.type === D.parts[S.held.id].socket && g === 'body';
     let hl = '';
@@ -609,7 +608,6 @@ function gridHtml(g) {
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
-      ${adj ? `<span class="adj">+${adj}</span>` : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
     </div>`;
   }).join('');
@@ -647,7 +645,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.adj ? ` · 인접 +${s.adj}` : ''}${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
     <div class="boards">
@@ -670,11 +668,23 @@ function renderBody() {
       ${p.overgrowth ? `<div class="warn">비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}</div>` : ''}
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
       ${balanceHtml(p)}
+      ${raceHtml(p)}
       ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
       <div class="traits">특성: ${traits}</div>
       <ul class="skills">${skills}</ul>
     </div>
     <div class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 능력치가 떠요.' : '파츠를 탭하면 손에 들리고 능력치가 보여요.'}</div>`;
+}
+
+// 종족 보너스: 몸에 있는 종족마다 단계와 켜짐 여부
+function raceHtml(p) {
+  const rows = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([race, n]) => {
+    const tiers = p.raceBonus.filter((b) => b.race === race);
+    if (!tiers.length) return '';
+    const t = tiers.map((b) => `<span class="rtier${b.on ? ' on' : ''}" title="${b.at}개 이상">${b.at}+ ${b.text}</span>`).join(' ');
+    return `<div class="rrow"><b class="race-dot race-${race}"></b>${RACE_NAMES[race]} <b>${n}</b>개 ${t}</div>`;
+  }).join('');
+  return rows ? `<div class="racebonus"><div class="dim">종족 보너스 (작동 중인 파츠·장기 수)</div>${rows}</div>` : '';
 }
 
 // 체형(팔·다리 개수) 효과 한 줄과, 손에 든 팔·다리를 붙였을 때의 변화

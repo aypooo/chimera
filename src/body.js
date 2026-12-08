@@ -219,19 +219,6 @@ export function partTraits(D, p) {
   return [...D.parts[p.id].traits, ...p.extraTraits];
 }
 
-// 같은 종족 파츠가 상하좌우로 붙어 있는 수
-export function adjacencyCount(D, body, p) {
-  const occ = occupancy(D, body);
-  const race = D.parts[p.id].race;
-  const seen = new Set();
-  for (const [dx, dy] of partCells(D, p))
-    for (const [ox, oy] of DIRS) {
-      const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
-      if (q && q !== p && D.parts[q.id].race === race) seen.add(q.uid);
-    }
-  return seen.size;
-}
-
 export function deriveCombat(D, stats) {
   const d = D.config.derive;
   return {
@@ -256,7 +243,7 @@ export function partStats(D, p) {
   const cfg = D.config, def = D.parts[p.id], up = (p.level || 1) - 1;
   const out = {};
   for (const [k, v] of Object.entries(def.stats)) {
-    out[k] = v > 0 ? Math.round(v * (1 + (cfg.levelStatBonus || 0) * up)) + (cfg.levelFlatBonus ?? 1) * up : v;
+    out[k] = v > 0 ? Math.round(v * (1 + (cfg.levelStatBonus || 0) * up)) + Math.round((cfg.levelFlatBonus ?? 1) * up + 1e-9) : v;
   }
   const sb = sizeBonus(D, p.id);
   if (sb.stat) out[sb.stat] += sb.amount;
@@ -271,7 +258,7 @@ export function sizeBonus(D, id) {
   if (!S || def.slot === 'organ' || def.slot === 'torso') return none;
   const cells = partShape(D, id, 0).cells.length;
   const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell) : 0;
+  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell + 1e-9) : 0;
   const heavy = Math.max(0, cells - S.heavyFrom + 1);
   return {
     cells, stat: amount ? pos[0][0] : null, amount,
@@ -305,6 +292,21 @@ export function bodyBalance(D, arms, legs, base = null) {
   return r;
 }
 
+export function raceCounts(D, body) {
+  const n = {};
+  for (const p of equippedAll(D, body)) { const r = D.parts[p.id].race; n[r] = (n[r] || 0) + 1; }
+  return n;
+}
+// 종족별 단계 목록과 켜짐 여부
+export function raceBonuses(D, counts) {
+  const out = [];
+  for (const [race, tiers] of Object.entries(D.config.raceBonus || {})) {
+    if (!Array.isArray(tiers)) continue;
+    for (const t of tiers) out.push({ race, ...t, count: counts[race] || 0, on: (counts[race] || 0) >= t.at });
+  }
+  return out;
+}
+
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
 export function computePlayer(D, body) {
   const cfg = D.config;
@@ -320,9 +322,8 @@ export function computePlayer(D, body) {
     if (def.slot === 'arm') arms++;
     if (def.scout) scout = true;
     if (def.skill) {
-      const adj = cfg.adjacencySynergy && p.x !== null ? adjacencyCount(D, body, p) : 0;
-      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (1 + cfg.adjacencyBonusPerNeighbor * adj);
-      skills.push({ ...def.skill, power, partUid: p.uid, adj, level: p.level, fromArm: def.slot === 'arm' });
+      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1));
+      skills.push({ ...def.skill, power, partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
     }
   }
   const og = overgrowthStacks(D, body);
@@ -339,6 +340,15 @@ export function computePlayer(D, body) {
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva };
+  // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
+  const races = raceCounts(D, body);
+  const rb = raceBonuses(D, races);
+  for (const b of rb.filter((x) => x.on)) {
+    for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
+    if (b.speed) c.speed *= b.speed;
+    if (b.eva) c.eva = Math.min(D.config.derive.evaCap, c.eva + b.eva);
+  }
+  const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   const B = cfg.bodyBalance;
@@ -351,5 +361,5 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached, arms, legs, balance };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached, arms, legs, balance, races, raceBonus: rb, healBonus };
 }

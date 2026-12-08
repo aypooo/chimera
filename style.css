@@ -269,3 +269,8 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .part .joint.h { width: 16px; height: 6px; } .part .joint.v { width: 6px; height: 16px; }
 .part .joint.on { background: #6fd39a; box-shadow: 0 0 6px #6fd39a; }
 .part.detached .joint { background: #e05a5a; }
+.racebonus { margin: 6px 0; padding: 6px 8px; background: rgba(255,255,255,.03); border-radius: 4px; }
+.racebonus .rrow { margin-top: 3px; font-size: 12px; }
+.racebonus .race-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.racebonus .rtier { color: #777; margin-left: 6px; font-size: 11px; }
+.racebonus .rtier.on { color: #6fd39a; font-weight: 600; }

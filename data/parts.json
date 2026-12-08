@@ -19,7 +19,7 @@
   },
   "human_heart": {
     "name": "인간 심장", "race": "human", "slot": "organ", "socket": "torso", "size": [1, 1],
-    "stats": { "vit": 3 }, "traits": []
+    "stats": { "vit": 2 }, "traits": []
   },
   "human_brain": {
     "name": "인간 뇌", "race": "human", "slot": "organ", "socket": "head", "size": [1, 1],
@@ -41,26 +41,26 @@
   },
   "goblin_leg": {
     "name": "고블린 다리", "race": "goblin", "slot": "leg", "size": [1, 2],
-    "stats": { "agi": 2 }, "traits": ["agile"]
+    "stats": { "agi": 1 }, "traits": ["agile"]
   },
   "goblin_heart": {
     "name": "고블린 심장", "race": "goblin", "slot": "organ", "socket": "torso", "size": [1, 1],
-    "stats": { "agi": 2, "vit": 1 }, "traits": []
+    "stats": { "agi": 1, "vit": 1 }, "traits": []
   },
 
   "orc_arm": {
     "name": "오크 팔", "race": "orc", "slot": "arm", "size": [1, 3],
-    "stats": { "str": 3, "agi": -1 }, "traits": ["frenzy"],
+    "stats": { "str": 2, "agi": -1 }, "traits": ["frenzy"],
     "skill": { "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.5 }
   },
   "orc_head": {
     "name": "오크 머리", "race": "orc", "slot": "head", "size": [1, 1],
-    "stats": { "str": 1, "vit": 2 }, "traits": [], "sockets": { "type": "head", "count": 1 },
+    "stats": { "str": 1, "vit": 1 }, "traits": [], "sockets": { "type": "head", "count": 1 },
     "skill": { "name": "박치기", "type": "phys", "cd": 5.0, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
   },
   "orc_torso": {
     "name": "오크 몸통", "race": "orc", "slot": "torso", "size": [2, 3],
-    "stats": { "str": 1, "vit": 2, "dur": 2, "agi": -1 }, "traits": ["regen"], "sockets": { "type": "torso", "count": 2 }
+    "stats": { "str": 1, "vit": 1, "dur": 1, "agi": -1 }, "traits": ["regen"], "sockets": { "type": "torso", "count": 2 }
   },
   "orc_leg": {
     "name": "오크 다리", "race": "orc", "slot": "leg", "size": [1, 3],
@@ -68,22 +68,22 @@
   },
   "orc_heart": {
     "name": "오크 심장", "race": "orc", "slot": "organ", "socket": "torso", "size": [1, 1],
-    "stats": { "vit": 6 }, "traits": ["tenacity"]
+    "stats": { "vit": 3 }, "traits": ["tenacity"]
   },
 
   "bone_arm": {
     "name": "뼈 팔", "race": "skeleton", "slot": "arm", "size": [1, 2],
-    "stats": { "str": 2, "dur": 1 }, "traits": ["execution"],
+    "stats": { "str": 1, "dur": 1 }, "traits": ["execution"],
     "skill": { "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }
   },
   "skull_head": {
     "name": "해골 머리", "race": "skeleton", "slot": "head", "size": [1, 1],
-    "stats": { "int": 3 }, "traits": ["undead"], "sockets": { "type": "head", "count": 1 },
+    "stats": { "int": 2 }, "traits": ["undead"], "sockets": { "type": "head", "count": 1 },
     "skill": { "name": "저주", "type": "magic", "cd": 4.0, "power": 1.3, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
   },
   "bone_ribcage": {
     "name": "뼈 흉곽", "race": "skeleton", "slot": "torso", "size": [2, 3],
-    "stats": { "dur": 4 }, "traits": ["spiked"], "sockets": { "type": "torso", "count": 1 }
+    "stats": { "dur": 2 }, "traits": ["spiked"], "sockets": { "type": "torso", "count": 1 }
   },
   "bone_leg": {
     "name": "뼈 다리", "race": "skeleton", "slot": "leg", "size": [1, 3],
@@ -91,25 +91,25 @@
   },
   "bone_marrow": {
     "name": "검은 골수", "race": "skeleton", "slot": "organ", "socket": "torso", "size": [1, 1],
-    "stats": { "dur": 3 }, "traits": ["hardened", "undead"]
+    "stats": { "dur": 2 }, "traits": ["hardened", "undead"]
   },
   "lich_brain": {
     "name": "썩은 뇌", "race": "skeleton", "slot": "organ", "socket": "head", "size": [1, 1],
-    "stats": { "int": 3 }, "traits": ["lifesteal"]
+    "stats": { "int": 2 }, "traits": ["lifesteal"]
   },
 
   "mantis_scythe": {
     "name": "사마귀 낫팔", "race": "insect", "slot": "arm", "size": [2, 3], "attach": [0, 2, "down"], "shape": ["XX", "X.", "X."],
-    "stats": { "str": 3, "agi": 1 }, "traits": [],
+    "stats": { "str": 2, "agi": 1 }, "traits": [],
     "skill": { "name": "낫질", "type": "phys", "cd": 2.6, "power": 1.2, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }
   },
   "mantis_leg": {
     "name": "사마귀 뒷다리", "race": "insect", "slot": "leg", "size": [2, 3], "attach": [0, 0, "up"], "shape": ["X.", "XX", ".X"],
-    "stats": { "agi": 3 }, "traits": ["agile"]
+    "stats": { "agi": 2 }, "traits": ["agile"]
   },
   "spider_leg": {
     "name": "거미 다리", "race": "insect", "slot": "leg", "size": [2, 3], "attach": [0, 0, "left"], "shape": ["XX", ".X", ".X"],
-    "stats": { "agi": 2, "dur": 1 }, "traits": []
+    "stats": { "agi": 1, "dur": 1 }, "traits": []
   },
   "spider_head": {
     "name": "거미 머리", "race": "insect", "slot": "head", "size": [1, 1],
@@ -118,27 +118,27 @@
   },
   "spider_gland": {
     "name": "거미 독샘", "race": "insect", "slot": "organ", "socket": "torso", "size": [1, 1],
-    "stats": { "int": 2, "vit": 1 }, "traits": ["venom"]
+    "stats": { "int": 1, "vit": 1 }, "traits": ["venom"]
   },
   "matriarch_leg": {
     "name": "거미 여왕의 다리", "race": "insect", "slot": "leg", "size": [3, 3], "attach": [0, 0, "up"], "shape": ["X..", "XXX", "..X"],
-    "stats": { "agi": 3, "dur": 2 }, "traits": ["agile"]
+    "stats": { "agi": 2, "dur": 1 }, "traits": ["agile"]
   },
   "spider_torso": {
     "name": "거미 몸통", "race": "insect", "slot": "torso", "size": [2, 3],
-    "stats": { "agi": 2, "dur": 2, "vit": 1 }, "traits": ["venom"],
+    "stats": { "agi": 1, "dur": 1, "vit": 1 }, "traits": ["venom"],
     "sockets": { "type": "torso", "count": 2 },
     "balanceBase": { "arms": 2, "legs": 4 },
     "_note": "다리 기준 4개: 다리 3~4개까지는 추가 다리 페널티·이득이 없고, 2개면 다리 부족 페널티"
   },
   "warlord_arm": {
     "name": "워로드의 도끼 팔", "race": "orc", "slot": "arm", "size": [1, 3], "unique": true,
-    "stats": { "str": 6, "agi": -2 }, "traits": ["execution", "frenzy"],
+    "stats": { "str": 3, "agi": -1 }, "traits": ["execution", "frenzy"],
     "skill": { "name": "참수", "type": "phys", "cd": 4.5, "power": 2.4 }
   },
   "goblin_crown": {
     "name": "고블린 대왕의 왕관 머리", "race": "goblin", "slot": "head", "size": [1, 1], "unique": true,
-    "stats": { "agi": 3, "int": 2 }, "traits": ["plunder", "agile"], "scout": true, "sockets": { "type": "head", "count": 2 },
+    "stats": { "agi": 2, "int": 1 }, "traits": ["plunder", "agile"], "scout": true, "sockets": { "type": "head", "count": 2 },
     "skill": { "name": "금화 세례", "type": "phys", "cd": 2.0, "power": 0.4, "hits": 3 }
   }
 }
