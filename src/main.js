@@ -294,7 +294,7 @@ function cellClick(g, x, y) {
       render(); return;
     }
   }
-  if (q) { removePart(G, q); S.held = q; hover = { g, x: q.x, y: q.y }; render(); }
+  if (q) { S.heldFrom = { uid: q.uid, id: q.id, rot: rotOf(q), x: q.x, y: q.y }; removePart(G, q); S.held = q; hover = { g, x: S.heldFrom.x, y: S.heldFrom.y }; render(); }
 }
 
 // 몸통 교체: 장기 옮기기 → 몸통 칸 다시 잡기 → 밀려난 파츠와 옛 몸통은 임시 칸으로
@@ -732,9 +732,15 @@ function gridHtml(g) {
       ${n ? `<span class="sockets">${socks}</span>` : ''}
     </div>`;
   }).join('');
+  // 집어 든 파츠의 원래 자리: 반투명 잔상
+  const hf = S.held && S.heldFrom?.uid === S.held.uid ? S.heldFrom : null;
+  const lifted = hf ? (() => {
+    const sh = partShape(D, hf.id, hf.rot);
+    return `<div class="part lifted race-${D.parts[hf.id].race}" style="left:${(hf.x - V.x0) * CELL + 2}px;top:${(hf.y - V.y0) * CELL + 2}px;width:${sh.w * CELL - 4}px;height:${sh.h * CELL - 4}px">${artSvg(D, hf.id, hf.rot)}<span class="pname">들어 올림</span></div>`;
+  })() : '';
   return `<div class="gridwrap" data-grid="${g}" style="width:${V.w * CELL}px;height:${V.h * CELL}px">
       <div class="grid" style="grid-template-columns:repeat(${V.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
-      ${parts}
+      ${lifted}${parts}
     </div>`;
 }
 

@@ -316,3 +316,6 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   .door .enemy { font-size: 11px; word-break: keep-all; }
 }
 @media (max-width: 900px) { .door .enemy.unknown .dim { display: none; } }
+/* 집어 든 파츠의 원래 자리 잔상 */
+.part.lifted { opacity: .35; pointer-events: none; border-style: dashed !important; filter: grayscale(.4); z-index: 0; }
+.part.lifted .pname { font-style: italic; }
