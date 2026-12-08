@@ -2,7 +2,7 @@
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
-export function generateDoors(D, kind, fightIndex) {
+export function generateDoors(D, kind, fightIndex, floor = 1) {
   const cfg = D.config;
   const envIds = shuffle(Object.keys(D.environments));
   const races = Object.keys(D.enemies.races);
@@ -17,7 +17,7 @@ export function generateDoors(D, kind, fightIndex) {
     const envId = envIds[i % envIds.length];
     const env = D.environments[envId];
     const race = env.raceBias && Math.random() < env.bias ? env.raceBias : pick(races);
-    const elite = fightIndex >= 2 && Math.random() < cfg.eliteChance;
+    const elite = fightIndex >= 2 && Math.random() < cfg.eliteChance + (cfg.eliteChancePerFloor ?? 0) * (floor - 1);
     const r = D.enemies.races[race];
     const enemyIds = [];
     if (elite) {

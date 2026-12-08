@@ -3,7 +3,7 @@ import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
   socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage, bodyBalance,
-  partCells, partShape, rotations, rotOf,
+  partCells, partShape, rotations, rotOf, sizeBonus,
   partStats,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
@@ -47,6 +47,7 @@ function newRun() {
     wounds: 0,
     step: 0,
     fightIndex: 0,
+    floor: 1,
     doors: null,
     door: null,
     battle: null,
@@ -65,6 +66,18 @@ function newRun() {
   render();
 }
 
+// 층 클리어 → 다음 층: 체력 회복과 살점을 받고 1번 칸부터 다시
+function nextFloor() {
+  if (S.phase !== 'floorclear' || busy()) return;
+  commitLoose();
+  S.floor++;
+  S.step = 0;
+  S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * (D.config.floorClearHealPct ?? 1)));
+  S.flesh += D.config.floorClearFlesh ?? 0;
+  prepareStep();
+  render();
+}
+function floorFight() { return D.config.floor.steps.slice(0, S.step + 1).filter((k) => k !== 'altar').length; }
 function stepKind() { return D.config.floor.steps[S.step]; }
 function profile() { return computePlayer(D, S.body); }
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
@@ -72,14 +85,17 @@ function busy() { return S.unlockMode || !!S.held; }
 
 function prepareStep() {
   const kind = stepKind();
-  S.doors = kind === 'altar' ? null : generateDoors(D, kind, S.fightIndex);
+  S.doors = kind === 'altar' ? null : generateDoors(D, kind, S.fightIndex, S.floor);
   S.phase = kind === 'altar' ? 'altar' : 'map';
   S.levelPick = false;
 }
 
 function nextStep() {
   S.step++;
-  if (S.step >= D.config.floor.steps.length) { S.phase = 'victory'; render(); return; }
+  if (S.step >= D.config.floor.steps.length) {
+    S.phase = S.floor < (D.config.floorCount ?? 1) ? 'floorclear' : 'victory';
+    render(); return;
+  }
   prepareStep();
   render();
 }
@@ -90,7 +106,7 @@ function startBattle(door) {
   commitLoose();
   const p = profile();
   S.door = door;
-  const scale = 1 + D.config.enemyScalePerFight * S.fightIndex;
+  const scale = (1 + D.config.enemyScalePerFight * S.fightIndex) * (D.config.enemyFloorMult ?? 1) ** (S.floor - 1);
   const player = playerUnit(D, p, curHp(p), S.manual);
   const enemies = door.enemyIds.map((id) => enemyUnit(D, id, scale));
   S.battle = new Battle(D, player, enemies, D.environments[door.envId], onBattleEvent);
@@ -486,7 +502,7 @@ function renderHeader() {
   const p = profile();
   const hp = curHp(p);
   $('#header').innerHTML = `
-    <div class="title">키메라 <small>프로토타입 · 1층</small></div>
+    <div class="title">키메라 <small>프로토타입 · ${S.floor}/${D.config.floorCount ?? 1}층</small></div>
     <div class="track">${icons}</div>
     <div class="hpbox">
       <div class="bar"><div class="fill hp" style="width:${(hp / p.maxHp) * 100}%"></div></div>
@@ -684,7 +700,9 @@ function balanceHtml(p) {
     const b = bodyBalance(D, p.arms + (slot === 'arm'), p.legs + (slot === 'leg'));
     next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
   }
-  return `<div class="balance">체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${B.baseArms}·${B.baseLegs})</span> ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
+  const hv = p.balance.heavy;
+  const heavy = hv && hv.evaSub ? `<div class="warnc">큰 파츠 무게: 충전 -${Math.round((1 - hv.speedMult) * 100)}%, 회피 -${hv.evaSub}</div>` : '';
+  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${B.baseArms}·${B.baseLegs})</span> ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
     <div class="dim">팔이 많으면 공격 횟수↑ 대신 충전·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 충전·방어↑. 다리가 많으면 충전·회피↑ 대신 스킬 위력↓, 적으면 회피·충전↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
 
@@ -712,10 +730,18 @@ function partCard(q, extraCls = '') {
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sk}
+    <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
+}
+function sizeText(id) {
+  const b = sizeBonus(D, id);
+  if (!b.amount && !b.heavy) return '';
+  const t = [];
+  if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
+  if (b.heavy) t.push(`<span class="warnc">무거움: 충전 -${Math.round((1 - b.speedMult) * 100)}%, 회피 -${b.evaSub}</span>`);
+  return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
   if (e.type === 'stun') return ` · 기절 ${e.dur}s`;
@@ -729,6 +755,7 @@ function renderStage() {
   else if (S.phase === 'reward') st.innerHTML = renderRewards();
   else if (S.phase === 'battle') st.innerHTML = renderBattle();
   else if (S.phase === 'gameover' || S.phase === 'victory') st.innerHTML = renderEnd();
+  else if (S.phase === 'floorclear') st.innerHTML = renderFloorClear();
 }
 
 function renderDoors() {
@@ -748,7 +775,7 @@ function renderDoors() {
       ${bias}${intel}
     </button>`;
   }).join('');
-  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `갈림길 · 전투 ${S.fightIndex + 1}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>
+  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓아야 문에 들어갈 수 있어요.</p>' : ''}
     ${looseParts().length ? `<p class="warn">문에 들어가면 몸에 붙지 않은 파츠 ${looseParts().length}개가 사라져요.</p>` : '<p class="dim">문을 골라 들어가세요. 들어가면 자동 전투가 시작돼요.</p>'}
     <div class="doors">${doors}</div>`;
@@ -899,13 +926,24 @@ function flashSkill(u, s) {
   if (el) { el.classList.remove('fired'); void el.offsetWidth; el.classList.add('fired'); }
 }
 
+function renderFloorClear() {
+  const heal = Math.round((D.config.floorClearHealPct ?? 1) * 100), fl = D.config.floorClearFlesh ?? 0;
+  return `<div class="end">
+    <h2>${S.floor}층 돌파!</h2>
+    <p>${S.floor + 1}층으로 오르는 계단이 열렸다. 올라가면 체력 ${heal}% 회복${fl ? `, 살점 +${fl}` : ''}.</p>
+    <p class="dim">지금까지 승리한 전투 ${S.fightsWon}회. 적은 층이 오를수록 더 강해져요.</p>
+    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : ''}
+    <button data-act="next-floor" class="big" ${busy() ? 'disabled' : ''}>${S.floor + 1}층으로</button>
+  </div>`;
+}
+
 function renderEnd() {
   const won = S.phase === 'victory';
   const mins = ((Date.now() - S.startedAt) / 60000).toFixed(1);
   const body = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}`).join(', ');
   return `<div class="end">
-    <h2>${won ? '1층 돌파!' : '사망'}</h2>
-    <p>${won ? '탑의 다음 층으로 향하는 문이 열렸다. (프로토타입은 여기까지)' : `${S.fightsWon}번째 전투 이후 쓰러졌다.`}</p>
+    <h2>${won ? `${S.floor}층 돌파! 프로토타입 끝` : `${S.floor}층에서 사망`}</h2>
+    <p>${won ? '탑의 꼭대기로 향하는 문이 열렸다. (프로토타입은 여기까지)' : `${S.fightsWon}번째 전투 이후 쓰러졌다.`}</p>
     <p class="dim">플레이 시간 ${mins}분 · 승리한 전투 ${S.fightsWon}회</p>
     <p class="dim">최종 신체: ${body}</p>
     <button data-act="restart" class="big">다시 시작</button>
@@ -980,6 +1018,7 @@ function bindEvents() {
             .then(() => toast('config JSON을 복사했어요'), () => toast('복사가 막혀 있어요'));
         },
         'toggle-body': () => { S.bodyOpen = !S.bodyOpen; render(); },
+        'next-floor': nextFloor,
         rotate: rotateHeld, stash: stashHeld, trash: trashHeld, confirm: confirmReward,
         suture: doSuture,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.levelPick = true; render(); },

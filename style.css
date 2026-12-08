@@ -258,3 +258,9 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 /* 1칸 파츠(머리 등)는 소켓을 오른쪽 아래 모서리에 작게 두어 얼굴을 가리지 않게 */
 .part.tiny .sockets { top: auto !important; left: auto !important; right: 1px; bottom: 1px; transform: none !important; }
 .part.tiny .sock { width: 15px !important; height: 15px !important; }
+/* 소켓 크게 */
+.sock { width: 32px !important; height: 32px !important; }
+.part.tiny .sock { width: 22px !important; height: 22px !important; }
+.part .sockets { gap: 4px; }
+@media (max-width: 700px) { .sock { width: 28px !important; height: 28px !important; } .part.tiny .sock { width: 20px !important; height: 20px !important; } }
+.warnc { color: #e9a35a; }

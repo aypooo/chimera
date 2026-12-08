@@ -60,6 +60,9 @@ function growFlesh(body, n) {
 function run() {
   const body = createBody(D);
   let wounds = 0, fight = 0;
+  const floors = D.config.floorCount ?? 1;
+  for (let floor = 1; floor <= floors; floor++) {
+  if (floor > 1) { wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * (D.config.floorClearHealPct ?? 1))); growFlesh(body, D.config.floorClearFlesh ?? 0); }
   for (const kind of D.config.floor.steps) {
     const p = computePlayer(D, body);
     if (kind === 'altar') {
@@ -71,8 +74,8 @@ function run() {
       else wounds = Math.max(0, wounds - Math.round(p.maxHp * D.config.sutureHealPct));
       continue;
     }
-    const door = pick(generateDoors(D, kind, fight));
-    const scale = 1 + D.config.enemyScalePerFight * fight;
+    const door = pick(generateDoors(D, kind, fight, floor));
+    const scale = (1 + D.config.enemyScalePerFight * fight) * (D.config.enemyFloorMult ?? 1) ** (floor - 1);
     const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, scale)), D.environments[door.envId]);
     while (!b.result && b.time < 180) b.update(0.05);
     if (b.result !== 'win') return { won: false, fight };
@@ -86,13 +89,15 @@ function run() {
     if (r.kind === 'part') equipRandomly(body, makePart(r.id));
     else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
   }
+  }
   return { won: true, fight };
 }
 
-const TOTAL = D.config.floor.steps.filter((k) => k !== 'altar').length;
+const PER = D.config.floor.steps.filter((k) => k !== 'altar').length;
+const TOTAL = PER * (D.config.floorCount ?? 1);
 const deaths = Array(TOTAL + 1).fill(0);
 let wins = 0;
 for (let i = 0; i < N; i++) { const r = run(); if (r.won) wins++; else deaths[r.fight]++; }
 const alive = (k) => 100 - deaths.slice(0, k).reduce((a, b) => a + b, 0) / N * 100;
-console.log(`무작위 플레이 1층(${TOTAL}전) 클리어율 ${(wins / N * 100).toFixed(0)}% (${N}판) · 10전까지 생존 ${alive(10).toFixed(0)}% · 20전까지 ${alive(20).toFixed(0)}%`);
+console.log(`무작위 플레이 ${D.config.floorCount ?? 1}층(${TOTAL}전) 완주 ${(wins / N * 100).toFixed(0)}% (${N}판) · 10전까지 생존 ${alive(10).toFixed(0)}% · ` + Array.from({ length: D.config.floorCount ?? 1 }, (_, i) => `${i + 1}층 끝 ${alive(PER * (i + 1)).toFixed(0)}%`).join(' · '));
 console.log('사망 위치(전투 번호):', deaths.map((d, i) => d ? `${i + 1}전 ${d}` : '').filter(Boolean).join(', ') || '없음');

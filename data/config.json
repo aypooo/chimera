@@ -43,6 +43,7 @@
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
   "enemyScalePerFight": 0.07,
+  "enemyFloorMult": 1.1,
   "enemyStatMult": 0.4,
   "eliteChance": 0.25,
   "stageSize": [4, 5],
@@ -53,6 +54,14 @@
   "fleshBonusChance": 0.4,
   "altarFlesh": 2,
   "potionChance": 0.25,
+  "floorCount": 3,
+  "floorClearHealPct": 1,
+  "floorClearFlesh": 2,
+  "eliteChancePerFloor": 0.1,
+  "sizeBonus": {
+    "_comment": "파츠 칸 수에 따른 보너스·페널티(몸통·장기 제외). 주 스탯 +floor((칸-1)×statPerCell). heavyFrom칸 이상이면 넘친 칸마다 충전 -heavySpeedPerCell, 회피 -heavyEvaPerCell",
+    "statPerCell": 0.75, "heavyFrom": 4, "heavySpeedPerCell": 0.04, "heavyEvaPerCell": 2
+  },
   "floor": {
     "steps": ["fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "boss"],
     "doorsPerStep": 3

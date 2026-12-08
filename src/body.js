@@ -224,7 +224,25 @@ export function partStats(D, p) {
   for (const [k, v] of Object.entries(def.stats)) {
     out[k] = v > 0 ? Math.round(v * (1 + (cfg.levelStatBonus || 0) * up)) + (cfg.levelFlatBonus ?? 1) * up : v;
   }
+  const sb = sizeBonus(D, p.id);
+  if (sb.stat) out[sb.stat] += sb.amount;
   return out;
+}
+
+// 크기: 칸을 많이 차지하는 파츠일수록 주 스탯(가장 높은 양수 스탯)이 오르고,
+// heavyFrom칸 이상이면 무거워서 칸마다 충전 속도·회피가 깎인다. 몸통·장기는 제외.
+export function sizeBonus(D, id) {
+  const def = D.parts[id], S = D.config.sizeBonus;
+  const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0 };
+  if (!S || def.slot === 'organ' || def.slot === 'torso') return none;
+  const cells = partShape(D, id, 0).cells.length;
+  const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell) : 0;
+  const heavy = Math.max(0, cells - S.heavyFrom + 1);
+  return {
+    cells, stat: amount ? pos[0][0] : null, amount,
+    heavy, speedMult: (1 - S.heavySpeedPerCell) ** heavy, evaSub: S.heavyEvaPerCell * heavy,
+  };
 }
 
 // 체형: 팔·다리 개수가 기준과 다르면 한 개당 효과를 쌓는다.
@@ -279,6 +297,12 @@ export function computePlayer(D, body) {
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
   c.def = Math.round(c.def * balance.defMult);
+  // 큰 파츠의 무게 페널티
+  let heavySpeed = 1, heavyEva = 0;
+  for (const p of equippedAll(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; }
+  c.speed *= heavySpeed;
+  c.eva = Math.max(0, c.eva - heavyEva);
+  balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva };
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   const B = cfg.bodyBalance;
