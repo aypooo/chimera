@@ -1,0 +1,83 @@
+{
+  "_comment": "적. tier: normal/elite/boss. 스탯은 플레이어와 같은 5대 스탯 공식을 쓴다. hpMult는 보스 체력 보정. drops는 보상 후보 파츠.",
+  "races": {
+    "goblin": { "name": "고블린", "normal": ["goblin_slave"], "elite": ["goblin_looter"] },
+    "orc": { "name": "오크", "normal": ["orc_grunt"], "elite": ["orc_warrior"] },
+    "skeleton": { "name": "스켈레톤", "normal": ["skeleton"], "elite": ["skeleton_soldier"] }
+  },
+  "bosses": ["orc_warlord", "goblin_king"],
+  "units": {
+    "goblin_slave": {
+      "name": "고블린 노예", "race": "goblin", "tier": "normal",
+      "stats": { "str": 4, "agi": 8, "vit": 4, "int": 2, "dur": 2 },
+      "traits": [],
+      "skills": [{ "name": "할퀴기", "type": "phys", "cd": 1.8, "power": 0.8 }],
+      "drops": ["goblin_hand", "goblin_legs", "goblin_heart"]
+    },
+    "goblin_looter": {
+      "name": "고블린 약탈자", "race": "goblin", "tier": "elite",
+      "stats": { "str": 6, "agi": 11, "vit": 8, "int": 3, "dur": 3 },
+      "traits": ["agile", "venom"],
+      "skills": [
+        { "name": "할퀴기", "type": "phys", "cd": 1.6, "power": 0.8 },
+        { "name": "단검 투척", "type": "phys", "cd": 3.0, "power": 1.2 }
+      ],
+      "drops": ["goblin_hand", "goblin_head", "goblin_legs", "goblin_heart"]
+    },
+    "orc_grunt": {
+      "name": "오크 보병", "race": "orc", "tier": "normal",
+      "stats": { "str": 7, "agi": 3, "vit": 8, "int": 1, "dur": 5 },
+      "traits": [],
+      "skills": [{ "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 }],
+      "drops": ["orc_arm", "orc_legs", "orc_heart"]
+    },
+    "orc_warrior": {
+      "name": "오크 전사", "race": "orc", "tier": "elite",
+      "stats": { "str": 10, "agi": 4, "vit": 13, "int": 1, "dur": 7 },
+      "traits": ["frenzy"],
+      "skills": [
+        { "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 },
+        { "name": "박치기", "type": "phys", "cd": 5.5, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
+      ],
+      "drops": ["orc_arm", "orc_head", "orc_legs", "orc_heart"]
+    },
+    "skeleton": {
+      "name": "스켈레톤", "race": "skeleton", "tier": "normal",
+      "stats": { "str": 5, "agi": 5, "vit": 5, "int": 3, "dur": 4 },
+      "traits": ["undead"],
+      "skills": [{ "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 }],
+      "drops": ["bone_arm", "bone_legs", "bone_marrow"]
+    },
+    "skeleton_soldier": {
+      "name": "스켈레톤 병사", "race": "skeleton", "tier": "elite",
+      "stats": { "str": 7, "agi": 6, "vit": 9, "int": 6, "dur": 7 },
+      "traits": ["undead", "tenacity"],
+      "skills": [
+        { "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 },
+        { "name": "저주", "type": "magic", "cd": 4.5, "power": 1.1, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
+      ],
+      "drops": ["bone_arm", "skull_head", "bone_legs", "bone_marrow"]
+    },
+    "orc_warlord": {
+      "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 1.5,
+      "stats": { "str": 13, "agi": 5, "vit": 20, "int": 2, "dur": 9 },
+      "traits": ["frenzy", "tenacity"],
+      "skills": [
+        { "name": "대도끼", "type": "phys", "cd": 3.5, "power": 1.5 },
+        { "name": "박치기", "type": "phys", "cd": 6.0, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.2 }] },
+        { "name": "전투 함성", "type": "buff", "cd": 10.0, "buff": { "dmgMult": 0.3, "dur": 6 } }
+      ],
+      "drops": ["warlord_arm"]
+    },
+    "goblin_king": {
+      "name": "고블린 대왕", "race": "goblin", "tier": "boss", "hpMult": 1.5,
+      "stats": { "str": 9, "agi": 13, "vit": 16, "int": 4, "dur": 5 },
+      "traits": ["agile", "venom", "plunder"],
+      "skills": [
+        { "name": "연속 찌르기", "type": "phys", "cd": 1.6, "power": 0.55, "hits": 2 },
+        { "name": "독 단검", "type": "phys", "cd": 4.0, "power": 0.9, "effects": [{ "type": "poison", "dps": 4, "dur": 5 }] }
+      ],
+      "drops": ["goblin_crown"]
+    }
+  }
+}

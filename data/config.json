@@ -1,0 +1,46 @@
+{
+  "_comment": "밸런스 수치. 게임 안의 '수치 조절' 패널에서도 바꿀 수 있고, 바꾼 값은 브라우저에 저장된다.",
+  "statBase": { "str": 5, "agi": 5, "vit": 5, "int": 5, "dur": 5 },
+  "derive": {
+    "atkPerStr": 2,
+    "hpPerVit": 10,
+    "defPerDur": 2,
+    "matkPerInt": 2,
+    "mdefPerInt": 1,
+    "evaPerAgi": 1,
+    "evaCap": 40,
+    "speedPerAgi": 0.02
+  },
+  "noLegs": { "evaMult": 0, "speedMult": 0.7 },
+  "defConstant": 100,
+  "critChance": 0.05,
+  "critMult": 1.5,
+  "globalDamageMult": 0.7,
+  "battleSpeed": 1.0,
+  "overgrowth": {
+    "cellsPerStack": 3,
+    "evaZeroAt": 1,
+    "slowAt": 2,
+    "slowMult": 0.85,
+    "bigTargetAt": 3,
+    "dmgTakenAdd": 0.2
+  },
+  "adjacencySynergy": true,
+  "adjacencyBonusPerNeighbor": 0.1,
+  "levelStatBonus": 0.3,
+  "levelSkillBonus": 0.15,
+  "maxPartLevel": 5,
+  "digestTraitChance": 0.25,
+  "enemyScalePerFight": 0.08,
+  "eliteChance": 0.25,
+  "inventorySize": 6,
+  "sutureHealPct": 0.4,
+  "potionHealPct": 0.3,
+  "rewardChoices": 3,
+  "fleshChance": 0.3,
+  "potionChance": 0.25,
+  "floor": {
+    "steps": ["fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "altar", "fight", "boss"],
+    "doorsPerStep": 3
+  }
+}

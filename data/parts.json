@@ -1,0 +1,87 @@
+{
+  "_comment": "파츠. slot: head/arm/organ/leg, size: [가로, 세로], skill.type: phys/magic/buff, cd: 초, power: 공격력 배율, effects: bleed/poison(dps,dur), stun(dur). scout: 갈림길에서 적 정보 정찰",
+  "human_head": {
+    "name": "인간 머리", "race": "human", "slot": "head", "size": [2, 1],
+    "stats": { "int": 1 }, "traits": []
+  },
+  "human_arm": {
+    "name": "인간 팔", "race": "human", "slot": "arm", "size": [1, 2],
+    "stats": { "str": 1 }, "traits": [],
+    "skill": { "name": "주먹", "type": "phys", "cd": 2.5, "power": 1.0 }
+  },
+  "human_legs": {
+    "name": "인간 다리", "race": "human", "slot": "leg", "size": [2, 2],
+    "stats": { "agi": 2 }, "traits": []
+  },
+  "human_heart": {
+    "name": "인간 심장", "race": "human", "slot": "organ", "size": [2, 2],
+    "stats": { "vit": 3 }, "traits": []
+  },
+
+  "goblin_hand": {
+    "name": "고블린 손", "race": "goblin", "slot": "arm", "size": [1, 1],
+    "stats": { "agi": 1 }, "traits": ["venom"],
+    "skill": { "name": "할퀴기", "type": "phys", "cd": 1.4, "power": 0.55 }
+  },
+  "goblin_head": {
+    "name": "고블린 머리", "race": "goblin", "slot": "head", "size": [1, 1],
+    "stats": { "agi": 1, "int": 1 }, "traits": ["plunder"], "scout": true
+  },
+  "goblin_legs": {
+    "name": "고블린 다리", "race": "goblin", "slot": "leg", "size": [2, 1],
+    "stats": { "agi": 4, "vit": -1 }, "traits": ["agile"]
+  },
+  "goblin_heart": {
+    "name": "고블린 심장", "race": "goblin", "slot": "organ", "size": [1, 1],
+    "stats": { "agi": 2, "vit": 1 }, "traits": []
+  },
+
+  "orc_arm": {
+    "name": "오크 팔", "race": "orc", "slot": "arm", "size": [1, 2],
+    "stats": { "str": 3, "agi": -1 }, "traits": ["frenzy"],
+    "skill": { "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.5 }
+  },
+  "orc_head": {
+    "name": "오크 머리", "race": "orc", "slot": "head", "size": [2, 2],
+    "stats": { "str": 1, "vit": 2 }, "traits": [],
+    "skill": { "name": "박치기", "type": "phys", "cd": 5.0, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
+  },
+  "orc_legs": {
+    "name": "오크 다리", "race": "orc", "slot": "leg", "size": [2, 2],
+    "stats": { "str": 1, "vit": 2, "agi": 1 }, "traits": ["regen"]
+  },
+  "orc_heart": {
+    "name": "오크 심장", "race": "orc", "slot": "organ", "size": [2, 2],
+    "stats": { "vit": 6 }, "traits": ["tenacity"]
+  },
+
+  "bone_arm": {
+    "name": "뼈 팔", "race": "skeleton", "slot": "arm", "size": [1, 2],
+    "stats": { "str": 2, "dur": 1 }, "traits": ["execution"],
+    "skill": { "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }
+  },
+  "skull_head": {
+    "name": "해골 머리", "race": "skeleton", "slot": "head", "size": [2, 1],
+    "stats": { "int": 4 }, "traits": ["undead", "lifesteal"],
+    "skill": { "name": "저주", "type": "magic", "cd": 4.0, "power": 1.3, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
+  },
+  "bone_legs": {
+    "name": "뼈 다리", "race": "skeleton", "slot": "leg", "size": [2, 2],
+    "stats": { "agi": 1, "dur": 2 }, "traits": ["spiked"]
+  },
+  "bone_marrow": {
+    "name": "검은 골수", "race": "skeleton", "slot": "organ", "size": [1, 1],
+    "stats": { "dur": 3 }, "traits": ["hardened", "undead"]
+  },
+
+  "warlord_arm": {
+    "name": "워로드의 도끼 팔", "race": "orc", "slot": "arm", "size": [2, 2], "unique": true,
+    "stats": { "str": 6, "agi": -2 }, "traits": ["execution", "frenzy"],
+    "skill": { "name": "참수", "type": "phys", "cd": 4.5, "power": 2.4 }
+  },
+  "goblin_crown": {
+    "name": "고블린 대왕의 왕관 머리", "race": "goblin", "slot": "head", "size": [1, 1], "unique": true,
+    "stats": { "agi": 3, "int": 2 }, "traits": ["plunder", "agile"], "scout": true,
+    "skill": { "name": "금화 세례", "type": "phys", "cd": 2.0, "power": 0.4, "hits": 3 }
+  }
+}

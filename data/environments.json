@@ -1,0 +1,33 @@
+{
+  "_comment": "갈림길 환경 태그. raceBias: 이 환경에서 자주 나오는 종족(확률 bias). mods: 전투 보정. 적과 나에게 똑같이 적용.",
+  "cramped": {
+    "name": "비좁은 굴", "text": "몸을 펴기 힘들 정도로 좁습니다.",
+    "raceBias": "goblin", "bias": 0.7,
+    "mods": { "overgrownEvaPenalty": 30, "overgrownSpeedMult": 0.85 },
+    "effectText": "비대화 상태면 회피 -30, 충전 속도 -15%"
+  },
+  "mud": {
+    "name": "진흙탕", "text": "발이 푹푹 빠집니다.",
+    "raceBias": "orc", "bias": 0.7,
+    "mods": { "speedMult": 0.8 },
+    "effectText": "모두 충전 속도 -20%"
+  },
+  "plague": {
+    "name": "역병 지대", "text": "시체 썩는 냄새가 진동합니다.",
+    "raceBias": "skeleton", "bias": 0.7,
+    "mods": { "healMult": 0.5, "undeadRegenPct": 1 },
+    "effectText": "회복 -50%, 언데드는 초당 1% 회복"
+  },
+  "bloody": {
+    "name": "피비린내", "text": "바닥에 피가 흥건합니다.",
+    "raceBias": null,
+    "mods": { "lifestealMult": 1.5, "startBleed": { "dps": 1, "dur": 6 } },
+    "effectText": "흡혈 +50%, 모두 출혈 상태로 시작"
+  },
+  "dark": {
+    "name": "칠흑의 어둠", "text": "한 치 앞도 보이지 않습니다.",
+    "raceBias": null,
+    "mods": { "evaAdd": 15 },
+    "effectText": "모두 회피 +15"
+  }
+}

@@ -1,0 +1,216 @@
+// 쿨타임 기반 실시간 자동 전투. 스킬마다 충전 게이지가 차면 자동 발동(수동 지정 스킬은 클릭 대기).
+import { deriveCombat } from './body.js';
+
+const rnd = Math.random;
+
+function makeUnit(D, base) {
+  return {
+    ...base,
+    hp: base.hp ?? base.maxHp,
+    dots: [], // {kind:'poison'|'bleed', dps, left}
+    buffs: [], // {dmgMult, left}
+    stun: 0,
+    tenacityUsed: false,
+    dead: false,
+    skills: base.skills.map((s, i) => ({ ...s, idx: i, t: rnd() * s.cd * 0.3, manual: s.manual || false, ready: false })),
+  };
+}
+
+export function playerUnit(D, profile, hp, manualSet) {
+  return makeUnit(D, {
+    side: 'player', name: '키메라', ...profile, hp,
+    skills: profile.skills.map((s) => ({ ...s, manual: manualSet.has(s.partUid) })),
+  });
+}
+
+export function enemyUnit(D, id, scale) {
+  const def = D.enemies.units[id];
+  const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * scale]));
+  const c = deriveCombat(D, stats);
+  c.maxHp = Math.round(c.maxHp * (def.hpMult || 1));
+  const traits = {};
+  for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, race: def.race, ...c, traits, skills: def.skills, overgrowth: 0 });
+}
+
+export class Battle {
+  constructor(D, player, enemies, env, onEvent) {
+    this.D = D; this.cfg = D.config; this.T = D.traits;
+    this.player = player; this.enemies = enemies;
+    this.env = env; this.mods = env?.mods || {};
+    this.onEvent = onEvent || (() => {});
+    this.time = 0; this.result = null; this.target = 0;
+    this.log = [];
+    if (this.mods.startBleed) for (const u of this.all()) this.addDot(u, 'bleed', this.mods.startBleed.dps, this.mods.startBleed.dur);
+  }
+
+  all() { return [this.player, ...this.enemies]; }
+  emit(type, data) { this.onEvent(type, data); }
+  say(msg, cls = '') { this.log.push({ t: this.time, msg, cls }); if (this.log.length > 80) this.log.shift(); this.emit('log'); }
+
+  speedOf(u) {
+    let s = u.speed * (this.mods.speedMult || 1);
+    s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
+    if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
+    return s;
+  }
+  evaOf(u) {
+    let e = u.eva + (this.mods.evaAdd || 0) - (u.traits.frenzy || 0) * this.T.frenzy.evaLoss;
+    if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
+    return Math.max(0, Math.min(75, e));
+  }
+  dmgMultOf(u) {
+    let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;
+    for (const b of u.buffs) m += b.dmgMult;
+    return m * this.cfg.globalDamageMult;
+  }
+  takenMultOf(u) {
+    let m = 1 - Math.min(0.6, ((u.traits.hardened || 0) * this.T.hardened.pct) / 100);
+    if (u.overgrowth >= this.cfg.overgrowth.bigTargetAt) m += this.cfg.overgrowth.dmgTakenAdd;
+    return m;
+  }
+
+  currentTarget() {
+    const alive = this.enemies.filter((e) => !e.dead);
+    if (!alive.length) return null;
+    const t = this.enemies[this.target];
+    return t && !t.dead ? t : alive[0];
+  }
+
+  update(dt) {
+    if (this.result) return;
+    dt *= this.cfg.battleSpeed;
+    this.time += dt;
+    for (const u of this.all()) {
+      if (u.dead) continue;
+      this.tickStatus(u, dt);
+      if (u.dead) continue;
+      if (u.stun > 0) { u.stun -= dt; continue; }
+      const sp = this.speedOf(u);
+      for (const s of u.skills) {
+        if (s.ready) continue;
+        s.t += dt * sp;
+        if (s.t >= s.cd) {
+          s.t = s.cd;
+          if (s.manual) { s.ready = true; this.emit('ready', { u, s }); }
+          else this.useSkill(u, s);
+        }
+        if (this.result || u.dead) break;
+      }
+      if (this.result) return;
+    }
+  }
+
+  // 수동 지정 스킬 발동
+  fireManual(skillIdx) {
+    const s = this.player.skills[skillIdx];
+    if (!s || !s.ready || this.result || this.player.stun > 0) return false;
+    this.useSkill(this.player, s);
+    return true;
+  }
+
+  useSkill(u, s) {
+    s.t = 0; s.ready = false;
+    if (s.type === 'buff') {
+      u.buffs.push({ dmgMult: s.buff.dmgMult, left: s.buff.dur });
+      this.say(`${u.name}: ${s.name}! (피해 +${Math.round(s.buff.dmgMult * 100)}%)`, 'buff');
+      this.emit('skill', { u, s });
+      return;
+    }
+    const target = u.side === 'player' ? this.currentTarget() : this.player;
+    if (!target) return;
+    this.emit('skill', { u, s });
+    const hits = s.hits || 1;
+    for (let i = 0; i < hits && !target.dead && !u.dead; i++) this.hit(u, target, s);
+  }
+
+  hit(a, t, s) {
+    if (rnd() * 100 < this.evaOf(t)) {
+      this.emit('float', { u: t, text: '회피', cls: 'miss' });
+      this.say(`${a.name}의 ${s.name} → ${t.name} 회피`, 'dim');
+      return;
+    }
+    const magic = s.type === 'magic';
+    let dmg = (magic ? a.matk : a.atk) * s.power * this.dmgMultOf(a);
+    const crit = rnd() < this.cfg.critChance;
+    if (crit) dmg *= this.cfg.critMult;
+    const C = this.cfg.defConstant;
+    dmg *= C / (C + (magic ? t.mdef : t.def));
+    dmg *= this.takenMultOf(t);
+    dmg = Math.max(1, Math.round(dmg));
+    this.damage(t, dmg, a, crit ? 'crit' : '');
+    this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
+
+    if (a.traits.lifesteal) this.heal(a, (dmg * a.traits.lifesteal * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1));
+    if (!magic && t.traits.spiked && !a.dead) {
+      const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
+      this.damage(a, r, t, 'reflect');
+    }
+    if (a.traits.venom) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
+    for (const e of s.effects || []) {
+      if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
+      else this.addDot(t, e.type, e.dps, e.dur);
+    }
+    if (a.traits.execution && !t.dead && t.hp / t.maxHp <= this.T.execution.pct / 100) {
+      t.tenacityUsed = true;
+      this.say(`${a.name}이(가) ${t.name}을(를) 처형!`, 'big');
+      this.damage(t, t.hp, a, 'crit', true);
+    }
+  }
+
+  addDot(u, kind, dps, dur) {
+    if (u.dead) return;
+    if (kind === 'bleed' && u.traits.hardened) return;
+    const same = u.dots.filter((d) => d.kind === kind);
+    if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
+    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur });
+  }
+
+  heal(u, amt) {
+    if (u.dead || amt <= 0) return;
+    amt *= this.mods.healMult || 1;
+    u.hp = Math.min(u.maxHp, u.hp + amt);
+  }
+
+  damage(u, amt, src, cls = '', noFloat = false) {
+    if (u.dead) return;
+    u.hp -= amt;
+    if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
+    if (u.hp <= 0) {
+      if (u.traits.tenacity && !u.tenacityUsed) {
+        u.tenacityUsed = true; u.hp = 1;
+        this.say(`${u.name}: 불굴! 체력 1로 버팀`, 'big');
+        this.emit('float', { u, text: '불굴', cls: 'status' });
+        return;
+      }
+      u.hp = 0; u.dead = true;
+      this.say(`${u.name} 쓰러짐`, 'big');
+      this.checkEnd();
+    }
+  }
+
+  tickStatus(u, dt) {
+    for (const b of u.buffs) b.left -= dt;
+    u.buffs = u.buffs.filter((b) => b.left > 0);
+    let dot = 0;
+    for (const d of u.dots) {
+      const step = Math.min(dt, d.left);
+      if (d.kind === 'poison' && u.traits.undead) this.heal(u, d.dps * step);
+      else dot += d.dps * step;
+      d.left -= dt;
+    }
+    u.dots = u.dots.filter((d) => d.left > 0);
+    if (dot > 0) {
+      u.dotAcc = (u.dotAcc || 0) + dot;
+      if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
+    }
+    if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 * dt);
+    if (u.traits.undead && this.mods.undeadRegenPct) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
+  }
+
+  checkEnd() {
+    if (this.player.dead) this.result = 'lose';
+    else if (this.enemies.every((e) => e.dead)) this.result = 'win';
+    if (this.result) this.emit('end', this.result);
+  }
+}

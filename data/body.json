@@ -1,0 +1,23 @@
+{
+  "_comment": "신체 그리드. H=머리 A=팔 T=몸통(내장) L=다리, 소문자는 잠긴 칸(살점으로 해금), .은 빈 공간. 몸통(t) 해금 칸이 cellsPerStack개 쌓일 때마다 비대화 1단계.",
+  "layout": [
+    "..HHH..",
+    "..HHH..",
+    "AATTTAA",
+    "AATTTAA",
+    "aatttaa",
+    "..ttt..",
+    "..ttt..",
+    "..LLL..",
+    "..LLL.."
+  ],
+  "zoneOf": { "H": "head", "A": "arm", "T": "organ", "L": "leg" },
+  "zoneNames": { "head": "머리", "arm": "팔", "organ": "몸통(내장)", "leg": "다리" },
+  "startingParts": [
+    { "id": "human_head", "x": 2, "y": 0 },
+    { "id": "human_arm", "x": 1, "y": 2 },
+    { "id": "human_arm", "x": 5, "y": 2 },
+    { "id": "human_heart", "x": 2, "y": 2 },
+    { "id": "human_legs", "x": 2, "y": 7 }
+  ]
+}
