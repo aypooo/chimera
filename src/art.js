@@ -139,6 +139,16 @@ function head(W, H, o = {}) {
   }
   if (o.tusks) s += `<path d="M${cx - mw - 2} ${my + mh * 0.5} C ${cx - mw - 12} ${my - 10}, ${cx - mw} ${my - 30}, ${cx - mw + 6} ${my - 40} L ${cx - mw + 14} ${my + 2} Z M${cx + mw + 2} ${my + mh * 0.5} C ${cx + mw + 12} ${my - 10}, ${cx + mw} ${my - 30}, ${cx + mw - 6} ${my - 40} L ${cx + mw - 14} ${my + 2} Z" fill="${BONE}"/>`;
   if (o.fangs) s += `<path d="M${cx - mw * 0.45 - 7} ${my - 2} L${cx - mw * 0.45 + 7} ${my - 2} L${cx - mw * 0.45} ${my + 26}Z M${cx + mw * 0.45 - 7} ${my - 2} L${cx + mw * 0.45 + 7} ${my - 2} L${cx + mw * 0.45} ${my + 26}Z" fill="${BONE}"/>`;
+  if (o.cap) { // 버섯 갓: 머리를 덮는 진홍 갓, 뼈색 반점과 청록 결정
+    s += `<path d="M${cx - rx * 1.55} ${cy - ry * 0.25} C ${cx - rx * 1.5} ${cy - ry * 1.55}, ${cx + rx * 1.5} ${cy - ry * 1.55}, ${cx + rx * 1.55} ${cy - ry * 0.25} Q ${cx} ${cy - ry * 0.5} ${cx - rx * 1.55} ${cy - ry * 0.25} Z" fill="#bc2a58"/>`;
+    s += [[-0.9, -0.6, 12], [-0.2, -0.95, 15], [0.6, -0.7, 11], [1.1, -0.42, 8]].map(([a, b, r]) => `<circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="${r}" fill="#f4e9cf" stroke="none"/>`).join('');
+    s += `<path d="M${cx + rx * 0.1} ${cy - ry * 1.05} l8 -26 l10 24 z M${cx - rx * 0.6} ${cy - ry * 0.95} l4 -18 l9 16 z" fill="#32a2b6"/>`;
+    s += [-0.9, -0.45, 0, 0.45, 0.9].map((a) => `<path d="M${cx + a * rx * 1.3} ${cy - ry * 0.36} l0 10" stroke="#7e5f56" stroke-width="5"/>`).join(''); // 갓 아래 주름
+  }
+  if (o.snout) { // 황소 주둥이와 코뚜레
+    s += `<ellipse cx="${cx}" cy="${cy + ry * 0.55}" rx="${rx * 0.62}" ry="${ry * 0.36}" fill="${BODY}"/><circle cx="${cx - rx * 0.25}" cy="${cy + ry * 0.5}" r="7" fill="${DARKC}" stroke="none"/><circle cx="${cx + rx * 0.25}" cy="${cy + ry * 0.5}" r="7" fill="${DARKC}" stroke="none"/>`;
+    s += `<path d="M${cx - rx * 0.22} ${cy + ry * 0.62} Q ${cx} ${cy + ry * 1.0} ${cx + rx * 0.22} ${cy + ry * 0.62}" fill="none" stroke="#e2a266" stroke-width="7"/>`;
+  }
   if (o.crown) s += `<path d="M${cx - rx * 0.85} ${cy - ry * 0.72} l0 -34 l${rx * 0.42} 20 l${rx * 0.43} -36 l${rx * 0.43} 36 l${rx * 0.42} -20 l0 34z" fill="#aa5a38"/><path d="M${cx - rx * 0.85} ${cy - ry * 0.74} h${rx * 1.7}" stroke="${GORE}" stroke-width="8"/>`;
   if (!o.skull && !o.crown && !o.horns) s += `<path d="M${cx - rx * 0.55} ${cy - ry * 0.85} L${cx + rx * 0.15} ${cy - ry * 0.5}" stroke="${GORE}" stroke-width="7"/>` + [0, 1, 2].map((i) => { const t = (i + 0.5) / 3, x = cx - rx * 0.55 + rx * 0.7 * t, y = cy - ry * 0.85 + ry * 0.35 * t; return `<path d="M${x - 6} ${y + 7} L${x + 6} ${y - 7}" stroke="${DARKC}" stroke-width="5"/>`; }).join(''); // 이마 봉합
   s += `<rect x="${cx - rx * 0.32}" y="${cy + ry * 1.0}" width="${rx * 0.64}" height="${H - (cy + ry) - 4}" fill="${fill}"/>` + `<ellipse cx="${cx}" cy="${H - 8}" rx="${rx * 0.34}" ry="8" fill="${WOUND}"/>`;
@@ -433,6 +443,24 @@ export const ART = {
   troll_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   troll_heart: (W, H) => heart(W, H, '#4a7a3a'),
   troll_brain: (W, H) => brain(W, H, '#8ab07a'),
+  mycoid_arm: (W, H) => arm(W, H, { thick: 0.4, handR: 24 }),
+  mycoid_leg: (W, H) => leg(W, H, { thick: 0.44, footLen: 16 }),
+  mycoid_head: (W, H) => head(W, H, { cap: true, eyeColor: '#94e4e0', grin: true }),
+  mycoid_torso: (W, H) => torso(W, H, { scars: true }),
+  mycoid_heart: (W, H) => heart(W, H, '#8a4a5a'),
+  mycoid_spore: (W, H) => gland(W, H),
+  cyclops_arm: (W, H) => arm(W, H, { thick: 0.6, handR: 40 }),
+  cyclops_leg: (W, H) => leg(W, H, { thick: 0.66, footLen: 32 }),
+  cyclops_head: (W, H) => head(W, H, { eyes: 'cyclops', brow: true, maw: true, tusks: true }),
+  cyclops_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
+  cyclops_heart: (W, H) => heart(W, H),
+  cyclops_eye: (W, H) => eye(W, H),
+  minotaur_axe_arm: (W, H) => arm(W, H, { thick: 0.52, handR: 32, bracer: true, axe: true }),
+  minotaur_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 6 }),
+  minotaur_head: (W, H) => head(W, H, { horns: true, snout: true, ears: true, brow: true }),
+  minotaur_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
+  minotaur_heart: (W, H) => heart(W, H),
+  minotaur_brain: (W, H) => brain(W, H),
   gargoyle_wing: (W, H) => wing(W, H),
   gargoyle_arm: (W, H) => arm(W, H, { thick: 0.42, claw: true }),
   gargoyle_head: (W, H) => head(W, H, { horns: true, fangs: true, brow: true, maw: true }),
@@ -478,7 +506,7 @@ export const OUTLINE = '#120b17';
 export const RACE_RAMP = {
   human: 'flesh', goblin: 'moss', orc: 'rust', skeleton: 'bone', insect: 'violet', harpy: 'crimson', lizard: 'teal',
   wolf: 'slate', golem: 'slate', manticore: 'crimson', imp: 'crimson', dryad: 'moss', naga: 'teal', ghoul: 'bone',
-  troll: 'moss', gargoyle: 'slate', beast: 'slate',
+  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust',
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function oklab([r, g, b]) {

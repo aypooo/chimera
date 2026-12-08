@@ -30,7 +30,7 @@ function store(value) {
     else localStorage.setItem(CONFIG_KEY, JSON.stringify(configDiff(value, D.defaultConfig)));
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
-const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일' };
+const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', minotaur: '미노타우로스' };
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
 const gradeName = (g) => D.config.grades?.names?.[g] || '';
@@ -192,8 +192,9 @@ function findFit(g, p, x, y, swapWith = null) {
   const consider = (rot, ax, ay, bonus) => {
     p.rot = rot;
     if (!canPlace(D, G, p, ax, ay)) return;
-    let score = bonus + (rot === rot0 ? 2 : 0);
-    if (g === 'body' && wouldConnect(p, ax, ay)) score += 4;
+    let score = bonus + (rot === rot0 ? 2 : 0) + (swapWith && rot === rotOf(swapWith) ? 2 : 0);
+    // 몸에 놓을 때는 몸통에 이어지는 자리가 무엇보다 우선(긴 팔을 짧은 팔로 바꿔도 몸통 쪽에 붙게)
+    if (g === 'body' && wouldConnect(p, ax, ay)) score += 20;
     if (!best || score > best.score) best = { rot, x: ax, y: ay, score };
   };
   const rots = rotations(D, p);

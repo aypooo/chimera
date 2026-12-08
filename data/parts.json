@@ -2326,5 +2326,402 @@
     "scout": true,
     "grade": "elite",
     "rank": "C"
+  },
+  "mycoid_arm": {
+    "traits": [],
+    "name": "마이코니드 팔",
+    "race": "mycoid",
+    "slot": "arm",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "skill": {
+      "name": "포자 뿜기",
+      "type": "magic",
+      "cd": 3.0,
+      "power": 0.7,
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 2,
+          "dur": 3
+        }
+      ]
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "mycoid_leg": {
+    "traits": [
+      "regen"
+    ],
+    "name": "마이코니드 다리",
+    "race": "mycoid",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "mycoid_head": {
+    "traits": [],
+    "name": "마이코니드 갓머리",
+    "race": "mycoid",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "환각 포자",
+      "type": "magic",
+      "cd": 5.0,
+      "power": 0.5,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 1.0
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "mycoid_torso": {
+    "traits": [
+      "regen"
+    ],
+    "name": "마이코니드 몸통",
+    "race": "mycoid",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 2,
+      "int": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "mycoid_heart": {
+    "traits": [
+      "regen"
+    ],
+    "name": "균사 심장",
+    "race": "mycoid",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "mycoid_spore": {
+    "traits": [
+      "venom"
+    ],
+    "name": "포자낭",
+    "race": "mycoid",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "cyclops_arm": {
+    "traits": [],
+    "name": "사이클롭스 팔",
+    "race": "cyclops",
+    "slot": "arm",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 3
+    },
+    "skill": {
+      "name": "바위 던지기",
+      "type": "phys",
+      "cd": 4.2,
+      "power": 1.8
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "cyclops_leg": {
+    "traits": [],
+    "name": "사이클롭스 다리",
+    "race": "cyclops",
+    "slot": "leg",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 1,
+      "str": 1
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "cyclops_head": {
+    "traits": [],
+    "name": "사이클롭스 머리",
+    "race": "cyclops",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 1,
+      "int": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "외눈 노려보기",
+      "type": "magic",
+      "cd": 6.0,
+      "power": 0.6,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 1.2
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "cyclops_torso": {
+    "traits": [
+      "tenacity"
+    ],
+    "name": "사이클롭스 몸통",
+    "race": "cyclops",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "vit": 2,
+      "dur": 1,
+      "agi": -1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "cyclops_heart": {
+    "traits": [],
+    "name": "거인의 심장",
+    "race": "cyclops",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2,
+      "str": 1
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "cyclops_eye": {
+    "traits": [],
+    "name": "거인의 외눈",
+    "race": "cyclops",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "str": 1
+    },
+    "scout": true,
+    "grade": "elite",
+    "rank": "C"
+  },
+  "minotaur_axe_arm": {
+    "traits": [
+      "execution"
+    ],
+    "name": "미노타우로스 도끼 팔",
+    "race": "minotaur",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 2
+    },
+    "skill": {
+      "name": "참수",
+      "type": "phys",
+      "cd": 5.0,
+      "power": 2.0
+    },
+    "grade": "normal",
+    "rank": "B"
+  },
+  "minotaur_leg": {
+    "traits": [],
+    "name": "미노타우로스 발굽 다리",
+    "race": "minotaur",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 1,
+      "agi": 1
+    },
+    "mods": {
+      "speedMult": 1.04
+    },
+    "_note": "발굽: 충전 +4%",
+    "grade": "normal",
+    "rank": "B"
+  },
+  "minotaur_head": {
+    "traits": [],
+    "name": "미노타우로스 머리",
+    "race": "minotaur",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "들이받기",
+      "type": "phys",
+      "cd": 4.5,
+      "power": 1.4,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 0.6
+        }
+      ]
+    },
+    "grade": "chief",
+    "rank": "B"
+  },
+  "minotaur_torso": {
+    "traits": [
+      "frenzy"
+    ],
+    "name": "미노타우로스 몸통",
+    "race": "minotaur",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 2,
+      "vit": 2,
+      "dur": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "B"
+  },
+  "minotaur_heart": {
+    "traits": [
+      "frenzy"
+    ],
+    "name": "황소 심장",
+    "race": "minotaur",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2,
+      "str": 1
+    },
+    "grade": "normal",
+    "rank": "B"
+  },
+  "minotaur_brain": {
+    "traits": [],
+    "name": "미궁의 뇌",
+    "race": "minotaur",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "agi": 1
+    },
+    "scout": true,
+    "grade": "elite",
+    "rank": "B"
   }
 }

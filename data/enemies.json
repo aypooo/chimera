@@ -233,6 +233,54 @@
       "transcend": [
         "cathedral_colossus"
       ]
+    },
+    "mycoid": {
+      "name": "마이코니드",
+      "rank": "D",
+      "normal": [
+        "mycoid"
+      ],
+      "elite": [
+        "toxic_mycoid"
+      ],
+      "chief": [
+        "mycoid_elder"
+      ],
+      "transcend": [
+        "mycelium_sovereign"
+      ]
+    },
+    "cyclops": {
+      "name": "사이클롭스",
+      "rank": "C",
+      "normal": [
+        "cyclops"
+      ],
+      "elite": [
+        "cyclops_slinger"
+      ],
+      "chief": [
+        "cyclops_chief"
+      ],
+      "transcend": [
+        "earthsplitter"
+      ]
+    },
+    "minotaur": {
+      "name": "미노타우로스",
+      "rank": "B",
+      "normal": [
+        "minotaur"
+      ],
+      "elite": [
+        "labyrinth_guard"
+      ],
+      "chief": [
+        "bloodhorn_minotaur"
+      ],
+      "transcend": [
+        "labyrinth_king"
+      ]
     }
   },
   "bosses": [
@@ -250,7 +298,10 @@
     "cathedral_colossus",
     "harpy_empress",
     "swamp_hunter",
-    "skeleton_lord"
+    "skeleton_lord",
+    "mycelium_sovereign",
+    "earthsplitter",
+    "labyrinth_king"
   ],
   "units": {
     "goblin_slave": {
@@ -2496,6 +2547,541 @@
         "bone_marrow",
         "lich_brain",
         "skull_ember"
+      ],
+      "grade": "transcend"
+    },
+    "mycoid": {
+      "name": "마이코니드 포자병",
+      "race": "mycoid",
+      "tier": "normal",
+      "stats": {
+        "str": 3,
+        "agi": 3,
+        "vit": 7,
+        "int": 6,
+        "dur": 3
+      },
+      "traits": [
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "포자 뿜기",
+          "type": "magic",
+          "cd": 3.0,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "mycoid_arm",
+        "mycoid_leg",
+        "mycoid_heart",
+        "mycoid_torso"
+      ],
+      "grade": "normal"
+    },
+    "toxic_mycoid": {
+      "name": "독버섯 마이코니드",
+      "race": "mycoid",
+      "tier": "elite",
+      "stats": {
+        "str": 3,
+        "agi": 3,
+        "vit": 7,
+        "int": 6,
+        "dur": 3
+      },
+      "traits": [
+        "regen",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "포자 뿜기",
+          "type": "magic",
+          "cd": 2.8,
+          "power": 0.8,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "환각 포자",
+          "type": "magic",
+          "cd": 5.0,
+          "power": 0.5,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "mycoid_arm",
+        "mycoid_leg",
+        "mycoid_heart",
+        "mycoid_head",
+        "mycoid_torso",
+        "mycoid_spore"
+      ],
+      "grade": "elite"
+    },
+    "mycoid_elder": {
+      "name": "마이코니드 장로",
+      "race": "mycoid",
+      "tier": "elite",
+      "stats": {
+        "str": 3,
+        "agi": 3,
+        "vit": 7,
+        "int": 6,
+        "dur": 3
+      },
+      "traits": [
+        "regen",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "포자 뿜기",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.9,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "환각 포자",
+          "type": "magic",
+          "cd": 4.6,
+          "power": 0.6,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "mycoid_arm",
+        "mycoid_leg",
+        "mycoid_heart",
+        "mycoid_head",
+        "mycoid_torso",
+        "mycoid_spore"
+      ],
+      "grade": "chief"
+    },
+    "mycelium_sovereign": {
+      "name": "균사의 군주",
+      "race": "mycoid",
+      "tier": "elite",
+      "stats": {
+        "str": 3,
+        "agi": 3,
+        "vit": 7,
+        "int": 6,
+        "dur": 3
+      },
+      "traits": [
+        "regen",
+        "regen",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "포자 폭풍",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 1.1,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "환각 포자",
+          "type": "magic",
+          "cd": 4.2,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "mycoid_arm",
+        "mycoid_leg",
+        "mycoid_heart",
+        "mycoid_head",
+        "mycoid_torso",
+        "mycoid_spore"
+      ],
+      "grade": "transcend"
+    },
+    "cyclops": {
+      "name": "사이클롭스",
+      "race": "cyclops",
+      "tier": "normal",
+      "stats": {
+        "str": 9,
+        "agi": 2,
+        "vit": 8,
+        "int": 2,
+        "dur": 4
+      },
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "바위 던지기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.6
+        }
+      ],
+      "drops": [
+        "cyclops_arm",
+        "cyclops_leg",
+        "cyclops_heart",
+        "cyclops_torso"
+      ],
+      "grade": "normal"
+    },
+    "cyclops_slinger": {
+      "name": "사이클롭스 투석병",
+      "race": "cyclops",
+      "tier": "elite",
+      "stats": {
+        "str": 9,
+        "agi": 2,
+        "vit": 8,
+        "int": 2,
+        "dur": 4
+      },
+      "traits": [
+        "frenzy",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "바위 던지기",
+          "type": "phys",
+          "cd": 3.8,
+          "power": 1.7
+        },
+        {
+          "name": "외눈 노려보기",
+          "type": "magic",
+          "cd": 6.0,
+          "power": 0.6,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cyclops_arm",
+        "cyclops_leg",
+        "cyclops_heart",
+        "cyclops_head",
+        "cyclops_torso",
+        "cyclops_eye"
+      ],
+      "grade": "elite"
+    },
+    "cyclops_chief": {
+      "name": "사이클롭스 족장",
+      "race": "cyclops",
+      "tier": "elite",
+      "stats": {
+        "str": 9,
+        "agi": 2,
+        "vit": 8,
+        "int": 2,
+        "dur": 4
+      },
+      "traits": [
+        "frenzy",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "바위 던지기",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 1.8
+        },
+        {
+          "name": "외눈 노려보기",
+          "type": "magic",
+          "cd": 5.5,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cyclops_arm",
+        "cyclops_leg",
+        "cyclops_heart",
+        "cyclops_head",
+        "cyclops_torso",
+        "cyclops_eye"
+      ],
+      "grade": "chief"
+    },
+    "earthsplitter": {
+      "name": "대지를 가르는 외눈 거인",
+      "race": "cyclops",
+      "tier": "elite",
+      "stats": {
+        "str": 9,
+        "agi": 2,
+        "vit": 8,
+        "int": 2,
+        "dur": 4
+      },
+      "traits": [
+        "frenzy",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "대지 가르기",
+          "type": "phys",
+          "cd": 3.4,
+          "power": 2.0
+        },
+        {
+          "name": "외눈 노려보기",
+          "type": "magic",
+          "cd": 5.0,
+          "power": 0.8,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cyclops_arm",
+        "cyclops_leg",
+        "cyclops_heart",
+        "cyclops_head",
+        "cyclops_torso",
+        "cyclops_eye"
+      ],
+      "grade": "transcend"
+    },
+    "minotaur": {
+      "name": "미노타우로스",
+      "race": "minotaur",
+      "tier": "normal",
+      "stats": {
+        "str": 8,
+        "agi": 4,
+        "vit": 7,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "도끼질",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 1.0
+        }
+      ],
+      "drops": [
+        "minotaur_axe_arm",
+        "minotaur_leg",
+        "minotaur_heart",
+        "minotaur_torso"
+      ],
+      "grade": "normal"
+    },
+    "labyrinth_guard": {
+      "name": "미궁의 파수꾼",
+      "race": "minotaur",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 4,
+        "vit": 7,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "도끼질",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 1.0
+        },
+        {
+          "name": "참수",
+          "type": "phys",
+          "cd": 5.0,
+          "power": 2.0
+        }
+      ],
+      "drops": [
+        "minotaur_axe_arm",
+        "minotaur_leg",
+        "minotaur_heart",
+        "minotaur_head",
+        "minotaur_torso",
+        "minotaur_brain"
+      ],
+      "grade": "elite"
+    },
+    "bloodhorn_minotaur": {
+      "name": "피뿔 미노타우로스",
+      "race": "minotaur",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 4,
+        "vit": 7,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy",
+        "execution",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "도끼질",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 1.1
+        },
+        {
+          "name": "들이받기",
+          "type": "phys",
+          "cd": 4.5,
+          "power": 1.4,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.6
+            }
+          ]
+        },
+        {
+          "name": "참수",
+          "type": "phys",
+          "cd": 5.0,
+          "power": 2.0
+        }
+      ],
+      "drops": [
+        "minotaur_axe_arm",
+        "minotaur_leg",
+        "minotaur_heart",
+        "minotaur_head",
+        "minotaur_torso",
+        "minotaur_brain"
+      ],
+      "grade": "chief"
+    },
+    "labyrinth_king": {
+      "name": "미궁의 왕",
+      "race": "minotaur",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 4,
+        "vit": 7,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy",
+        "execution",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "도끼질",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.2
+        },
+        {
+          "name": "들이받기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.5,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        },
+        {
+          "name": "참수",
+          "type": "phys",
+          "cd": 4.6,
+          "power": 2.2
+        }
+      ],
+      "drops": [
+        "minotaur_axe_arm",
+        "minotaur_leg",
+        "minotaur_heart",
+        "minotaur_head",
+        "minotaur_torso",
+        "minotaur_brain"
       ],
       "grade": "transcend"
     }

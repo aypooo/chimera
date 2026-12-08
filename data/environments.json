@@ -173,5 +173,35 @@
       "evaAdd": -3
     },
     "effectText": "모두 회피 -3"
+  },
+  "sporecave": {
+    "name": "포자 동굴",
+    "text": "숨을 쉴 때마다 목이 따갑습니다.",
+    "raceBias": "mycoid",
+    "bias": 0.7,
+    "mods": {
+      "healMult": 0.85
+    },
+    "effectText": "회복 -15%"
+  },
+  "giantsteps": {
+    "name": "거인의 발자국",
+    "text": "바위마다 커다란 발자국이 패여 있습니다.",
+    "raceBias": "cyclops",
+    "bias": 0.7,
+    "mods": {
+      "evaAdd": 2
+    },
+    "effectText": "탁 트여 모두 회피 +2"
+  },
+  "labyrinth": {
+    "name": "미궁",
+    "text": "벽 너머로 거친 콧김 소리가 들립니다.",
+    "raceBias": "minotaur",
+    "bias": 0.7,
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "길이 좁아 모두 회피 -3"
   }
 }
