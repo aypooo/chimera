@@ -34,7 +34,7 @@
   "enemyScalePerFight": 0.03,
   "enemyStatMult": 0.4,
   "eliteChance": 0.25,
-  "inventorySize": 6,
+  "stageSize": [4, 5],
   "sutureHealPct": 0.4,
   "postBattleHealPct": 0.5,
   "potionHealPct": 0.3,

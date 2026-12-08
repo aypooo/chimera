@@ -204,3 +204,19 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .hint-sock { font-size: 12px; color: #f0b860; background: #241e28; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) { .cell.can, .sock.empty, .sock.empty.open, .part.sock-target, .cell.cand { animation: none; } }
 .part .adj { top: auto; bottom: 1px; right: 18px; }
+
+/* 임시 칸 · 쓰레기통 · 보상 확정 */
+.boards { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.board.side { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.board .gridwrap { margin: 0; }
+.cell.z-stage { background: #1d2530; border-color: #10151b; }
+.trash { border: 2px dashed #6a2430; color: #f19aa6; background: #1f1418; min-height: 44px; }
+.trash.armed { background: #4a1a24; border-style: solid; }
+.part.swap-now { outline: 3px solid #6fd39a; }
+.part.food { outline: 3px solid #f19aa6; }
+.sock.food { box-shadow: 0 0 0 3px #f19aa6; }
+.part.reward-part { box-shadow: 0 0 0 2px #fff8, 0 0 10px #f0b860; }
+.reward.taken { border-color: var(--cd); box-shadow: 0 0 0 2px var(--cd); }
+.reward:disabled { opacity: .35; }
+.rstate { color: var(--cd); font-size: 12px; padding: 2px 8px 6px; }
+.confirm-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }

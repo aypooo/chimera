@@ -86,9 +86,14 @@ export function occupancy(D, body, ignoreUid = null) {
   return occ;
 }
 
+// 임시 칸: 정비 중 파츠를 잠시 내려놓는 판. 어떤 파츠든 놓을 수 있다.
+export function createStage(w, h) {
+  return { w, h, cells: Array.from({ length: h }, () => Array.from({ length: w }, () => ({ zone: 'stage', extra: false }))), parts: [], stage: true };
+}
+
 export function canPlace(D, body, p, x, y) {
-  if (D.parts[p.id].slot === 'organ') return false;
-  const slot = zoneFor(D, p);
+  const organ = D.parts[p.id].slot === 'organ';
+  const slot = organ ? 'organ' : zoneFor(D, p);
   const [w, h] = partSize(D, p);
   const occ = occupancy(D, body, p.uid);
   for (let dy = 0; dy < h; dy++)
@@ -96,7 +101,8 @@ export function canPlace(D, body, p, x, y) {
       const cx = x + dx, cy = y + dy;
       if (cy < 0 || cy >= body.h || cx < 0 || cx >= body.w) return false;
       const c = body.cells[cy][cx];
-      if (!c || c.zone !== slot || occ[cy][cx]) return false;
+      if (!c || occ[cy][cx]) return false;
+      if (c.zone !== 'stage' && c.zone !== slot) return false;
     }
   return true;
 }
