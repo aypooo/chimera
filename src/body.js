@@ -83,7 +83,7 @@ export function createBody(D) {
         if (!cells[y][x]) cells[y][x] = { zone: 'open', extra: false };
       }
     }
-  const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty] };
+  const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty], axis: tx + tw / 2 }; // axis: 몸 중심선(머리·몸통이 이 선에 맞춰 선다)
   for (const s of D.body.startingParts) {
     const p = makePart(s.id);
     p.rot = Number(s.rot) || 0;
@@ -101,7 +101,9 @@ export function resizeTorso(D, body, newT, oldT) {
   let ox, oy, ow, oh;
   if (oldT) { [ow, oh] = partSize(D, oldT); ox = oldT.x; oy = oldT.y; }
   else { [ox, oy] = body.torsoAt; ow = ns.w; oh = ns.h; }
-  const ax = Math.max(0, Math.min(body.w - ns.w, ox + Math.floor((ow - ns.w) / 2)));
+  // 몸통은 항상 몸 중심선(axis)에 맞춘다. 몸통을 여러 번 바꿔도 머리 축이 틀어지지 않게
+  const axis = body.axis ?? (ox + ow / 2);
+  const ax = Math.max(0, Math.min(body.w - ns.w, Math.floor(axis - ns.w / 2 + 1e-9)));
   const ay = Math.max(0, Math.min(body.h - ns.h, oy));
   const shift = { L: [ax - ox, 0], R: [ax + ns.w - (ox + ow), 0], T: [0, ay - oy], B: [0, ay + ns.h - (oy + oh)] };
   // 1) 몸통에 직접 닿은 파츠: 어느 변에 붙었는지
@@ -138,20 +140,24 @@ export function resizeTorso(D, body, newT, oldT) {
     for (const [dx, dy] of partCells(D, oldT)) { const c = body.cells[oldT.y + dy][oldT.x + dx]; if (c) c.zone = 'open'; }
     removePart(body, oldT);
   }
+  const opened0 = [];
   const foot = new Set(ns.cells.map(([dx, dy]) => `${ax + dx},${ay + dy}`));
   const dropped = body.parts.filter((p) => partCells(D, p).some(([dx, dy]) => foot.has(`${p.x + dx},${p.y + dy}`)));
   for (const p of dropped) removePart(body, p);
-  for (const [dx, dy] of ns.cells) body.cells[ay + dy][ax + dx] = { zone: 'torso', extra: false };
+  for (const [dx, dy] of ns.cells) {
+    if (!body.cells[ay + dy][ax + dx]) opened0.push([ax + dx, ay + dy]); // 몸통이 새로 차지한 칸도 늘어난 칸
+    body.cells[ay + dy][ax + dx] = { zone: 'torso', extra: false };
+  }
   newT.rot = 0;
   placePart(D, body, newT, ax, ay);
   body.torsoAt = [ax, ay];
   // 4) 파츠를 다시 붙인다: 변이 움직인 만큼 → 안 되면 변을 따라 1~3칸 밀어 본다
-  const opened = [];
+  const opened = opened0;
   const put = (p, x, y, needTouch) => {
     if (!placePart(D, body, p, x, y)) return false;
     if (partCells(D, p).some(([dx, dy]) => body.cells[y + dy][x + dx]?.zone === 'torso')) { removePart(body, p); return false; }
     if (needTouch && !attachTouches(D, p, occupancy(D, body))) { removePart(body, p); return false; }
-    for (const [dx, dy] of partCells(D, p)) if (!body.cells[y + dy][x + dx]) { body.cells[y + dy][x + dx] = { zone: 'open', extra: false }; opened.push([x + dx, y + dy]); }
+    for (const [dx, dy] of partCells(D, p)) if (!body.cells[y + dy][x + dx]) { body.cells[y + dy][x + dx] = { zone: 'open', extra: true }; opened.push([x + dx, y + dy]); }
     return true;
   };
   const moved = new Map();

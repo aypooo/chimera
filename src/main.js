@@ -238,7 +238,12 @@ function planDrop(g, x, y) {
   if (g === 'body' && D.parts[S.held.id].slot === 'torso') {
     const old = curTorso();
     const onTorso = (q && q === old) || G.cells[y]?.[x]?.zone === 'torso';
-    if (onTorso || !old) return { type: 'torso', q: old, tp: torsoPlan(D, G, S.held, old) };
+    if (onTorso || !old) {
+      const tp = torsoPlan(D, G, S.held, old);
+      // 몸통이 커져서 새로 생기는 칸만큼 살점이 든다
+      if (tp.opened.length > S.flesh) return { type: 'torso-poor', q: old, tp };
+      return { type: 'torso', q: old, tp };
+    }
   }
   const fit = findFit(g, S.held, x, y);
   if (fit) return { type: 'place', fit };
@@ -270,6 +275,7 @@ function cellClick(g, x, y) {
     if (plan.type === 'maxed') { toast(`${D.parts[plan.q.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
     if (plan.type === 'socket') { socketInsert(plan.q, plan.q.organs.length); return; }
     if (plan.type === 'place') { placeAt(g, S.held, plan.fit); S.held = null; render(); return; }
+    if (plan.type === 'torso-poor') { toast(`이 몸통으로 바꾸려면 살점 ${plan.tp.opened.length}개가 필요해요(보유 ${S.flesh})`); return; }
     if (plan.type === 'torso') { swapTorso(S.held, plan.q); return; }
     if (plan.type === 'swap') {
       const q2 = plan.q;
@@ -306,6 +312,7 @@ function swapTorso(nt, old) {
   // 손에서 내려놓기 전에 혹시 바닥에 있던 새 몸통이면 판에서 뺀다
   if (S.body.parts.includes(nt)) removePart(S.body, nt);
   const r = resizeTorso(D, S.body, nt, old);
+  S.flesh = Math.max(0, S.flesh - r.opened.length); // 새로 생긴 칸만큼 살점 소모
   let lost = 0;
   for (const p of [...(old ? [old] : []), ...r.dropped]) {
     if (stashPart(p)) continue;
@@ -315,7 +322,7 @@ function swapTorso(nt, old) {
   hover = null;
   const [w, h] = partSize(D, nt);
   const movedN = [...r.moved.values()].filter(([mx, my]) => mx || my).length;
-  toast(`몸통 교체: 몸통 칸 ${w}×${h}${movedN ? `, 파츠 ${movedN}개를 몸통에 맞춰 옮김` : ''}${r.opened.length ? `(칸 ${r.opened.length}개 새로 열림)` : ''}${r.dropped.length ? `, 붙일 자리가 없는 ${r.dropped.length}개는 몸 밖으로` : ''}${lost ? ` (${lost}개는 자리가 없어 사라짐)` : ''}`);
+  toast(`몸통 교체: 몸통 칸 ${w}×${h}${movedN ? `, 파츠 ${movedN}개를 몸통에 맞춰 옮김` : ''}${r.opened.length ? `(살점 ${r.opened.length}개로 칸 ${r.opened.length}개를 늘림)` : ''}${r.dropped.length ? `, 붙일 자리가 없는 ${r.dropped.length}개는 몸 밖으로` : ''}${lost ? ` (${lost}개는 자리가 없어 사라짐)` : ''}`);
   render();
 }
 
@@ -654,9 +661,10 @@ function gridHtml(g) {
   const plan = S.held && hover && hover.g === g ? planDrop(g, hover.x, hover.y) : null;
   const ghost = new Map(); // "x,y" -> ok
   if (S.held && hover && hover.g === g && !(holdingOrgan && g === 'body')) {
-    if (plan?.type === 'torso') {
-      for (const [dx, dy] of plan.tp.cells) ghost.set(`${plan.tp.x + dx},${plan.tp.y + dy}`, true);
-      for (const m of plan.tp.moves) for (const [dx, dy] of partShape(D, m.id, rotOf(m)).cells) ghost.set(`${m.x + dx},${m.y + dy}`, true);
+    if (plan?.type === 'torso' || plan?.type === 'torso-poor') {
+      const ok = plan.type === 'torso'; // 살점이 모자라면 빨간 미리보기
+      for (const [dx, dy] of plan.tp.cells) ghost.set(`${plan.tp.x + dx},${plan.tp.y + dy}`, ok);
+      for (const m of plan.tp.moves) for (const [dx, dy] of partShape(D, m.id, rotOf(m)).cells) ghost.set(`${m.x + dx},${m.y + dy}`, ok);
     } else if (plan?.fit) {
       for (const [dx, dy] of partShape(D, S.held.id, plan.fit.rot).cells) ghost.set(`${plan.fit.x + dx},${plan.fit.y + dy}`, true);
     } else if (!plan) ghost.set(`${hover.x},${hover.y}`, false);
