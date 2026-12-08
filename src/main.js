@@ -8,6 +8,7 @@ import {
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
 import { generateDoors, generateRewards } from './map.js';
+import { artSvg } from './art.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 let CELL = 46;
@@ -503,6 +504,21 @@ function partShort(p) {
   return d.name.replace('의 ', ' ').split(' ').slice(-2).join(' ');
 }
 
+// 그림 방향: 직사각형 팔·다리는 180° 돌려도 같은 칸을 차지하므로, 붙는 쪽(어깨·엉덩이)이 몸통을 향하게 고른다
+function visualRot(g, q, shp) {
+  const r = rotOf(q);
+  const slot = D.parts[q.id].slot;
+  if (g !== 'body' || shp.bent || (slot !== 'arm' && slot !== 'leg')) return r;
+  const t = S.body.parts.find((p) => D.parts[p.id].slot === 'torso');
+  if (!t) return r;
+  const [tw, th] = partSize(D, t);
+  const tc = [t.x + tw / 2, t.y + th / 2];
+  const [w, h] = [shp.w, shp.h];
+  const rootAt = (rr) => [[q.x + w / 2, q.y], [q.x + w, q.y + h / 2], [q.x + w / 2, q.y + h], [q.x, q.y + h / 2]][rr];
+  const dist = (pt) => Math.hypot(pt[0] - tc[0], pt[1] - tc[1]);
+  return dist(rootAt(r)) <= dist(rootAt((r + 2) % 4)) ? r : (r + 2) % 4;
+}
+
 // 한 판(몸 또는 임시 칸)을 그린다
 function gridHtml(g) {
   const G = gridOf(g);
@@ -560,16 +576,17 @@ function gridHtml(g) {
     for (let i = 0; i < n; i++) {
       const o = q.organs[i];
       socks += o
-        ? `<span class="sock race-${D.parts[o.id].race}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${D.parts[o.id].name.split(' ').at(-1)[0]}${o.level > 1 ? o.level : ''}</span>`
+        ? `<span class="sock race-${D.parts[o.id].race}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`
         : `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
     }
     const reward = S.rewardOut?.uid === q.uid ? ' reward-part' : '';
     const shp = partShape(D, q.id, rotOf(q));
+    const art = artSvg(D, q.id, visualRot(g, q, shp));
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';
     return `<div class="part race-${d.race}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${reward}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
-      ${pcs}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
+      ${pcs}${art}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
       ${adj ? `<span class="adj">+${adj}</span>` : ''}
@@ -693,6 +710,7 @@ function partCard(q, extraCls = '') {
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
   const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
+    <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>

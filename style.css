@@ -238,3 +238,23 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .part.shaped.swap-now .pc { outline: 3px solid #6fd39a; }
 .part.shaped.reward-part .pc { box-shadow: 0 0 8px #f0b860; }
 .part.shaped:hover { filter: none; } .part.shaped .pc:hover { filter: brightness(1.15); }
+
+/* ---------- 파츠 그림 (src/art.js) ---------- */
+.part { background: color-mix(in srgb, var(--rc) 22%, #1b1c22) !important; color: #eee; border-color: color-mix(in srgb, var(--rc) 55%, #000); }
+.part .art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.part.shaped .art { inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); z-index: 0; }
+.part.shaped .pc { background: color-mix(in srgb, var(--rc) 22%, #1b1c22); border-color: color-mix(in srgb, var(--rc) 55%, #000); }
+.part .pname { position: relative; z-index: 1; color: #f2f2f2; text-shadow: 0 0 3px #000, 0 0 2px #000; font-size: 10px; opacity: .9; }
+.part .lv, .part .sk { z-index: 1; color: #fff; text-shadow: 0 0 3px #000; }
+.part .sockets { z-index: 2; }
+.sock { position: relative; overflow: hidden; }
+.sock .sock-art { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); }
+.sock .slv { position: absolute; right: 0; bottom: -2px; font-size: 9px; color: #fff; text-shadow: 0 0 2px #000; }
+.pcard { position: relative; }
+.pcard .thumb { float: left; width: 44px; height: 44px; margin: 0 8px 4px 0; border-radius: 6px; background: color-mix(in srgb, var(--rc) 18%, #15161b); }
+.pcard .thumb .thumb-art { width: 100%; height: 100%; }
+.pcard::after { content: ''; display: block; clear: both; }
+.sock:not(.empty) { background: #26272e; }
+/* 1칸 파츠(머리 등)는 소켓을 오른쪽 아래 모서리에 작게 두어 얼굴을 가리지 않게 */
+.part.tiny .sockets { top: auto !important; left: auto !important; right: 1px; bottom: 1px; transform: none !important; }
+.part.tiny .sock { width: 15px !important; height: 15px !important; }
