@@ -1,25 +1,17 @@
 {
-  "_comment": "신체 그리드. 기본 몸(baseLayout)을 size 크기의 판 가운데(origin)에 놓는다. H=머리 A=팔 T=몸통 L=다리 .=빈 공간. 살점을 쓰면 기본 몸에 붙은 빈 칸을 바깥으로 이어 붙인다(위·아래 이웃 우선으로 그 부위가 됨). 몸통 칸이 늘면 몸통 소켓이 1개씩 늘고, cellsPerStack개마다 비대화 1단계.",
-  "size": [11, 11],
-  "origin": [3, 2],
-  "baseLayout": [
-    "..H..",
-    "ATTTA",
-    "ATTTA",
-    "ATTTA",
-    ".L.L.",
-    ".L.L.",
-    ".L.L."
-  ],
-  "zoneOf": { "H": "head", "A": "arm", "T": "torso", "L": "leg" },
-  "zoneNames": { "head": "머리", "arm": "팔", "torso": "몸통", "leg": "다리", "organ": "장기" },
+  "_comment": "신체 그리드. 가운데 몸통 칸(torsoSize, 몸통 파츠 전용)과 그 둘레 openRadius칸까지가 처음부터 열린 자유 칸이다. 자유 칸에는 머리·팔·다리 어느 파츠든 놓을 수 있고, 몸통에 (파츠를 거쳐) 이어진 파츠만 작동한다. 살점은 열린 칸 바깥으로 한 칸씩 이어 붙이고, 늘린 칸 cellsPerStack개마다 비대화 1단계. size는 확장까지 포함한 판 크기.",
+  "size": [16, 17],
+  "torsoSize": [2, 3],
+  "openRadius": 3,
+  "zoneNames": { "head": "머리", "arm": "팔", "torso": "몸통", "leg": "다리", "organ": "장기", "open": "자유" },
   "socketNames": { "torso": "몸통 소켓", "head": "머리 소켓" },
+  "_startComment": "startingParts 좌표는 몸통 왼쪽 위 칸이 (0,0)",
   "startingParts": [
-    { "id": "human_head", "x": 2, "y": 0, "organs": ["human_brain"] },
-    { "id": "human_arm", "x": 0, "y": 1 },
-    { "id": "human_arm", "x": 4, "y": 1 },
-    { "id": "human_torso", "x": 1, "y": 1, "organs": ["human_heart"] },
-    { "id": "human_leg", "x": 1, "y": 4 },
-    { "id": "human_leg", "x": 3, "y": 4 }
+    { "id": "human_torso", "x": 0, "y": 0, "organs": ["human_heart"] },
+    { "id": "human_head", "x": 0, "y": -1, "organs": ["human_brain"] },
+    { "id": "human_arm", "x": -1, "y": 0 },
+    { "id": "human_arm", "x": 2, "y": 0 },
+    { "id": "human_leg", "x": 0, "y": 3 },
+    { "id": "human_leg", "x": 1, "y": 3 }
   ]
 }

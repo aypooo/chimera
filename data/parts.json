@@ -10,7 +10,7 @@
     "skill": { "name": "주먹", "type": "phys", "cd": 2.5, "power": 1.0 }
   },
   "human_torso": {
-    "name": "인간 몸통", "race": "human", "slot": "torso", "size": [3, 3],
+    "name": "인간 몸통", "race": "human", "slot": "torso", "size": [2, 3],
     "stats": { "vit": 1, "dur": 1 }, "traits": [], "sockets": { "type": "torso", "count": 2 }
   },
   "human_leg": {
@@ -59,7 +59,7 @@
     "skill": { "name": "박치기", "type": "phys", "cd": 5.0, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
   },
   "orc_torso": {
-    "name": "오크 몸통", "race": "orc", "slot": "torso", "size": [3, 3],
+    "name": "오크 몸통", "race": "orc", "slot": "torso", "size": [2, 3],
     "stats": { "str": 1, "vit": 2, "dur": 2, "agi": -1 }, "traits": ["regen"], "sockets": { "type": "torso", "count": 2 }
   },
   "orc_leg": {
@@ -82,7 +82,7 @@
     "skill": { "name": "저주", "type": "magic", "cd": 4.0, "power": 1.3, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
   },
   "bone_ribcage": {
-    "name": "뼈 흉곽", "race": "skeleton", "slot": "torso", "size": [3, 3],
+    "name": "뼈 흉곽", "race": "skeleton", "slot": "torso", "size": [2, 3],
     "stats": { "dur": 4 }, "traits": ["spiked"], "sockets": { "type": "torso", "count": 1 }
   },
   "bone_leg": {

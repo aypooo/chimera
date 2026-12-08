@@ -2,7 +2,7 @@ import { loadData, CONFIG_KEY } from './data.js';
 import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
-  socketCount, socketType, isOrgan,
+  socketCount, socketType, isOrgan, zoneFor, connectedSet,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
 import { generateDoors, generateRewards } from './map.js';
@@ -14,7 +14,7 @@ const isNarrow = () => window.innerWidth < 900;
 
 // 화면 폭에 맞춰 그리드 칸 크기 조절 (폰에서 7칸이 한 줄에 들어가게)
 function fitCell() {
-  const cols = D.body.baseLayout[0].length + 2; // 확장할 여유 2칸
+  const cols = D.body.torsoSize[0] + D.body.openRadius * 2 + 2; // 확장할 여유 2칸
   const avail = Math.min(window.innerWidth, document.documentElement.clientWidth) - 52;
   CELL = Math.max(34, Math.min(48, Math.floor(avail / cols)));
 }
@@ -138,8 +138,8 @@ function cellClick(x, y) {
   const q = occ[y]?.[x];
   if (S.unlockMode) {
     const zone = expand(S.body, x, y);
-    if (zone) { S.unlockMode = false; toast(`${D.body.zoneNames[zone]} 칸이 늘었어요`); render(); }
-    else toast('몸에 붙어 있는 빈 칸(점선)을 누르세요');
+    if (zone) { S.unlockMode = false; toast('칸이 하나 늘었어요'); render(); }
+    else toast('바깥쪽 점선 칸을 누르세요');
     return;
   }
   if (S.digest !== null && S.phase === 'altar') {
@@ -157,7 +157,7 @@ function cellClick(x, y) {
     if (q && canAbsorb(S.held, q)) { absorbInto(S.held, q); return; }
     if (placePart(D, S.body, S.held, x, y)) { S.held = null; render(); return; }
     // 같은 부위 파츠 위면 맞바꾸기: 그 파츠를 들어 올리고 그 자리에 새 파츠를 놓는다
-    if (q && D.parts[q.id].slot === D.parts[S.held.id].slot) {
+    if (q && zoneFor(D, q) === zoneFor(D, S.held)) {
       const prev = { x: q.x, y: q.y };
       removePart(S.body, q);
       if (placePart(D, S.body, S.held, x, y) || placePart(D, S.body, S.held, prev.x, prev.y)) {
@@ -175,7 +175,7 @@ function cellClick(x, y) {
 
 // 들고 있는 파츠로 q를 맞바꿀 수 있는지 (q를 뗀다고 가정하고 배치 검사)
 function canSwap(q, x, y) {
-  if (!q || !S.held || D.parts[q.id].slot !== D.parts[S.held.id].slot) return false;
+  if (!q || !S.held || zoneFor(D, q) !== zoneFor(D, S.held)) return false;
   const i = S.body.parts.indexOf(q);
   S.body.parts.splice(i, 1);
   const ok = canPlace(D, S.body, S.held, x, y) || canPlace(D, S.body, S.held, q.x, q.y);
@@ -228,7 +228,7 @@ function socketTap(hostUid, i) {
     if (S.digest && organ) doDigest(organ); else if (S.digest) cellClick(host.x, host.y); else toast('먼저 가방에서 먹일 파츠를 고르세요');
     return;
   }
-  if (S.unlockMode) { toast('몸에 붙어 있는 빈 칸(점선)을 누르세요'); return; }
+  if (S.unlockMode) { toast('바깥쪽 점선 칸을 누르세요'); return; }
   if (S.held && isOrgan(D, S.held)) { socketInsert(host, i); return; }
   if (S.held) { cellClick(host.x, host.y); return; }
   if (organ) { host.organs.splice(i, 1); S.held = organ; render(); return; }
@@ -316,7 +316,7 @@ function doDigest(target) {
 function pickReward(i) {
   const r = S.rewards[i];
   if (r.kind === 'part') { S.held = makePart(r.id); }
-  else if (r.kind === 'flesh') { S.unlockMode = true; toast('몸에 붙은 빈 칸을 눌러 이어 붙이세요'); }
+  else if (r.kind === 'flesh') { S.unlockMode = true; toast('바깥쪽 점선 칸을 눌러 이어 붙이세요'); }
   else if (r.kind === 'potion') {
     S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * D.config.potionHealPct));
     toast('물약을 그 자리에서 마셨다');
@@ -385,13 +385,14 @@ function renderBody() {
       const c = B.cells[y][x];
       if (!c) {
         const z = S.unlockMode && expansionZone(B, x, y);
-        cells += z ? `<div class="cell cand z-${z}" title="${D.body.zoneNames[z]} 칸으로 확장"></div>` : `<div class="cell void"></div>`;
+        cells += z ? `<div class="cell cand" title="이 칸을 이어 붙이기"></div>` : `<div class="cell void"></div>`;
         continue;
       }
       let cls = `cell z-${c.zone}${c.extra ? ' extra' : ''}`;
       if (ghost && !ghost.absorb && x >= ghost.x && x < ghost.x + ghost.w && y >= ghost.y && y < ghost.y + ghost.h) cls += ghost.ok ? ' ghost-ok' : ' ghost-bad';
       cells += `<div class="${cls}"></div>`;
     }
+  const live = connectedSet(D, B);
   const parts = B.parts.map((q) => {
     const d = D.parts[q.id];
     const [w, h] = partSize(D, q);
@@ -407,7 +408,7 @@ function renderBody() {
         ? `<span class="sock race-${D.parts[o.id].race}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${D.parts[o.id].name.split(' ').at(-1)[0]}${o.level > 1 ? o.level : ''}</span>`
         : `<span class="sock empty" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}"></span>`;
     }
-    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}" data-uid="${q.uid}"
+    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live.has(q) ? '' : ' detached'}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       <span class="pname">${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
@@ -419,7 +420,7 @@ function renderBody() {
 
   const held = S.held ? `
     <div class="held">
-      <div class="label">손에 든 파츠: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(테두리가 빛나는 파츠)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 같은 종족·부위 위에 놓으면 흡수`}</div>
+      <div class="label">손에 든 파츠: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(테두리가 빛나는 파츠)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 몸통에 이어 붙여야 작동해요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
       ${partCard(S.held)}
       <div class="row">
         <button data-act="rotate">회전 (R)</button>
@@ -427,7 +428,7 @@ function renderBody() {
         <button data-act="discard" class="danger">버리기</button>
       </div>
     </div>` : '';
-  const unlock = S.unlockMode ? `<div class="held"><div class="label">살점: 몸에 붙은 점선 칸 하나를 눌러 이어 붙이세요. 위·아래로 붙은 부위가 우선이에요. 몸통 칸은 소켓 +1, ${D.config.overgrowth.cellsPerStack}칸마다 비대화 1단계.</div></div>` : '';
+  const unlock = S.unlockMode ? `<div class="held"><div class="label">살점: 바깥쪽 점선 칸 하나를 눌러 이어 붙이세요. 늘린 칸 ${D.config.overgrowth.cellsPerStack}개마다 비대화 1단계.</div></div>` : '';
 
   const inv = S.inventory.map((q) => `<div class="invitem race-${D.parts[q.id].race}${S.digest === q.uid ? ' sel' : ''}" data-inv="${q.uid}">${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}${q.organs.length ? ` (장기 ${q.organs.length})` : ''}</div>`).join('');
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
@@ -447,6 +448,7 @@ function renderBody() {
       </div>
       ${p.overgrowth ? `<div class="warn">비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}</div>` : ''}
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
+      ${p.detached ? `<div class="warn">몸통에 이어지지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시)</div>` : ''}
       <div class="traits">특성: ${traits}</div>
       <ul class="skills">${skills}</ul>
     </div>
@@ -541,7 +543,7 @@ function renderRewards() {
   const cards = S.rewards.map((r, i) => {
     let inner;
     if (r.kind === 'part') inner = partCard(makePart(r.id)) + compareText(r.id);
-    else if (r.kind === 'flesh') inner = `<div class="pcard"><div class="pc-title">살점</div><div>몸에 붙은 빈 칸 1개를 즉시 이어 붙임. 몸통 칸은 소켓 +1, 대신 비대화</div></div>`;
+    else if (r.kind === 'flesh') inner = `<div class="pcard"><div class="pc-title">살점</div><div>열린 칸 바깥으로 1칸을 즉시 이어 붙임. ${D.config.overgrowth.cellsPerStack}칸마다 비대화</div></div>`;
     else inner = `<div class="pcard"><div class="pc-title">회복 물약</div><div>즉시 최대 체력의 ${Math.round(D.config.potionHealPct * 100)}% 회복</div></div>`;
     return `<button class="reward" data-reward="${i}">${inner}</button>`;
   }).join('');

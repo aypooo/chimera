@@ -13,23 +13,29 @@ export function partSize(D, p) {
   return p.rot ? [h, w] : [w, h];
 }
 
+// 몸통 칸(몸통 파츠 전용)을 판 가운데에 두고, 둘레 openRadius칸까지 자유 칸으로 연다.
 export function createBody(D) {
   const [W, H] = D.body.size;
-  const [ox, oy] = D.body.origin;
+  const [tw, th] = D.body.torsoSize;
+  const r = D.body.openRadius;
+  const tx = Math.floor((W - tw) / 2), ty = Math.floor((H - th) / 2);
   const cells = Array.from({ length: H }, () => Array(W).fill(null));
-  D.body.baseLayout.forEach((row, y) =>
-    [...row].forEach((ch, x) => {
-      if (ch !== '.') cells[oy + y][ox + x] = { zone: D.body.zoneOf[ch], extra: false };
-    })
-  );
-  const body = { w: W, h: H, cells, parts: [] };
+  for (let y = ty - r; y < ty + th + r; y++)
+    for (let x = tx - r; x < tx + tw + r; x++) {
+      const torso = x >= tx && x < tx + tw && y >= ty && y < ty + th;
+      cells[y][x] = { zone: torso ? 'torso' : 'open', extra: false };
+    }
+  const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty] };
   for (const s of D.body.startingParts) {
     const p = makePart(s.id);
     for (const o of s.organs || []) p.organs.push(makePart(o));
-    placePart(D, body, p, ox + s.x, oy + s.y);
+    placePart(D, body, p, tx + s.x, ty + s.y);
   }
   return body;
 }
+
+// 파츠가 놓일 칸 종류: 몸통 파츠는 몸통 칸, 나머지는 자유 칸
+export const zoneFor = (D, p) => (D.parts[p.id].slot === 'torso' ? 'torso' : 'open');
 
 // 화면에 그릴 범위: 칸이 있는 곳의 경계 상자 (+확장 후보를 보일 때 한 칸 여유)
 export function bounds(body, pad = 0) {
@@ -44,13 +50,10 @@ export function bounds(body, pad = 0) {
 
 const DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]]; // 위, 아래, 왼쪽, 오른쪽 (확장 시 부위 결정 우선순위)
 
-// 살점으로 이어 붙일 수 있는 빈 칸이면 그 칸이 될 부위를, 아니면 null
+// 살점으로 이어 붙일 수 있는 빈 칸(열린 칸에 붙어 있는 칸)이면 'open', 아니면 null
 export function expansionZone(body, x, y) {
   if (x < 0 || y < 0 || x >= body.w || y >= body.h || body.cells[y][x]) return null;
-  for (const [dx, dy] of DIRS) {
-    const n = body.cells[y + dy]?.[x + dx];
-    if (n) return n.zone;
-  }
+  for (const [dx, dy] of DIRS) if (body.cells[y + dy]?.[x + dx]) return 'open';
   return null;
 }
 
@@ -72,8 +75,8 @@ export function occupancy(D, body, ignoreUid = null) {
 }
 
 export function canPlace(D, body, p, x, y) {
-  const slot = D.parts[p.id].slot;
-  if (slot === 'organ') return false;
+  if (D.parts[p.id].slot === 'organ') return false;
+  const slot = zoneFor(D, p);
   const [w, h] = partSize(D, p);
   const occ = occupancy(D, body, p.uid);
   for (let dy = 0; dy < h; dy++)
@@ -98,22 +101,37 @@ export function removePart(body, p) {
   p.x = null; p.y = null;
 }
 
-function extraCells(body, zone) {
+export function extraCells(body) {
   let n = 0;
-  for (const row of body.cells) for (const c of row) if (c && c.extra && c.zone === zone) n++;
+  for (const row of body.cells) for (const c of row) if (c && c.extra) n++;
   return n;
 }
 
 export function overgrowthStacks(D, body) {
-  return Math.floor(extraCells(body, 'torso') / D.config.overgrowth.cellsPerStack);
+  return Math.floor(extraCells(body) / D.config.overgrowth.cellsPerStack);
 }
 
-// 이 파츠의 소켓 수. 장착된 몸통은 늘린 몸통 칸 수만큼 소켓이 더 생긴다.
 export function socketCount(D, body, p) {
-  const s = D.parts[p.id].sockets;
-  if (!s) return 0;
-  const bonus = s.type === 'torso' && body.parts.includes(p) ? extraCells(body, 'torso') : 0;
-  return s.count + bonus;
+  return D.parts[p.id].sockets?.count || 0;
+}
+
+// 몸통에서 출발해 변으로 맞닿은 파츠를 따라 이어진 파츠 집합. 떨어진 파츠는 작동하지 않는다.
+export function connectedSet(D, body) {
+  const occ = occupancy(D, body);
+  const seen = new Set();
+  const queue = body.parts.filter((p) => D.parts[p.id].slot === 'torso');
+  queue.forEach((p) => seen.add(p));
+  while (queue.length) {
+    const p = queue.shift();
+    const [w, h] = partSize(D, p);
+    for (let dy = 0; dy < h; dy++)
+      for (let dx = 0; dx < w; dx++)
+        for (const [ox, oy] of DIRS) {
+          const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
+          if (q && !seen.has(q)) { seen.add(q); queue.push(q); }
+        }
+  }
+  return seen;
 }
 
 export function socketType(D, p) { return D.parts[p.id].sockets?.type || null; }
@@ -152,8 +170,9 @@ export function deriveCombat(D, stats) {
 }
 
 // 그리드 파츠 + 그 소켓에 든 장기 전부
-export function equippedAll(body) {
-  return body.parts.flatMap((p) => [p, ...p.organs]);
+export function equippedAll(D, body) {
+  const live = connectedSet(D, body);
+  return body.parts.filter((p) => live.has(p)).flatMap((p) => [p, ...p.organs]);
 }
 
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
@@ -163,7 +182,7 @@ export function computePlayer(D, body) {
   const traits = {};
   const skills = [];
   let hasLegs = false, scout = false;
-  for (const p of equippedAll(body)) {
+  for (const p of equippedAll(D, body)) {
     const def = D.parts[p.id];
     const lvMult = 1 + cfg.levelStatBonus * (p.level - 1);
     for (const [k, v] of Object.entries(def.stats)) stats[k] += v > 0 ? Math.round(v * lvMult) : v;
@@ -181,5 +200,6 @@ export function computePlayer(D, body) {
   if (!hasLegs) { c.eva *= cfg.noLegs.evaMult; c.speed *= cfg.noLegs.speedMult; }
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og };
+  const detached = body.parts.length - connectedSet(D, body).size;
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached };
 }

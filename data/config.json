@@ -18,7 +18,7 @@
   "globalDamageMult": 0.7,
   "battleSpeed": 1.0,
   "overgrowth": {
-    "cellsPerStack": 2,
+    "cellsPerStack": 3,
     "evaZeroAt": 1,
     "slowAt": 2,
     "slowMult": 0.85,

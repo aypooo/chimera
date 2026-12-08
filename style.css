@@ -187,3 +187,8 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .part.tiny .sock { width: 16px; height: 16px; font-size: 9px; border-width: 1px; }
 .sock.empty { background: rgba(0,0,0,.35); border: 2px dashed rgba(0,0,0,.6); box-shadow: none; }
 .part .adj { top: auto; bottom: 18px; }
+.cell.z-open { background: #24202a; }
+.part.detached { opacity: .45; filter: grayscale(.7); }
+.part.tiny:has(.sockets) .pname { display: none; }
+.part.tiny .sockets { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.part.tiny .sock { width: 20px; height: 20px; font-size: 10px; }
