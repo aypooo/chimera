@@ -99,16 +99,16 @@
   },
 
   "mantis_scythe": {
-    "name": "사마귀 낫팔", "race": "insect", "slot": "arm", "size": [2, 3], "shape": ["XX", "X.", "X."],
+    "name": "사마귀 낫팔", "race": "insect", "slot": "arm", "size": [2, 3], "attach": [0, 2, "down"], "shape": ["XX", "X.", "X."],
     "stats": { "str": 3, "agi": 1 }, "traits": [],
     "skill": { "name": "낫질", "type": "phys", "cd": 2.6, "power": 1.2, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }
   },
   "mantis_leg": {
-    "name": "사마귀 뒷다리", "race": "insect", "slot": "leg", "size": [2, 3], "shape": ["X.", "XX", ".X"],
+    "name": "사마귀 뒷다리", "race": "insect", "slot": "leg", "size": [2, 3], "attach": [0, 0, "up"], "shape": ["X.", "XX", ".X"],
     "stats": { "agi": 3 }, "traits": ["agile"]
   },
   "spider_leg": {
-    "name": "거미 다리", "race": "insect", "slot": "leg", "size": [2, 3], "shape": ["XX", ".X", ".X"],
+    "name": "거미 다리", "race": "insect", "slot": "leg", "size": [2, 3], "attach": [0, 0, "left"], "shape": ["XX", ".X", ".X"],
     "stats": { "agi": 2, "dur": 1 }, "traits": []
   },
   "spider_head": {
@@ -121,8 +121,15 @@
     "stats": { "int": 2, "vit": 1 }, "traits": ["venom"]
   },
   "matriarch_leg": {
-    "name": "거미 여왕의 다리", "race": "insect", "slot": "leg", "size": [3, 3], "shape": ["X..", "XXX", "..X"],
+    "name": "거미 여왕의 다리", "race": "insect", "slot": "leg", "size": [3, 3], "attach": [0, 0, "up"], "shape": ["X..", "XXX", "..X"],
     "stats": { "agi": 3, "dur": 2 }, "traits": ["agile"]
+  },
+  "spider_torso": {
+    "name": "거미 몸통", "race": "insect", "slot": "torso", "size": [2, 3],
+    "stats": { "agi": 2, "dur": 2, "vit": 1 }, "traits": ["venom"],
+    "sockets": { "type": "torso", "count": 2 },
+    "balanceBase": { "arms": 2, "legs": 4 },
+    "_note": "다리 기준 4개: 다리 3~4개까지는 추가 다리 페널티·이득이 없고, 2개면 다리 부족 페널티"
   },
   "warlord_arm": {
     "name": "워로드의 도끼 팔", "race": "orc", "slot": "arm", "size": [1, 3], "unique": true,

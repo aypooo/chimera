@@ -114,6 +114,16 @@ function torso(W, H, o = {}) {
   return g(s);
 }
 
+function spiderTorso(W, H) {
+  const cx = W / 2;
+  let s = `<ellipse cx="${cx}" cy="${H * 0.24}" rx="${W * 0.3}" ry="${H * 0.17}" fill="${BODY}"/>`;
+  s += `<ellipse cx="${cx}" cy="${H * 0.64}" rx="${W * 0.42}" ry="${H * 0.31}" fill="${BODY}"/>`;
+  s += `<path d="M${cx - 18} ${H * 0.5} h36 l-8 22 h-20z M${cx - 14} ${H * 0.66} h28 l-6 18 h-16z" fill="#c0283a" stroke="none" opacity=".85"/>`;
+  s += `<path d="M${cx - W * 0.3} ${H * 0.58} q ${W * 0.3} 20 ${W * 0.6} 0 M${cx - W * 0.33} ${H * 0.74} q ${W * 0.33} 20 ${W * 0.66} 0" fill="none" stroke="${SHADE}" stroke-width="5"/>`;
+  s += `<ellipse cx="${cx - W * 0.12}" cy="${H * 0.18}" rx="${W * 0.08}" ry="${H * 0.04}" fill="${LIGHT}" stroke="none"/>`;
+  return g(s);
+}
+
 // ---------- 장기 ----------
 function heart(W, H, tint) {
   const cx = W / 2, cy = H / 2;
@@ -199,6 +209,7 @@ export const ART = {
   matriarch_leg: (W, H, D) => chain(D, 'matriarch_leg', { width: 28 }),
   spider_head: (W, H) => head(W, H, { eyes: 'many', fangs: true }),
   spider_gland: (W, H) => gland(W, H),
+  spider_torso: (W, H) => spiderTorso(W, H),
 };
 
 // 부위별 기본 그림 (ART에 없는 새 파츠용)

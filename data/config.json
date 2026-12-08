@@ -16,11 +16,11 @@
     "_comment": "팔·다리 개수가 기준(base)과 다를 때 한 개당 효과. 페널티는 개수만큼 그대로 쌓이고, 이득은 diminish만큼씩 줄어든다(2번째 추가분은 ×diminish, 3번째는 ×diminish²)",
     "baseArms": 2, "baseLegs": 2,
     "diminish": 0.6,
-    "extraArmSkillDiminish": 0.6,
+    "extraArmSkillDiminish": 0.5,
     "missingArm": { "speedMult": 1.15, "defMult": 1.15 },
-    "extraArm": { "speedMult": 0.85, "evaMult": 0.6, "defMult": 0.7 },
+    "extraArm": { "speedMult": 0.8, "evaMult": 0.5, "defMult": 0.6 },
     "missingLeg": { "evaMult": 0.5, "speedMult": 0.85 },
-    "extraLeg": { "evaAdd": 6, "speedMult": 1.1, "powerMult": 0.95 }
+    "extraLeg": { "evaAdd": 4, "speedMult": 1.06, "powerMult": 0.88 }
   },
 
   "defConstant": 100,
@@ -42,7 +42,7 @@
   "levelStatBonus": 0,
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
-  "enemyScalePerFight": 0.035,
+  "enemyScalePerFight": 0.025,
   "enemyFloorMult": 1.1,
   "enemyStatMult": 0.4,
   "eliteChance": 0.25,

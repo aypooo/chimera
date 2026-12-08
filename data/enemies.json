@@ -81,7 +81,7 @@
         { "name": "독니", "type": "phys", "cd": 2.0, "power": 0.8 },
         { "name": "거미줄", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 1.0 }] }
       ],
-      "drops": ["spider_leg", "spider_head", "spider_gland", "mantis_scythe", "matriarch_leg"]
+      "drops": ["spider_leg", "spider_head", "spider_gland", "mantis_scythe", "matriarch_leg", "spider_torso"]
     },
     "orc_warlord": {
       "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 0.8,

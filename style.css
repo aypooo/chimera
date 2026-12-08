@@ -264,3 +264,8 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .part .sockets { gap: 4px; }
 @media (max-width: 700px) { .sock { width: 28px !important; height: 28px !important; } .part.tiny .sock { width: 20px !important; height: 20px !important; } }
 .warnc { color: #e9a35a; }
+/* 연결점: 몸통에 닿아야 하는 변 */
+.part .joint { position: absolute; transform: translate(-50%, -50%); background: #888; border: 1px solid #000; border-radius: 3px; z-index: 3; pointer-events: none; }
+.part .joint.h { width: 16px; height: 6px; } .part .joint.v { width: 6px; height: 16px; }
+.part .joint.on { background: #6fd39a; box-shadow: 0 0 6px #6fd39a; }
+.part.detached .joint { background: #e05a5a; }

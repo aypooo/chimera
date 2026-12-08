@@ -317,7 +317,10 @@ function socketInsert(host, i) {
     host.organs.push(S.held); S.held = null; render(); return;
   }
   if (canAbsorb(S.held, cur)) { absorbInto(S.held, cur); return; }
-  host.organs[i] = S.held; S.held = cur; render();
+  host.organs[i] = S.held;
+  if (stashPart(cur)) { S.held = null; toast(`${D.parts[cur.id].name}을(를) 임시 칸으로 옮겼어요`); }
+  else S.held = cur;
+  render();
 }
 
 function socketTap(g, hostUid, i) {
@@ -523,19 +526,9 @@ function partShort(p) {
   return d.name.replace('의 ', ' ').split(' ').slice(-2).join(' ');
 }
 
-// 그림 방향: 직사각형 팔·다리는 180° 돌려도 같은 칸을 차지하므로, 붙는 쪽(어깨·엉덩이)이 몸통을 향하게 고른다
+// 그림 방향 = 파츠 방향
 function visualRot(g, q, shp) {
-  const r = rotOf(q) & (shp.bent ? 7 : 3);
-  const slot = D.parts[q.id].slot;
-  if (g !== 'body' || shp.bent || (slot !== 'arm' && slot !== 'leg')) return r;
-  const t = S.body.parts.find((p) => D.parts[p.id].slot === 'torso');
-  if (!t) return r;
-  const [tw, th] = partSize(D, t);
-  const tc = [t.x + tw / 2, t.y + th / 2];
-  const [w, h] = [shp.w, shp.h];
-  const rootAt = (rr) => [[q.x + w / 2, q.y], [q.x + w, q.y + h / 2], [q.x + w / 2, q.y + h], [q.x, q.y + h / 2]][rr];
-  const dist = (pt) => Math.hypot(pt[0] - tc[0], pt[1] - tc[1]);
-  return dist(rootAt(r)) <= dist(rootAt((r + 2) % 4)) ? r : (r + 2) % 4;
+  return rotOf(q); // 연결점(어깨·엉덩이)이 그림의 붙는 쪽과 같다
 }
 
 // 한 판(몸 또는 임시 칸)을 그린다
@@ -601,11 +594,19 @@ function gridHtml(g) {
     const reward = S.rewardOut?.uid === q.uid ? ' reward-part' : '';
     const shp = partShape(D, q.id, rotOf(q));
     const art = artSvg(D, q.id, visualRot(g, q, shp));
+    // 연결점 표시: 몸통에 닿아야 하는 변
+    let joint = '';
+    if (shp.attach) {
+      const [ax, ay, adx, ady] = shp.attach;
+      const jx = (ax + 0.5 + adx * 0.5) * CELL - 2, jy = (ay + 0.5 + ady * 0.5) * CELL - 2;
+      const on = g === 'body' && live?.has(q);
+      joint = `<i class="joint${on ? ' on' : ''}${adx ? ' v' : ' h'}" style="left:${jx}px;top:${jy}px" title="연결점: 이 변이 몸통에 닿아야 작동"></i>`;
+    }
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';
     return `<div class="part race-${d.race}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${reward}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
-      ${pcs}${art}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
+      ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
       ${adj ? `<span class="adj">+${adj}</span>` : ''}

@@ -24,15 +24,30 @@ export function partShape(D, id, rot) {
     [w, h] = def.size;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells.push([x, y]);
   }
-  if (rot & 4) cells = cells.map(([x, y]) => [w - 1 - x, y]); // 좌우 반전
-  for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
+  // 연결점: [x, y, dx, dy] = 이 칸의 (dx,dy) 쪽 변이 몸통에 닿아야 작동한다
+  let at = attachOf(def, w, h);
+  if (rot & 4) { // 좌우 반전
+    cells = cells.map(([x, y]) => [w - 1 - x, y]);
+    if (at) at = [w - 1 - at[0], at[1], -at[2], at[3]];
+  }
+  for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x), 방향 (dx,dy) → (-dy,dx)
     cells = cells.map(([x, y]) => [h - 1 - y, x]);
+    if (at) at = [h - 1 - at[1], at[0], -at[3], at[2]];
     [w, h] = [h, w];
   }
-  const out = { w, h, cells, bent: !!def.shape };
+  const out = { w, h, cells, bent: !!def.shape, attach: at };
   shapeCache.set(key, out);
   return out;
 }
+const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+// 기본 연결점: 팔·다리는 위쪽 끝(어깨·엉덩이), 머리는 아래(목). parts.json의 attach: [x, y, "up"|"down"|"left"|"right"]로 바꿀 수 있다.
+function attachOf(def, w, h) {
+  if (def.slot === 'torso' || def.slot === 'organ') return null;
+  if (def.attach) { const [x, y, d] = def.attach; return [x, y, ...DIRV[d]]; }
+  if (def.slot === 'head') return [Math.floor(w / 2), h - 1, 0, 1];
+  return [Math.floor((w - 1) / 2), 0, 0, -1];
+}
+
 export const partCells = (D, p) => partShape(D, p.id, rotOf(p)).cells;
 export function partSize(D, p) {
   const s = partShape(D, p.id, rotOf(p));
@@ -43,7 +58,7 @@ export function rotations(D, p) {
   const seen = new Set(), out = [];
   for (let r = 0; r < 8; r++) {
     const s = partShape(D, p.id, r);
-    const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}`;
+    const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}|${s.attach}`;
     if (!seen.has(k)) { seen.add(k); out.push(r); }
   }
   return out;
@@ -163,19 +178,22 @@ export function socketCount(D, body, p) {
   return D.parts[p.id].sockets?.count || 0;
 }
 
-// 작동하는 파츠: 몸통 파츠와, 몸통에 변으로 직접 맞닿은 파츠. 다른 파츠 끝에 이어 붙인 파츠는 작동하지 않는다.
+// 작동하는 파츠: 몸통 파츠와, 연결점(어깨·엉덩이·목 등)이 몸통 파츠에 닿은 파츠.
 export function connectedSet(D, body) {
   const occ = occupancy(D, body);
   const seen = new Set();
-  const torsos = body.parts.filter((p) => D.parts[p.id].slot === 'torso');
-  torsos.forEach((p) => seen.add(p));
-  for (const p of torsos)
-    for (const [dx, dy] of partCells(D, p))
-      for (const [ox, oy] of DIRS) {
-        const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
-        if (q) seen.add(q);
-      }
+  for (const p of body.parts) {
+    if (D.parts[p.id].slot === 'torso') { seen.add(p); continue; }
+    if (attachTouches(D, p, occ)) seen.add(p);
+  }
   return seen;
+}
+// 연결점이 닿는 칸의 파츠가 몸통이면 true
+export function attachTouches(D, p, occ) {
+  const at = partShape(D, p.id, rotOf(p)).attach;
+  if (!at || p.x === null) return false;
+  const q = occ[p.y + at[1] + at[3]]?.[p.x + at[0] + at[2]];
+  return !!q && D.parts[q.id].slot === 'torso';
 }
 
 // 몸에 붙어 있는 파츠: 몸통에서 변으로 이어진 사슬 전부(작동 여부와 별개). 확정 때 이 밖의 파츠만 사라진다.
@@ -264,7 +282,7 @@ export function sizeBonus(D, id) {
 // 체형: 팔·다리 개수가 기준과 다르면 한 개당 효과를 쌓는다.
 // 팔이 많으면 스킬(공격 횟수)이 늘지만 굼뜨고 방어가 얇아지고, 다리가 많으면 빠르고 잘 피하지만 한 방이 약해진다.
 // 페널티는 그대로 쌓이고, 이득(1보다 큰 배수, 회피 가산)은 같은 부위를 더 붙일수록 diminish만큼씩 줄어든다.
-export function bodyBalance(D, arms, legs) {
+export function bodyBalance(D, arms, legs, base = null) {
   const B = D.config.bodyBalance;
   const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
   if (!B) return r;
@@ -280,7 +298,8 @@ export function bodyBalance(D, arms, legs) {
       r.evaAdd += (fx.evaAdd ?? 0) * k;
     }
   };
-  const da = arms - B.baseArms, dl = legs - B.baseLegs;
+  const da = arms - (base?.arms ?? B.baseArms), dl = legs - (base?.legs ?? B.baseLegs);
+  r.baseArms = base?.arms ?? B.baseArms; r.baseLegs = base?.legs ?? B.baseLegs;
   apply(da < 0 ? B.missingArm : B.extraArm, Math.abs(da));
   apply(dl < 0 ? B.missingLeg : B.extraLeg, Math.abs(dl));
   return r;
@@ -308,7 +327,8 @@ export function computePlayer(D, body) {
   }
   const og = overgrowthStacks(D, body);
   const c = deriveCombat(D, stats);
-  const balance = bodyBalance(D, arms, legs);
+  const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
+  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
@@ -322,9 +342,9 @@ export function computePlayer(D, body) {
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   const B = cfg.bodyBalance;
-  if (B && arms > B.baseArms) {
+  if (B && arms > balance.baseArms) {
     const armSkills = skills.filter((s) => s.fromArm).sort((a, b) => b.power - a.power);
-    armSkills.slice(B.baseArms).forEach((s, i) => { s.power *= (B.extraArmSkillDiminish ?? 1) ** (i + 1); s.extra = true; });
+    armSkills.slice(balance.baseArms).forEach((s, i) => { s.power *= (B.extraArmSkillDiminish ?? 1) ** (i + 1); s.extra = true; });
   }
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
   if (!hasLegs) { c.eva *= cfg.noLegs.evaMult; c.speed *= cfg.noLegs.speedMult; }
