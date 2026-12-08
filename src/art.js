@@ -295,19 +295,46 @@ function chain(D, id, o = {}) {
   // 시작점은 칸 가장자리(붙는 쪽)까지 늘린다
   const [p0, p1] = pts;
   if (p1) pts[0] = [p0[0] - (p1[0] - p0[0]) * 0.4, p0[1] - (p1[1] - p0[1]) * 0.4];
-  const d = 'M' + pts.map((p) => p.join(' ')).join(' L');
-  const wid = o.width ?? 34;
-  let s = `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${wid + 8}"/><path d="${d}" fill="none" stroke="${BODY}" stroke-width="${wid}"/>`;
-  s += `<path d="${d}" fill="none" stroke="${LIGHT}" stroke-width="${wid * 0.25}" transform="translate(-6 -6)"/>`;
-  for (const [x, y] of pts.slice(1, -1)) s += `<circle cx="${x}" cy="${y}" r="${wid * 0.58}" fill="${BODY}"/><circle cx="${x}" cy="${y}" r="${wid * 0.3}" fill="${BONE}" stroke="none" opacity=".8"/>`; // 드러난 관절
-  // 마디 사이 껍질 띠
-  for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1]; for (const t of [0.35, 0.65]) { const x = ax + (bx - ax) * t, y = ay + (by - ay) * t, nx = -(by - ay), ny = bx - ax, l = Math.hypot(nx, ny) || 1; s += `<line x1="${x - (nx / l) * wid * 0.45}" y1="${y - (ny / l) * wid * 0.45}" x2="${x + (nx / l) * wid * 0.45}" y2="${y + (ny / l) * wid * 0.45}" stroke="${SHADE}" stroke-width="4"/>`; } }
-  s += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${wid * 0.5}" fill="${WOUND}"/>`; // 붙는 쪽 단면
+  const wid = o.width ?? 34, n = pts.length - 1;
+  // 마디별 굵기: 뿌리는 굵고 끝으로 갈수록 가늘게
+  const wAt = (k) => wid * (o.tail ? 1.7 - 1.3 * (k / n) : k === 0 ? 1.3 : 0.8 - 0.25 * (k / n)); // 관절(마디 끝) 굵기
+  const belly = (i) => wid * (o.tail ? 0 : (o.chitin ? 0.95 : 1.1) - 0.35 * (i / n)); // 마디 가운데 근육 배의 반폭
+  const P = (a, u, nn, t, side) => [a[0] + u[0] * t + nn[0] * side, a[1] + u[1] * t + nn[1] * side];
+  let s = '', over = '';
+  for (let i = 0; i < n; i++) {
+    const A = pts[i], B = pts[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+    const u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], nn = [-u[1], u[0]];
+    const wa = wAt(i) / 2, wb = wAt(i + 1) / 2;
+    // 근육 배: 바깥쪽(nn 방향)이 크게 불룩, 안쪽은 살짝. 곤충은 껍질이라 덜 불룩, 꼬리는 매끈하게
+    // Q 곡선은 조절점 거리의 절반쯤까지 나오므로 원하는 배 폭의 2배에서 양끝 평균을 뺀다
+    const hb = belly(i), mid = (wa + wb) / 2;
+    const c1 = P(A, u, nn, L * 0.4, o.tail ? mid : 2 * hb - mid), c2 = P(A, u, nn, L * 0.5, -(o.tail ? mid : 2 * hb * 0.75 - mid));
+    const bulO = hb / (wa || 1);
+    const seg = `M${P(A, u, nn, 0, wa)} Q${c1} ${P(B, u, nn, 0, wb)} L${P(B, u, nn, 0, -wb)} Q${c2} ${P(A, u, nn, 0, -wa)} Z`;
+    s += `<path d="${seg}" fill="${BODY}"/>`;
+    if (!o.tail) {
+      // 근육 결: 불룩한 쪽의 밝은 면과 안쪽 힘줄
+      over += `<path d="M${P(A, u, nn, L * 0.2, -wa * 0.5)} L${P(A, u, nn, L * 0.85, -wb * 0.55)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="5"/>`;
+      if (!o.chitin) over += `<path d="M${P(A, u, nn, L * 0.18, hb * 0.15)} Q${P(A, u, nn, L * 0.42, hb * 0.9)} ${P(A, u, nn, L * 0.72, wb * 0.2)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="7"/>`; // 근육 두 갈래 사이 골
+      else over += [0.38, 0.66].map((t) => `<path d="M${P(A, u, nn, L * t, hb * 0.95)} L${P(A, u, nn, L * t + 8, -hb * 0.7)}" stroke="rgba(0,0,0,.45)" stroke-width="7"/>`).join(''); // 껍질 마디
+    } else {
+      over += [0.25, 0.55, 0.85].map((t) => `<path d="M${P(A, u, nn, L * t, wa * 0.9)} Q${P(A, u, nn, L * t + 10, 0)} ${P(A, u, nn, L * t, -wa * 0.9)}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="5"/>`).join(''); // 비늘 띠
+    }
+  }
+  // 관절: 둥근 마디와 바깥으로 튀어나온 뼈
+  for (let k = 1; k < n; k++) {
+    const [x, y] = pts[k], r = wAt(k) / 2;
+    s += `<circle cx="${x}" cy="${y}" r="${r * 1.15}" fill="${BODY}"/>`;
+    if (!o.tail) { const A = pts[k - 1], B = pts[k + 1], vx = (x - A[0]) - (B[0] - x), vy = (y - A[1]) - (B[1] - y), l = Math.hypot(vx, vy) || 1; over += `<circle cx="${x + (vx / l) * r * 0.6}" cy="${y + (vy / l) * r * 0.6}" r="${r * 0.42}" fill="${BONE}" stroke="none"/>`; }
+  }
+  s += over;
+  s += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${wAt(0) * 0.5}" fill="${WOUND}"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${wAt(0) * 0.18}" fill="${BONE}" stroke="none"/>`; // 붙는 쪽 단면
   const [ex, ey] = pts.at(-1), [px, py] = pts.at(-2) ?? [ex, ey - 1];
   const ang = (Math.atan2(ey - py, ex - px) * 180) / Math.PI;
   s += o.blade
     ? `<path d="M0 -14 C 30 -40, 70 -30, 62 10 C 50 -8, 26 -6, 0 14 Z" fill="#dfe6c8" transform="translate(${ex} ${ey}) rotate(${ang})"/>`
-    : `<path d="M-4 -10 L 44 0 L -4 10 Z" fill="#1a1414" transform="translate(${ex} ${ey}) rotate(${ang})"/>`;
+    : o.tail ? `<path d="M-2 -${wAt(n) / 2} Q 30 -4 44 0 Q 30 4 -2 ${wAt(n) / 2} Z" fill="${BODY}" transform="translate(${ex} ${ey}) rotate(${ang})"/>`
+    : `<path d="M-4 -${wAt(n) / 2} Q 26 -${wAt(n) / 2} 40 -16 L 30 2 L 46 8 L 18 ${wAt(n) / 2} L -4 ${wAt(n) / 2} Z" fill="#1a1414" transform="translate(${ex} ${ey}) rotate(${ang})"/>`;
   return g(s);
 }
 
@@ -337,30 +364,30 @@ export const ART = {
   bone_leg: (W, H) => boneLimb(W, H, true),
   bone_marrow: (W, H) => marrow(W, H),
   lich_brain: (W, H) => brain(W, H, '#a98bd0'),
-  mantis_scythe: (W, H, D) => chain(D, 'mantis_scythe', { root: [0, 2], blade: true, width: 32 }),
-  mantis_leg: (W, H, D) => chain(D, 'mantis_leg', { width: 26 }),
-  spider_leg: (W, H, D) => chain(D, 'spider_leg', { width: 22 }),
-  matriarch_leg: (W, H, D) => chain(D, 'matriarch_leg', { width: 28 }),
+  mantis_scythe: (W, H, D) => chain(D, 'mantis_scythe', { root: [0, 2], blade: true, width: 30, chitin: true }),
+  mantis_leg: (W, H, D) => chain(D, 'mantis_leg', { width: 28, chitin: true }),
+  spider_leg: (W, H, D) => chain(D, 'spider_leg', { width: 26, chitin: true }),
+  matriarch_leg: (W, H, D) => chain(D, 'matriarch_leg', { width: 30, chitin: true }),
   spider_head: (W, H) => head(W, H, { eyes: 'many', fangs: true }),
   spider_gland: (W, H) => gland(W, H),
   spider_torso: (W, H) => spiderTorso(W, H),
   harpy_wing: (W, H) => wing(W, H),
-  harpy_talon: (W, H, D) => chain(D, 'harpy_talon', { width: 22 }),
+  harpy_talon: (W, H, D) => chain(D, 'harpy_talon', { width: 28 }),
   harpy_head: (W, H) => beakHead(W, H),
   harpy_heart: (W, H) => heart(W, H, '#d86fa0'),
-  lizard_tail: (W, H, D) => chain(D, 'lizard_tail', { width: 34 }),
+  lizard_tail: (W, H, D) => chain(D, 'lizard_tail', { width: 34, tail: true }),
   lizard_arm: (W, H) => arm(W, H, { thick: 0.44, claw: true }),
   lizard_head: (W, H) => snoutHead(W, H),
   lizard_heart: (W, H) => heart(W, H, '#2f8f6f'),
   wolf_claw: (W, H) => arm(W, H, { thick: 0.4, claw: true }),
-  wolf_leg: (W, H, D) => chain(D, 'wolf_leg', { width: 28 }),
+  wolf_leg: (W, H, D) => chain(D, 'wolf_leg', { width: 34 }),
   wolf_head: (W, H) => snoutHead(W, H),
   wolf_heart: (W, H) => heart(W, H, '#7a1f2a'),
   golem_arm: (W, H) => arm(W, H, { thick: 0.62, handR: 40 }),
   golem_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   golem_leg: (W, H) => leg(W, H, { thick: 0.7, footLen: 30 }),
   golem_core: (W, H) => gland(W, H),
-  manticore_tail: (W, H, D) => chain(D, 'manticore_tail', { width: 30, blade: true }),
+  manticore_tail: (W, H, D) => chain(D, 'manticore_tail', { width: 32, blade: true, tail: true }),
   manticore_wing: (W, H) => wing(W, H),
   manticore_head: (W, H) => head(W, H, { ears: true, maw: true, brow: true }),
   manticore_heart: (W, H) => heart(W, H, '#b0302a'),
@@ -382,7 +409,7 @@ export const ART = {
   dryad_torso: (W, H) => torso(W, H, { scars: true }),
   dryad_leg: (W, H) => leg(W, H, { thick: 0.4 }),
   dryad_seed: (W, H) => gland(W, H),
-  naga_tail: (W, H, D) => chain(D, 'naga_tail', { width: 34 }),
+  naga_tail: (W, H, D) => chain(D, 'naga_tail', { width: 36, tail: true }),
   naga_arm: (W, H) => arm(W, H, { thick: 0.38 }),
   naga_head: (W, H) => snoutHead(W, H),
   naga_heart: (W, H) => heart(W, H, '#2a5fa0'),
