@@ -365,12 +365,19 @@ export function equippedAll(D, body) {
   return body.parts.filter((p) => live.has(p)).flatMap((p) => [p, ...p.organs]);
 }
 
+// 파츠 등급 배수: 떨어뜨리는 적의 랭크·등급(parts.json의 rank·grade)
+export function gradeMult(D, def) {
+  const G = D.config.grades;
+  if (!G) return 1;
+  return (G.partRankMult?.[def.rank || 'D'] ?? 1) * (G.partMult?.[def.grade || 'normal'] ?? 1);
+}
 // 레벨을 반영한 파츠 하나의 스탯: 양수 스탯마다 레벨당 +levelFlatBonus, 거기에 비율 보너스(levelStatBonus)
 export function partStats(D, p) {
   const cfg = D.config, def = D.parts[p.id], up = (p.level || 1) - 1;
   const out = {};
+  const gm = gradeMult(D, def);
   for (const [k, v] of Object.entries(def.stats)) {
-    out[k] = v > 0 ? Math.round(v * (1 + (cfg.levelStatBonus || 0) * up)) + Math.round((cfg.levelFlatBonus ?? 1) * up + 1e-9) : v;
+    out[k] = v > 0 ? Math.round(v * gm * (1 + (cfg.levelStatBonus || 0) * up)) + Math.round((cfg.levelFlatBonus ?? 1) * up + 1e-9) : v;
   }
   const sb = sizeBonus(D, p.id);
   if (sb.stat) out[sb.stat] += sb.amount;

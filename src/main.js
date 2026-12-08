@@ -30,9 +30,10 @@ function store(value) {
     else localStorage.setItem(CONFIG_KEY, JSON.stringify(configDiff(value, D.defaultConfig)));
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
-const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨' };
+const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어' };
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
+const gradeName = (g) => D.config.grades?.names?.[g] || '';
 
 let D; // 데이터
 let S; // 런 상태
@@ -162,6 +163,10 @@ const gridOf = () => S.body;
 const allParts = () => S.body.parts.flatMap((p) => [p, ...p.organs]);
 const calcView = () => bounds(S.body, VIEW_PAD, (p) => partSize(D, p));
 
+function sameKind(p, q) {
+  const a = D.parts[p.id], b = D.parts[q.id];
+  return p !== q && a.race === b.race && a.slot === b.slot && a.socket === b.socket;
+}
 function canAbsorb(p, q) {
   const a = D.parts[p.id], b = D.parts[q.id];
   return p !== q && a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel;
@@ -227,6 +232,7 @@ function planDrop(g, x, y) {
   const q = occupancy(D, G)[y]?.[x];
   if (!S.held) return null;
   if (q && canAbsorb(S.held, q)) return { type: 'absorb', q };
+  if (q && sameKind(S.held, q) && q.level >= D.config.maxPartLevel) return { type: 'maxed', q }; // 최대 레벨: 교체하지 않는다
   if (isOrgan(D, S.held) && q) return socketType(D, q) ? { type: 'socket', q } : null; // 장기는 소켓에, 빈 곳이면 바닥에 내려놓기
   // 몸통은 몸통 자리에 놓으면 교체: 몸통 칸이 새 몸통 크기에 맞춰 바뀐다
   if (g === 'body' && D.parts[S.held.id].slot === 'torso') {
@@ -261,6 +267,7 @@ function cellClick(g, x, y) {
     const plan = planDrop(g, x, y);
     if (!plan) { toast(isOrgan(D, S.held) ? '장기는 몸통·머리 파츠의 소켓이나 몸 밖 바닥에 놓아요' : '여기에는 놓을 수 없어요'); return; }
     if (plan.type === 'absorb') { absorbInto(S.held, plan.q); return; }
+    if (plan.type === 'maxed') { toast(`${D.parts[plan.q.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
     if (plan.type === 'socket') { socketInsert(plan.q, plan.q.organs.length); return; }
     if (plan.type === 'place') { placeAt(g, S.held, plan.fit); S.held = null; render(); return; }
     if (plan.type === 'torso') { swapTorso(S.held, plan.q); return; }
@@ -372,6 +379,7 @@ function socketInsert(host, i) {
     host.organs.push(S.held); S.held = null; render(); return;
   }
   if (canAbsorb(S.held, cur)) { absorbInto(S.held, cur); return; }
+  if (sameKind(S.held, cur)) { toast(`${D.parts[cur.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
   host.organs[i] = S.held;
   if (stashPart(cur)) { S.held = null; toast(`${D.parts[cur.id].name}을(를) 몸 밖에 내려놓았어요`); }
   else S.held = cur;
@@ -693,10 +701,10 @@ function gridHtml(g) {
     const n = socketCount(D, G, q);
     const fits = holdingOrgan && d.sockets?.type === D.parts[S.held.id].socket && g === 'body';
     let hl = '';
-    if (plan && plan.q === q) hl = plan.type === 'absorb' ? ' absorb' : ' swap-now';
+    if (plan && plan.q === q) hl = plan.type === 'absorb' ? ' absorb' : plan.type === 'maxed' ? ' maxed' : ' swap-now';
     else if (plan?.type === 'torso' && plan.tp.dropped.has(q.uid)) hl = ' displace';
     else if (S.held && g === 'body' && D.parts[S.held.id].slot === 'torso' && d.slot === 'torso') hl = ' can-swap';
-    else if (S.held && !holdingOrgan && g === 'body') hl = canAbsorb(S.held, q) ? ' can-absorb' : zoneFor(D, q) === zoneFor(D, S.held) && findFit(g, S.held, q.x, q.y, q) ? ' can-swap' : '';
+    else if (S.held && !holdingOrgan && g === 'body') hl = canAbsorb(S.held, q) ? ' can-absorb' : sameKind(S.held, q) ? ' maxed' : zoneFor(D, q) === zoneFor(D, S.held) && findFit(g, S.held, q.x, q.y, q) ? ' can-swap' : '';
     if (S.levelPick && g === 'body' && live.has(q)) hl += ' pickable';
     let socks = '';
     for (let i = 0; i < n; i++) {
@@ -854,7 +862,7 @@ function partCard(q, extraCls = '') {
   const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
-    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
+    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${d.grade && d.grade !== 'normal' || (d.rank && d.rank !== 'D') ? ` <span class="grade g-${d.grade}">${d.rank && d.rank !== 'D' ? `${d.rank}급 ` : ''}${gradeName(d.grade)}</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
@@ -900,8 +908,8 @@ function renderDoors() {
     const bias = env.raceBias ? `<div class="dim">주로 ${RACE_NAMES[env.raceBias]} 출몰</div>` : '';
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
-    else if (p.scout) intel = `<div class="enemy ${d.tier}">👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${TIER_NAMES[d.tier]}</span></div>`;
-    else intel = `<div class="enemy unknown">??? <span class="dim">(정찰 파츠가 있으면 보임)</span></div>`;
+    else if (p.scout) intel = `<div class="enemy ${d.tier}">👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
+    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">${gradeName(d.grade)}의 기운</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
     return `<button class="door" data-door="${i}" ${busy() ? 'disabled' : ''}>
       <div class="env">${env.name}</div>
       <div class="dim">"${env.text}"</div>
@@ -977,7 +985,7 @@ function unitHtml(u, i) {
       <div class="bar small"><div class="fill cd"></div></div>
     </div>`).join('');
   return `<div class="unit ${u.side} ${u.tier || ''}" id="u-${u.side}-${i}" data-target="${u.side === 'enemy' ? i : ''}">
-    <div class="uname">${u.name}${u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}</div>
+    <div class="uname">${u.name}${u.grade && (u.grade !== 'normal' || u.rank !== 'D') ? ` <span class="tier">${u.rank !== 'D' ? `${u.rank}급 ` : ''}${gradeName(u.grade)}</span>` : u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}</div>
     <div class="bar"><div class="fill hp"></div><span class="hptext"></span></div>
     <div class="status"></div>
     <div class="skills">${sk || '<span class="dim">스킬 없음</span>'}</div>
@@ -1196,6 +1204,31 @@ function bindEvents() {
   });
 
   document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
+
+  // 길게 누르기(터치·펜): 파츠·장기·보상 카드의 능력치 카드를 띄운다. 길게 누른 뒤의 탭은 집기로 처리하지 않는다.
+  let lp = null, lpFired = 0;
+  const lpTarget = (t) => t.closest('[data-sock]') || t.closest('.part[data-uid]');
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const el = lpTarget(e.target);
+    if (!el) { if (!e.target.closest('#tip')) hideTip(); return; }
+    const x = e.clientX, y = e.clientY;
+    clearTimeout(lp?.timer);
+    lp = { x, y, timer: setTimeout(() => {
+      let uid = null;
+      if (el.dataset.sock) { const [u, i] = el.dataset.sock.split(':').map(Number); uid = S.body.parts.find((p) => p.uid === u)?.organs[i]?.uid ?? u; }
+      else uid = Number(el.dataset.uid);
+      showTip(uid, { clientX: x, clientY: y });
+      lpFired = Date.now();
+      navigator.vibrate?.(15);
+    }, 450) };
+  }, true);
+  const lpCancel = (e) => { if (lp && (e.type !== 'pointermove' || Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10)) { clearTimeout(lp.timer); lp = null; } };
+  document.addEventListener('pointermove', lpCancel, true);
+  document.addEventListener('pointerup', lpCancel, true);
+  document.addEventListener('pointercancel', lpCancel, true);
+  document.addEventListener('contextmenu', (e) => { if (lpTarget(e.target)) e.preventDefault(); });
+  document.addEventListener('click', (e) => { if (Date.now() - lpFired < 700) { e.stopPropagation(); e.preventDefault(); lpFired = 0; } }, true);
   window.addEventListener('resize', () => {
     const before = CELL; fitCell();
     if (CELL !== before && S.phase !== 'battle') renderBody();

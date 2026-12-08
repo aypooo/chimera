@@ -25,13 +25,15 @@ export function playerUnit(D, profile, hp, manualSet) {
 
 export function enemyUnit(D, id, scale) {
   const def = D.enemies.units[id];
-  const mult = scale * (D.config.enemyStatMult ?? 1);
+  const G = D.config.grades, rank = def.rank || D.enemies.races[def.race]?.rank || 'D';
+  const gm = G ? (G.rankMult[rank] ?? 1) * (G.enemyMult[def.grade] ?? 1) : 1; // 랭크 × 등급
+  const mult = scale * (D.config.enemyStatMult ?? 1) * gm;
   const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * mult]));
   const c = deriveCombat(D, stats);
   c.maxHp = Math.round(c.maxHp * (def.hpMult || 1));
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, race: def.race, ...c, traits, skills: def.skills, overgrowth: 0 });
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, traits, skills: def.skills, overgrowth: 0 });
 }
 
 export class Battle {

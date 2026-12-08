@@ -1,144 +1,1230 @@
 {
-  "_comment": "적. tier: normal/elite/boss. 스탯은 플레이어와 같은 5대 스탯 공식을 쓴다. hpMult는 보스 체력 보정. drops는 보상 후보 파츠.",
+  "_comment": "적. tier: normal/elite/boss. 스탯은 플레이어와 같은 5대 스탯 공식을 쓴다. hpMult는 보스 체력 보정. drops는 보상 후보 파츠. 등급(grade): normal 일반·elite 정예·chief 우두머리·transcend 초월. 종족 랭크(rank, 유닛에 rank가 있으면 그것)와 등급의 배수(config.grades)가 적 능력치를 정한다. stats는 그 종족 일반 기준값.",
   "races": {
-    "goblin": { "name": "고블린", "normal": ["goblin_slave"], "elite": ["goblin_looter"] },
-    "orc": { "name": "오크", "normal": ["orc_grunt"], "elite": ["orc_warrior"] },
-    "skeleton": { "name": "스켈레톤", "normal": ["skeleton"], "elite": ["skeleton_soldier"] },
-    "insect": { "name": "곤충", "normal": ["cave_spider", "blade_mantis"], "elite": ["spider_matriarch"] },
-    "harpy": { "name": "하피", "normal": ["harpy"], "elite": ["harpy_matron"] },
-    "lizard": { "name": "리자드맨", "normal": ["lizardman"], "elite": ["lizard_chief"] }
-  },
-  "bosses": ["orc_warlord", "goblin_king"],
-  "units": {
-    "goblin_slave": {
-      "name": "고블린 노예", "race": "goblin", "tier": "normal",
-      "stats": { "str": 4, "agi": 8, "vit": 4, "int": 2, "dur": 2 },
-      "traits": [],
-      "skills": [{ "name": "할퀴기", "type": "phys", "cd": 1.8, "power": 0.8 }],
-      "drops": ["goblin_hand", "goblin_leg", "goblin_heart"]
-    },
-    "goblin_looter": {
-      "name": "고블린 약탈자", "race": "goblin", "tier": "elite",
-      "stats": { "str": 6, "agi": 11, "vit": 8, "int": 3, "dur": 3 },
-      "traits": ["agile", "venom"],
-      "skills": [
-        { "name": "할퀴기", "type": "phys", "cd": 1.6, "power": 0.8 },
-        { "name": "단검 투척", "type": "phys", "cd": 3.0, "power": 1.2 }
+    "goblin": {
+      "name": "고블린",
+      "normal": [
+        "goblin_slave"
       ],
-      "drops": ["goblin_hand", "goblin_head", "goblin_eye", "goblin_leg", "goblin_heart"]
-    },
-    "orc_grunt": {
-      "name": "오크 보병", "race": "orc", "tier": "normal",
-      "stats": { "str": 7, "agi": 3, "vit": 8, "int": 1, "dur": 5 },
-      "traits": [],
-      "skills": [{ "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 }],
-      "drops": ["orc_arm", "orc_leg", "orc_heart"]
-    },
-    "orc_warrior": {
-      "name": "오크 전사", "race": "orc", "tier": "elite",
-      "stats": { "str": 10, "agi": 4, "vit": 13, "int": 1, "dur": 7 },
-      "traits": ["frenzy"],
-      "skills": [
-        { "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 },
-        { "name": "박치기", "type": "phys", "cd": 5.5, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
+      "elite": [
+        "goblin_looter"
       ],
-      "drops": ["orc_arm", "orc_head", "orc_torso", "orc_leg", "orc_heart"]
+      "rank": "D",
+      "chief": [
+        "goblin_champion"
+      ],
+      "transcend": [
+        "goblin_king"
+      ]
+    },
+    "orc": {
+      "name": "오크",
+      "normal": [
+        "orc_grunt"
+      ],
+      "elite": [
+        "orc_warrior"
+      ],
+      "rank": "D",
+      "chief": [
+        "orc_berserker"
+      ],
+      "transcend": [
+        "orc_warlord"
+      ]
     },
     "skeleton": {
-      "name": "스켈레톤", "race": "skeleton", "tier": "normal",
-      "stats": { "str": 5, "agi": 5, "vit": 5, "int": 3, "dur": 4 },
-      "traits": ["undead"],
-      "skills": [{ "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 }],
-      "drops": ["bone_arm", "bone_leg", "bone_marrow"]
-    },
-    "skeleton_soldier": {
-      "name": "스켈레톤 병사", "race": "skeleton", "tier": "elite",
-      "stats": { "str": 7, "agi": 6, "vit": 9, "int": 6, "dur": 7 },
-      "traits": ["undead", "tenacity"],
-      "skills": [
-        { "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 },
-        { "name": "저주", "type": "magic", "cd": 4.5, "power": 1.1, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
+      "name": "스켈레톤",
+      "normal": [
+        "skeleton"
       ],
-      "drops": ["bone_arm", "skull_head", "bone_ribcage", "bone_leg", "bone_marrow", "lich_brain"]
-    },
-    "cave_spider": {
-      "name": "동굴 거미", "race": "insect", "tier": "normal",
-      "stats": { "str": 4, "agi": 9, "vit": 5, "int": 3, "dur": 3 },
-      "traits": ["venom"],
-      "skills": [{ "name": "독니", "type": "phys", "cd": 2.0, "power": 0.7 }],
-      "drops": ["spider_leg", "spider_head", "spider_gland"]
-    },
-    "blade_mantis": {
-      "name": "칼날 사마귀", "race": "insect", "tier": "normal",
-      "stats": { "str": 7, "agi": 7, "vit": 5, "int": 1, "dur": 3 },
-      "traits": [],
-      "skills": [{ "name": "낫질", "type": "phys", "cd": 2.8, "power": 1.1, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }],
-      "drops": ["mantis_scythe", "mantis_leg"]
-    },
-    "spider_matriarch": {
-      "name": "거미 여왕", "race": "insect", "tier": "elite",
-      "stats": { "str": 7, "agi": 10, "vit": 11, "int": 5, "dur": 5 },
-      "traits": ["venom", "agile"],
-      "skills": [
-        { "name": "독니", "type": "phys", "cd": 2.0, "power": 0.8 },
-        { "name": "거미줄", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 1.0 }] }
+      "elite": [
+        "skeleton_soldier"
       ],
-      "drops": ["spider_leg", "spider_head", "spider_gland", "mantis_scythe", "matriarch_leg", "spider_torso"]
+      "rank": "D",
+      "chief": [
+        "skeleton_knight"
+      ],
+      "transcend": []
+    },
+    "insect": {
+      "name": "곤충",
+      "normal": [
+        "cave_spider",
+        "blade_mantis"
+      ],
+      "elite": [],
+      "rank": "D",
+      "chief": [],
+      "transcend": [
+        "spider_matriarch"
+      ]
     },
     "harpy": {
-      "name": "하피", "race": "harpy", "tier": "normal",
-      "stats": { "str": 4, "agi": 10, "vit": 5, "int": 3, "dur": 2 },
-      "traits": ["agile"],
-      "skills": [{ "name": "발톱 할퀴기", "type": "phys", "cd": 1.9, "power": 0.7 }],
-      "drops": ["harpy_wing", "harpy_talon", "harpy_heart"]
+      "name": "하피",
+      "normal": [
+        "harpy"
+      ],
+      "elite": [],
+      "rank": "D",
+      "chief": [
+        "harpy_matron"
+      ],
+      "transcend": []
+    },
+    "lizard": {
+      "name": "리자드맨",
+      "normal": [
+        "lizardman"
+      ],
+      "elite": [],
+      "rank": "D",
+      "chief": [
+        "lizard_chief"
+      ],
+      "transcend": []
+    },
+    "wolf": {
+      "name": "웨어울프",
+      "rank": "D",
+      "normal": [
+        "werewolf"
+      ],
+      "elite": [
+        "grey_werewolf"
+      ],
+      "chief": [
+        "alpha_werewolf"
+      ],
+      "transcend": [
+        "fenrir_spawn"
+      ]
+    },
+    "golem": {
+      "name": "골렘",
+      "rank": "C",
+      "normal": [
+        "mud_golem"
+      ],
+      "elite": [
+        "rock_golem"
+      ],
+      "chief": [
+        "iron_golem"
+      ],
+      "transcend": [
+        "adamant_colossus"
+      ]
+    },
+    "manticore": {
+      "name": "맨티코어",
+      "rank": "B",
+      "normal": [
+        "manticore_cub"
+      ],
+      "elite": [
+        "steelmane_manticore"
+      ],
+      "chief": [
+        "redtail_manticore"
+      ],
+      "transcend": [
+        "chimera_prime"
+      ]
+    }
+  },
+  "bosses": [
+    "orc_warlord",
+    "goblin_king"
+  ],
+  "units": {
+    "goblin_slave": {
+      "name": "고블린 노예",
+      "race": "goblin",
+      "tier": "normal",
+      "stats": {
+        "str": 4,
+        "agi": 8,
+        "vit": 4,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.8
+        }
+      ],
+      "drops": [
+        "goblin_hand",
+        "goblin_leg",
+        "goblin_heart"
+      ],
+      "grade": "normal"
+    },
+    "goblin_looter": {
+      "name": "고블린 약탈자",
+      "race": "goblin",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 8,
+        "vit": 4,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "agile",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.8
+        },
+        {
+          "name": "단검 투척",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.2
+        }
+      ],
+      "drops": [
+        "goblin_hand",
+        "goblin_head",
+        "goblin_eye",
+        "goblin_leg",
+        "goblin_heart"
+      ],
+      "grade": "elite"
+    },
+    "orc_grunt": {
+      "name": "오크 보병",
+      "race": "orc",
+      "tier": "normal",
+      "stats": {
+        "str": 7,
+        "agi": 3,
+        "vit": 8,
+        "int": 1,
+        "dur": 5
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.3
+        }
+      ],
+      "drops": [
+        "orc_arm",
+        "orc_leg",
+        "orc_heart"
+      ],
+      "grade": "normal"
+    },
+    "orc_warrior": {
+      "name": "오크 전사",
+      "race": "orc",
+      "tier": "elite",
+      "stats": {
+        "str": 7,
+        "agi": 3,
+        "vit": 8,
+        "int": 1,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.3
+        },
+        {
+          "name": "박치기",
+          "type": "phys",
+          "cd": 5.5,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "orc_arm",
+        "orc_head",
+        "orc_torso",
+        "orc_leg",
+        "orc_heart"
+      ],
+      "grade": "elite"
+    },
+    "skeleton": {
+      "name": "스켈레톤",
+      "race": "skeleton",
+      "tier": "normal",
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 3,
+        "dur": 4
+      },
+      "traits": [
+        "undead"
+      ],
+      "skills": [
+        {
+          "name": "뼈 찌르기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.0
+        }
+      ],
+      "drops": [
+        "bone_arm",
+        "bone_leg",
+        "bone_marrow"
+      ],
+      "grade": "normal"
+    },
+    "skeleton_soldier": {
+      "name": "스켈레톤 병사",
+      "race": "skeleton",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 3,
+        "dur": 4
+      },
+      "traits": [
+        "undead",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "뼈 찌르기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.0
+        },
+        {
+          "name": "저주",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.1,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "bone_arm",
+        "skull_head",
+        "bone_ribcage",
+        "bone_leg",
+        "bone_marrow",
+        "lich_brain"
+      ],
+      "grade": "elite"
+    },
+    "cave_spider": {
+      "name": "동굴 거미",
+      "race": "insect",
+      "tier": "normal",
+      "stats": {
+        "str": 4,
+        "agi": 9,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "독니",
+          "type": "phys",
+          "cd": 2.0,
+          "power": 0.7
+        }
+      ],
+      "drops": [
+        "spider_leg",
+        "spider_head",
+        "spider_gland"
+      ],
+      "grade": "normal"
+    },
+    "blade_mantis": {
+      "name": "킬러 맨티스",
+      "race": "insect",
+      "tier": "normal",
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 4,
+        "int": 1,
+        "dur": 2
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "낫질",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 1.1,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "mantis_scythe",
+        "mantis_leg"
+      ],
+      "grade": "normal",
+      "rank": "B"
+    },
+    "spider_matriarch": {
+      "name": "거미 여왕",
+      "race": "insect",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 9,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "독니",
+          "type": "phys",
+          "cd": 2.0,
+          "power": 0.8
+        },
+        {
+          "name": "거미줄",
+          "type": "magic",
+          "cd": 6.0,
+          "power": 0.4,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "spider_leg",
+        "spider_head",
+        "spider_gland",
+        "mantis_scythe",
+        "matriarch_leg",
+        "spider_torso"
+      ],
+      "grade": "transcend",
+      "rank": "B"
+    },
+    "harpy": {
+      "name": "하피",
+      "race": "harpy",
+      "tier": "normal",
+      "stats": {
+        "str": 4,
+        "agi": 10,
+        "vit": 5,
+        "int": 3,
+        "dur": 2
+      },
+      "traits": [
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.7
+        }
+      ],
+      "drops": [
+        "harpy_wing",
+        "harpy_talon",
+        "harpy_heart"
+      ],
+      "grade": "normal"
     },
     "harpy_matron": {
-      "name": "하피 우두머리", "race": "harpy", "tier": "elite",
-      "stats": { "str": 6, "agi": 13, "vit": 9, "int": 5, "dur": 3 },
-      "traits": ["agile"],
-      "skills": [
-        { "name": "발톱 할퀴기", "type": "phys", "cd": 1.8, "power": 0.8 },
-        { "name": "괴성", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 0.8 }] }
+      "name": "하피 우두머리",
+      "race": "harpy",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 10,
+        "vit": 5,
+        "int": 3,
+        "dur": 2
+      },
+      "traits": [
+        "agile"
       ],
-      "drops": ["harpy_wing", "harpy_talon", "harpy_head", "harpy_heart"]
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.8
+        },
+        {
+          "name": "괴성",
+          "type": "magic",
+          "cd": 6.0,
+          "power": 0.4,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "harpy_wing",
+        "harpy_talon",
+        "harpy_head",
+        "harpy_heart"
+      ],
+      "grade": "chief"
     },
     "lizardman": {
-      "name": "리자드맨 전사", "race": "lizard", "tier": "normal",
-      "stats": { "str": 6, "agi": 5, "vit": 8, "int": 2, "dur": 5 },
-      "traits": ["regen"],
-      "skills": [{ "name": "발톱", "type": "phys", "cd": 2.4, "power": 1.0 }],
-      "drops": ["lizard_arm", "lizard_tail", "lizard_heart"]
+      "name": "리자드맨 전사",
+      "race": "lizard",
+      "tier": "normal",
+      "stats": {
+        "str": 6,
+        "agi": 5,
+        "vit": 8,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "발톱",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 1.0
+        }
+      ],
+      "drops": [
+        "lizard_arm",
+        "lizard_tail",
+        "lizard_heart"
+      ],
+      "grade": "normal"
     },
     "lizard_chief": {
-      "name": "리자드맨 족장", "race": "lizard", "tier": "elite",
-      "stats": { "str": 9, "agi": 6, "vit": 12, "int": 3, "dur": 7 },
-      "traits": ["regen", "hardened"],
-      "skills": [
-        { "name": "발톱", "type": "phys", "cd": 2.4, "power": 1.0 },
-        { "name": "꼬리치기", "type": "phys", "cd": 4.5, "power": 0.8, "effects": [{ "type": "stun", "dur": 0.6 }] }
+      "name": "리자드맨 족장",
+      "race": "lizard",
+      "tier": "elite",
+      "stats": {
+        "str": 6,
+        "agi": 5,
+        "vit": 8,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "regen",
+        "hardened"
       ],
-      "drops": ["lizard_arm", "lizard_tail", "lizard_head", "lizard_heart"]
+      "skills": [
+        {
+          "name": "발톱",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 1.0
+        },
+        {
+          "name": "꼬리치기",
+          "type": "phys",
+          "cd": 4.5,
+          "power": 0.8,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.6
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "lizard_arm",
+        "lizard_tail",
+        "lizard_head",
+        "lizard_heart"
+      ],
+      "grade": "chief"
     },
     "orc_warlord": {
-      "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 0.8,
-      "stats": { "str": 10, "agi": 5, "vit": 15, "int": 2, "dur": 8 },
-      "traits": ["frenzy", "tenacity"],
-      "skills": [
-        { "name": "대도끼", "type": "phys", "cd": 3.5, "power": 1.5 },
-        { "name": "박치기", "type": "phys", "cd": 6.0, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.2 }] },
-        { "name": "전투 함성", "type": "buff", "cd": 10.0, "buff": { "dmgMult": 0.3, "dur": 6 } }
+      "name": "오크 워로드",
+      "race": "orc",
+      "tier": "boss",
+      "hpMult": 0.8,
+      "stats": {
+        "str": 7,
+        "agi": 3,
+        "vit": 8,
+        "int": 1,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy",
+        "tenacity"
       ],
-      "drops": ["warlord_arm"]
+      "skills": [
+        {
+          "name": "대도끼",
+          "type": "phys",
+          "cd": 3.5,
+          "power": 1.5
+        },
+        {
+          "name": "박치기",
+          "type": "phys",
+          "cd": 6.0,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        },
+        {
+          "name": "전투 함성",
+          "type": "buff",
+          "cd": 10.0,
+          "buff": {
+            "dmgMult": 0.3,
+            "dur": 6
+          }
+        }
+      ],
+      "drops": [
+        "warlord_arm"
+      ],
+      "grade": "transcend"
     },
     "goblin_king": {
-      "name": "고블린 대왕", "race": "goblin", "tier": "boss", "hpMult": 0.8,
-      "stats": { "str": 7, "agi": 11, "vit": 12, "int": 4, "dur": 5 },
-      "traits": ["agile", "venom", "plunder"],
-      "skills": [
-        { "name": "연속 찌르기", "type": "phys", "cd": 1.6, "power": 0.55, "hits": 2 },
-        { "name": "독 단검", "type": "phys", "cd": 4.0, "power": 0.9, "effects": [{ "type": "poison", "dps": 4, "dur": 5 }] }
+      "name": "고블린 대왕",
+      "race": "goblin",
+      "tier": "boss",
+      "hpMult": 0.8,
+      "stats": {
+        "str": 4,
+        "agi": 8,
+        "vit": 4,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "agile",
+        "venom",
+        "plunder"
       ],
-      "drops": ["goblin_crown"]
+      "skills": [
+        {
+          "name": "연속 찌르기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.55,
+          "hits": 2
+        },
+        {
+          "name": "독 단검",
+          "type": "phys",
+          "cd": 4.0,
+          "power": 0.9,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 4,
+              "dur": 5
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "goblin_crown"
+      ],
+      "grade": "transcend"
+    },
+    "goblin_champion": {
+      "name": "고블린 챔피언",
+      "race": "goblin",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 8,
+        "vit": 4,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "agile",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.8
+        },
+        {
+          "name": "단검 투척",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.2
+        }
+      ],
+      "drops": [
+        "goblin_hand",
+        "goblin_head",
+        "goblin_eye",
+        "goblin_leg",
+        "goblin_heart"
+      ],
+      "grade": "chief"
+    },
+    "orc_berserker": {
+      "name": "오크 광전사",
+      "race": "orc",
+      "tier": "elite",
+      "stats": {
+        "str": 7,
+        "agi": 3,
+        "vit": 8,
+        "int": 1,
+        "dur": 5
+      },
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.3
+        },
+        {
+          "name": "박치기",
+          "type": "phys",
+          "cd": 5.5,
+          "power": 0.7,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "orc_arm",
+        "orc_head",
+        "orc_torso",
+        "orc_leg",
+        "orc_heart"
+      ],
+      "grade": "chief"
+    },
+    "skeleton_knight": {
+      "name": "스켈레톤 나이트",
+      "race": "skeleton",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 3,
+        "dur": 4
+      },
+      "traits": [
+        "undead",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "뼈 찌르기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.0
+        },
+        {
+          "name": "저주",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.1,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "bone_arm",
+        "skull_head",
+        "bone_ribcage",
+        "bone_leg",
+        "bone_marrow",
+        "lich_brain"
+      ],
+      "grade": "chief"
+    },
+    "werewolf": {
+      "name": "늑대인간",
+      "race": "wolf",
+      "tier": "normal",
+      "stats": {
+        "str": 5,
+        "agi": 8,
+        "vit": 5,
+        "int": 2,
+        "dur": 3
+      },
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.7
+        }
+      ],
+      "drops": [
+        "wolf_claw",
+        "wolf_leg",
+        "wolf_heart"
+      ],
+      "grade": "normal"
+    },
+    "grey_werewolf": {
+      "name": "회색 늑대인간",
+      "race": "wolf",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 8,
+        "vit": 5,
+        "int": 2,
+        "dur": 3
+      },
+      "traits": [
+        "frenzy",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.7
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 0.9
+        }
+      ],
+      "drops": [
+        "wolf_claw",
+        "wolf_leg",
+        "wolf_head",
+        "wolf_heart"
+      ],
+      "grade": "elite"
+    },
+    "alpha_werewolf": {
+      "name": "우두머리 늑대인간",
+      "race": "wolf",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 8,
+        "vit": 5,
+        "int": 2,
+        "dur": 3
+      },
+      "traits": [
+        "frenzy",
+        "agile",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.7
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 0.9
+        }
+      ],
+      "drops": [
+        "wolf_claw",
+        "wolf_leg",
+        "wolf_head",
+        "wolf_heart"
+      ],
+      "grade": "chief"
+    },
+    "fenrir_spawn": {
+      "name": "펜리르의 후예",
+      "race": "wolf",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 8,
+        "vit": 5,
+        "int": 2,
+        "dur": 3
+      },
+      "traits": [
+        "frenzy",
+        "agile",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.8
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.0
+        }
+      ],
+      "drops": [
+        "wolf_claw",
+        "wolf_leg",
+        "wolf_head",
+        "wolf_heart"
+      ],
+      "grade": "transcend"
+    },
+    "mud_golem": {
+      "name": "진흙 골렘",
+      "race": "golem",
+      "tier": "normal",
+      "stats": {
+        "str": 5,
+        "agi": 2,
+        "vit": 7,
+        "int": 1,
+        "dur": 6
+      },
+      "traits": [
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.5
+        }
+      ],
+      "drops": [
+        "golem_arm",
+        "golem_leg",
+        "golem_core"
+      ],
+      "grade": "normal"
+    },
+    "rock_golem": {
+      "name": "바위 골렘",
+      "race": "golem",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 2,
+        "vit": 7,
+        "int": 1,
+        "dur": 6
+      },
+      "traits": [
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.5
+        }
+      ],
+      "drops": [
+        "golem_arm",
+        "golem_leg",
+        "golem_torso",
+        "golem_core"
+      ],
+      "grade": "elite"
+    },
+    "iron_golem": {
+      "name": "강철 골렘",
+      "race": "golem",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 2,
+        "vit": 7,
+        "int": 1,
+        "dur": 6
+      },
+      "traits": [
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 4.0,
+          "power": 1.6
+        }
+      ],
+      "drops": [
+        "golem_arm",
+        "golem_leg",
+        "golem_torso",
+        "golem_core"
+      ],
+      "grade": "chief"
+    },
+    "adamant_colossus": {
+      "name": "아다만티움 거신",
+      "race": "golem",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 2,
+        "vit": 7,
+        "int": 1,
+        "dur": 6
+      },
+      "traits": [
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "내려찍기",
+          "type": "phys",
+          "cd": 3.8,
+          "power": 1.8
+        }
+      ],
+      "drops": [
+        "golem_arm",
+        "golem_leg",
+        "golem_torso",
+        "golem_core"
+      ],
+      "grade": "transcend"
+    },
+    "manticore_cub": {
+      "name": "맨티코어 새끼",
+      "race": "manticore",
+      "tier": "normal",
+      "stats": {
+        "str": 5,
+        "agi": 6,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 0.8
+        }
+      ],
+      "drops": [
+        "manticore_tail",
+        "manticore_heart"
+      ],
+      "grade": "normal"
+    },
+    "steelmane_manticore": {
+      "name": "강철갈기 맨티코어",
+      "race": "manticore",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 6,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 0.8
+        },
+        {
+          "name": "발톱",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.8
+        }
+      ],
+      "drops": [
+        "manticore_tail",
+        "manticore_wing",
+        "manticore_heart"
+      ],
+      "grade": "elite"
+    },
+    "redtail_manticore": {
+      "name": "붉은 꼬리 맨티코어",
+      "race": "manticore",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 6,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.9
+        },
+        {
+          "name": "포효",
+          "type": "magic",
+          "cd": 5.0,
+          "power": 1.2
+        }
+      ],
+      "drops": [
+        "manticore_tail",
+        "manticore_wing",
+        "manticore_head",
+        "manticore_heart"
+      ],
+      "grade": "chief"
+    },
+    "chimera_prime": {
+      "name": "키메라 프라임",
+      "race": "manticore",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 6,
+        "vit": 5,
+        "int": 3,
+        "dur": 3
+      },
+      "traits": [
+        "venom",
+        "frenzy",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 1.0
+        },
+        {
+          "name": "포효",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.3
+        }
+      ],
+      "drops": [
+        "manticore_tail",
+        "manticore_wing",
+        "manticore_head",
+        "manticore_heart"
+      ],
+      "grade": "transcend"
     }
   }
 }

@@ -247,6 +247,18 @@ export const ART = {
   lizard_arm: (W, H) => arm(W, H, { thick: 0.44, claw: true }),
   lizard_head: (W, H) => snoutHead(W, H),
   lizard_heart: (W, H) => heart(W, H, '#2f8f6f'),
+  wolf_claw: (W, H) => arm(W, H, { thick: 0.4, claw: true }),
+  wolf_leg: (W, H, D) => chain(D, 'wolf_leg', { width: 28 }),
+  wolf_head: (W, H) => snoutHead(W, H) + head(W, H, { ears: true, fangs: true }).replace(/<circle[^>]*\/>/, ''),
+  wolf_heart: (W, H) => heart(W, H, '#7a1f2a'),
+  golem_arm: (W, H) => arm(W, H, { thick: 0.62, handR: 40 }),
+  golem_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
+  golem_leg: (W, H) => leg(W, H, { thick: 0.7, footLen: 30 }),
+  golem_core: (W, H) => gland(W, H),
+  manticore_tail: (W, H, D) => chain(D, 'manticore_tail', { width: 30, blade: true }),
+  manticore_wing: (W, H) => wing(W, H),
+  manticore_head: (W, H) => head(W, H, { ears: true, fangs: true, brow: true }),
+  manticore_heart: (W, H) => heart(W, H, '#b0302a'),
 };
 
 // 부위별 기본 그림 (ART에 없는 새 파츠용)
