@@ -268,9 +268,9 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "vit": 1,
-      "dur": 1,
+      "str": 2,
+      "vit": 2,
+      "dur": 2,
       "agi": -1
     },
     "traits": [
@@ -278,7 +278,7 @@
     ],
     "sockets": {
       "type": "torso",
-      "count": 2
+      "count": 3
     },
     "grade": "elite",
     "rank": "D"
@@ -1094,8 +1094,9 @@
       3
     ],
     "stats": {
-      "dur": 2,
-      "vit": 1,
+      "dur": 3,
+      "vit": 2,
+      "str": 1,
       "agi": -1
     },
     "traits": [
@@ -1103,7 +1104,7 @@
     ],
     "sockets": {
       "type": "torso",
-      "count": 2
+      "count": 3
     },
     "grade": "elite",
     "rank": "C"
@@ -2137,12 +2138,13 @@
       3
     ],
     "stats": {
-      "vit": 2,
-      "str": 1
+      "vit": 3,
+      "str": 2,
+      "dur": 1
     },
     "sockets": {
       "type": "torso",
-      "count": 2
+      "count": 3
     },
     "grade": "elite",
     "rank": "C"
