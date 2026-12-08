@@ -50,6 +50,7 @@
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "rerollCost": 1,
+  "pixelArt": true,
   "skipRewardFlesh": 1,
   "skipFleshChance": 0.3,
   "skipFleshChanceDropPerFloor": 0.1,

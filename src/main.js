@@ -8,7 +8,7 @@ import {
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
 import { generateDoors, generateRewards } from './map.js';
-import { artSvg } from './art.js';
+import { artSvg, bakePixelArt } from './art.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 let CELL = 46;
@@ -1252,6 +1252,10 @@ function confirmRestart() {
 (async function boot() {
   try {
     D = await loadData();
+    // 파츠 그림을 도트로 굽는다(실패하면 벡터 그림 그대로)
+    globalThis.__chimeraArt = { D, artSvg, partShape }; // 디버그·그림 확인용
+    const css = getComputedStyle(document.documentElement);
+    try { await bakePixelArt(D, (race) => css.getPropertyValue(`--${race}`).trim() || '#999'); } catch { /* 벡터로 */ }
   } catch (err) {
     $('#stage').innerHTML = `<div class="end"><h2>데이터를 불러오지 못했어요</h2>
       <p>${err.message}</p><p class="dim">index.html을 파일로 바로 열면 브라우저가 JSON 읽기를 막아요. README의 실행 방법(로컬 서버 또는 GitHub Pages)을 참고하세요.</p></div>`;

@@ -262,6 +262,55 @@ function fallback(D, id, W, H) {
   return heart(W, H);
 }
 
+// ---------- 도트(픽셀아트) 굽기 ----------
+// 위의 벡터 그림을 시작할 때 한 번 칸당 PIXEL_PER_CELL 픽셀로 줄여 그린 뒤, 반투명은 잘라내고 색 단계를 줄이고
+// 1픽셀 외곽선을 둘러 도트 그림으로 만든다. 화면에는 image-rendering: pixelated로 흐림 없이 키워서 보인다.
+// 손으로 찍은 도트 PNG가 생기면 ART_IMAGES에 넣으면 그게 먼저 쓰인다.
+export const PIXEL_PER_CELL = 12;
+const PAD = 0.12; // 몸통처럼 칸 밖으로 조금 나가는 그림을 위한 여백(비율)
+export const PIXEL = {};
+function vectorInner(D, id, W, H) {
+  const inner = ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H);
+  const slot = D.parts[id].slot;
+  return slot === 'head' ? `<g transform="translate(${W * 0.17} ${H * 0.28}) scale(0.66)">${inner}</g>`
+    : slot === 'torso' ? `<g transform="translate(${-W * 0.07} ${-H * 0.06}) scale(1.14 1.12)">${inner}</g>` : inner;
+}
+export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
+  const jobs = Object.keys(D.parts).filter((id) => !id.startsWith('_') && !ART_IMAGES[id]).map(async (id) => {
+    const base = partShape(D, id, 0);
+    const W = base.w * 100, H = base.h * 100;
+    const pw = Math.round(base.w * px * (1 + 2 * PAD)), ph = Math.round(base.h * px * (1 + 2 * PAD));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="${-W * PAD} ${-H * PAD} ${W * (1 + 2 * PAD)} ${H * (1 + 2 * PAD)}">${vectorInner(D, id, W, H)}</svg>`
+      .replaceAll('var(--rc)', raceColor(D.parts[id].race));
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(img, 0, 0, pw, ph);
+    const im = cx.getImageData(0, 0, pw, ph), d = im.data;
+    const step = 28;
+    const solid = new Uint8Array(pw * ph);
+    for (let i = 0; i < pw * ph; i++) {
+      const a = d[i * 4 + 3];
+      if (a < 110) { d[i * 4 + 3] = 0; continue; }
+      solid[i] = 1;
+      for (let c = 0; c < 3; c++) d[i * 4 + c] = Math.min(255, Math.round(d[i * 4 + c] / step) * step);
+      d[i * 4 + 3] = 255;
+    }
+    for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) { // 바깥 1픽셀 외곽선
+      const i = y * pw + x;
+      if (solid[i]) continue;
+      if ((x > 0 && solid[i - 1]) || (x < pw - 1 && solid[i + 1]) || (y > 0 && solid[i - pw]) || (y < ph - 1 && solid[i + pw])) {
+        d[i * 4] = 22; d[i * 4 + 1] = 16; d[i * 4 + 2] = 14; d[i * 4 + 3] = 255;
+      }
+    }
+    cx.putImageData(im, 0, 0);
+    PIXEL[id] = cv.toDataURL('image/png');
+  });
+  await Promise.allSettled(jobs);
+}
+
 // rot(0~3 시계 방향 90°, +4면 먼저 좌우 반전)만큼 돌린 SVG 문자열. 회전 후 크기에 맞춰 늘어난다.
 export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const base = partShape(D, id, 0);
@@ -269,13 +318,12 @@ export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const flip = rot & 4, r = rot & 3;
   const [VW, VH] = r % 2 ? [H, W] : [W, H];
   const tf = ['', `translate(${H} 0) rotate(90)`, `translate(${W} ${H}) rotate(180)`, `translate(0 ${W}) rotate(270)`][r];
-  const inner = ART_IMAGES[id]
-    ? `<image href="${ART_IMAGES[id]}" width="${W}" height="${H}" preserveAspectRatio="none"/>`
-    : (ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H));
-  // 머리는 칸보다 작게(아래쪽 목에 붙게), 몸통은 칸보다 조금 크게 그린다
-  const slot = D.parts[id].slot;
-  const sized = slot === 'head' ? `<g transform="translate(${W * 0.17} ${H * 0.28}) scale(0.66)">${inner}</g>`
-    : slot === 'torso' ? `<g transform="translate(${-W * 0.07} ${-H * 0.06}) scale(1.14 1.12)">${inner}</g>` : inner;
+  // 머리는 칸보다 작게(아래쪽 목에 붙게), 몸통은 칸보다 조금 크게 그린다(vectorInner·도트 그림에 이미 반영)
+  const sized = ART_IMAGES[id]
+    ? `<image href="${ART_IMAGES[id]}" width="${W}" height="${H}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`
+    : PIXEL[id] && D.config.pixelArt !== false
+      ? `<image href="${PIXEL[id]}" x="${-W * PAD}" y="${-H * PAD}" width="${W * (1 + 2 * PAD)}" height="${H * (1 + 2 * PAD)}" preserveAspectRatio="none" image-rendering="optimizeSpeed" style="image-rendering:pixelated"/>`
+      : vectorInner(D, id, W, H);
   const body = flip ? `<g transform="translate(${W} 0) scale(-1 1)">${sized}</g>` : sized;
   return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true" style="overflow:visible"><g transform="${tf}">${body}</g></svg>`;
 }
