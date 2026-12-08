@@ -7,7 +7,23 @@ import { Battle, playerUnit, enemyUnit } from './combat.js';
 import { generateDoors, generateRewards } from './map.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
-const CELL = 46;
+let CELL = 46;
+let lastPointer = 'mouse'; // 'mouse' | 'touch' | 'pen'
+const isNarrow = () => window.innerWidth < 900;
+
+// 화면 폭에 맞춰 그리드 칸 크기 조절 (폰에서 7칸이 한 줄에 들어가게)
+function fitCell() {
+  const cols = D.body.layout[0].length;
+  const avail = Math.min(window.innerWidth, document.documentElement.clientWidth) - 52;
+  CELL = Math.max(32, Math.min(46, Math.floor(avail / cols)));
+}
+
+function store(value) {
+  try {
+    if (value === null) localStorage.removeItem(CONFIG_KEY);
+    else localStorage.setItem(CONFIG_KEY, JSON.stringify(value));
+  } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
+}
 const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤' };
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
@@ -73,6 +89,7 @@ function startBattle(door) {
   S.phase = 'battle';
   S.paused = false;
   render();
+  if (isNarrow()) window.scrollTo({ top: 0, behavior: 'smooth' });
   lastFrame = performance.now();
   requestAnimationFrame(frame);
 }
@@ -136,7 +153,27 @@ function cellClick(x, y) {
     toast('여기에는 놓을 수 없어요 (부위/공간 확인)');
     return;
   }
-  if (q) { removePart(S.body, q); S.held = q; render(); }
+  if (q) { hover = { x: q.x, y: q.y }; removePart(S.body, q); S.held = q; render(); }
+}
+
+// 그리드 위 탭/클릭 좌표 → 칸 좌표. 파츠가 칸을 덮고 있어도 손가락 아래 칸을 찾는다.
+function gridPos(e, wrap) {
+  const r = wrap.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / CELL), y = Math.floor((e.clientY - r.top) / CELL);
+  if (x < 0 || y < 0 || x >= S.body.w || y >= S.body.h) return null;
+  return { x, y };
+}
+
+function gridTap(e, wrap) {
+  const pos = gridPos(e, wrap);
+  if (!pos) return;
+  // 터치: 첫 탭은 미리보기, 같은 칸을 한 번 더 탭하면 배치
+  if (S.held && lastPointer !== 'mouse' && (!hover || hover.x !== pos.x || hover.y !== pos.y)) {
+    hover = pos;
+    renderBody();
+    return;
+  }
+  cellClick(pos.x, pos.y);
 }
 
 function canAbsorb(p, q) {
@@ -199,6 +236,7 @@ function pickReward(i) {
   }
   S.rewards = null;
   nextStep();
+  if (isNarrow() && (S.held || S.unlockMode)) document.getElementById('body')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---------- 렌더링 ----------
@@ -278,7 +316,7 @@ function renderBody() {
 
   const held = S.held ? `
     <div class="held">
-      <div class="label">손에 든 파츠 (빈칸을 눌러 장착, 같은 종족·부위 위에 놓으면 흡수)</div>
+      <div class="label">손에 든 파츠: ${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 같은 종족·부위 위에 놓으면 흡수</div>
       ${partCard(S.held)}
       <div class="row">
         <button data-act="rotate">회전 (R)</button>
@@ -313,7 +351,7 @@ function renderBody() {
       <div class="label">가방 ${S.inventory.length}/${D.config.inventorySize}</div>
       <div class="invlist">${inv || '<span class="dim">비어 있음</span>'}</div>
     </div>
-    <div id="partInfo" class="partinfo dim">파츠에 마우스를 올리면 정보가 보여요.</div>`;
+    <div id="partInfo" class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 정보가 보여요.' : '파츠를 탭하면 손에 들리고 정보가 보여요.'}</div>`;
 }
 
 function overgrowthText(n) {
@@ -439,9 +477,9 @@ function renderBattle() {
       <div class="side enemies">${b.enemies.map((e, i) => unitHtml(e, i)).join('')}</div>
     </div>
     <div class="controls">
-      <button data-act="pause">${S.paused ? '계속 (Space)' : '일시정지 (Space)'}</button>
+      <button data-act="pause">${S.paused ? '계속' : '일시정지'}</button>
       ${[1, 2, 4].map((v) => `<button data-speed="${v}" class="${D.config.battleSpeed === v ? 'on' : ''}">×${v}</button>`).join('')}
-      <span class="dim">적을 눌러 대상 지정 · 수동 스킬은 준비되면 눌러서 발동 (숫자키)</span>
+      <span class="dim hint">적을 눌러 대상 지정 · 수동 스킬은 준비되면 눌러서 발동</span>
     </div>
     <div class="log" id="log"></div>
   </div>`;
@@ -541,7 +579,7 @@ function setConfigPath(path, value) {
   let o = D.config;
   for (const k of keys.slice(0, -1)) o = o[k];
   o[keys.at(-1)] = value;
-  localStorage.setItem(CONFIG_KEY, JSON.stringify(D.config));
+  store(D.config);
   if (S.phase !== 'battle') render();
 }
 
@@ -569,8 +607,11 @@ function bindEvents() {
       ({
         restart: () => { if (S.phase === 'gameover' || S.phase === 'victory' || confirmRestart()) newRun(); },
         tuning: () => { const p = $('#tuning'); p.hidden = !p.hidden; if (!p.hidden) renderTuning(); },
-        'tuning-reset': () => { localStorage.removeItem(CONFIG_KEY); D.config = structuredClone(D.defaultConfig); delete D.config._comment; renderTuning(); render(); },
-        'tuning-copy': () => { navigator.clipboard?.writeText(JSON.stringify(D.config, null, 2)); toast('config JSON을 복사했어요'); },
+        'tuning-reset': () => { store(null); D.config = structuredClone(D.defaultConfig); delete D.config._comment; renderTuning(); render(); },
+        'tuning-copy': () => {
+          Promise.resolve(navigator.clipboard?.writeText(JSON.stringify(D.config, null, 2)))
+            .then(() => toast('config JSON을 복사했어요'), () => toast('복사가 막혀 있어요'));
+        },
         'toggle-body': () => { S.bodyOpen = !S.bodyOpen; render(); },
         rotate: rotateHeld, stow: stowHeld, discard: discardHeld,
         suture: doSuture,
@@ -580,20 +621,8 @@ function bindEvents() {
       })[act]?.();
       return;
     }
-    const cell = t.closest('.cell[data-x]');
-    const part = t.closest('.part[data-uid]');
-    if (part && !S.held && !S.unlockMode) {
-      const q = S.body.parts.find((p) => p.uid === Number(part.dataset.uid));
-      if (q) cellClick(q.x, q.y);
-      return;
-    }
-    if (part && S.held) {
-      const q = S.body.parts.find((p) => p.uid === Number(part.dataset.uid));
-      if (q && canAbsorb(S.held, q)) { cellClick(q.x, q.y); return; }
-      if (hover) cellClick(hover.x, hover.y);
-      return;
-    }
-    if (cell) { cellClick(Number(cell.dataset.x), Number(cell.dataset.y)); return; }
+    const wrap = t.closest('.gridwrap');
+    if (wrap) { gridTap(e, wrap); return; }
     const inv = t.closest('[data-inv]');
     if (inv) { takeFromInventory(Number(inv.dataset.inv)); return; }
     const door = t.closest('[data-door]');
@@ -601,7 +630,7 @@ function bindEvents() {
     const reward = t.closest('[data-reward]');
     if (reward) { pickReward(Number(reward.dataset.reward)); return; }
     const sp = t.closest('[data-speed]');
-    if (sp) { D.config.battleSpeed = Number(sp.dataset.speed); localStorage.setItem(CONFIG_KEY, JSON.stringify(D.config)); renderStageControls(); return; }
+    if (sp) { D.config.battleSpeed = Number(sp.dataset.speed); store(D.config); renderStageControls(); return; }
     if (S.phase === 'battle') {
       const tgt = t.closest('[data-target]');
       if (tgt && tgt.dataset.target !== '') { S.battle.target = Number(tgt.dataset.target); return; }
@@ -622,7 +651,14 @@ function bindEvents() {
     if (t.dataset.path) setConfigPath(t.dataset.path, t.type === 'checkbox' ? t.checked : Number(t.value));
   });
 
+  document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
+  window.addEventListener('resize', () => {
+    const before = CELL; fitCell();
+    if (CELL !== before && S.phase !== 'battle') renderBody();
+  });
+
   document.addEventListener('mouseover', (e) => {
+    if (lastPointer !== 'mouse') return;
     const part = e.target.closest('.part[data-uid], [data-inv]');
     if (part) showPartInfo(Number(part.dataset.uid || part.dataset.inv));
     if (!S.held) return;
@@ -654,7 +690,7 @@ function bindEvents() {
 function renderStageControls() {
   const c = document.querySelector('.battle .controls');
   if (!c) return;
-  c.querySelector('[data-act="pause"]').textContent = S.paused ? '계속 (Space)' : '일시정지 (Space)';
+  c.querySelector('[data-act="pause"]').textContent = S.paused ? '계속' : '일시정지';
   c.querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('on', Number(b.dataset.speed) === D.config.battleSpeed));
 }
 
@@ -676,6 +712,7 @@ function confirmRestart() {
       <p>${err.message}</p><p class="dim">index.html을 파일로 바로 열면 브라우저가 JSON 읽기를 막아요. README의 실행 방법(로컬 서버 또는 GitHub Pages)을 참고하세요.</p></div>`;
     return;
   }
+  fitCell();
   bindEvents();
   newRun();
 })();

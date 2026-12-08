@@ -20,7 +20,8 @@ async function fetchAll() {
 
 function finish(data) {
   data.defaultConfig = structuredClone(data.config);
-  const saved = localStorage.getItem(CONFIG_KEY);
+  let saved = null;
+  try { saved = localStorage.getItem(CONFIG_KEY); } catch { /* 저장소 없음 */ }
   if (saved) {
     try { deepMerge(data.config, JSON.parse(saved)); } catch { /* 무시 */ }
   }

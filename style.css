@@ -130,3 +130,44 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .tun-rows input[type=number] { width: 80px; background: #120f14; color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
 #toasts { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 20; }
 .toast { background: #2a2330; border: 1px solid var(--accent); padding: 8px 14px; border-radius: 8px; }
+
+/* ---------- 모바일 / 터치 ---------- */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+.gridwrap { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.arena { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.track { overflow-x: auto; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+@media (pointer: coarse) {
+  button { min-height: 40px; }
+  .invitem { padding: 8px 10px; font-size: 13px; }
+  .mt { padding: 4px 0; }
+  .mt input { width: 18px; height: 18px; }
+}
+@media (max-width: 900px) {
+  #header { gap: 8px; padding: 8px 10px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
+  #header .title { font-size: 16px; }
+  .track { order: 3; width: 100%; }
+  .node { flex: none; width: 24px; height: 24px; font-size: 12px; }
+  .hpbox { min-width: 0; flex: 1; }
+  .hpbox .bar { flex: 1; width: auto; }
+  .hbtns { margin-left: 0; width: 100%; order: 4; }
+  .hbtns button { flex: 1; padding: 4px 6px; font-size: 13px; }
+  .dual { padding: 8px; gap: 8px; }
+  .panel { padding: 10px; }
+  .stats, .inv, .partinfo { max-width: none; }
+  .door { min-height: 0; }
+  .log { height: 150px; }
+  #tuning { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 70vh; border-radius: 14px 14px 0 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .tun-rows input[type=number] { width: 90px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .unit { padding: 8px; }
+  .uname { font-size: 13px; }
+  .skill { padding: 3px 4px; }
+  .sname { font-size: 11px; }
+  .float { font-size: 15px; } .float.crit { font-size: 18px; }
+  .controls .hint { width: 100%; font-size: 12px; }
+  .doors, .rewards { grid-template-columns: 1fr; }
+  h2 { font-size: 16px; }
+}
+@media (max-width: 900px) { #body, #stage { scroll-margin-top: 120px; } }
