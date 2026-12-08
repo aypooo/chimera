@@ -269,7 +269,7 @@ export function sizeBonus(D, id) {
 // 체형: 팔·다리 개수가 기준과 다르면 한 개당 효과를 쌓는다.
 // 팔이 많으면 스킬(공격 횟수)이 늘지만 굼뜨고 방어가 얇아지고, 다리가 많으면 빠르고 잘 피하지만 한 방이 약해진다.
 // 페널티는 그대로 쌓이고, 이득(1보다 큰 배수, 회피 가산)은 같은 부위를 더 붙일수록 diminish만큼씩 줄어든다.
-export function bodyBalance(D, arms, legs, base = null) {
+export function bodyBalance(D, arms, legs, base = null, relief = 0) {
   const B = D.config.bodyBalance;
   const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
   if (!B) return r;
@@ -280,13 +280,13 @@ export function bodyBalance(D, arms, legs, base = null) {
       const k = dim ** i;
       for (const key of ['evaMult', 'speedMult', 'powerMult', 'defMult']) {
         const m = fx[key] ?? 1;
-        r[key] *= m > 1 ? 1 + (m - 1) * k : m;
+        r[key] *= m > 1 ? 1 + (m - 1) * k : 1 - (1 - m) * (1 - relief);
       }
       r.evaAdd += (fx.evaAdd ?? 0) * k;
     }
   };
   const da = arms - (base?.arms ?? B.baseArms), dl = legs - (base?.legs ?? B.baseLegs);
-  r.baseArms = base?.arms ?? B.baseArms; r.baseLegs = base?.legs ?? B.baseLegs;
+  r.baseArms = base?.arms ?? B.baseArms; r.baseLegs = base?.legs ?? B.baseLegs; r.relief = relief;
   apply(da < 0 ? B.missingArm : B.extraArm, Math.abs(da));
   apply(dl < 0 ? B.missingLeg : B.extraLeg, Math.abs(dl));
   return r;
@@ -329,7 +329,10 @@ export function computePlayer(D, body) {
   const og = overgrowthStacks(D, body);
   const c = deriveCombat(D, stats);
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
-  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase);
+  // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
+  const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
+  const relief = Math.max(0, ...mods.map((m) => m.penaltyRelief || 0));
+  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase, relief);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
@@ -340,6 +343,11 @@ export function computePlayer(D, body) {
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva };
+  for (const m of mods) {
+    if (m.evaAdd) c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva + m.evaAdd));
+    if (m.speedMult) c.speed *= m.speedMult;
+    if (m.defMult) c.def = Math.round(c.def * m.defMult);
+  }
   // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
   const races = raceCounts(D, body);
   const rb = raceBonuses(D, races);

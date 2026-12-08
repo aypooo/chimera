@@ -19,7 +19,7 @@ function run(enemyIds, fightIndex, envId = null, body = createBody(D)) {
 }
 
 console.log('적 \t\t\t전투# 승률 평균시간 남은HP');
-for (const [ids, fi] of [[['goblin_slave'], 0], [['orc_grunt'], 0], [['skeleton'], 0], [['goblin_slave', 'goblin_slave'], 3], [['goblin_looter'], 3], [['orc_warrior'], 3], [['skeleton_soldier'], 3], [['cave_spider'], 0], [['blade_mantis'], 0], [['cave_spider', 'blade_mantis'], 3], [['spider_matriarch'], 3]]) {
+for (const [ids, fi] of [[['goblin_slave'], 0], [['orc_grunt'], 0], [['skeleton'], 0], [['goblin_slave', 'goblin_slave'], 3], [['goblin_looter'], 3], [['orc_warrior'], 3], [['skeleton_soldier'], 3], [['cave_spider'], 0], [['blade_mantis'], 0], [['cave_spider', 'blade_mantis'], 3], [['spider_matriarch'], 3], [['harpy'], 0], [['lizardman'], 0], [['harpy_matron'], 3], [['lizard_chief'], 3], [['skeleton_soldier'], 3]]) {
   let w = 0, t = 0, hp = 0;
   for (let i = 0; i < N; i++) { const r = run(ids, fi); w += r.win; t += r.time; hp += r.hpLeft; }
   console.log(`${ids.join('+').padEnd(24)}\t${fi + 1}\t${(w / N * 100).toFixed(0)}%\t${(t / N).toFixed(1)}s\t${(hp / N * 100).toFixed(0)}%`);

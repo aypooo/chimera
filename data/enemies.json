@@ -4,7 +4,9 @@
     "goblin": { "name": "고블린", "normal": ["goblin_slave"], "elite": ["goblin_looter"] },
     "orc": { "name": "오크", "normal": ["orc_grunt"], "elite": ["orc_warrior"] },
     "skeleton": { "name": "스켈레톤", "normal": ["skeleton"], "elite": ["skeleton_soldier"] },
-    "insect": { "name": "곤충", "normal": ["cave_spider", "blade_mantis"], "elite": ["spider_matriarch"] }
+    "insect": { "name": "곤충", "normal": ["cave_spider", "blade_mantis"], "elite": ["spider_matriarch"] },
+    "harpy": { "name": "하피", "normal": ["harpy"], "elite": ["harpy_matron"] },
+    "lizard": { "name": "리자드맨", "normal": ["lizardman"], "elite": ["lizard_chief"] }
   },
   "bosses": ["orc_warlord", "goblin_king"],
   "units": {
@@ -82,6 +84,40 @@
         { "name": "거미줄", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 1.0 }] }
       ],
       "drops": ["spider_leg", "spider_head", "spider_gland", "mantis_scythe", "matriarch_leg", "spider_torso"]
+    },
+    "harpy": {
+      "name": "하피", "race": "harpy", "tier": "normal",
+      "stats": { "str": 4, "agi": 10, "vit": 5, "int": 3, "dur": 2 },
+      "traits": ["agile"],
+      "skills": [{ "name": "발톱 할퀴기", "type": "phys", "cd": 1.9, "power": 0.7 }],
+      "drops": ["harpy_wing", "harpy_talon", "harpy_heart"]
+    },
+    "harpy_matron": {
+      "name": "하피 우두머리", "race": "harpy", "tier": "elite",
+      "stats": { "str": 6, "agi": 13, "vit": 9, "int": 5, "dur": 3 },
+      "traits": ["agile"],
+      "skills": [
+        { "name": "발톱 할퀴기", "type": "phys", "cd": 1.8, "power": 0.8 },
+        { "name": "괴성", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 0.8 }] }
+      ],
+      "drops": ["harpy_wing", "harpy_talon", "harpy_head", "harpy_heart"]
+    },
+    "lizardman": {
+      "name": "리자드맨 전사", "race": "lizard", "tier": "normal",
+      "stats": { "str": 6, "agi": 5, "vit": 8, "int": 2, "dur": 5 },
+      "traits": ["regen"],
+      "skills": [{ "name": "발톱", "type": "phys", "cd": 2.4, "power": 1.0 }],
+      "drops": ["lizard_arm", "lizard_tail", "lizard_heart"]
+    },
+    "lizard_chief": {
+      "name": "리자드맨 족장", "race": "lizard", "tier": "elite",
+      "stats": { "str": 9, "agi": 6, "vit": 12, "int": 3, "dur": 7 },
+      "traits": ["regen", "hardened"],
+      "skills": [
+        { "name": "발톱", "type": "phys", "cd": 2.4, "power": 1.0 },
+        { "name": "꼬리치기", "type": "phys", "cd": 4.5, "power": 0.8, "effects": [{ "type": "stun", "dur": 0.6 }] }
+      ],
+      "drops": ["lizard_arm", "lizard_tail", "lizard_head", "lizard_heart"]
     },
     "orc_warlord": {
       "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 0.8,

@@ -28,7 +28,7 @@ function store(value) {
     else localStorage.setItem(CONFIG_KEY, JSON.stringify(value));
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
-const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충' };
+const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨' };
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
 
@@ -472,10 +472,19 @@ function revertReward() {
   render();
 }
 
+// 보상을 건너뛸 때 살점을 얻을 확률: 층이 오를수록 낮아진다
+function skipFleshChance() {
+  const c = D.config;
+  return Math.max(c.skipFleshChanceMin ?? 0, (c.skipFleshChance ?? 1) - (c.skipFleshChanceDropPerFloor ?? 0) * (S.floor - 1));
+}
+
 function confirmReward() {
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 임시 칸·쓰레기통에 넣으세요'); return; }
   // 아무 보상도 안 고르면 살점
-  if (!S.rewardOut && D.config.skipRewardFlesh) { S.flesh += D.config.skipRewardFlesh; toast(`살점 +${D.config.skipRewardFlesh}`); }
+  if (!S.rewardOut && D.config.skipRewardFlesh) {
+    if (Math.random() < skipFleshChance()) { S.flesh += D.config.skipRewardFlesh; toast(`살점 +${D.config.skipRewardFlesh}`); }
+    else toast('살점은 얻지 못했어요');
+  }
   S.unlockMode = false;
   commitLoose();
   S.rewards = null;
@@ -717,7 +726,7 @@ function balanceHtml(p) {
   }
   const hv = p.balance.heavy;
   const heavy = hv && hv.evaSub ? `<div class="warnc">큰 파츠 무게: 충전 -${Math.round((1 - hv.speedMult) * 100)}%, 회피 -${hv.evaSub}</div>` : '';
-  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${B.baseArms}·${B.baseLegs})</span> ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
+  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
     <div class="dim">팔이 많으면 공격 횟수↑ 대신 충전·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 충전·방어↑. 다리가 많으면 충전·회피↑ 대신 스킬 위력↓, 적으면 회피·충전↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
 
@@ -745,10 +754,19 @@ function partCard(q, extraCls = '') {
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${sk}
+    <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
+}
+function modsText(m) {
+  if (!m) return '';
+  const t = [];
+  if (m.evaAdd) t.push(`회피 ${m.evaAdd > 0 ? '+' : ''}${m.evaAdd}`);
+  if (m.speedMult) t.push(`충전 ${m.speedMult > 1 ? '+' : ''}${Math.round((m.speedMult - 1) * 100)}%`);
+  if (m.defMult) t.push(`방어 ${m.defMult > 1 ? '+' : ''}${Math.round((m.defMult - 1) * 100)}%`);
+  if (m.penaltyRelief) t.push(`균형: 체형 페널티 ${Math.round(m.penaltyRelief * 100)}% 감소`);
+  return `<div class="modsline">특수: ${t.join(', ')}</div>`;
 }
 function sizeText(id) {
   const b = sizeBonus(D, id);
@@ -828,7 +846,7 @@ function renderRewards() {
     <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다시 눌러 되돌리고 다른 걸 고를 수 있어요.</p>
     <div class="rewards">${cards}</div>
     <div class="confirm-row">
-      <button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : D.config.skipRewardFlesh ? `안 고르고 살점 +${D.config.skipRewardFlesh} 받기` : '아무것도 안 고르고 다음으로'}</button>
+      <button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : D.config.skipRewardFlesh ? `안 고르고 넘어가기 (${Math.round(skipFleshChance() * 100)}% 확률로 살점 +${D.config.skipRewardFlesh})` : '아무것도 안 고르고 다음으로'}</button>
       ${loose ? `<span class="warn">몸에 붙지 않은 파츠 ${loose}개는 사라져요</span>` : ''}
     </div>`;
 }

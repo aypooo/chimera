@@ -1,7 +1,7 @@
 :root {
   --bg: #121014; --panel: #1c181f; --line: #342d38; --text: #e8e0e6; --dim: #8d8090;
   --accent: #c2304a; --hp: #c2304a; --cd: #d9a441; --ok: #4caf7a; --bad: #b8404a;
-  --human: #b9a07c; --goblin: #5f9e45; --orc: #9b5a2c; --skeleton: #9aa0a8; --insect: #a98bd0; --beast: #6d8fbf;
+  --human: #b9a07c; --goblin: #5f9e45; --orc: #9b5a2c; --skeleton: #9aa0a8; --insect: #a98bd0; --beast: #6d8fbf; --harpy: #e3a5c7; --lizard: #3fae9c;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
@@ -274,3 +274,7 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .racebonus .race-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 .racebonus .rtier { color: #777; margin-left: 6px; font-size: 11px; }
 .racebonus .rtier.on { color: #6fd39a; font-weight: 600; }
+
+.race-harpy { background: var(--harpy); --rc: var(--harpy); } .race-lizard { background: var(--lizard); --rc: var(--lizard); }
+.pcard.race-harpy { border-color: var(--harpy); } .pcard.race-lizard { border-color: var(--lizard); }
+.modsline { color: #8fd0ff; font-size: 12px; }

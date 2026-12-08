@@ -24,6 +24,18 @@
     "mods": { "speedMult": 0.9, "evaAdd": -5 },
     "effectText": "모두 충전 속도 -10%, 회피 -5"
   },
+  "cliff": {
+    "name": "벼랑 끝", "text": "발밑으로 바람이 거세게 붑니다.",
+    "raceBias": "harpy", "bias": 0.7,
+    "mods": { "evaAdd": 5 },
+    "effectText": "모두 회피 +5"
+  },
+  "swamp": {
+    "name": "늪지", "text": "미지근한 물이 무릎까지 차오릅니다.",
+    "raceBias": "lizard", "bias": 0.7,
+    "mods": { "healMult": 1.3, "speedMult": 0.92 },
+    "effectText": "회복 +30%, 모두 충전 속도 -8%"
+  },
   "bloody": {
     "name": "피비린내", "text": "바닥에 피가 흥건합니다.",
     "raceBias": null,

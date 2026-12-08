@@ -40,8 +40,8 @@
   "levelStatBonus": 0,
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
-  "enemyScalePerFight": 0.022,
-  "enemyFloorMult": 1.1,
+  "enemyScalePerFight": 0.02,
+  "enemyFloorMult": 1.05,
   "enemyStatMult": 0.37,
   "eliteChance": 0.25,
   "stageSize": [4, 5],
@@ -50,6 +50,9 @@
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "skipRewardFlesh": 1,
+  "skipFleshChance": 0.3,
+  "skipFleshChanceDropPerFloor": 0.1,
+  "skipFleshChanceMin": 0.1,
   "altarFlesh": 2,
   "potionChance": 0.25,
   "raceBonus": {
@@ -58,7 +61,9 @@
     "goblin":   [{ "at": 2, "eva": 4,     "text": "회피 +4" },             { "at": 4, "speed": 1.1, "text": "충전 +10%" }],
     "orc":      [{ "at": 2, "atk": 1.1,   "text": "공격 +10%" },           { "at": 4, "maxHp": 1.15, "text": "최대 체력 +15%" }],
     "skeleton": [{ "at": 2, "def": 1.15,  "text": "방어 +15%" },           { "at": 4, "matk": 1.15, "mdef": 1.15, "text": "마공·마방 +15%" }],
-    "insect":   [{ "at": 2, "speed": 1.06, "text": "충전 +6%" },           { "at": 4, "atk": 1.08, "eva": 3, "text": "공격 +8%, 회피 +3" }]
+    "insect":   [{ "at": 2, "speed": 1.06, "text": "충전 +6%" },           { "at": 4, "atk": 1.08, "eva": 3, "text": "공격 +8%, 회피 +3" }],
+    "harpy":    [{ "at": 2, "speed": 1.05, "text": "충전 +5%" },           { "at": 4, "eva": 6, "text": "회피 +6" }],
+    "lizard":   [{ "at": 2, "heal": 0.05, "text": "전투 후 회복 +5%p" },  { "at": 4, "def": 1.1, "maxHp": 1.1, "text": "방어·최대 체력 +10%" }]
   },
   "floorCount": 3,
   "floorClearHealPct": 1,

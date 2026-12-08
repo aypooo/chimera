@@ -3,7 +3,7 @@
   "size": [16, 17],
   "torsoSize": [2, 3],
   "openRadius": 0,
-  "zoneNames": { "head": "머리", "arm": "팔", "torso": "몸통", "leg": "다리", "organ": "장기", "open": "자유" },
+  "zoneNames": { "head": "머리", "arm": "팔", "torso": "몸통", "leg": "다리", "wing": "날개", "tail": "꼬리", "organ": "장기", "open": "자유" },
   "socketNames": { "torso": "몸통 소켓", "head": "머리 소켓" },
   "_startComment": "startingParts 좌표는 몸통 왼쪽 위 칸이 (0,0)",
   "startingParts": [

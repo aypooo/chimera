@@ -124,6 +124,35 @@ function spiderTorso(W, H) {
   return g(s);
 }
 
+// ---------- 날개 ----------
+// 기준 모양 XXX / XX. , 뿌리(어깨)는 왼쪽 위 칸. 위쪽 뼈대에서 깃털이 아래로 늘어진다.
+function wing(W, H) {
+  let s = `<path d="M8 40 Q ${W * 0.5} 6 ${W - 12} 34" fill="none" stroke="${INK}" stroke-width="22"/><path d="M8 40 Q ${W * 0.5} 6 ${W - 12} 34" fill="none" stroke="${BODY}" stroke-width="14"/>`;
+  const fx = [30, 80, 130, 175, 220, 262];
+  fx.forEach((x, i) => {
+    const len = i < 4 ? H - 40 - i * 4 : 70 - (i - 4) * 14;
+    s += `<path d="M${x} 34 q 14 ${len * 0.5} ${-4} ${len}" fill="none" stroke="${INK}" stroke-width="26"/><path d="M${x} 34 q 14 ${len * 0.5} ${-4} ${len}" fill="none" stroke="${BODY}" stroke-width="18"/><path d="M${x + 2} 40 q 10 ${len * 0.45} -2 ${len - 10}" fill="none" stroke="${SHADE}" stroke-width="3"/>`;
+  });
+  s += `<circle cx="14" cy="40" r="14" fill="${BODY}"/>`;
+  return g(s);
+}
+function beakHead(W, H) {
+  const cx = W / 2, cy = H * 0.54, r = Math.min(W, H) * 0.32;
+  let s = `<path d="M${cx - r * 0.6} ${cy - r * 0.8} l-10 -22 l16 12 l6 -20 l8 22z" fill="${BODY}"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${BODY}"/>`;
+  s += `<path d="M${cx - 8} ${cy + 2} L${cx + r + 14} ${cy + 10} L${cx - 4} ${cy + 18} Z" fill="#e2b33c"/>`;
+  s += `<circle cx="${cx - r * 0.3}" cy="${cy - r * 0.25}" r="${r * 0.13}" fill="#222" stroke="none"/>`;
+  return g(s);
+}
+function snoutHead(W, H) {
+  const cx = W / 2, cy = H * 0.55, r = Math.min(W, H) * 0.3;
+  let s = `<path d="M${cx - r} ${cy - r * 0.6} Q ${cx} ${cy - r * 1.3} ${cx + r} ${cy - r * 0.4} L ${cx + r * 1.5} ${cy + r * 0.1} Q ${cx + r * 1.2} ${cy + r * 0.7} ${cx} ${cy + r * 0.7} Q ${cx - r * 1.1} ${cy + r * 0.6} ${cx - r} ${cy - r * 0.6} Z" fill="${BODY}"/>`;
+  s += `<circle cx="${cx + r * 0.15}" cy="${cy - r * 0.35}" r="${r * 0.14}" fill="#e8d33a"/><path d="M${cx + r * 0.15} ${cy - r * 0.48} v${r * 0.26}" stroke="#111" stroke-width="3"/>`;
+  s += `<path d="M${cx - r * 0.2} ${cy + r * 0.35} L ${cx + r * 1.3} ${cy + r * 0.15}" fill="none" stroke-width="3"/>`;
+  s += [0, 1, 2].map((i) => `<path d="M${cx - r * 0.7 + i * 12} ${cy - r * 0.1} l6 -6 l6 6" fill="none" stroke="${SHADE}" stroke-width="3"/>`).join('');
+  return g(s);
+}
+
 // ---------- 장기 ----------
 function heart(W, H, tint) {
   const cx = W / 2, cy = H / 2;
@@ -210,12 +239,21 @@ export const ART = {
   spider_head: (W, H) => head(W, H, { eyes: 'many', fangs: true }),
   spider_gland: (W, H) => gland(W, H),
   spider_torso: (W, H) => spiderTorso(W, H),
+  harpy_wing: (W, H) => wing(W, H),
+  harpy_talon: (W, H, D) => chain(D, 'harpy_talon', { width: 22 }),
+  harpy_head: (W, H) => beakHead(W, H),
+  harpy_heart: (W, H) => heart(W, H, '#d86fa0'),
+  lizard_tail: (W, H, D) => chain(D, 'lizard_tail', { width: 34 }),
+  lizard_arm: (W, H) => arm(W, H, { thick: 0.44, claw: true }),
+  lizard_head: (W, H) => snoutHead(W, H),
+  lizard_heart: (W, H) => heart(W, H, '#2f8f6f'),
 };
 
 // 부위별 기본 그림 (ART에 없는 새 파츠용)
 function fallback(D, id, W, H) {
   const d = D.parts[id];
   if (d.shape) return chain(D, id);
+  if (d.slot === 'wing') return wing(W, H);
   if (d.slot === 'arm') return W * H <= 10000 ? clawHand(W, H) : arm(W, H);
   if (d.slot === 'leg') return leg(W, H);
   if (d.slot === 'head') return head(W, H);

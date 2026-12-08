@@ -85,7 +85,10 @@ function run() {
     const rs = generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0));
     const r = pick([...rs, null]);
     // 무작위 플레이어: 보상 후보와 "안 고르기(살점)" 중 하나를 고른다. 살점은 받는 즉시 아무 데나 붙인다.
-    if (!r) { growFlesh(body, D.config.skipRewardFlesh ?? 0); fleshTotal += D.config.skipRewardFlesh ?? 0; }
+    if (!r) {
+      const ch = Math.max(D.config.skipFleshChanceMin ?? 0, (D.config.skipFleshChance ?? 1) - (D.config.skipFleshChanceDropPerFloor ?? 0) * (floor - 1));
+      if (Math.random() < ch) { growFlesh(body, D.config.skipRewardFlesh ?? 0); fleshTotal += D.config.skipRewardFlesh ?? 0; }
+    }
     else if (r.kind === 'part') equipRandomly(body, makePart(r.id));
     else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
   }
