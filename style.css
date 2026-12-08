@@ -322,3 +322,11 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 /* 집어 든 파츠의 원래 자리 잔상 */
 .part.lifted { opacity: .35; pointer-events: none; border-style: dashed !important; filter: grayscale(.4); z-index: 0; }
 .part.lifted .pname { font-style: italic; }
+
+.hpstrip { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; flex-wrap: wrap; }
+.hpstrip .who { font-weight: 600; }
+.hpstrip .bar { position: relative; flex: 1; min-width: 140px; height: 14px; }
+.hpstrip .fill { position: absolute; left: 0; top: 0; bottom: 0; }
+.hpstrip .fill.healed { background: #6a8a52; }
+.hpstrip .hptext { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 14px; color: #fff; text-shadow: 0 1px 2px #000; }
+.stat { cursor: pointer; text-decoration: underline dotted rgba(255,255,255,.3); text-underline-offset: 3px; }

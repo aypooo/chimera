@@ -138,7 +138,9 @@ function endBattle() {
   const b = S.battle;
   const p = profile();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
-  S.wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
+  const hpEnd = Math.max(1, Math.round(b.player.hp));
+  S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
+  S.lastBattle = { hpEnd, healed: p.maxHp - S.wounds - hpEnd };
   S.fightIndex++;
   S.fightsWon++;
   // 선택지는 항상 rewardChoices개. 약탈 특성·정예 처치는 선택지 대신 무료 다시 뽑기를 준다
@@ -793,10 +795,10 @@ function renderBody() {
     ${held}${unlock}${digest}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}
     <div class="stats">
-      <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span>${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
+      <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
       <div class="statrow">
-        <span>공격 <b>${p.atk}</b></span><span>마공 <b>${p.matk}</b></span><span>방어 <b>${p.def}</b></span>
-        <span>마방 <b>${p.mdef}</b></span><span>회피 <b>${Math.round(p.eva)}%</b></span><span>충전 <b>×${p.speed.toFixed(2)}</b></span>
+        <span class="stat" data-stat="atk">공격 <b>${p.atk}</b></span><span class="stat" data-stat="matk">마공 <b>${p.matk}</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
+        <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">충전 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
       <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
@@ -932,14 +934,23 @@ function renderDoors() {
       ${bias}${intel}
     </button>`;
   }).join('');
-  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>
+  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>${hpStrip()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓아야 문에 들어갈 수 있어요.</p>' : ''}
     ${looseParts().length ? `<p class="warn">문에 들어가면 몸에 붙지 않은 파츠 ${looseParts().length}개가 사라져요.</p>` : '<p class="dim">문을 골라 들어가세요. 들어가면 자동 전투가 시작돼요.</p>'}
     <div class="doors">${doors}</div>`;
 }
 
+// 전투 밖 화면 위에 보이는 내 체력 줄(전투 직후에는 남은 체력과 회복량도)
+function hpStrip(after = false) {
+  const p = profile(), hp = curHp(p), lb = after && S.lastBattle;
+  const endW = lb ? (Math.min(lb.hpEnd, hp) / p.maxHp) * 100 : 0;
+  return `<div class="hpstrip"><span class="who">키메라</span>
+    <div class="bar"><div class="fill hp${lb ? ' healed' : ''}" style="width:${(hp / p.maxHp) * 100}%"></div>${lb ? `<div class="fill hp" style="width:${endW}%"></div>` : ''}<span class="hptext">${hp} / ${p.maxHp}</span></div>
+    ${lb ? `<span class="dim">전투 끝 ${lb.hpEnd} → 회복 +${lb.healed}</span>` : ''}</div>`;
+}
+
 function renderAltar() {
-  return `<h2>⛩ 육체의 제단</h2>
+  return `<h2>⛩ 육체의 제단</h2>${hpStrip()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">하나만 고를 수 있어요. 고르면 몸에 붙지 않은 파츠는 사라져요.</p>'}
     <div class="doors">
       <button class="door" data-act="suture" ${busy() ? 'disabled' : ''}>
@@ -965,7 +976,7 @@ function renderRewards() {
     return `<button class="reward${taken ? ' taken' : ''}" data-reward="${i}" ${ro && !taken ? 'disabled' : ''}>${inner}${state}</button>`;
   }).join('');
   const loose = looseParts().length;
-  return `<h2>승리 · 전리품</h2>
+  return `<h2>승리 · 전리품</h2>${hpStrip(true)}
 
     <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다시 눌러 되돌리고 다른 걸 고를 수 있어요.</p>
     <div class="rewards">${cards}</div>
@@ -1160,6 +1171,25 @@ function showTip(uid, e) {
   if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
   tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
 }
+// 능력치를 누르면 보이는 설명(수치는 config.derive에서)
+function statDesc(k) {
+  const d = D.config.derive, C = D.config.defConstant, p = profile();
+  const red = (v) => Math.round((1 - C / (C + v)) * 100);
+  return ({
+    str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 공격은 물리 스킬 피해의 바탕이에요(피해 = 공격 × 스킬 위력%).`,
+    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 충전 속도 +${Math.round(d.speedPerAgi * 100)}%.`,
+    vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}.`,
+    int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}, 마방 +${d.mdefPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
+    dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
+    atk: `<b>공격 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 물리 스킬 피해 = 공격 × 스킬 위력%.`,
+    matk: `<b>마공 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 마공 × 스킬 위력%.`,
+    def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
+    mdef: `<b>마방 ${p.mdef}</b><br>받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
+    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 무거운 파츠·비대화로 내려가요. 최대 ${d.evaCap}%.`,
+    speed: `<b>충전 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리로 오르고 팔 추가·무게·비대화로 내려가요.`,
+  })[k] || '';
+}
+
 function showTextTip(html, e) {
   let tip = $('#tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; document.body.appendChild(tip); }
@@ -1175,6 +1205,8 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     const t = e.target;
     // 특성 이름을 누르면 설명
+    const st = t.closest('[data-stat]');
+    if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
     const tr = t.closest('[data-trait]');
     if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
