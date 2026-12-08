@@ -3,7 +3,7 @@ import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
   socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage, bodyBalance,
-  partCells, partShape, rotations, rotOf, sizeBonus,
+  partCells, partShape, rotations, rotOf, sizeBonus, attachedSet,
   partStats,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
@@ -142,12 +142,6 @@ function endBattle() {
   const plunder = Math.min(2, p.traits.plunder || 0);
   const extra = plunder + (S.door.tier === 'elite' ? 1 : 0);
   S.rewards = generateRewards(D, S.door.enemyIds, extra);
-  // 살점은 전리품과 별개로 무작위 지급(정예는 확률 2배)
-  const fc = (D.config.fleshBonusChance ?? 0.4) * (S.door.tier === 'elite' ? 2 : 1);
-  S.fleshGain = 0;
-  for (let c = fc; c > 0; c -= 1) if (Math.random() < Math.min(1, c)) S.fleshGain++;
-  if (S.door.tier === 'boss') S.fleshGain += 2;
-  S.flesh += S.fleshGain;
   S.phase = 'reward';
   S.battle = null;
   render();
@@ -269,7 +263,7 @@ function cellClick(g, x, y) {
       }
       if (moved) toast(`장기 ${moved}개를 새 ${D.parts[p2.id].name}(으)로 옮겼어요`);
       // 소켓이 있는 파츠(몸통·머리 등)는 장기째로 바로 임시 칸으로. 자리가 없으면 손에 든다.
-      if (socketType(D, q2) && g === 'body' && stashPart(q2)) {
+      if (g === 'body' && stashPart(q2)) { // 떼어낸 파츠는 항상 임시 칸으로 (자리가 없으면 손에)
         S.held = null;
         toast(`${D.parts[q2.id].name}을(를) 임시 칸으로 옮겼어요`);
       } else {
@@ -365,8 +359,15 @@ function gridTap(e, wrap) {
 
 function rotateHeld() {
   if (!S.held) return;
-  const rs = rotations(D, S.held);
-  S.held.rot = rs[(rs.indexOf(rotOf(S.held)) + 1) % rs.length] ?? 0;
+  const cur = rotOf(S.held), fl = cur & 4;
+  S.held.rot = fl | ((cur + 1) & 3); // 반전 상태는 유지하고 90° 돌림
+  render();
+}
+function flipHeld() {
+  if (!S.held) return;
+  const before = partShape(D, S.held.id, rotOf(S.held));
+  S.held.rot = rotOf(S.held) ^ 4;
+  if (before.bent === false) toast('좌우가 같은 모양이라 반전해도 똑같아요');
   render();
 }
 function stashHeld() {
@@ -385,12 +386,12 @@ function trashHeld() {
 
 // 몸에 붙지 않은 파츠(손, 임시 칸, 몸통에서 떨어진 파츠)를 모두 없앤다
 function looseParts() {
-  const live = connectedSet(D, S.body);
+  const live = attachedSet(D, S.body);
   return [...(S.held ? [S.held] : []), ...S.stage.parts, ...S.body.parts.filter((p) => !live.has(p))];
 }
 function commitLoose() {
   const loose = looseParts();
-  const live = connectedSet(D, S.body);
+  const live = attachedSet(D, S.body);
   S.body.parts = S.body.parts.filter((p) => live.has(p));
   S.stage.parts = [];
   S.held = null;
@@ -413,7 +414,7 @@ function doSuture() {
 function levelPick(q) {
   const live = connectedSet(D, S.body);
   const host = S.body.parts.find((h) => h === q || h.organs.includes(q));
-  if (!host || !live.has(host)) { toast('몸통에 이어진 파츠를 고르세요'); return; }
+  if (!host || !live.has(host)) { toast('몸통에 직접 닿은(작동하는) 파츠를 고르세요'); return; }
   if (q.level >= D.config.maxPartLevel) { toast('이미 최대 레벨이에요'); return; }
   q.level++;
   toast(`단련: ${D.parts[q.id].name} Lv${q.level}`);
@@ -470,6 +471,8 @@ function revertReward() {
 
 function confirmReward() {
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 임시 칸·쓰레기통에 넣으세요'); return; }
+  // 아무 보상도 안 고르면 살점
+  if (!S.rewardOut && D.config.skipRewardFlesh) { S.flesh += D.config.skipRewardFlesh; toast(`살점 +${D.config.skipRewardFlesh}`); }
   S.unlockMode = false;
   commitLoose();
   S.rewards = null;
@@ -522,7 +525,7 @@ function partShort(p) {
 
 // 그림 방향: 직사각형 팔·다리는 180° 돌려도 같은 칸을 차지하므로, 붙는 쪽(어깨·엉덩이)이 몸통을 향하게 고른다
 function visualRot(g, q, shp) {
-  const r = rotOf(q);
+  const r = rotOf(q) & (shp.bent ? 7 : 3);
   const slot = D.parts[q.id].slot;
   if (g !== 'body' || shp.bent || (slot !== 'arm' && slot !== 'leg')) return r;
   const t = S.body.parts.find((p) => D.parts[p.id].slot === 'torso');
@@ -626,10 +629,11 @@ function renderBody() {
   const fromReward = S.held && S.rewardOut?.uid === S.held.uid;
   const held = S.held ? `
     <div class="held">
-      <div class="label">손에 든 파츠${fromReward ? ' (보상 · 아직 확정 전)' : ''}: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(빛나는 동그라미)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '칸을 눌러 놓기' : '칸을 탭해 미리보기, 한 번 더 탭하면 놓기'}. 초록 칸에 놓으면 몸통에 이어져 작동해요. 방향은 자동으로 맞춰요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
+      <div class="label">손에 든 파츠${fromReward ? ' (보상 · 아직 확정 전)' : ''}: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(빛나는 동그라미)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '칸을 눌러 놓기' : '칸을 탭해 미리보기, 한 번 더 탭하면 놓기'}. 초록 칸은 몸통에 직접 닿아 작동하는 자리예요. 방향은 자동으로 맞춰요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
       ${partCard(S.held)}
       <div class="row">
         <button data-act="rotate">회전 (R)</button>
+        <button data-act="flip">좌우 반전 (F)</button>
         <button data-act="stash">임시 칸에 두기 (Esc)</button>
         <button data-act="trash" class="danger">쓰레기통</button>
       </div>
@@ -665,7 +669,7 @@ function renderBody() {
       ${p.overgrowth ? `<div class="warn">비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}</div>` : ''}
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
       ${balanceHtml(p)}
-      ${p.detached ? `<div class="warn">몸통에 이어지지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시)</div>` : ''}
+      ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
       <div class="traits">특성: ${traits}</div>
       <ul class="skills">${skills}</ul>
     </div>
@@ -809,11 +813,11 @@ function renderRewards() {
   }).join('');
   const loose = looseParts().length;
   return `<h2>승리 · 전리품</h2>
-    ${S.fleshGain ? `<p class="flesh-gain">🥩 살점 +${S.fleshGain} (보상과 별개, 장비창에서 아무 때나 붙여요)</p>` : ''}
+
     <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다시 눌러 되돌리고 다른 걸 고를 수 있어요.</p>
     <div class="rewards">${cards}</div>
     <div class="confirm-row">
-      <button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : '아무것도 안 고르고 다음으로'}</button>
+      <button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : D.config.skipRewardFlesh ? `안 고르고 살점 +${D.config.skipRewardFlesh} 받기` : '아무것도 안 고르고 다음으로'}</button>
       ${loose ? `<span class="warn">몸에 붙지 않은 파츠 ${loose}개는 사라져요</span>` : ''}
     </div>`;
 }
@@ -1019,7 +1023,7 @@ function bindEvents() {
         },
         'toggle-body': () => { S.bodyOpen = !S.bodyOpen; render(); },
         'next-floor': nextFloor,
-        rotate: rotateHeld, stash: stashHeld, trash: trashHeld, confirm: confirmReward,
+        rotate: rotateHeld, flip: flipHeld, stash: stashHeld, trash: trashHeld, confirm: confirmReward,
         suture: doSuture,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.levelPick = true; render(); },
         'level-cancel': () => { S.levelPick = false; render(); },
@@ -1081,6 +1085,7 @@ function bindEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'r' || e.key === 'R') rotateHeld();
+    if (e.key === 'f' || e.key === 'F') flipHeld();
     if (e.key === 'Escape') { if (S.held) stashHeld(); else if (S.levelPick) { S.levelPick = false; render(); } }
     if (S.phase === 'battle') {
       if (e.key === ' ') { e.preventDefault(); S.paused = !S.paused; renderStageControls(); }

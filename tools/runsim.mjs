@@ -57,12 +57,13 @@ function growFlesh(body, n) {
   }
 }
 
+let fleshTotal = 0;
 function run() {
   const body = createBody(D);
   let wounds = 0, fight = 0;
   const floors = D.config.floorCount ?? 1;
   for (let floor = 1; floor <= floors; floor++) {
-  if (floor > 1) { wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * (D.config.floorClearHealPct ?? 1))); growFlesh(body, D.config.floorClearFlesh ?? 0); }
+  if (floor > 1) { wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * (D.config.floorClearHealPct ?? 1))); growFlesh(body, D.config.floorClearFlesh ?? 0); fleshTotal += D.config.floorClearFlesh ?? 0; }
   for (const kind of D.config.floor.steps) {
     const p = computePlayer(D, body);
     if (kind === 'altar') {
@@ -70,7 +71,7 @@ function run() {
       const live = [...connectedSet(D, body)].flatMap((q) => [q, ...q.organs]).filter((q) => q.level < D.config.maxPartLevel);
       const r = Math.random();
       if (r < 1 / 3 && live.length) pick(live).level++;
-      else if (r < 2 / 3) growFlesh(body, D.config.altarFlesh ?? 2);
+      else if (r < 2 / 3) { growFlesh(body, D.config.altarFlesh ?? 2); fleshTotal += D.config.altarFlesh ?? 2; }
       else wounds = Math.max(0, wounds - Math.round(p.maxHp * D.config.sutureHealPct));
       continue;
     }
@@ -81,12 +82,11 @@ function run() {
     if (b.result !== 'win') return { won: false, fight };
     wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * D.config.postBattleHealPct));
     fight++;
-    const r = pick(generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0)));
-    // 살점은 보상과 별개(정예 2배, 보스 +2). 무작위 플레이어는 받는 즉시 아무 데나 붙인다.
-    let fc = (D.config.fleshBonusChance ?? 0.4) * (door.tier === 'elite' ? 2 : 1), gain = door.tier === 'boss' ? 2 : 0;
-    for (; fc > 0; fc -= 1) if (Math.random() < Math.min(1, fc)) gain++;
-    growFlesh(body, gain);
-    if (r.kind === 'part') equipRandomly(body, makePart(r.id));
+    const rs = generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0));
+    const r = pick([...rs, null]);
+    // 무작위 플레이어: 보상 후보와 "안 고르기(살점)" 중 하나를 고른다. 살점은 받는 즉시 아무 데나 붙인다.
+    if (!r) { growFlesh(body, D.config.skipRewardFlesh ?? 0); fleshTotal += D.config.skipRewardFlesh ?? 0; }
+    else if (r.kind === 'part') equipRandomly(body, makePart(r.id));
     else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
   }
   }
@@ -100,4 +100,5 @@ let wins = 0;
 for (let i = 0; i < N; i++) { const r = run(); if (r.won) wins++; else deaths[r.fight]++; }
 const alive = (k) => 100 - deaths.slice(0, k).reduce((a, b) => a + b, 0) / N * 100;
 console.log(`무작위 플레이 ${D.config.floorCount ?? 1}층(${TOTAL}전) 완주 ${(wins / N * 100).toFixed(0)}% (${N}판) · 10전까지 생존 ${alive(10).toFixed(0)}% · ` + Array.from({ length: D.config.floorCount ?? 1 }, (_, i) => `${i + 1}층 끝 ${alive(PER * (i + 1)).toFixed(0)}%`).join(' · '));
+console.log(`판당 평균 살점 ${(fleshTotal / N).toFixed(1)}개`);
 console.log('사망 위치(전투 번호):', deaths.map((d, i) => d ? `${i + 1}전 ${d}` : '').filter(Boolean).join(', ') || '없음');

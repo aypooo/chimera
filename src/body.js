@@ -9,7 +9,7 @@ export function makePart(id, level = 1) {
 export const isOrgan = (D, p) => D.parts[p.id].slot === 'organ';
 
 // 회전: rot은 0~3(시계 방향 90°씩). 예전 데이터의 true/false도 1/0으로 읽는다.
-export const rotOf = (p) => (Number(p.rot) || 0) & 3;
+export const rotOf = (p) => (Number(p.rot) || 0) & 7; // 0~3 회전, 4~7은 좌우 반전 후 회전
 // 파츠 모양: def.shape(문자열 배열, X=칸, .=빈칸)가 있으면 그 모양, 없으면 size 직사각형
 const shapeCache = new Map();
 export function partShape(D, id, rot) {
@@ -24,7 +24,8 @@ export function partShape(D, id, rot) {
     [w, h] = def.size;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells.push([x, y]);
   }
-  for (let i = 0; i < rot; i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
+  if (rot & 4) cells = cells.map(([x, y]) => [w - 1 - x, y]); // 좌우 반전
+  for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
     cells = cells.map(([x, y]) => [h - 1 - y, x]);
     [w, h] = [h, w];
   }
@@ -37,10 +38,10 @@ export function partSize(D, p) {
   const s = partShape(D, p.id, rotOf(p));
   return [s.w, s.h];
 }
-// 서로 다른 모양이 되는 회전만 (직사각형은 0·1, 정사각형은 0)
+// 서로 다른 모양이 되는 방향만 (회전 4 × 좌우 반전 2 중 중복 제거. 직사각형은 0·1, 정사각형은 0)
 export function rotations(D, p) {
   const seen = new Set(), out = [];
-  for (let r = 0; r < 4; r++) {
+  for (let r = 0; r < 8; r++) {
     const s = partShape(D, p.id, r);
     const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}`;
     if (!seen.has(k)) { seen.add(k); out.push(r); }
@@ -162,8 +163,23 @@ export function socketCount(D, body, p) {
   return D.parts[p.id].sockets?.count || 0;
 }
 
-// 몸통에서 출발해 변으로 맞닿은 파츠를 따라 이어진 파츠 집합. 떨어진 파츠는 작동하지 않는다.
+// 작동하는 파츠: 몸통 파츠와, 몸통에 변으로 직접 맞닿은 파츠. 다른 파츠 끝에 이어 붙인 파츠는 작동하지 않는다.
 export function connectedSet(D, body) {
+  const occ = occupancy(D, body);
+  const seen = new Set();
+  const torsos = body.parts.filter((p) => D.parts[p.id].slot === 'torso');
+  torsos.forEach((p) => seen.add(p));
+  for (const p of torsos)
+    for (const [dx, dy] of partCells(D, p))
+      for (const [ox, oy] of DIRS) {
+        const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
+        if (q) seen.add(q);
+      }
+  return seen;
+}
+
+// 몸에 붙어 있는 파츠: 몸통에서 변으로 이어진 사슬 전부(작동 여부와 별개). 확정 때 이 밖의 파츠만 사라진다.
+export function attachedSet(D, body) {
   const occ = occupancy(D, body);
   const seen = new Set();
   const queue = body.parts.filter((p) => D.parts[p.id].slot === 'torso');

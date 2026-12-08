@@ -213,15 +213,16 @@ function fallback(D, id, W, H) {
   return heart(W, H);
 }
 
-// rot(0~3, 시계 방향 90°)만큼 돌린 SVG 문자열. 회전 후 크기에 맞춰 늘어난다.
+// rot(0~3 시계 방향 90°, +4면 먼저 좌우 반전)만큼 돌린 SVG 문자열. 회전 후 크기에 맞춰 늘어난다.
 export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const base = partShape(D, id, 0);
   const W = base.w * 100, H = base.h * 100;
-  const r = ((rot % 4) + 4) % 4;
+  const flip = rot & 4, r = rot & 3;
   const [VW, VH] = r % 2 ? [H, W] : [W, H];
   const tf = ['', `translate(${H} 0) rotate(90)`, `translate(${W} ${H}) rotate(180)`, `translate(0 ${W}) rotate(270)`][r];
   const inner = ART_IMAGES[id]
     ? `<image href="${ART_IMAGES[id]}" width="${W}" height="${H}" preserveAspectRatio="none"/>`
     : (ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H));
-  return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true"><g transform="${tf}">${inner}</g></svg>`;
+  const body = flip ? `<g transform="translate(${W} 0) scale(-1 1)">${inner}</g>` : inner;
+  return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true"><g transform="${tf}">${body}</g></svg>`;
 }
