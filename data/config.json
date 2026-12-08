@@ -42,7 +42,7 @@
   "levelStatBonus": 0,
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
-  "enemyScalePerFight": 0.03,
+  "enemyScalePerFight": 0.07,
   "enemyStatMult": 0.4,
   "eliteChance": 0.25,
   "stageSize": [4, 5],
@@ -50,10 +50,11 @@
   "postBattleHealPct": 0.5,
   "potionHealPct": 0.3,
   "rewardChoices": 3,
-  "fleshChance": 0.3,
+  "fleshBonusChance": 0.4,
+  "altarFlesh": 2,
   "potionChance": 0.25,
   "floor": {
-    "steps": ["fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "altar", "fight", "boss"],
+    "steps": ["fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "fight", "altar", "fight", "fight", "fight", "fight", "boss"],
     "doorsPerStep": 3
   }
 }

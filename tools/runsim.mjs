@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import {
   createBody, computePlayer, makePart, canPlace, placePart, removePart, partSize,
-  connectedSet, expansionZone, expand, socketCount, zoneFor,
+  connectedSet, expansionZone, expand, socketCount, zoneFor, rotations,
 } from '../src/body.js';
 import { Battle, playerUnit, enemyUnit } from '../src/combat.js';
 import { generateDoors, generateRewards } from '../src/map.js';
@@ -29,7 +29,7 @@ function equipRandomly(body, p) {
   }
   // 몸에 이어지는 빈자리
   const spots = [];
-  for (const rot of [false, true]) {
+  for (const rot of rotations(D, p)) {
     p.rot = rot;
     for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) {
       if (!canPlace(D, body, p, x, y)) continue;
@@ -43,10 +43,18 @@ function equipRandomly(body, p) {
   if (swaps.length && Math.random() < 0.6) {
     const q = pick(swaps), at = [q.x, q.y];
     removePart(body, q);
-    for (const rot of [false, true]) { p.rot = rot; if (placePart(D, body, p, ...at)) { if (q.organs.length && p.organs) p.organs.push(...q.organs.slice(0, socketCount(D, body, p))); return 'swap'; } }
+    for (const rot of rotations(D, p)) { p.rot = rot; if (placePart(D, body, p, ...at)) { if (q.organs.length && p.organs) p.organs.push(...q.organs.slice(0, socketCount(D, body, p))); return 'swap'; } }
     placePart(D, body, q, ...at);
   }
   return 'discard';
+}
+
+function growFlesh(body, n) {
+  for (let k = 0; k < n; k++) {
+    const c = [];
+    for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) if (expansionZone(body, x, y)) c.push([x, y]);
+    if (c.length) expand(body, ...pick(c));
+  }
 }
 
 function run() {
@@ -57,7 +65,9 @@ function run() {
     if (kind === 'altar') {
       // 봉합(회복)과 단련(무작위 파츠 레벨 +1) 중 아무거나
       const live = [...connectedSet(D, body)].flatMap((q) => [q, ...q.organs]).filter((q) => q.level < D.config.maxPartLevel);
-      if (Math.random() < 0.5 && live.length) pick(live).level++;
+      const r = Math.random();
+      if (r < 1 / 3 && live.length) pick(live).level++;
+      else if (r < 2 / 3) growFlesh(body, D.config.altarFlesh ?? 2);
       else wounds = Math.max(0, wounds - Math.round(p.maxHp * D.config.sutureHealPct));
       continue;
     }
@@ -69,19 +79,20 @@ function run() {
     wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * D.config.postBattleHealPct));
     fight++;
     const r = pick(generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0)));
+    // 살점은 보상과 별개(정예 2배, 보스 +2). 무작위 플레이어는 받는 즉시 아무 데나 붙인다.
+    let fc = (D.config.fleshBonusChance ?? 0.4) * (door.tier === 'elite' ? 2 : 1), gain = door.tier === 'boss' ? 2 : 0;
+    for (; fc > 0; fc -= 1) if (Math.random() < Math.min(1, fc)) gain++;
+    growFlesh(body, gain);
     if (r.kind === 'part') equipRandomly(body, makePart(r.id));
     else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
-    else {
-      const c = [];
-      for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) if (expansionZone(body, x, y)) c.push([x, y]);
-      if (c.length) expand(body, ...pick(c));
-    }
   }
   return { won: true, fight };
 }
 
-const deaths = Array(11).fill(0);
+const TOTAL = D.config.floor.steps.filter((k) => k !== 'altar').length;
+const deaths = Array(TOTAL + 1).fill(0);
 let wins = 0;
 for (let i = 0; i < N; i++) { const r = run(); if (r.won) wins++; else deaths[r.fight]++; }
-console.log(`무작위 플레이 1층 클리어율 ${(wins / N * 100).toFixed(0)}% (${N}판)`);
+const alive = (k) => 100 - deaths.slice(0, k).reduce((a, b) => a + b, 0) / N * 100;
+console.log(`무작위 플레이 1층(${TOTAL}전) 클리어율 ${(wins / N * 100).toFixed(0)}% (${N}판) · 10전까지 생존 ${alive(10).toFixed(0)}% · 20전까지 ${alive(20).toFixed(0)}%`);
 console.log('사망 위치(전투 번호):', deaths.map((d, i) => d ? `${i + 1}전 ${d}` : '').filter(Boolean).join(', ') || '없음');

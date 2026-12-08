@@ -18,6 +18,12 @@
     "mods": { "healMult": 0.5, "undeadRegenPct": 1 },
     "effectText": "회복 -50%, 언데드는 초당 1% 회복"
   },
+  "nest": {
+    "name": "거미줄 둥지", "text": "끈적한 실이 사방에 늘어져 있습니다.",
+    "raceBias": "insect", "bias": 0.7,
+    "mods": { "speedMult": 0.9, "evaAdd": -5 },
+    "effectText": "모두 충전 속도 -10%, 회피 -5"
+  },
   "bloody": {
     "name": "피비린내", "text": "바닥에 피가 흥건합니다.",
     "raceBias": null,

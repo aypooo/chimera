@@ -1,7 +1,7 @@
 :root {
   --bg: #121014; --panel: #1c181f; --line: #342d38; --text: #e8e0e6; --dim: #8d8090;
   --accent: #c2304a; --hp: #c2304a; --cd: #d9a441; --ok: #4caf7a; --bad: #b8404a;
-  --human: #b9a07c; --goblin: #5f9e45; --orc: #9b5a2c; --skeleton: #9aa0a8;
+  --human: #b9a07c; --goblin: #5f9e45; --orc: #9b5a2c; --skeleton: #9aa0a8; --insect: #a98bd0; --beast: #6d8fbf;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
@@ -56,7 +56,7 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .part .sk { position: absolute; right: 3px; bottom: 1px; }
 .part .lv { position: absolute; left: 3px; bottom: 1px; font-weight: 700; }
 .part .adj { position: absolute; right: 2px; top: 1px; background: #111; color: var(--cd); border-radius: 4px; padding: 0 3px; }
-.race-human { background: var(--human); } .race-goblin { background: var(--goblin); } .race-orc { background: var(--orc); } .race-skeleton { background: var(--skeleton); }
+.race-human { background: var(--human); } .race-goblin { background: var(--goblin); } .race-orc { background: var(--orc); } .race-skeleton { background: var(--skeleton); } .race-insect { background: var(--insect); } .race-beast { background: var(--beast); }
 
 .held { background: #241e28; border: 1px dashed var(--cd); border-radius: 8px; padding: 8px; margin-bottom: 10px; }
 .held .row { display: flex; gap: 6px; margin-top: 6px; }
@@ -73,7 +73,7 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .partinfo { margin-top: 8px; max-width: 340px; min-height: 60px; }
 
 .pcard { border-radius: 8px; padding: 8px; background: #241e28 !important; border-left: 4px solid; text-align: left; }
-.pcard.race-human { border-color: var(--human); } .pcard.race-goblin { border-color: var(--goblin); } .pcard.race-orc { border-color: var(--orc); } .pcard.race-skeleton { border-color: var(--skeleton); }
+.pcard.race-human { border-color: var(--human); } .pcard.race-goblin { border-color: var(--goblin); } .pcard.race-orc { border-color: var(--orc); } .pcard.race-skeleton { border-color: var(--skeleton); } .pcard.race-insect { border-color: var(--insect); } .pcard.race-beast { border-color: var(--beast); }
 .pc-title { font-weight: 700; margin-bottom: 2px; }
 .cmp { margin-top: 4px; font-size: 12px; }
 
@@ -227,3 +227,14 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 
 .balance { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--cd); background: rgba(217,164,65,.06); border-radius: 4px; }
 .balance .dim { font-size: .85em; margin-top: 2px; }
+
+/* 꺾인 모양 파츠: 경계 상자는 투명, 실제 칸만 색칠 */
+.race-human { --rc: var(--human); } .race-goblin { --rc: var(--goblin); } .race-orc { --rc: var(--orc); } .race-skeleton { --rc: var(--skeleton); } .race-insect { --rc: var(--insect); } .race-beast { --rc: var(--beast); }
+.part.shaped { background: transparent !important; border: none; overflow: visible; pointer-events: none; outline: none !important; box-shadow: none !important; padding: 0; }
+.part.shaped .pc { position: absolute; background: var(--rc); border: 2px solid rgba(0,0,0,.35); border-radius: 6px; pointer-events: auto; }
+.part.shaped .pname, .part.shaped .sk, .part.shaped .lv, .part.shaped .adj, .part.shaped .sockets { pointer-events: auto; z-index: 1; }
+.part.shaped.can-swap .pc { outline: 2px dashed #6fd39a; }
+.part.shaped.can-absorb .pc, .part.shaped.absorb .pc, .part.shaped.pickable .pc { outline: 3px solid var(--cd); }
+.part.shaped.swap-now .pc { outline: 3px solid #6fd39a; }
+.part.shaped.reward-part .pc { box-shadow: 0 0 8px #f0b860; }
+.part.shaped:hover { filter: none; } .part.shaped .pc:hover { filter: brightness(1.15); }

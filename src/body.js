@@ -3,14 +3,49 @@
 let uidSeq = 1;
 
 export function makePart(id, level = 1) {
-  return { uid: uidSeq++, id, level, rot: false, x: null, y: null, extraTraits: [], organs: [] };
+  return { uid: uidSeq++, id, level, rot: 0, x: null, y: null, extraTraits: [], organs: [] };
 }
 
 export const isOrgan = (D, p) => D.parts[p.id].slot === 'organ';
 
+// 회전: rot은 0~3(시계 방향 90°씩). 예전 데이터의 true/false도 1/0으로 읽는다.
+export const rotOf = (p) => (Number(p.rot) || 0) & 3;
+// 파츠 모양: def.shape(문자열 배열, X=칸, .=빈칸)가 있으면 그 모양, 없으면 size 직사각형
+const shapeCache = new Map();
+export function partShape(D, id, rot) {
+  const key = `${id}:${rot}`;
+  if (shapeCache.has(key)) return shapeCache.get(key);
+  const def = D.parts[id];
+  let w, h, cells = [];
+  if (def.shape) {
+    h = def.shape.length; w = Math.max(...def.shape.map((r) => r.length));
+    def.shape.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.' && ch !== ' ') cells.push([x, y]); }));
+  } else {
+    [w, h] = def.size;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells.push([x, y]);
+  }
+  for (let i = 0; i < rot; i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
+    cells = cells.map(([x, y]) => [h - 1 - y, x]);
+    [w, h] = [h, w];
+  }
+  const out = { w, h, cells, bent: !!def.shape };
+  shapeCache.set(key, out);
+  return out;
+}
+export const partCells = (D, p) => partShape(D, p.id, rotOf(p)).cells;
 export function partSize(D, p) {
-  const [w, h] = D.parts[p.id].size;
-  return p.rot ? [h, w] : [w, h];
+  const s = partShape(D, p.id, rotOf(p));
+  return [s.w, s.h];
+}
+// 서로 다른 모양이 되는 회전만 (직사각형은 0·1, 정사각형은 0)
+export function rotations(D, p) {
+  const seen = new Set(), out = [];
+  for (let r = 0; r < 4; r++) {
+    const s = partShape(D, p.id, r);
+    const k = s.cells.map((c) => c.join(',')).sort().join(';') + `|${s.w}x${s.h}`;
+    if (!seen.has(k)) { seen.add(k); out.push(r); }
+  }
+  return out;
 }
 
 // 몸통 칸(몸통 파츠 전용)을 판 가운데에 두고, 둘레 openRadius칸까지 자유 칸으로 연다.
@@ -28,18 +63,15 @@ export function createBody(D) {
   // openRadius가 0이면 시작 파츠가 차지한 칸(시작 몸 모양)만 열어 둔다
   if (r === 0)
     for (const s of D.body.startingParts) {
-      const [w0, h0] = D.parts[s.id].size;
-      const [w, h] = s.rot ? [h0, w0] : [w0, h0];
-      for (let dy = 0; dy < h; dy++)
-        for (let dx = 0; dx < w; dx++) {
-          const x = tx + s.x + dx, y = ty + s.y + dy;
-          if (!cells[y][x]) cells[y][x] = { zone: 'open', extra: false };
-        }
+      for (const [dx, dy] of partShape(D, s.id, Number(s.rot) || 0).cells) {
+        const x = tx + s.x + dx, y = ty + s.y + dy;
+        if (!cells[y][x]) cells[y][x] = { zone: 'open', extra: false };
+      }
     }
   const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty] };
   for (const s of D.body.startingParts) {
     const p = makePart(s.id);
-    p.rot = !!s.rot;
+    p.rot = Number(s.rot) || 0;
     for (const o of s.organs || []) p.organs.push(makePart(o));
     placePart(D, body, p, tx + s.x, ty + s.y);
   }
@@ -80,8 +112,7 @@ export function occupancy(D, body, ignoreUid = null) {
   const occ = Array.from({ length: body.h }, () => Array(body.w).fill(null));
   for (const p of body.parts) {
     if (p.uid === ignoreUid) continue;
-    const [w, h] = partSize(D, p);
-    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) occ[p.y + dy][p.x + dx] = p;
+    for (const [dx, dy] of partCells(D, p)) occ[p.y + dy][p.x + dx] = p;
   }
   return occ;
 }
@@ -94,16 +125,14 @@ export function createStage(w, h) {
 export function canPlace(D, body, p, x, y) {
   const organ = D.parts[p.id].slot === 'organ';
   const slot = organ ? 'organ' : zoneFor(D, p);
-  const [w, h] = partSize(D, p);
   const occ = occupancy(D, body, p.uid);
-  for (let dy = 0; dy < h; dy++)
-    for (let dx = 0; dx < w; dx++) {
-      const cx = x + dx, cy = y + dy;
-      if (cy < 0 || cy >= body.h || cx < 0 || cx >= body.w) return false;
-      const c = body.cells[cy][cx];
-      if (!c || occ[cy][cx]) return false;
-      if (c.zone !== 'stage' && c.zone !== slot) return false;
-    }
+  for (const [dx, dy] of partCells(D, p)) {
+    const cx = x + dx, cy = y + dy;
+    if (cy < 0 || cy >= body.h || cx < 0 || cx >= body.w) return false;
+    const c = body.cells[cy][cx];
+    if (!c || occ[cy][cx]) return false;
+    if (c.zone !== 'stage' && c.zone !== slot) return false;
+  }
   return true;
 }
 
@@ -141,13 +170,11 @@ export function connectedSet(D, body) {
   queue.forEach((p) => seen.add(p));
   while (queue.length) {
     const p = queue.shift();
-    const [w, h] = partSize(D, p);
-    for (let dy = 0; dy < h; dy++)
-      for (let dx = 0; dx < w; dx++)
-        for (const [ox, oy] of DIRS) {
-          const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
-          if (q && !seen.has(q)) { seen.add(q); queue.push(q); }
-        }
+    for (const [dx, dy] of partCells(D, p))
+      for (const [ox, oy] of DIRS) {
+        const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
+        if (q && !seen.has(q)) { seen.add(q); queue.push(q); }
+      }
   }
   return seen;
 }
@@ -161,15 +188,12 @@ export function partTraits(D, p) {
 // 같은 종족 파츠가 상하좌우로 붙어 있는 수
 export function adjacencyCount(D, body, p) {
   const occ = occupancy(D, body);
-  const [w, h] = partSize(D, p);
   const race = D.parts[p.id].race;
   const seen = new Set();
-  for (let dy = 0; dy < h; dy++)
-    for (let dx = 0; dx < w; dx++) {
-      for (const [ox, oy] of DIRS) {
-        const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
-        if (q && q !== p && D.parts[q.id].race === race) seen.add(q.uid);
-      }
+  for (const [dx, dy] of partCells(D, p))
+    for (const [ox, oy] of DIRS) {
+      const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
+      if (q && q !== p && D.parts[q.id].race === race) seen.add(q.uid);
     }
   return seen.size;
 }

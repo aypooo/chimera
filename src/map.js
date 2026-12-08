@@ -32,7 +32,7 @@ export function generateDoors(D, kind, fightIndex) {
   return doors;
 }
 
-// 보상 후보: 처치한 적들의 드랍 + 살점/물약
+// 보상 후보: 처치한 적들의 드랍 + 물약 (살점은 보상과 별개로 지급)
 export function generateRewards(D, enemyIds, extra) {
   const cfg = D.config;
   const pool = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))];
@@ -40,7 +40,6 @@ export function generateRewards(D, enemyIds, extra) {
   const out = [];
   const isBoss = enemyIds.some((id) => D.enemies.units[id].tier === 'boss');
   if (isBoss) out.push(...pool.map((id) => ({ kind: 'part', id })));
-  if (Math.random() < cfg.fleshChance) out.push({ kind: 'flesh' });
   if (Math.random() < cfg.potionChance) out.push({ kind: 'potion' });
   const parts = shuffle(pool);
   let i = 0;

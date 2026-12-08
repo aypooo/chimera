@@ -3,7 +3,8 @@
   "races": {
     "goblin": { "name": "고블린", "normal": ["goblin_slave"], "elite": ["goblin_looter"] },
     "orc": { "name": "오크", "normal": ["orc_grunt"], "elite": ["orc_warrior"] },
-    "skeleton": { "name": "스켈레톤", "normal": ["skeleton"], "elite": ["skeleton_soldier"] }
+    "skeleton": { "name": "스켈레톤", "normal": ["skeleton"], "elite": ["skeleton_soldier"] },
+    "insect": { "name": "곤충", "normal": ["cave_spider", "blade_mantis"], "elite": ["spider_matriarch"] }
   },
   "bosses": ["orc_warlord", "goblin_king"],
   "units": {
@@ -57,6 +58,30 @@
         { "name": "저주", "type": "magic", "cd": 4.5, "power": 1.1, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
       ],
       "drops": ["bone_arm", "skull_head", "bone_ribcage", "bone_leg", "bone_marrow", "lich_brain"]
+    },
+    "cave_spider": {
+      "name": "동굴 거미", "race": "insect", "tier": "normal",
+      "stats": { "str": 4, "agi": 9, "vit": 5, "int": 3, "dur": 3 },
+      "traits": ["venom"],
+      "skills": [{ "name": "독니", "type": "phys", "cd": 2.0, "power": 0.7 }],
+      "drops": ["spider_leg", "spider_head", "spider_gland"]
+    },
+    "blade_mantis": {
+      "name": "칼날 사마귀", "race": "insect", "tier": "normal",
+      "stats": { "str": 7, "agi": 7, "vit": 5, "int": 1, "dur": 3 },
+      "traits": [],
+      "skills": [{ "name": "낫질", "type": "phys", "cd": 2.8, "power": 1.1, "effects": [{ "type": "bleed", "dps": 2, "dur": 3 }] }],
+      "drops": ["mantis_scythe", "mantis_leg"]
+    },
+    "spider_matriarch": {
+      "name": "거미 여왕", "race": "insect", "tier": "elite",
+      "stats": { "str": 7, "agi": 10, "vit": 11, "int": 5, "dur": 5 },
+      "traits": ["venom", "agile"],
+      "skills": [
+        { "name": "독니", "type": "phys", "cd": 2.0, "power": 0.8 },
+        { "name": "거미줄", "type": "magic", "cd": 6.0, "power": 0.4, "effects": [{ "type": "stun", "dur": 1.0 }] }
+      ],
+      "drops": ["spider_leg", "spider_head", "spider_gland", "mantis_scythe", "matriarch_leg"]
     },
     "orc_warlord": {
       "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 0.8,
