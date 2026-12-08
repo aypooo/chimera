@@ -25,6 +25,17 @@ export function createBody(D) {
       const torso = x >= tx && x < tx + tw && y >= ty && y < ty + th;
       cells[y][x] = { zone: torso ? 'torso' : 'open', extra: false };
     }
+  // openRadius가 0이면 시작 파츠가 차지한 칸(시작 몸 모양)만 열어 둔다
+  if (r === 0)
+    for (const s of D.body.startingParts) {
+      const [w0, h0] = D.parts[s.id].size;
+      const [w, h] = s.rot ? [h0, w0] : [w0, h0];
+      for (let dy = 0; dy < h; dy++)
+        for (let dx = 0; dx < w; dx++) {
+          const x = tx + s.x + dx, y = ty + s.y + dy;
+          if (!cells[y][x]) cells[y][x] = { zone: 'open', extra: false };
+        }
+    }
   const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty] };
   for (const s of D.body.startingParts) {
     const p = makePart(s.id);

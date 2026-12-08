@@ -59,8 +59,8 @@
       "drops": ["bone_arm", "skull_head", "bone_ribcage", "bone_leg", "bone_marrow", "lich_brain"]
     },
     "orc_warlord": {
-      "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 1.0,
-      "stats": { "str": 13, "agi": 5, "vit": 20, "int": 2, "dur": 9 },
+      "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 0.8,
+      "stats": { "str": 10, "agi": 5, "vit": 15, "int": 2, "dur": 8 },
       "traits": ["frenzy", "tenacity"],
       "skills": [
         { "name": "대도끼", "type": "phys", "cd": 3.5, "power": 1.5 },
@@ -70,8 +70,8 @@
       "drops": ["warlord_arm"]
     },
     "goblin_king": {
-      "name": "고블린 대왕", "race": "goblin", "tier": "boss", "hpMult": 1.0,
-      "stats": { "str": 9, "agi": 13, "vit": 16, "int": 4, "dur": 5 },
+      "name": "고블린 대왕", "race": "goblin", "tier": "boss", "hpMult": 0.8,
+      "stats": { "str": 7, "agi": 11, "vit": 12, "int": 4, "dur": 5 },
       "traits": ["agile", "venom", "plunder"],
       "skills": [
         { "name": "연속 찌르기", "type": "phys", "cd": 1.6, "power": 0.55, "hits": 2 },

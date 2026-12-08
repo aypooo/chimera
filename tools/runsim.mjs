@@ -39,7 +39,7 @@ function equipRandomly(body, p) {
     }
   }
   if (spots.length) { const [x, y, rot] = pick(spots); p.rot = rot; placePart(D, body, p, x, y); return 'place'; }
-  const swaps = body.parts.filter((q) => zoneFor(D, q) === zoneFor(D, p));
+  const swaps = body.parts.filter((q) => D.parts[q.id].slot === D.parts[p.id].slot); // 팔은 팔과, 다리는 다리와
   if (swaps.length && Math.random() < 0.6) {
     const q = pick(swaps), at = [q.x, q.y];
     removePart(body, q);
