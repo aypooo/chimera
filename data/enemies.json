@@ -45,7 +45,9 @@
       "chief": [
         "skeleton_knight"
       ],
-      "transcend": []
+      "transcend": [
+        "skeleton_lord"
+      ]
     },
     "insect": {
       "name": "곤충",
@@ -70,7 +72,9 @@
       "chief": [
         "harpy_matron"
       ],
-      "transcend": []
+      "transcend": [
+        "harpy_empress"
+      ]
     },
     "lizard": {
       "name": "리자드맨",
@@ -82,7 +86,9 @@
       "chief": [
         "lizard_chief"
       ],
-      "transcend": []
+      "transcend": [
+        "swamp_hunter"
+      ]
     },
     "wolf": {
       "name": "웨어울프",
@@ -179,11 +185,72 @@
       "transcend": [
         "abyss_queen"
       ]
+    },
+    "ghoul": {
+      "name": "구울",
+      "rank": "D",
+      "normal": [
+        "ghoul"
+      ],
+      "elite": [
+        "ghoul_stalker"
+      ],
+      "chief": [
+        "ghoul_ravager"
+      ],
+      "transcend": [
+        "ghoul_lord"
+      ]
+    },
+    "troll": {
+      "name": "트롤",
+      "rank": "C",
+      "normal": [
+        "troll"
+      ],
+      "elite": [
+        "cave_troll"
+      ],
+      "chief": [
+        "war_troll"
+      ],
+      "transcend": [
+        "troll_king"
+      ]
+    },
+    "gargoyle": {
+      "name": "가고일",
+      "rank": "C",
+      "normal": [
+        "gargoyle"
+      ],
+      "elite": [
+        "gargoyle_sentinel"
+      ],
+      "chief": [
+        "gargoyle_warden"
+      ],
+      "transcend": [
+        "cathedral_colossus"
+      ]
     }
   },
   "bosses": [
+    "spider_matriarch",
     "orc_warlord",
-    "goblin_king"
+    "goblin_king",
+    "fenrir_spawn",
+    "adamant_colossus",
+    "chimera_prime",
+    "hellfire_imp",
+    "worldtree_daughter",
+    "abyss_queen",
+    "ghoul_lord",
+    "troll_king",
+    "cathedral_colossus",
+    "harpy_empress",
+    "swamp_hunter",
+    "skeleton_lord"
   ],
   "units": {
     "goblin_slave": {
@@ -209,7 +276,8 @@
       "drops": [
         "goblin_hand",
         "goblin_leg",
-        "goblin_heart"
+        "goblin_heart",
+        "goblin_torso"
       ],
       "grade": "normal"
     },
@@ -247,7 +315,8 @@
         "goblin_head",
         "goblin_eye",
         "goblin_leg",
-        "goblin_heart"
+        "goblin_heart",
+        "goblin_torso"
       ],
       "grade": "elite"
     },
@@ -274,7 +343,8 @@
       "drops": [
         "orc_arm",
         "orc_leg",
-        "orc_heart"
+        "orc_heart",
+        "orc_torso"
       ],
       "grade": "normal"
     },
@@ -347,7 +417,8 @@
       "drops": [
         "bone_arm",
         "bone_leg",
-        "bone_marrow"
+        "bone_marrow",
+        "bone_ribcage"
       ],
       "grade": "normal"
     },
@@ -533,7 +604,8 @@
       "drops": [
         "harpy_wing",
         "harpy_talon",
-        "harpy_heart"
+        "harpy_heart",
+        "harpy_torso"
       ],
       "grade": "normal"
     },
@@ -576,7 +648,8 @@
         "harpy_talon",
         "harpy_head",
         "harpy_heart",
-        "harpy_eye"
+        "harpy_eye",
+        "harpy_torso"
       ],
       "grade": "chief"
     },
@@ -605,7 +678,8 @@
       "drops": [
         "lizard_arm",
         "lizard_tail",
-        "lizard_heart"
+        "lizard_heart",
+        "lizard_torso"
       ],
       "grade": "normal"
     },
@@ -649,7 +723,8 @@
         "lizard_tail",
         "lizard_head",
         "lizard_heart",
-        "lizard_brain"
+        "lizard_brain",
+        "lizard_torso"
       ],
       "grade": "chief"
     },
@@ -657,7 +732,6 @@
       "name": "오크 워로드",
       "race": "orc",
       "tier": "boss",
-      "hpMult": 0.8,
       "stats": {
         "str": 7,
         "agi": 3,
@@ -700,7 +774,8 @@
       ],
       "drops": [
         "warlord_arm",
-        "orc_brain"
+        "orc_brain",
+        "orc_torso"
       ],
       "grade": "transcend"
     },
@@ -708,7 +783,6 @@
       "name": "고블린 대왕",
       "race": "goblin",
       "tier": "boss",
-      "hpMult": 0.8,
       "stats": {
         "str": 4,
         "agi": 8,
@@ -744,7 +818,8 @@
         }
       ],
       "drops": [
-        "goblin_crown"
+        "goblin_crown",
+        "goblin_torso"
       ],
       "grade": "transcend"
     },
@@ -782,7 +857,8 @@
         "goblin_head",
         "goblin_eye",
         "goblin_leg",
-        "goblin_heart"
+        "goblin_heart",
+        "goblin_torso"
       ],
       "grade": "chief"
     },
@@ -902,7 +978,8 @@
       "drops": [
         "wolf_claw",
         "wolf_leg",
-        "wolf_heart"
+        "wolf_heart",
+        "wolf_torso"
       ],
       "grade": "normal"
     },
@@ -940,7 +1017,8 @@
         "wolf_leg",
         "wolf_head",
         "wolf_heart",
-        "wolf_nose"
+        "wolf_nose",
+        "wolf_torso"
       ],
       "grade": "elite"
     },
@@ -979,7 +1057,8 @@
         "wolf_leg",
         "wolf_head",
         "wolf_heart",
-        "wolf_nose"
+        "wolf_nose",
+        "wolf_torso"
       ],
       "grade": "chief"
     },
@@ -1018,7 +1097,8 @@
         "wolf_leg",
         "wolf_head",
         "wolf_heart",
-        "wolf_nose"
+        "wolf_nose",
+        "wolf_torso"
       ],
       "grade": "transcend"
     },
@@ -1047,7 +1127,8 @@
       "drops": [
         "golem_arm",
         "golem_leg",
-        "golem_core"
+        "golem_core",
+        "golem_torso"
       ],
       "grade": "normal"
     },
@@ -1173,7 +1254,8 @@
       ],
       "drops": [
         "manticore_tail",
-        "manticore_heart"
+        "manticore_heart",
+        "manticore_torso"
       ],
       "grade": "normal"
     },
@@ -1210,7 +1292,8 @@
         "manticore_tail",
         "manticore_wing",
         "manticore_heart",
-        "manticore_brain"
+        "manticore_brain",
+        "manticore_torso"
       ],
       "grade": "elite"
     },
@@ -1248,7 +1331,8 @@
         "manticore_wing",
         "manticore_head",
         "manticore_heart",
-        "manticore_brain"
+        "manticore_brain",
+        "manticore_torso"
       ],
       "grade": "chief"
     },
@@ -1287,7 +1371,8 @@
         "manticore_wing",
         "manticore_head",
         "manticore_heart",
-        "manticore_brain"
+        "manticore_brain",
+        "manticore_torso"
       ],
       "grade": "transcend"
     },
@@ -1316,7 +1401,8 @@
       "drops": [
         "imp_arm",
         "imp_wing",
-        "imp_heart"
+        "imp_heart",
+        "imp_torso"
       ],
       "grade": "normal"
     },
@@ -1360,7 +1446,8 @@
         "imp_wing",
         "imp_head",
         "imp_heart",
-        "imp_ember"
+        "imp_ember",
+        "imp_torso"
       ],
       "grade": "elite"
     },
@@ -1405,7 +1492,8 @@
         "imp_wing",
         "imp_head",
         "imp_heart",
-        "imp_ember"
+        "imp_ember",
+        "imp_torso"
       ],
       "grade": "chief"
     },
@@ -1450,7 +1538,8 @@
         "imp_wing",
         "imp_head",
         "imp_heart",
-        "imp_ember"
+        "imp_ember",
+        "imp_torso"
       ],
       "grade": "transcend"
     },
@@ -1479,7 +1568,8 @@
       "drops": [
         "dryad_arm",
         "dryad_leg",
-        "dryad_seed"
+        "dryad_seed",
+        "dryad_torso"
       ],
       "grade": "normal"
     },
@@ -1637,7 +1727,8 @@
       "drops": [
         "naga_tail",
         "naga_arm",
-        "naga_heart"
+        "naga_heart",
+        "naga_torso"
       ],
       "grade": "normal"
     },
@@ -1680,7 +1771,8 @@
         "naga_arm",
         "naga_head",
         "naga_heart",
-        "naga_pearl"
+        "naga_pearl",
+        "naga_torso"
       ],
       "grade": "elite"
     },
@@ -1724,7 +1816,8 @@
         "naga_arm",
         "naga_head",
         "naga_heart",
-        "naga_pearl"
+        "naga_pearl",
+        "naga_torso"
       ],
       "grade": "chief"
     },
@@ -1769,9 +1862,659 @@
         "naga_arm",
         "naga_head",
         "naga_heart",
-        "naga_pearl"
+        "naga_pearl",
+        "naga_torso"
+      ],
+      "grade": "transcend"
+    },
+    "ghoul": {
+      "name": "구울",
+      "race": "ghoul",
+      "tier": "normal",
+      "stats": {
+        "str": 6,
+        "agi": 6,
+        "vit": 5,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 2.0,
+          "power": 0.8
+        }
+      ],
+      "drops": [
+        "ghoul_claw",
+        "ghoul_leg",
+        "ghoul_heart",
+        "ghoul_torso"
+      ],
+      "grade": "normal"
+    },
+    "ghoul_stalker": {
+      "name": "구울 추적자",
+      "race": "ghoul",
+      "tier": "elite",
+      "stats": {
+        "str": 6,
+        "agi": 6,
+        "vit": 5,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "lifesteal",
+        "undead"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.8
+        },
+        {
+          "name": "게걸스러운 물기",
+          "type": "phys",
+          "cd": 3.4,
+          "power": 0.9,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ghoul_claw",
+        "ghoul_leg",
+        "ghoul_heart",
+        "ghoul_head",
+        "ghoul_torso",
+        "ghoul_brain"
+      ],
+      "grade": "elite"
+    },
+    "ghoul_ravager": {
+      "name": "구울 포식자",
+      "race": "ghoul",
+      "tier": "elite",
+      "stats": {
+        "str": 6,
+        "agi": 6,
+        "vit": 5,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "lifesteal",
+        "undead",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.9
+        },
+        {
+          "name": "게걸스러운 물기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.0,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ghoul_claw",
+        "ghoul_leg",
+        "ghoul_heart",
+        "ghoul_head",
+        "ghoul_torso",
+        "ghoul_brain"
+      ],
+      "grade": "chief"
+    },
+    "ghoul_lord": {
+      "name": "시체 군주",
+      "race": "ghoul",
+      "tier": "elite",
+      "stats": {
+        "str": 6,
+        "agi": 6,
+        "vit": 5,
+        "int": 2,
+        "dur": 2
+      },
+      "traits": [
+        "lifesteal",
+        "undead",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "할퀴기",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 1.0
+        },
+        {
+          "name": "게걸스러운 물기",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.1,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 3,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ghoul_claw",
+        "ghoul_leg",
+        "ghoul_heart",
+        "ghoul_head",
+        "ghoul_torso",
+        "ghoul_brain"
+      ],
+      "grade": "transcend"
+    },
+    "troll": {
+      "name": "트롤",
+      "race": "troll",
+      "tier": "normal",
+      "stats": {
+        "str": 7,
+        "agi": 2,
+        "vit": 9,
+        "int": 1,
+        "dur": 4
+      },
+      "traits": [
+        "regen",
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "후려치기",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 1.4
+        }
+      ],
+      "drops": [
+        "troll_arm",
+        "troll_leg",
+        "troll_heart",
+        "troll_torso"
+      ],
+      "grade": "normal"
+    },
+    "cave_troll": {
+      "name": "동굴 트롤",
+      "race": "troll",
+      "tier": "elite",
+      "stats": {
+        "str": 7,
+        "agi": 2,
+        "vit": 9,
+        "int": 1,
+        "dur": 4
+      },
+      "traits": [
+        "regen",
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "후려치기",
+          "type": "phys",
+          "cd": 3.4,
+          "power": 1.4
+        }
+      ],
+      "drops": [
+        "troll_arm",
+        "troll_leg",
+        "troll_heart",
+        "troll_head",
+        "troll_torso",
+        "troll_brain"
+      ],
+      "grade": "elite"
+    },
+    "war_troll": {
+      "name": "전쟁 트롤",
+      "race": "troll",
+      "tier": "elite",
+      "stats": {
+        "str": 7,
+        "agi": 2,
+        "vit": 9,
+        "int": 1,
+        "dur": 4
+      },
+      "traits": [
+        "regen",
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "후려치기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.5
+        },
+        {
+          "name": "짓밟기",
+          "type": "phys",
+          "cd": 5.0,
+          "power": 0.8,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "troll_arm",
+        "troll_leg",
+        "troll_heart",
+        "troll_head",
+        "troll_torso",
+        "troll_brain"
+      ],
+      "grade": "chief"
+    },
+    "troll_king": {
+      "name": "트롤 왕",
+      "race": "troll",
+      "tier": "elite",
+      "stats": {
+        "str": 7,
+        "agi": 2,
+        "vit": 9,
+        "int": 1,
+        "dur": 4
+      },
+      "traits": [
+        "regen",
+        "regen",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "후려치기",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.6
+        },
+        {
+          "name": "짓밟기",
+          "type": "phys",
+          "cd": 4.6,
+          "power": 0.9,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "troll_arm",
+        "troll_leg",
+        "troll_heart",
+        "troll_head",
+        "troll_torso",
+        "troll_brain"
+      ],
+      "grade": "transcend"
+    },
+    "gargoyle": {
+      "name": "가고일",
+      "race": "gargoyle",
+      "tier": "normal",
+      "stats": {
+        "str": 4,
+        "agi": 4,
+        "vit": 5,
+        "int": 4,
+        "dur": 8
+      },
+      "traits": [
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "돌발톱",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 1.0
+        }
+      ],
+      "drops": [
+        "gargoyle_wing",
+        "gargoyle_arm",
+        "gargoyle_core",
+        "gargoyle_torso"
+      ],
+      "grade": "normal"
+    },
+    "gargoyle_sentinel": {
+      "name": "가고일 파수꾼",
+      "race": "gargoyle",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 4,
+        "vit": 5,
+        "int": 4,
+        "dur": 8
+      },
+      "traits": [
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "돌발톱",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 1.0
+        },
+        {
+          "name": "석화의 눈길",
+          "type": "magic",
+          "cd": 6.0,
+          "power": 0.4,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.5
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gargoyle_wing",
+        "gargoyle_arm",
+        "gargoyle_core",
+        "gargoyle_head",
+        "gargoyle_torso",
+        "gargoyle_eye"
+      ],
+      "grade": "elite"
+    },
+    "gargoyle_warden": {
+      "name": "가고일 수호자",
+      "race": "gargoyle",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 4,
+        "vit": 5,
+        "int": 4,
+        "dur": 8
+      },
+      "traits": [
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "돌발톱",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 1.1
+        },
+        {
+          "name": "석화의 눈길",
+          "type": "magic",
+          "cd": 5.5,
+          "power": 0.5,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.5
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gargoyle_wing",
+        "gargoyle_arm",
+        "gargoyle_core",
+        "gargoyle_head",
+        "gargoyle_torso",
+        "gargoyle_eye"
+      ],
+      "grade": "chief"
+    },
+    "cathedral_colossus": {
+      "name": "대성당의 석상",
+      "race": "gargoyle",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 4,
+        "vit": 5,
+        "int": 4,
+        "dur": 8
+      },
+      "traits": [
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "돌발톱",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.2
+        },
+        {
+          "name": "석화의 눈길",
+          "type": "magic",
+          "cd": 5.0,
+          "power": 0.6,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gargoyle_wing",
+        "gargoyle_arm",
+        "gargoyle_core",
+        "gargoyle_head",
+        "gargoyle_torso",
+        "gargoyle_eye"
+      ],
+      "grade": "transcend"
+    },
+    "harpy_empress": {
+      "name": "하피 여제",
+      "race": "harpy",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 10,
+        "vit": 5,
+        "int": 3,
+        "dur": 2
+      },
+      "traits": [
+        "agile",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.8
+        },
+        {
+          "name": "괴성",
+          "type": "magic",
+          "cd": 5.0,
+          "power": 0.4,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "harpy_wing",
+        "harpy_talon",
+        "harpy_head",
+        "harpy_heart",
+        "harpy_torso",
+        "harpy_eye"
+      ],
+      "grade": "transcend"
+    },
+    "swamp_hunter": {
+      "name": "대늪의 사냥꾼",
+      "race": "lizard",
+      "tier": "elite",
+      "stats": {
+        "str": 6,
+        "agi": 5,
+        "vit": 8,
+        "int": 2,
+        "dur": 5
+      },
+      "traits": [
+        "regen",
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "발톱",
+          "type": "phys",
+          "cd": 2.0,
+          "power": 1.1
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.0,
+          "power": 1.0,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 3,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "lizard_arm",
+        "lizard_tail",
+        "lizard_head",
+        "lizard_heart",
+        "lizard_torso",
+        "lizard_brain"
+      ],
+      "grade": "transcend"
+    },
+    "skeleton_lord": {
+      "name": "해골 군주(가칭)",
+      "race": "skeleton",
+      "tier": "elite",
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 3,
+        "dur": 4
+      },
+      "traits": [
+        "undead",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "뼈 베기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 1.1
+        },
+        {
+          "name": "저주",
+          "type": "magic",
+          "cd": 4.0,
+          "power": 1.2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "bone_arm",
+        "skull_head",
+        "bone_ribcage",
+        "bone_leg",
+        "bone_marrow",
+        "lich_brain",
+        "skull_ember"
       ],
       "grade": "transcend"
     }
-  }
+  },
+  "bossRankByFloor": [
+    [
+      "D"
+    ],
+    [
+      "D"
+    ],
+    [
+      "D",
+      "C"
+    ],
+    [
+      "D",
+      "C",
+      "B"
+    ]
+  ]
 }

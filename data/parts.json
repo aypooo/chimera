@@ -1773,5 +1773,556 @@
     },
     "grade": "elite",
     "rank": "C"
+  },
+  "goblin_torso": {
+    "traits": [
+      "plunder"
+    ],
+    "name": "고블린 몸통",
+    "race": "goblin",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "harpy_torso": {
+    "traits": [],
+    "name": "하피 몸통",
+    "race": "harpy",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "grade": "chief",
+    "rank": "D"
+  },
+  "lizard_torso": {
+    "traits": [
+      "regen"
+    ],
+    "name": "리자드맨 몸통",
+    "race": "lizard",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 1,
+      "dur": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "chief",
+    "rank": "D"
+  },
+  "wolf_torso": {
+    "traits": [
+      "frenzy"
+    ],
+    "name": "늑대인간 몸통",
+    "race": "wolf",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 1,
+      "agi": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "manticore_torso": {
+    "traits": [],
+    "name": "맨티코어 몸통",
+    "race": "manticore",
+    "slot": "torso",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "str": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "balanceBase": {
+      "arms": 2,
+      "legs": 4
+    },
+    "grade": "elite",
+    "rank": "B"
+  },
+  "imp_torso": {
+    "traits": [],
+    "name": "임프 몸통",
+    "race": "imp",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "agi": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "naga_torso": {
+    "traits": [],
+    "name": "나가 몸통",
+    "race": "naga",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "ghoul_claw": {
+    "traits": [
+      "lifesteal"
+    ],
+    "name": "구울 손톱팔",
+    "race": "ghoul",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 1,
+      "agi": 1
+    },
+    "skill": {
+      "name": "할퀴기",
+      "type": "phys",
+      "cd": 2.0,
+      "power": 0.8,
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 1,
+          "dur": 3
+        }
+      ]
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "ghoul_leg": {
+    "traits": [],
+    "name": "구울 다리",
+    "race": "ghoul",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 1,
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "ghoul_head": {
+    "traits": [],
+    "name": "구울 머리",
+    "race": "ghoul",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 1,
+      "int": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "게걸스러운 물기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.9,
+      "effects": [
+        {
+          "type": "bleed",
+          "dps": 2,
+          "dur": 3
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "ghoul_torso": {
+    "traits": [
+      "undead"
+    ],
+    "name": "구울 몸통",
+    "race": "ghoul",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 1,
+      "str": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "ghoul_heart": {
+    "traits": [
+      "lifesteal"
+    ],
+    "name": "구울 심장",
+    "race": "ghoul",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1,
+      "str": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "ghoul_brain": {
+    "traits": [
+      "undead"
+    ],
+    "name": "구울 뇌",
+    "race": "ghoul",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1,
+      "str": 1
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "troll_arm": {
+    "traits": [
+      "regen"
+    ],
+    "name": "트롤 팔",
+    "race": "troll",
+    "slot": "arm",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 2,
+      "vit": 1
+    },
+    "skill": {
+      "name": "후려치기",
+      "type": "phys",
+      "cd": 3.6,
+      "power": 1.5
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "troll_leg": {
+    "traits": [
+      "regen"
+    ],
+    "name": "트롤 다리",
+    "race": "troll",
+    "slot": "leg",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "troll_head": {
+    "traits": [],
+    "name": "트롤 머리",
+    "race": "troll",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 1,
+      "str": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "troll_torso": {
+    "traits": [
+      "regen",
+      "regen"
+    ],
+    "name": "트롤 몸통",
+    "race": "troll",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 2,
+      "str": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "troll_heart": {
+    "traits": [
+      "regen"
+    ],
+    "name": "트롤 심장",
+    "race": "troll",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "troll_brain": {
+    "traits": [
+      "regen"
+    ],
+    "name": "트롤 뇌",
+    "race": "troll",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1,
+      "int": 1
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "gargoyle_wing": {
+    "traits": [],
+    "name": "가고일 돌날개",
+    "race": "gargoyle",
+    "slot": "wing",
+    "size": [
+      3,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "stats": {
+      "dur": 1
+    },
+    "mods": {
+      "evaAdd": 2,
+      "defMult": 1.1
+    },
+    "_note": "돌날개: 회피 +2, 방어 +10%",
+    "grade": "normal",
+    "rank": "C"
+  },
+  "gargoyle_arm": {
+    "traits": [
+      "hardened"
+    ],
+    "name": "가고일 팔",
+    "race": "gargoyle",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 1,
+      "dur": 1
+    },
+    "skill": {
+      "name": "돌발톱",
+      "type": "phys",
+      "cd": 2.8,
+      "power": 1.0
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "gargoyle_head": {
+    "traits": [],
+    "name": "가고일 머리",
+    "race": "gargoyle",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "dur": 1,
+      "int": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "석화의 눈길",
+      "type": "magic",
+      "cd": 6.0,
+      "power": 0.4,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 1.5
+        }
+      ]
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "gargoyle_torso": {
+    "traits": [
+      "hardened"
+    ],
+    "name": "가고일 몸통",
+    "race": "gargoyle",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "dur": 2
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "gargoyle_core": {
+    "traits": [
+      "spiked"
+    ],
+    "name": "가고일 핵",
+    "race": "gargoyle",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "dur": 2
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "gargoyle_eye": {
+    "traits": [],
+    "name": "가고일 보석눈",
+    "race": "gargoyle",
+    "slot": "organ",
+    "socket": "head",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "scout": true,
+    "grade": "elite",
+    "rank": "C"
   }
 }

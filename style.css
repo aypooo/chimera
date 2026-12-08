@@ -302,3 +302,17 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 :root { --imp: #c0406e; --dryad: #7fae5a; --naga: #4a7fc0; }
 .race-imp { background: var(--imp); --rc: var(--imp); } .race-dryad { background: var(--dryad); --rc: var(--dryad); } .race-naga { background: var(--naga); --rc: var(--naga); }
 .pcard.race-imp { border-color: var(--imp); } .pcard.race-dryad { border-color: var(--dryad); } .pcard.race-naga { border-color: var(--naga); }
+:root { --ghoul: #8a9a6a; --troll: #5f8a4a; --gargoyle: #7d8794; }
+.race-ghoul { background: var(--ghoul); --rc: var(--ghoul); } .race-troll { background: var(--troll); --rc: var(--troll); } .race-gargoyle { background: var(--gargoyle); --rc: var(--gargoyle); }
+.pcard.race-ghoul { border-color: var(--ghoul); } .pcard.race-troll { border-color: var(--troll); } .pcard.race-gargoyle { border-color: var(--gargoyle); }
+.trait[data-trait] { cursor: pointer; } .trait[data-trait]:active { filter: brightness(1.3); }
+/* 폰: 갈림길 문 3개를 가로 한 줄로(짧게) */
+@media (max-width: 900px) {
+  .doors { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  .door { padding: 8px 6px !important; font-size: 11.5px; line-height: 1.3; text-align: left; }
+  .door .env { font-size: 14px; }
+  .door .effect { font-size: 11px; }
+  .door .flavor { display: none; }
+  .door .enemy { font-size: 11px; word-break: keep-all; }
+}
+@media (max-width: 900px) { .door .enemy.unknown .dim { display: none; } }

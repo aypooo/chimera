@@ -143,5 +143,35 @@
       "evaAdd": -5
     },
     "effectText": "모두 회피 -5"
+  },
+  "crypt": {
+    "name": "시체 안치소",
+    "text": "썩은 냄새가 코를 찌릅니다.",
+    "raceBias": "ghoul",
+    "bias": 0.7,
+    "mods": {
+      "lifestealMult": 1.5
+    },
+    "effectText": "흡혈 +50%"
+  },
+  "bridge": {
+    "name": "트롤의 다리",
+    "text": "다리 밑에서 무언가 으르렁거립니다.",
+    "raceBias": "troll",
+    "bias": 0.7,
+    "mods": {
+      "healMult": 1.2
+    },
+    "effectText": "회복 +20%"
+  },
+  "cathedral": {
+    "name": "무너진 대성당",
+    "text": "석상들의 눈이 따라오는 것 같습니다.",
+    "raceBias": "gargoyle",
+    "bias": 0.7,
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "모두 회피 -3"
   }
 }

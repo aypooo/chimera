@@ -289,8 +289,19 @@ export function extraCells(body) {
   return n;
 }
 
+// 비대화: 몸에 장착해 작동 중인 파츠(몸통·장기 제외)가 차지한 칸 수가 기준(baseCells)을 넘은 만큼.
+// 넘은 칸 cellsPerStack개마다 1단계. 살점으로 늘린 칸 수와는 상관없다.
+export function equippedCells(D, body) {
+  let n = 0;
+  for (const p of connectedSet(D, body)) {
+    const slot = D.parts[p.id].slot;
+    if (slot !== 'torso' && slot !== 'organ') n += partCells(D, p).length;
+  }
+  return n;
+}
 export function overgrowthStacks(D, body) {
-  return Math.floor(extraCells(body) / D.config.overgrowth.cellsPerStack);
+  const o = D.config.overgrowth;
+  return Math.floor(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 16)) / o.cellsPerStack);
 }
 
 export function socketCount(D, body, p) {
@@ -503,5 +514,5 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached, arms, legs, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, equippedCells: equippedCells(D, body), detached, arms, legs, balance, races, raceBonus: rb, healBonus };
 }

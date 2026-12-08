@@ -7,7 +7,11 @@ export function generateDoors(D, kind, fightIndex, floor = 1) {
   const envIds = shuffle(Object.keys(D.environments));
   const races = Object.keys(D.enemies.races);
   if (kind === 'boss') {
-    return shuffle(D.enemies.bosses).slice(0, 2).map((bossId, i) => {
+    // 보스: 그 층에 나올 수 있는 랭크(bossRankByFloor)의 초월 유닛 중 둘
+    const ranks = (D.enemies.bossRankByFloor || [])[Math.min((D.enemies.bossRankByFloor || []).length - 1, floor - 1)];
+    const rk = (id) => D.enemies.units[id].rank || D.enemies.races[D.enemies.units[id].race].rank || 'D';
+    const pool = ranks ? D.enemies.bosses.filter((id) => ranks.includes(rk(id))) : D.enemies.bosses;
+    return shuffle(pool.length >= 2 ? pool : D.enemies.bosses).slice(0, 2).map((bossId, i) => {
       const unit = D.enemies.units[bossId];
       return { envId: envIds[i], tier: 'boss', race: unit.race, enemyIds: [bossId] };
     });
@@ -57,13 +61,18 @@ export function generateDoors(D, kind, fightIndex, floor = 1) {
 // 보상 후보: 처치한 적들의 드랍 + 물약 (살점은 보상과 별개로 지급)
 export function generateRewards(D, enemyIds, extra) {
   const cfg = D.config;
-  const pool = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))];
+  const pool = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
   const n = cfg.rewardChoices + extra;
   const out = [];
   const isBoss = enemyIds.some((id) => D.enemies.units[id].tier === 'boss');
-  if (isBoss) out.push(...shuffle(pool).slice(0, n).map((id) => ({ kind: 'part', id })));
-  if (Math.random() < cfg.potionChance) out.push({ kind: 'potion' });
-  const parts = shuffle(pool);
+  // 몸통은 따로 굴린다: torsoRewardChance 확률로 선택지 하나가 몸통(보스는 항상)
+  const isTorso = (id) => D.parts[id]?.slot === 'torso';
+  const torsos = pool.filter(isTorso);
+  if (torsos.length && (isBoss || Math.random() < (cfg.torsoRewardChance ?? 0.3))) out.push({ kind: 'part', id: pick(torsos) });
+  const others = pool.filter((id) => !isTorso(id));
+  if (isBoss) out.push(...shuffle(others).slice(0, n - out.length).map((id) => ({ kind: 'part', id })));
+  if (out.length < n && Math.random() < cfg.potionChance) out.push({ kind: 'potion' });
+  const parts = shuffle(others.length ? others : pool);
   let i = 0;
   while (out.length < n) {
     out.push({ kind: 'part', id: parts[i % parts.length] });

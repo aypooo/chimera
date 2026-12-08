@@ -30,7 +30,7 @@ function store(value) {
     else localStorage.setItem(CONFIG_KEY, JSON.stringify(configDiff(value, D.defaultConfig)));
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
-const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가' };
+const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '곤충', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일' };
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
 const gradeName = (g) => D.config.grades?.names?.[g] || '';
@@ -759,13 +759,13 @@ function renderBody() {
       </div>
     </div>` : '';
   const unlock = S.unlockMode
-    ? `<div class="held"><div class="label">살점 ${S.flesh}개: 몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. 늘린 칸 ${D.config.overgrowth.cellsPerStack}개마다 비대화 1단계. <button data-act="flesh-done">그만 붙이기</button></div></div>`
+    ? `<div class="held"><div class="label">살점 ${S.flesh}개: 몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. (비대화는 늘린 칸이 아니라 장착한 파츠가 차지한 칸 수로 정해져요.) <button data-act="flesh-done">그만 붙이기</button></div></div>`
     : editable && S.flesh > 0 && !S.levelPick
       ? `<div class="flesh-bar">🥩 살점 <b>${S.flesh}</b>개 · 아무 때나 몸을 넓힐 수 있어요 <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
       : '';
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
-  const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
+  const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
   const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
@@ -783,7 +783,7 @@ function renderBody() {
         <span>공격 <b>${p.atk}</b></span><span>마공 <b>${p.matk}</b></span><span>방어 <b>${p.def}</b></span>
         <span>마방 <b>${p.mdef}</b></span><span>회피 <b>${Math.round(p.eva)}%</b></span><span>충전 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
-      ${p.overgrowth ? `<div class="warn">비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}</div>` : ''}
+      <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
       ${balanceHtml(p)}
       ${raceHtml(p)}
@@ -858,7 +858,7 @@ function partCard(q, extraCls = '') {
   const ps = partStats(D, { id: q.id ?? q, level: lv });
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
-  const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
+  const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
   const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
@@ -912,7 +912,7 @@ function renderDoors() {
     else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">${gradeName(d.grade)}의 기운</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
     return `<button class="door" data-door="${i}" ${busy() ? 'disabled' : ''}>
       <div class="env">${env.name}</div>
-      <div class="dim">"${env.text}"</div>
+      <div class="dim flavor">"${env.text}"</div>
       <div class="effect">${env.effectText}</div>
       ${bias}${intel}
     </button>`;
@@ -1136,7 +1136,7 @@ function showTip(uid, e) {
   if (!q) { if (tip) tip.hidden = true; return; }
   if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; document.body.appendChild(tip); }
   if (tip.dataset.uid !== String(uid) || tip.dataset.lv !== String(q.level) || tip.hidden) {
-    tip.innerHTML = partCard(q); tip.dataset.uid = uid; tip.dataset.lv = q.level;
+    tip.innerHTML = partCard(q); tip.dataset.uid = uid; tip.dataset.lv = q.level; tip.dataset.text = '';
   }
   tip.hidden = false;
   const pad = 16, r = tip.getBoundingClientRect();
@@ -1145,12 +1145,24 @@ function showTip(uid, e) {
   if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
   tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
 }
+function showTextTip(html, e) {
+  let tip = $('#tip');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; document.body.appendChild(tip); }
+  tip.innerHTML = `<div class="pcard">${html}</div>`; tip.dataset.uid = ''; tip.dataset.text = '1'; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(innerWidth - r.width - 8, e.clientX - r.width / 2))}px`;
+  tip.style.top = `${Math.max(8, e.clientY + 14 + r.height > innerHeight ? e.clientY - r.height - 14 : e.clientY + 14)}px`;
+}
 function hideTip() { const tip = $('#tip'); if (tip) tip.hidden = true; }
 
 // ---------- 이벤트 ----------
 function bindEvents() {
   document.addEventListener('click', (e) => {
     const t = e.target;
+    // 특성 이름을 누르면 설명
+    const tr = t.closest('[data-trait]');
+    if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
+    if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
     const act = t.closest('[data-act]')?.dataset.act;
     if (act) {
       ({
@@ -1241,7 +1253,7 @@ function bindEvents() {
     const so = sock && S.body.parts.find((p) => p.uid === Number(sock.dataset.sock.split(':')[0]))?.organs[Number(sock.dataset.sock.split(':')[1])];
     if (so) showTip(so.uid, e);
     else if (part) showTip(Number(part.dataset.uid), e);
-    else hideTip();
+    else if (!$('#tip')?.dataset.text) hideTip();
     if (!S.held) return;
     const wrap = e.target.closest('.gridwrap');
     const pos = wrap ? gridPos(e, wrap) : null;

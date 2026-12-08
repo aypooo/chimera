@@ -52,12 +52,14 @@
   "globalDamageMult": 0.35,
   "battleSpeed": 1.0,
   "overgrowth": {
-    "cellsPerStack": 2,
+    "cellsPerStack": 3,
     "evaZeroAt": 1,
     "slowAt": 2,
     "slowMult": 0.8,
     "bigTargetAt": 3,
-    "dmgTakenAdd": 0.3
+    "dmgTakenAdd": 0.3,
+    "baseCells": 18,
+    "_comment": "비대화: 작동 중인 파츠(몸통·장기 제외)가 차지한 칸이 baseCells를 넘으면, 넘은 칸 cellsPerStack개마다 1단계(시작 몸은 16칸)."
   },
   "levelFlatBonus": 0.5,
   "levelStatBonus": 0,
@@ -65,7 +67,7 @@
   "maxPartLevel": 5,
   "enemyScalePerFight": 0.02,
   "enemyFloorMult": 1.0,
-  "enemyStatMult": 0.7,
+  "enemyStatMult": 0.8,
   "eliteChance": 0.25,
   "stageSize": [
     4,
@@ -129,18 +131,26 @@
         34,
         22,
         10
+      ],
+      [
+        24,
+        32,
+        28,
+        16
       ]
     ],
     "rankChance": {
       "C": [
         0.08,
         0.15,
-        0.25
+        0.25,
+        0.35
       ],
       "B": [
         0.01,
         0.03,
-        0.05
+        0.05,
+        0.08
       ]
     }
   },
@@ -315,9 +325,45 @@
         "eva": 3,
         "text": "마방 +20%, 회피 +3"
       }
+    ],
+    "ghoul": [
+      {
+        "at": 2,
+        "heal": 0.05,
+        "text": "전투 후 회복 +5%p"
+      },
+      {
+        "at": 4,
+        "atk": 1.1,
+        "text": "공격 +10%"
+      }
+    ],
+    "troll": [
+      {
+        "at": 2,
+        "maxHp": 1.1,
+        "text": "최대 체력 +10%"
+      },
+      {
+        "at": 4,
+        "heal": 0.08,
+        "text": "전투 후 회복 +8%p"
+      }
+    ],
+    "gargoyle": [
+      {
+        "at": 2,
+        "def": 1.15,
+        "text": "방어 +15%"
+      },
+      {
+        "at": 4,
+        "mdef": 1.2,
+        "text": "마방 +20%"
+      }
     ]
   },
-  "floorCount": 3,
+  "floorCount": 4,
   "floorClearHealPct": 1,
   "floorClearFlesh": 2,
   "eliteChancePerFloor": 0.1,
@@ -350,5 +396,6 @@
       "boss"
     ],
     "doorsPerStep": 3
-  }
+  },
+  "torsoRewardChance": 0.3
 }
