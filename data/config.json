@@ -12,6 +12,17 @@
     "speedPerAgi": 0.02
   },
   "noLegs": { "evaMult": 0, "speedMult": 0.7 },
+  "bodyBalance": {
+    "_comment": "팔·다리 개수가 기준(base)과 다를 때 한 개당 효과. 페널티는 개수만큼 그대로 쌓이고, 이득은 diminish만큼씩 줄어든다(2번째 추가분은 ×diminish, 3번째는 ×diminish²)",
+    "baseArms": 2, "baseLegs": 2,
+    "diminish": 0.6,
+    "extraArmSkillDiminish": 0.6,
+    "missingArm": { "speedMult": 1.15, "defMult": 1.15 },
+    "extraArm": { "speedMult": 0.85, "evaMult": 0.6, "defMult": 0.7 },
+    "missingLeg": { "evaMult": 0.5, "speedMult": 0.85 },
+    "extraLeg": { "evaAdd": 6, "speedMult": 1.1, "powerMult": 0.95 }
+  },
+
   "defConstant": 100,
   "critChance": 0.05,
   "critMult": 1.5,

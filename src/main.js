@@ -2,7 +2,7 @@ import { loadData, CONFIG_KEY } from './data.js';
 import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
-  socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage,
+  socketCount, socketType, isOrgan, zoneFor, connectedSet, createStage, bodyBalance,
   partStats,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
@@ -577,7 +577,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.adj ? ` · 인접 +${s.adj}` : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.adj ? ` · 인접 +${s.adj}` : ''}${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
     <div class="boards">
@@ -599,11 +599,44 @@ function renderBody() {
       </div>
       ${p.overgrowth ? `<div class="warn">비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}</div>` : ''}
       ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
+      ${balanceHtml(p)}
       ${p.detached ? `<div class="warn">몸통에 이어지지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시)</div>` : ''}
       <div class="traits">특성: ${traits}</div>
       <ul class="skills">${skills}</ul>
     </div>
     <div class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 능력치가 떠요.' : '파츠를 탭하면 손에 들리고 능력치가 보여요.'}</div>`;
+}
+
+// 체형(팔·다리 개수) 효과 한 줄과, 손에 든 팔·다리를 붙였을 때의 변화
+function balanceHtml(p) {
+  const B = D.config.bodyBalance;
+  if (!B) return '';
+  const fx = (b) => {
+    const t = [];
+    const pct = (m) => `${m >= 1 ? '+' : ''}${Math.round((m - 1) * 100)}%`;
+    if (Math.abs(b.speedMult - 1) > 0.001) t.push(`충전 ${pct(b.speedMult)}`);
+    if (Math.abs(b.evaMult - 1) > 0.001) t.push(`회피 ${pct(b.evaMult)}`);
+    if (b.evaAdd) t.push(`회피 +${b.evaAdd}`);
+    if (Math.abs(b.powerMult - 1) > 0.001) t.push(`스킬 위력 ${pct(b.powerMult)}`);
+    if (Math.abs(b.defMult - 1) > 0.001) t.push(`방어 ${pct(b.defMult)}`);
+    return t.join(', ');
+  };
+  const dl = p.balance.delta || {};
+  const sg = (v, f = 0) => `${v > 0 ? '+' : ''}${v.toFixed(f)}`;
+  const nums = [
+    Math.abs(dl.def || 0) >= 1 ? `방어 ${sg(dl.def)}` : '',
+    Math.abs(dl.eva || 0) >= 0.1 ? `회피 ${sg(dl.eva, 1)}%p` : '',
+    Math.abs(dl.speed || 0) >= 0.005 ? `충전 ${sg(dl.speed, 2)}` : '',
+  ].filter(Boolean).join(', ');
+  const now = fx(p.balance) + (nums ? ` <span class="dim">→ ${nums}</span>` : '');
+  let next = '';
+  const slot = S.held && D.parts[S.held.id].slot;
+  if (slot === 'arm' || slot === 'leg') {
+    const b = bodyBalance(D, p.arms + (slot === 'arm'), p.legs + (slot === 'leg'));
+    next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
+  }
+  return `<div class="balance">체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${B.baseArms}·${B.baseLegs})</span> ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
+    <div class="dim">팔이 많으면 공격 횟수↑ 대신 충전·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 충전·방어↑. 다리가 많으면 충전·회피↑ 대신 스킬 위력↓, 적으면 회피·충전↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
 
 function overgrowthText(n) {

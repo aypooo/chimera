@@ -203,30 +203,69 @@ export function partStats(D, p) {
   return out;
 }
 
+// 체형: 팔·다리 개수가 기준과 다르면 한 개당 효과를 쌓는다.
+// 팔이 많으면 스킬(공격 횟수)이 늘지만 굼뜨고 방어가 얇아지고, 다리가 많으면 빠르고 잘 피하지만 한 방이 약해진다.
+// 페널티는 그대로 쌓이고, 이득(1보다 큰 배수, 회피 가산)은 같은 부위를 더 붙일수록 diminish만큼씩 줄어든다.
+export function bodyBalance(D, arms, legs) {
+  const B = D.config.bodyBalance;
+  const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
+  if (!B) return r;
+  const dim = B.diminish ?? 1;
+  const apply = (fx, n) => {
+    if (!fx) return;
+    for (let i = 0; i < n; i++) {
+      const k = dim ** i;
+      for (const key of ['evaMult', 'speedMult', 'powerMult', 'defMult']) {
+        const m = fx[key] ?? 1;
+        r[key] *= m > 1 ? 1 + (m - 1) * k : m;
+      }
+      r.evaAdd += (fx.evaAdd ?? 0) * k;
+    }
+  };
+  const da = arms - B.baseArms, dl = legs - B.baseLegs;
+  apply(da < 0 ? B.missingArm : B.extraArm, Math.abs(da));
+  apply(dl < 0 ? B.missingLeg : B.extraLeg, Math.abs(dl));
+  return r;
+}
+
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
 export function computePlayer(D, body) {
   const cfg = D.config;
   const stats = { ...cfg.statBase };
   const traits = {};
   const skills = [];
-  let hasLegs = false, scout = false;
+  let hasLegs = false, scout = false, arms = 0, legs = 0;
   for (const p of equippedAll(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
     for (const t of partTraits(D, p)) traits[t] = (traits[t] || 0) + 1;
-    if (def.slot === 'leg') hasLegs = true;
+    if (def.slot === 'leg') { hasLegs = true; legs++; }
+    if (def.slot === 'arm') arms++;
     if (def.scout) scout = true;
     if (def.skill) {
       const adj = cfg.adjacencySynergy && p.x !== null ? adjacencyCount(D, body, p) : 0;
       const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (1 + cfg.adjacencyBonusPerNeighbor * adj);
-      skills.push({ ...def.skill, power, partUid: p.uid, adj, level: p.level });
+      skills.push({ ...def.skill, power, partUid: p.uid, adj, level: p.level, fromArm: def.slot === 'arm' });
     }
   }
   const og = overgrowthStacks(D, body);
   const c = deriveCombat(D, stats);
+  const balance = bodyBalance(D, arms, legs);
+  const before = { def: c.def, eva: c.eva, speed: c.speed };
+  c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
+  c.speed *= balance.speedMult;
+  c.def = Math.round(c.def * balance.defMult);
+  for (const s of skills) s.power *= balance.powerMult;
+  // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
+  const B = cfg.bodyBalance;
+  if (B && arms > B.baseArms) {
+    const armSkills = skills.filter((s) => s.fromArm).sort((a, b) => b.power - a.power);
+    armSkills.slice(B.baseArms).forEach((s, i) => { s.power *= (B.extraArmSkillDiminish ?? 1) ** (i + 1); s.extra = true; });
+  }
+  balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
   if (!hasLegs) { c.eva *= cfg.noLegs.evaMult; c.speed *= cfg.noLegs.speedMult; }
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached, arms, legs, balance };
 }
