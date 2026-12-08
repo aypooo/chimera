@@ -15,7 +15,7 @@ const LIGHT = 'rgba(255,255,255,.28)';
 const BODY = 'var(--rc)';
 const BONE = '#e9e3cf';
 
-const g = (inner, extra = '') => `<g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${extra}>${inner}</g>`;
+const g = (inner, extra = 'stroke-width="4"') => `<g stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" ${extra}>${inner}</g>`;
 
 // ---------- 공통: 잘린 단면과 꿰맨 자국 ----------
 const WOUND = '#4a1414', GORE = '#7a2020', STITCH = '#120a0a';
@@ -41,7 +41,7 @@ const vein = (d) => `<path d="${d}" fill="none" stroke="${SHADE}" stroke-width="
 // ---------- 팔 ----------
 // 위(어깨) → 아래(손). 잘린 어깨, 근육이 붙은 위팔, 튀어나온 팔꿈치 뼈, 마른 아래팔, 길고 앙상한 손가락
 function arm(W, H, o = {}) {
-  const cx = W / 2, t = o.thick ?? 0.42, lw = W * t;
+  const cx = W / 2, t = o.thick ?? 0.42, lw = W * Math.min(0.9, t * 1.35);
   const handR = o.handR ?? 30;
   const elbow = H * (o.elbowAt ?? 0.46), wrist = H - handR * 2 - 4;
   let s = '';
@@ -91,7 +91,7 @@ function boneLimb(W, H, foot) {
 // ---------- 다리 ----------
 // 위(엉덩이) → 아래(발). 잘린 허벅지, 무릎뼈, 마른 정강이, 뼈가 드러난 발
 function leg(W, H, o = {}) {
-  const cx = W / 2, lw = W * (o.thick ?? 0.46);
+  const cx = W / 2, lw = W * Math.min(0.9, (o.thick ?? 0.46) * 1.35);
   const knee = H * (o.kneeAt ?? 0.48), ankle = H - 34;
   let s = '';
   s += `<path d="M${cx - lw / 2} 12 C ${cx - lw * 0.58} ${knee * 0.5}, ${cx - lw * 0.4} ${knee * 0.85}, ${cx - lw * 0.28} ${knee} L ${cx + lw * 0.28} ${knee} C ${cx + lw * 0.4} ${knee * 0.85}, ${cx + lw * 0.56} ${knee * 0.5}, ${cx + lw / 2} 12 Z" fill="${BODY}"/>`;
@@ -107,34 +107,42 @@ function leg(W, H, o = {}) {
 }
 
 // ---------- 머리 ----------
-// 갸름하고 퀭한 얼굴: 광대뼈, 꺼진 눈구멍과 작게 빛나는 눈, 콧구멍, 이를 드러낸 입, 목의 잘린 단면
+// 도트로 줄였을 때도 읽히도록 큼직하게: 넓은 턱, 깊은 눈구멍에 빛나는 눈동자(2픽셀 이상), 이빨이 늘어선 큰 입.
+// 옵션: ears 뾰족귀, skull 맨해골, eyes 'many' 여러 눈 / 'cyclops' 외눈, brow 눈썹뼈, tusks 엄니, fangs 송곳니,
+//       grin 찢어진 입, maw 턱이 벌어진 아가리, horns 뿔, crown 왕관, eyeColor 눈빛
 function head(W, H, o = {}) {
-  const cx = W / 2, cy = H * 0.5, rx = Math.min(W, H) * 0.27, ry = Math.min(W, H) * 0.36;
+  const cx = W / 2, cy = H * 0.45, m = Math.min(W, H), rx = m * 0.34, ry = m * 0.34;
+  const fill = o.skull ? BONE : BODY, DARKC = '#0b0608';
+  const glow = o.eyeColor ?? (o.skull ? '#94e4e0' : '#f2668e');
   let s = '';
-  if (o.ears) s += `<path d="M${cx - rx * 0.8} ${cy - ry * 0.2} L${cx - rx * 1.9} ${cy - ry * 0.9} L${cx - rx * 0.9} ${cy + ry * 0.15}Z" fill="${BODY}"/><path d="M${cx + rx * 0.8} ${cy - ry * 0.2} L${cx + rx * 1.9} ${cy - ry * 0.9} L${cx + rx * 0.9} ${cy + ry * 0.15}Z" fill="${BODY}"/>`;
-  const fill = o.skull ? BONE : BODY;
-  // 두개골 윤곽: 위가 넓고 턱으로 좁아짐
-  s += `<path d="M${cx} ${cy - ry} C ${cx + rx * 1.15} ${cy - ry}, ${cx + rx * 1.1} ${cy + ry * 0.2}, ${cx + rx * 0.62} ${cy + ry * 0.7} L ${cx + rx * 0.3} ${cy + ry} L ${cx - rx * 0.3} ${cy + ry} L ${cx - rx * 0.62} ${cy + ry * 0.7} C ${cx - rx * 1.1} ${cy + ry * 0.2}, ${cx - rx * 1.15} ${cy - ry}, ${cx} ${cy - ry} Z" fill="${fill}"/>`;
-  if (!o.skull) s += `<path d="M${cx - rx * 0.85} ${cy + ry * 0.05} q ${rx * 0.3} ${ry * 0.3} ${rx * 0.45} ${ry * 0.2} M${cx + rx * 0.85} ${cy + ry * 0.05} q ${-rx * 0.3} ${ry * 0.3} ${-rx * 0.45} ${ry * 0.2}" fill="none" stroke="${SHADE}" stroke-width="4"/>`; // 광대 그늘
-  const ey = cy - ry * 0.12, ex = rx * 0.42;
-  if (o.eyes === 'many') s += [[-0.55, -0.35], [0.55, -0.35], [-0.22, -0.12], [0.22, -0.12], [-0.7, 0], [0.7, 0], [0, -0.45]].map(([a, b]) => `<circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="${rx * 0.11}" fill="#0a0a0a"/><circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="${rx * 0.04}" fill="#d02030" stroke="none"/>`).join('');
-  else {
-    const glow = o.eyeColor ?? (o.skull ? '#7fd0ff' : '#c8b878');
-    s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * ex}" cy="${ey}" rx="${rx * 0.26}" ry="${ry * 0.15}" fill="#0c0808"/><circle cx="${cx + sg * ex}" cy="${ey + 1}" r="${rx * 0.07}" fill="${glow}" stroke="none"/>`).join('');
+  if (o.horns) s += [-1, 1].map((sg) => `<path d="M${cx + sg * rx * 0.55} ${cy - ry * 0.7} C ${cx + sg * rx * 1.2} ${cy - ry * 1.1}, ${cx + sg * rx * 1.5} ${cy - ry * 0.6}, ${cx + sg * rx * 1.45} ${cy - ry * 1.35} C ${cx + sg * rx * 1.15} ${cy - ry * 0.95}, ${cx + sg * rx * 0.95} ${cy - ry * 0.95}, ${cx + sg * rx * 0.3} ${cy - ry * 0.5} Z" fill="${BONE}"/>`).join('');
+  if (o.ears) s += [-1, 1].map((sg) => `<path d="M${cx + sg * rx * 0.8} ${cy - ry * 0.35} L${cx + sg * rx * 1.75} ${cy - ry * 1.05} L${cx + sg * rx * 1.25} ${cy - ry * 0.1} L${cx + sg * rx * 0.85} ${cy + ry * 0.15}Z" fill="${fill}"/><path d="M${cx + sg * rx * 1.0} ${cy - ry * 0.3} L${cx + sg * rx * 1.5} ${cy - ry * 0.8}" stroke="${WOUND}" stroke-width="8"/>`).join('');
+  // 두개골: 위는 둥글고 턱이 넓게 벌어진 짐승 같은 윤곽
+  const jw = o.maw ? 1.15 : 0.95;
+  s += `<path d="M${cx} ${cy - ry} C ${cx + rx * 1.1} ${cy - ry}, ${cx + rx * 1.05} ${cy - ry * 0.1}, ${cx + rx * jw} ${cy + ry * 0.45} Q ${cx + rx * jw} ${cy + ry * 1.0} ${cx + rx * 0.4} ${cy + ry * 1.05} L ${cx - rx * 0.4} ${cy + ry * 1.05} Q ${cx - rx * jw} ${cy + ry * 1.0} ${cx - rx * jw} ${cy + ry * 0.45} C ${cx - rx * 1.05} ${cy - ry * 0.1}, ${cx - rx * 1.1} ${cy - ry}, ${cx} ${cy - ry} Z" fill="${fill}"/>`;
+  // 눈썹 그늘 띠
+  s += `<path d="M${cx - rx * 0.9} ${cy - ry * 0.3} Q ${cx} ${cy - ry * 0.05} ${cx + rx * 0.9} ${cy - ry * 0.3} L ${cx + rx * 0.85} ${cy + ry * 0.05} Q ${cx} ${cy + ry * 0.2} ${cx - rx * 0.85} ${cy + ry * 0.05} Z" fill="rgba(0,0,0,.32)" stroke="none"/>`;
+  const ey = cy - ry * 0.08;
+  if (o.eyes === 'many') s += [[-0.6, -0.42], [0.6, -0.42], [-0.28, -0.12], [0.28, -0.12], [-0.72, 0.08], [0.72, 0.08], [0, -0.55]].map(([a, b]) => `<circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="13" fill="${DARKC}" stroke="none"/><circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="8" fill="${glow}" stroke="none"/>`).join('');
+  else if (o.eyes === 'cyclops') s += `<ellipse cx="${cx}" cy="${ey}" rx="${rx * 0.5}" ry="${ry * 0.36}" fill="${DARKC}"/><circle cx="${cx}" cy="${ey}" r="${rx * 0.36}" fill="#f4e9cf" stroke="none"/><circle cx="${cx + 4}" cy="${ey + 2}" r="${rx * 0.18}" fill="${glow}" stroke="none"/><circle cx="${cx + 4}" cy="${ey + 2}" r="7" fill="${DARKC}" stroke="none"/>`;
+  else s += [-1, 1].map((sg) => `<path d="M${cx + sg * rx * 0.72} ${ey - ry * 0.18} L${cx + sg * rx * 0.12} ${ey - ry * 0.02} L${cx + sg * rx * 0.2} ${ey + ry * 0.2} L${cx + sg * rx * 0.66} ${ey + ry * 0.16} Z" fill="${DARKC}" stroke="none"/><circle cx="${cx + sg * rx * 0.4}" cy="${ey + ry * 0.06}" r="10" fill="${glow}" stroke="none"/>`).join('');
+  if (o.brow) s += `<path d="M${cx - rx * 0.95} ${ey - ry * 0.3} L${cx - rx * 0.05} ${ey - ry * 0.04} M${cx + rx * 0.95} ${ey - ry * 0.3} L${cx + rx * 0.05} ${ey - ry * 0.04}" stroke="${DARKC}" stroke-width="12"/>`;
+  if (o.skull) s += `<path d="M${cx - 9} ${cy + ry * 0.2} L${cx} ${cy + ry * 0.42} L${cx + 9} ${cy + ry * 0.2} Z" fill="${DARKC}" stroke="none"/>`; // 비강
+  // 입: 큰 검은 아가리에 위아래로 엇갈린 이빨
+  const mw = rx * (o.maw ? 0.95 : o.grin ? 0.85 : 0.6), my = cy + ry * (o.maw ? 0.5 : 0.6), mh = o.maw ? 40 : o.grin ? 22 : 16;
+  s += `<path d="M${cx - mw} ${my} Q ${cx} ${my - 8} ${cx + mw} ${my} Q ${cx + mw * 0.7} ${my + mh} ${cx} ${my + mh} Q ${cx - mw * 0.7} ${my + mh} ${cx - mw} ${my} Z" fill="${DARKC}"/>`;
+  const nT = Math.max(3, Math.round((mw * 2) / 22)), tw = 10, th = o.maw ? 16 : 10;
+  for (let i = 0; i < nT; i++) {
+    const x = cx - mw * 0.78 + (mw * 1.56 * i) / (nT - 1);
+    s += `<path d="M${x - tw / 2} ${my - 3} L${x + tw / 2} ${my - 3} L${x} ${my + th}Z" fill="${BONE}" stroke="none"/>`;
+    if (o.maw || o.grin) { const x2 = x + (mw * 0.78) / (nT - 1); if (i < nT - 1) s += `<path d="M${x2 - tw / 2} ${my + mh - 2} L${x2 + tw / 2} ${my + mh - 2} L${x2} ${my + mh - th}Z" fill="${BONE}" stroke="none"/>`; }
   }
-  if (o.brow) s += `<path d="M${cx - rx * 0.85} ${ey - ry * 0.22} L${cx - rx * 0.1} ${ey - ry * 0.08} M${cx + rx * 0.85} ${ey - ry * 0.22} L${cx + rx * 0.1} ${ey - ry * 0.08}" stroke-width="8"/>`;
-  s += `<path d="M${cx - 4} ${cy + ry * 0.15} l4 ${ry * 0.18} l4 ${-ry * 0.18}" fill="#0c0808" stroke="none"/>`; // 콧구멍
-  // 입: 이가 드러난 일자 입(grin이면 귀까지 찢어짐)
-  const mw = rx * (o.grin ? 0.95 : 0.55), my = cy + ry * 0.55;
-  s += `<path d="M${cx - mw} ${my} Q ${cx} ${my + (o.grin ? 12 : 4)} ${cx + mw} ${my}" fill="#140a0a" stroke-width="3"/>`;
-  const nT = o.grin ? 7 : 4;
-  s += Array.from({ length: nT }, (_, i) => { const x = cx - mw * 0.8 + (mw * 1.6 * i) / (nT - 1); return `<line x1="${x}" y1="${my - 1}" x2="${x}" y2="${my + 5}" stroke="${BONE}" stroke-width="3"/>`; }).join('');
-  if (o.tusks) s += `<path d="M${cx - rx * 0.45} ${my + 2} l-2 -24 l10 22z M${cx + rx * 0.35} ${my + 2} l2 -24 l8 22z" fill="${BONE}"/>`;
-  if (o.fangs) s += `<path d="M${cx - rx * 0.25} ${my} l3 16 l4 -16z M${cx + rx * 0.18} ${my} l3 16 l4 -16z" fill="${BONE}"/>`;
-  if (o.crown) s += `<path d="M${cx - rx * 0.9} ${cy - ry * 0.72} l2 -26 l${rx * 0.3} 18 l${rx * 0.3} -28 l${rx * 0.3} 28 l${rx * 0.3} -18 l${rx * 0.3} 26z" fill="#6a5520"/><path d="M${cx - rx * 0.9} ${cy - ry * 0.72} h${rx * 1.8}" stroke="${GORE}" stroke-width="4"/>`;
-  if (!o.skull) s += stitches(cx - rx * 0.6, cy - ry * 0.75, cx + rx * 0.2, cy - ry * 0.45, 3); // 이마 봉합
-  s += `<rect x="${cx - rx * 0.3}" y="${cy + ry}" width="${rx * 0.6}" height="${H - (cy + ry) - 6}" fill="${fill}"/>` + stump(cx, H - 10, rx * 0.6);
-  return g(s);
+  if (o.tusks) s += `<path d="M${cx - mw - 2} ${my + mh * 0.5} C ${cx - mw - 12} ${my - 10}, ${cx - mw} ${my - 30}, ${cx - mw + 6} ${my - 40} L ${cx - mw + 14} ${my + 2} Z M${cx + mw + 2} ${my + mh * 0.5} C ${cx + mw + 12} ${my - 10}, ${cx + mw} ${my - 30}, ${cx + mw - 6} ${my - 40} L ${cx + mw - 14} ${my + 2} Z" fill="${BONE}"/>`;
+  if (o.fangs) s += `<path d="M${cx - mw * 0.45 - 7} ${my - 2} L${cx - mw * 0.45 + 7} ${my - 2} L${cx - mw * 0.45} ${my + 26}Z M${cx + mw * 0.45 - 7} ${my - 2} L${cx + mw * 0.45 + 7} ${my - 2} L${cx + mw * 0.45} ${my + 26}Z" fill="${BONE}"/>`;
+  if (o.crown) s += `<path d="M${cx - rx * 0.85} ${cy - ry * 0.72} l0 -34 l${rx * 0.42} 20 l${rx * 0.43} -36 l${rx * 0.43} 36 l${rx * 0.42} -20 l0 34z" fill="#aa5a38"/><path d="M${cx - rx * 0.85} ${cy - ry * 0.74} h${rx * 1.7}" stroke="${GORE}" stroke-width="8"/>`;
+  if (!o.skull && !o.crown && !o.horns) s += `<path d="M${cx - rx * 0.55} ${cy - ry * 0.85} L${cx + rx * 0.15} ${cy - ry * 0.5}" stroke="${GORE}" stroke-width="7"/>` + [0, 1, 2].map((i) => { const t = (i + 0.5) / 3, x = cx - rx * 0.55 + rx * 0.7 * t, y = cy - ry * 0.85 + ry * 0.35 * t; return `<path d="M${x - 6} ${y + 7} L${x + 6} ${y - 7}" stroke="${DARKC}" stroke-width="5"/>`; }).join(''); // 이마 봉합
+  s += `<rect x="${cx - rx * 0.32}" y="${cy + ry * 1.0}" width="${rx * 0.64}" height="${H - (cy + ry) - 4}" fill="${fill}"/>` + `<ellipse cx="${cx}" cy="${H - 8}" rx="${rx * 0.34}" ry="8" fill="${WOUND}"/>`;
+  return g(s, 'stroke-width="6"');
 }
 
 // ---------- 몸통 ----------
@@ -153,17 +161,30 @@ function torso(W, H, o = {}) {
     s += `<path d="M${cx - W * 0.3} ${H - 28} q ${W * 0.3} -30 ${W * 0.6} 0" fill="none" stroke="${BONE}" stroke-width="12"/>`;
     return g(s);
   }
-  const sh = W * (o.bulk ? 0.48 : 0.44), wa = W * (o.bulk ? 0.36 : 0.28);
-  s += `<path d="M${cx - sh} 26 Q ${cx - sh * 0.4} 10 ${cx} 14 Q ${cx + sh * 0.4} 10 ${cx + sh} 26 L ${cx + sh * 0.92} ${H * 0.42} Q ${cx + wa * 1.15} ${H * 0.7} ${cx + wa} ${H - 18} L ${cx - wa} ${H - 18} Q ${cx - wa * 1.15} ${H * 0.7} ${cx - sh * 0.92} ${H * 0.42} Z" fill="${BODY}"/>`;
-  // 피부 아래 갈비뼈 결
-  for (let i = 0; i < 4; i++) { const y = H * (0.3 + i * 0.08), w = sh * (0.75 - i * 0.06); s += `<path d="M${cx - 10} ${y} q ${-w * 0.6} -4 ${-w} ${H * 0.05} M${cx + 10} ${y} q ${w * 0.6} -4 ${w} ${H * 0.05}" fill="none" stroke="${SHADE}" stroke-width="4"/>`; }
+  const sh = W * (o.bulk ? 0.49 : 0.45), wa = W * (o.bulk ? 0.38 : 0.3), DK = '#0b0608';
+  // 굽은 등에 불룩 솟은 승모근, 가슴, 처진 배
+  s += `<path d="M${cx - sh} 34 Q ${cx - sh * 0.75} 6 ${cx - sh * 0.3} 16 Q ${cx} 24 ${cx + sh * 0.3} 16 Q ${cx + sh * 0.75} 6 ${cx + sh} 34 L ${cx + sh * 0.96} ${H * 0.45} Q ${cx + wa * 1.3} ${H * 0.72} ${cx + wa} ${H - 16} L ${cx - wa} ${H - 16} Q ${cx - wa * 1.3} ${H * 0.72} ${cx - sh * 0.96} ${H * 0.45} Z" fill="${BODY}"/>`;
+  // 가슴 아래 그늘과 갈비뼈 굵은 결
+  s += `<path d="M${cx - sh * 0.8} ${H * 0.34} Q ${cx - sh * 0.4} ${H * 0.42} ${cx - 8} ${H * 0.36} M${cx + sh * 0.8} ${H * 0.34} Q ${cx + sh * 0.4} ${H * 0.42} ${cx + 8} ${H * 0.36}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="10"/>`;
+  for (let i = 0; i < 3; i++) { const y = H * (0.47 + i * 0.08), w = sh * (0.8 - i * 0.08); s += `<path d="M${cx + 14} ${y} q ${w * 0.6} -6 ${w} ${H * 0.04}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="7"/>`; }
+  // 옆구리의 벌어진 상처: 살이 갈라져 갈비뼈가 보인다
+  const wx = cx - sh * 0.48, wy = H * 0.58, wr = W * 0.14;
+  s += `<ellipse cx="${wx}" cy="${wy}" rx="${wr + 6}" ry="${wr * 0.85 + 6}" fill="${GORE}"/><ellipse cx="${wx}" cy="${wy}" rx="${wr}" ry="${wr * 0.85}" fill="${DK}"/>`;
+  s += [-0.45, 0.05, 0.55].map((f) => `<path d="M${wx - wr} ${wy + f * wr * 0.8} Q ${wx} ${wy + f * wr * 0.8 - 8} ${wx + wr} ${wy + f * wr * 0.8}" fill="none" stroke="${BONE}" stroke-width="8" stroke-linecap="butt"/>`).join('');
   // 어깨 단면
-  s += `<ellipse cx="${cx - sh + 10}" cy="30" rx="12" ry="16" fill="${WOUND}"/><ellipse cx="${cx + sh - 10}" cy="30" rx="12" ry="16" fill="${WOUND}"/>`;
-  // Y자 부검 봉합
-  s += stitches(cx - sh * 0.7, 34, cx, H * 0.36, 4) + stitches(cx + sh * 0.7, 34, cx, H * 0.36, 4) + stitches(cx, H * 0.36, cx, H - 30, 5);
-  if (o.scars) s += `<path d="M${cx - sh * 0.7} ${H * 0.55} l${sh * 0.5} ${H * 0.12} M${cx + sh * 0.2} ${H * 0.7} l${sh * 0.4} -${H * 0.1}" stroke="${GORE}" stroke-width="6"/>`;
-  s += `<ellipse cx="${cx}" cy="${H - 18}" rx="${wa}" ry="9" fill="${WOUND}"/>`; // 허리 단면
-  return g(s);
+  s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * (sh - 12)}" cy="38" rx="16" ry="20" fill="${WOUND}"/><circle cx="${cx + sg * (sh - 12)}" cy="38" r="6" fill="${BONE}" stroke="none"/>`).join('');
+  // Y자 부검 봉합: 굵은 상처선 + 검은 실
+  const seam = (x1, y1, x2, y2, n) => {
+    let t = `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${GORE}" stroke-width="8"/>`;
+    const ang = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, ux = Math.cos(ang) * 10, uy = Math.sin(ang) * 10;
+    for (let k = 0; k < n; k++) { const f = (k + 0.5) / n, x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f; t += `<path d="M${x - ux} ${y - uy} L${x + ux} ${y + uy}" stroke="${DK}" stroke-width="5"/>`; }
+    return t;
+  };
+  s += seam(cx - sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx + sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx, H * 0.4, cx, H - 30, 4);
+  if (o.scars) s += `<path d="M${cx + sh * 0.25} ${H * 0.62} l${sh * 0.5} -${H * 0.1} M${cx + sh * 0.3} ${H * 0.72} l${sh * 0.4} -${H * 0.06}" stroke="${GORE}" stroke-width="9"/>`;
+  if (o.bulk) s += [-1, 1].map((sg) => `<path d="M${cx + sg * sh * 0.55} 14 l${sg * 6} -22 l${sg * 12} 20 Z M${cx + sg * sh * 0.8} 22 l${sg * 8} -18 l${sg * 8} 20 Z" fill="${BONE}"/>`).join(''); // 어깨 뼈가시
+  s += `<ellipse cx="${cx}" cy="${H - 16}" rx="${wa}" ry="10" fill="${WOUND}"/>`; // 허리 단면
+  return g(s, 'stroke-width="5"');
 }
 
 function spiderTorso(W, H) {
@@ -299,11 +320,11 @@ export const ART = {
   human_heart: (W, H) => heart(W, H),
   human_brain: (W, H) => brain(W, H),
   goblin_hand: (W, H) => clawHand(W, H),
-  goblin_head: (W, H) => head(W, H, { ears: true, eyeColor: '#e8d33a', grin: true }),
+  goblin_head: (W, H) => head(W, H, { ears: true, eyeColor: '#e2a266', grin: true }),
   goblin_eye: (W, H) => eye(W, H),
   goblin_leg: (W, H) => leg(W, H, { thick: 0.34, footLen: 32 }),
   goblin_heart: (W, H) => heart(W, H, '#6aa84f'),
-  goblin_crown: (W, H) => head(W, H, { ears: true, eyeColor: '#e8d33a', grin: true, crown: true }),
+  goblin_crown: (W, H) => head(W, H, { ears: true, eyeColor: '#e2a266', grin: true, crown: true }),
   orc_arm: (W, H) => arm(W, H, { thick: 0.54, handR: 34, bracer: true }),
   warlord_arm: (W, H) => arm(W, H, { thick: 0.56, handR: 32, bracer: true, axe: true }),
   orc_head: (W, H) => head(W, H, { tusks: true, brow: true }),
@@ -341,7 +362,7 @@ export const ART = {
   golem_core: (W, H) => gland(W, H),
   manticore_tail: (W, H, D) => chain(D, 'manticore_tail', { width: 30, blade: true }),
   manticore_wing: (W, H) => wing(W, H),
-  manticore_head: (W, H) => head(W, H, { ears: true, fangs: true, brow: true }),
+  manticore_head: (W, H) => head(W, H, { ears: true, maw: true, brow: true }),
   manticore_heart: (W, H) => heart(W, H, '#b0302a'),
   orc_brain: (W, H) => brain(W, H, '#c98a6a'),
   spider_eyes: (W, H) => eye(W, H),
@@ -352,12 +373,12 @@ export const ART = {
   manticore_brain: (W, H) => brain(W, H, '#e08a70'),
   skull_ember: (W, H) => gland(W, H),
   imp_arm: (W, H) => arm(W, H, { thick: 0.36, claw: true, handR: 22 }),
-  imp_head: (W, H) => head(W, H, { ears: true, grin: true }),
+  imp_head: (W, H) => head(W, H, { horns: true, eyes: 'cyclops', grin: true }),
   imp_wing: (W, H) => wing(W, H),
   imp_heart: (W, H) => heart(W, H, '#e0602a'),
   imp_ember: (W, H) => gland(W, H),
   dryad_arm: (W, H) => arm(W, H, { thick: 0.34 }),
-  dryad_head: (W, H) => head(W, H, { eyeColor: '#d8f070' }),
+  dryad_head: (W, H) => head(W, H, { eyes: 'many', eyeColor: '#b6c47c', horns: true }),
   dryad_torso: (W, H) => torso(W, H, { scars: true }),
   dryad_leg: (W, H) => leg(W, H, { thick: 0.4 }),
   dryad_seed: (W, H) => gland(W, H),
@@ -375,19 +396,19 @@ export const ART = {
   naga_torso: (W, H) => torso(W, H, {}),
   ghoul_claw: (W, H) => arm(W, H, { thick: 0.34, claw: true }),
   ghoul_leg: (W, H) => leg(W, H, { thick: 0.38 }),
-  ghoul_head: (W, H) => head(W, H, { fangs: true, grin: true }),
+  ghoul_head: (W, H) => head(W, H, { maw: true, eyeColor: '#cdb595' }),
   ghoul_torso: (W, H) => torso(W, H, { ribs: true }),
   ghoul_heart: (W, H) => heart(W, H, '#5a6a3a'),
   ghoul_brain: (W, H) => brain(W, H, '#9aa07a'),
   troll_arm: (W, H) => arm(W, H, { thick: 0.6, handR: 38 }),
   troll_leg: (W, H) => leg(W, H, { thick: 0.66, footLen: 30 }),
-  troll_head: (W, H) => head(W, H, { tusks: true, brow: true, ears: true }),
+  troll_head: (W, H) => head(W, H, { tusks: true, brow: true, ears: true, maw: true }),
   troll_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   troll_heart: (W, H) => heart(W, H, '#4a7a3a'),
   troll_brain: (W, H) => brain(W, H, '#8ab07a'),
   gargoyle_wing: (W, H) => wing(W, H),
   gargoyle_arm: (W, H) => arm(W, H, { thick: 0.42, claw: true }),
-  gargoyle_head: (W, H) => head(W, H, { ears: true, fangs: true, brow: true }),
+  gargoyle_head: (W, H) => head(W, H, { horns: true, fangs: true, brow: true, maw: true }),
   gargoyle_torso: (W, H) => torso(W, H, { bulk: true }),
   gargoyle_core: (W, H) => gland(W, H),
   gargoyle_eye: (W, H) => eye(W, H),
@@ -413,12 +434,45 @@ function fallback(D, id, W, H) {
 export const PIXEL_PER_CELL = 12;
 const PAD = 0.12; // 몸통처럼 칸 밖으로 조금 나가는 그림을 위한 여백(비율)
 export const PIXEL = {};
-// 도트 색 보정: sat 채도(1=원래), bright 밝기 배수, tint 더할 색(차갑고 탁하게)
-export const DARK = { sat: 0.7, bright: 0.8, tint: [-6, -4, 2] };
+// 도트 팔레트: 색마다 어두움→밝음 4단 램프. 그늘은 보라·남색 쪽으로, 빛은 따뜻한 쪽으로 색상이 꺾인다(hue shift).
+// 구운 픽셀은 가장 가까운 램프로 붙고, 밝기로 단을 고른 뒤 위·왼쪽 가장자리는 한 단 밝게, 아래·오른쪽은 한 단 어둡게.
+export const RAMPS = {
+  slate: ['#1f1730', '#3b3260', '#666897', '#a4abd2'],
+  crimson: ['#2e0d24', '#6e1638', '#bc2a58', '#f2668e'],
+  bone: ['#3a2530', '#7e5f56', '#cdb595', '#f4e9cf'],
+  teal: ['#0e2236', '#185a72', '#32a2b6', '#94e4e0'],
+  moss: ['#1a1f26', '#30503f', '#668a52', '#b6c47c'],
+  rust: ['#2a1420', '#66302c', '#aa5a38', '#e2a266'],
+  flesh: ['#33202e', '#7a5058', '#c29888', '#eed2b8'],
+  violet: ['#20132f', '#47296a', '#8256aa', '#c89ce2'],
+};
+export const OUTLINE = '#120b17';
+// 종족 몸 색 = 해당 램프의 셋째 단(그러면 그 램프로 붙는다)
+export const RACE_RAMP = {
+  human: 'flesh', goblin: 'moss', orc: 'rust', skeleton: 'bone', insect: 'violet', harpy: 'crimson', lizard: 'teal',
+  wolf: 'slate', golem: 'slate', manticore: 'crimson', imp: 'crimson', dryad: 'moss', naga: 'teal', ghoul: 'bone',
+  troll: 'moss', gargoyle: 'slate', beast: 'slate',
+};
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+function oklab([r, g, b]) {
+  const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  r = f(r); g = f(g); b = f(b);
+  const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0514 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+}
+const RAMP_LIST = Object.entries(RAMPS).map(([k, tones]) => ({ k, rgb: tones.map(hex), lab: tones.map((t) => oklab(hex(t))) }));
+function pickRamp(lab) {
+  let best = null, bd = 1e9;
+  for (const R of RAMP_LIST) for (const t of R.lab) {
+    const d = (lab[1] - t[1]) ** 2 + (lab[2] - t[2]) ** 2 + 0.08 * (lab[0] - t[0]) ** 2;
+    if (d < bd) { bd = d; best = R; }
+  }
+  return best;
+}
 function vectorInner(D, id, W, H) {
   const inner = ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H);
   const slot = D.parts[id].slot;
-  return slot === 'head' ? `<g transform="translate(${W * 0.09} ${H * 0.14}) scale(0.82)">${inner}</g>`
+  return slot === 'head' ? `<g transform="translate(${W * 0.03} ${H * 0.04}) scale(0.94)">${inner}</g>`
     : slot === 'torso' ? `<g transform="translate(${-W * 0.07} ${-H * 0.06}) scale(1.14 1.12)">${inner}</g>` : inner;
 }
 export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
@@ -427,7 +481,7 @@ export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
     const W = base.w * 100, H = base.h * 100;
     const pw = Math.round(base.w * px * (1 + 2 * PAD)), ph = Math.round(base.h * px * (1 + 2 * PAD));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="${-W * PAD} ${-H * PAD} ${W * (1 + 2 * PAD)} ${H * (1 + 2 * PAD)}">${vectorInner(D, id, W, H)}</svg>`
-      .replaceAll('var(--rc)', raceColor(D.parts[id].race));
+      .replaceAll('var(--rc)', RACE_RAMP[D.parts[id].race] ? RAMPS[RACE_RAMP[D.parts[id].race]][2] : raceColor(D.parts[id].race));
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     await img.decode();
@@ -435,38 +489,53 @@ export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
     const cx = cv.getContext('2d', { willReadFrequently: true });
     cx.drawImage(img, 0, 0, pw, ph);
     const im = cx.getImageData(0, 0, pw, ph), d = im.data;
-    const step = 20;
     const solid = new Uint8Array(pw * ph);
+    for (let i = 0; i < pw * ph; i++) if (d[i * 4 + 3] >= 110) solid[i] = 1;
+    const S = (x, y) => x >= 0 && y >= 0 && x < pw && y < ph && solid[y * pw + x];
+    const out = new Uint8ClampedArray(d.length);
+    const ramp = new Array(pw * ph), tone = new Int8Array(pw * ph);
     for (let i = 0; i < pw * ph; i++) {
-      if (d[i * 4 + 3] < 110) { d[i * 4 + 3] = 0; continue; }
-      solid[i] = 1; d[i * 4 + 3] = 255;
+      if (!solid[i]) continue;
+      const lab = oklab([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]), R = pickRamp(lab);
+      let t = 0, bd = 9;
+      R.lab.forEach((c, j) => { const dd = Math.abs(c[0] - lab[0]); if (dd < bd) { bd = dd; t = j; } });
+      ramp[i] = R; tone[i] = t;
     }
-    // 어두운 분위기: 채도를 빼고 어둡게, 위는 밝고 아래·오른쪽은 그늘, 가장자리 안쪽 음영, 때와 마른 핏자국
-    const G = DARK, hash = (x, y) => { let h = (x * 374761393 + y * 668265263 + id.length * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    // 가로로 이어진 같은 램프 덩어리 안에서의 위치(0=왼쪽 끝, 1=오른쪽 끝). 5픽셀 미만은 0
+    const runFrac = new Float32Array(pw * ph);
+    for (let y = 0; y < ph; y++) for (let x = 0; x < pw;) {
+      const i = y * pw + x;
+      if (!solid[i]) { x++; continue; }
+      let e = x; while (e + 1 < pw && solid[i + e + 1 - x] && ramp[i + e + 1 - x] === ramp[i]) e++;
+      const len = e - x + 1;
+      if (len >= 5) for (let k = x; k <= e; k++) runFrac[y * pw + k] = (k - x) / (len - 1);
+      x = e + 1;
+    }
     for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
       const i = y * pw + x;
       if (!solid[i]) continue;
-      let r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
-      const l = 0.3 * r + 0.59 * g + 0.11 * b;
-      r = l + (r - l) * G.sat; g = l + (g - l) * G.sat; b = l + (b - l) * G.sat; // 채도 낮춤
-      let k = G.bright * (1.08 - 0.38 * (y / ph)) * (1.04 - 0.14 * (x / pw)); // 위·왼쪽에서 빛
-      const edge = (x > 0 && !solid[i - 1]) || (x < pw - 1 && !solid[i + 1]) || (y > 0 && !solid[i - pw]) || (y < ph - 1 && !solid[i + pw]);
-      if (edge) k *= 0.72; // 가장자리 안쪽 음영
-      const n = hash(x >> 1, y >> 1); // 2×2 덩어리로 얼룩지게
-      if (n < 0.07) k *= 0.85; // 때
-      r = r * k + G.tint[0]; g = g * k + G.tint[1]; b = b * k + G.tint[2];
-      if (hash(x, y) > 0.994 && !edge) { r = 96; g = 26; b = 22; } // 마른 핏자국(드물게)
-      d[i * 4] = Math.max(0, Math.min(255, Math.round(r / step) * step));
-      d[i * 4 + 1] = Math.max(0, Math.min(255, Math.round(g / step) * step));
-      d[i * 4 + 2] = Math.max(0, Math.min(255, Math.round(b / step) * step));
+      let t = tone[i];
+      const R = ramp[i];
+      // 위·왼쪽이 비었거나 다른 덩어리면 빛, 아래·오른쪽이면 그늘
+      const lit = !S(x, y - 1) || !S(x - 1, y), shade = !S(x, y + 1) || !S(x + 1, y);
+      if (lit && !shade) t += 1;
+      else if (shade && !lit) t -= 1;
+      else if (t >= 2 && runFrac[i] > 0.66) t -= 1; // 덩어리 오른쪽 1/3은 그늘(원통 음영)
+      else if (y > ph * 0.78 && t > 1) t -= 1; // 발치는 한 단 어둡게
+      // 서로 다른 램프가 맞닿는 곳은 어두운 쪽을 가장 어두운 단으로(안쪽 외곽선)
+      const nb = [i - 1, i + 1, i - pw, i + pw].filter((j) => j >= 0 && j < pw * ph && solid[j] && ramp[j] !== R);
+      if (nb.some((j) => tone[j] > tone[i] + 1)) t = Math.min(t, 0);
+      t = Math.max(0, Math.min(3, t));
+      const c = R.rgb[t];
+      out[i * 4] = c[0]; out[i * 4 + 1] = c[1]; out[i * 4 + 2] = c[2]; out[i * 4 + 3] = 255;
     }
+    const oc = hex(OUTLINE);
     for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) { // 바깥 1픽셀 외곽선
       const i = y * pw + x;
       if (solid[i]) continue;
-      if ((x > 0 && solid[i - 1]) || (x < pw - 1 && solid[i + 1]) || (y > 0 && solid[i - pw]) || (y < ph - 1 && solid[i + pw])) {
-        d[i * 4] = 10; d[i * 4 + 1] = 8; d[i * 4 + 2] = 10; d[i * 4 + 3] = 255;
-      }
+      if (S(x - 1, y) || S(x + 1, y) || S(x, y - 1) || S(x, y + 1)) { out[i * 4] = oc[0]; out[i * 4 + 1] = oc[1]; out[i * 4 + 2] = oc[2]; out[i * 4 + 3] = 255; }
     }
+    d.set(out);
     cx.putImageData(im, 0, 0);
     PIXEL[id] = cv.toDataURL('image/png');
   });
