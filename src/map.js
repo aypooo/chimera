@@ -17,7 +17,7 @@ export function generateDoors(D, kind, fightIndex) {
     const envId = envIds[i % envIds.length];
     const env = D.environments[envId];
     const race = env.raceBias && Math.random() < env.bias ? env.raceBias : pick(races);
-    const elite = fightIndex > 0 && Math.random() < cfg.eliteChance;
+    const elite = fightIndex >= 2 && Math.random() < cfg.eliteChance;
     const r = D.enemies.races[race];
     const enemyIds = [];
     if (elite) {

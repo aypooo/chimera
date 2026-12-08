@@ -171,3 +171,19 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   h2 { font-size: 16px; }
 }
 @media (max-width: 900px) { #body, #stage { scroll-margin-top: 120px; } }
+
+/* ---------- 소켓 / 확장 ---------- */
+.cell { margin: 0; border-color: #0d0b0f; border-radius: 0; }
+.cell.z-torso { background: #38232a; }
+.cell.extra { box-shadow: inset 0 0 0 2px #f0b86055; }
+.cell.cand { background: transparent; border: 2px dashed var(--cd); cursor: pointer; animation: pulse 1s infinite; }
+.part .pname { display: block; font-size: 11px; line-height: 1.1; }
+.part.tiny .pname { font-size: 10px; }
+.part.tiny .sk { display: none; }
+.part.sock-target { outline: 3px solid var(--cd); animation: pulse 1s infinite; }
+.sockets { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 92%; }
+.part.tiny .sockets { top: auto; bottom: 2px; transform: translateX(-50%); }
+.sock { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #111; border: 2px solid rgba(0,0,0,.55); box-shadow: 0 0 0 2px rgba(255,255,255,.25); cursor: pointer; }
+.part.tiny .sock { width: 16px; height: 16px; font-size: 9px; border-width: 1px; }
+.sock.empty { background: rgba(0,0,0,.35); border: 2px dashed rgba(0,0,0,.6); box-shadow: none; }
+.part .adj { top: auto; bottom: 18px; }

@@ -1,23 +1,25 @@
 {
-  "_comment": "신체 그리드. H=머리 A=팔 T=몸통(내장) L=다리, 소문자는 잠긴 칸(살점으로 해금), .은 빈 공간. 몸통(t) 해금 칸이 cellsPerStack개 쌓일 때마다 비대화 1단계.",
-  "layout": [
-    "..HHH..",
-    "..HHH..",
-    "AATTTAA",
-    "AATTTAA",
-    "aatttaa",
-    "..ttt..",
-    "..ttt..",
-    "..LLL..",
-    "..LLL.."
+  "_comment": "신체 그리드. 기본 몸(baseLayout)을 size 크기의 판 가운데(origin)에 놓는다. H=머리 A=팔 T=몸통 L=다리 .=빈 공간. 살점을 쓰면 기본 몸에 붙은 빈 칸을 바깥으로 이어 붙인다(위·아래 이웃 우선으로 그 부위가 됨). 몸통 칸이 늘면 몸통 소켓이 1개씩 늘고, cellsPerStack개마다 비대화 1단계.",
+  "size": [11, 11],
+  "origin": [3, 2],
+  "baseLayout": [
+    "..H..",
+    "ATTTA",
+    "ATTTA",
+    "ATTTA",
+    ".L.L.",
+    ".L.L.",
+    ".L.L."
   ],
-  "zoneOf": { "H": "head", "A": "arm", "T": "organ", "L": "leg" },
-  "zoneNames": { "head": "머리", "arm": "팔", "organ": "몸통(내장)", "leg": "다리" },
+  "zoneOf": { "H": "head", "A": "arm", "T": "torso", "L": "leg" },
+  "zoneNames": { "head": "머리", "arm": "팔", "torso": "몸통", "leg": "다리", "organ": "장기" },
+  "socketNames": { "torso": "몸통 소켓", "head": "머리 소켓" },
   "startingParts": [
-    { "id": "human_head", "x": 2, "y": 0 },
-    { "id": "human_arm", "x": 1, "y": 2 },
-    { "id": "human_arm", "x": 5, "y": 2 },
-    { "id": "human_heart", "x": 2, "y": 2 },
-    { "id": "human_legs", "x": 2, "y": 7 }
+    { "id": "human_head", "x": 2, "y": 0, "organs": ["human_brain"] },
+    { "id": "human_arm", "x": 0, "y": 1 },
+    { "id": "human_arm", "x": 4, "y": 1 },
+    { "id": "human_torso", "x": 1, "y": 1, "organs": ["human_heart"] },
+    { "id": "human_leg", "x": 1, "y": 4 },
+    { "id": "human_leg", "x": 3, "y": 4 }
   ]
 }

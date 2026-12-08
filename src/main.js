@@ -1,21 +1,22 @@
 import { loadData, CONFIG_KEY } from './data.js';
 import {
   makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
-  computePlayer, partTraits, adjacencyCount,
+  computePlayer, partTraits, adjacencyCount, bounds, expansionZone, expand,
+  socketCount, socketType, isOrgan,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
 import { generateDoors, generateRewards } from './map.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 let CELL = 46;
-let lastPointer = 'mouse'; // 'mouse' | 'touch' | 'pen'
+let lastPointer = window.matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse'; // 'mouse' | 'touch' | 'pen'
 const isNarrow = () => window.innerWidth < 900;
 
 // 화면 폭에 맞춰 그리드 칸 크기 조절 (폰에서 7칸이 한 줄에 들어가게)
 function fitCell() {
-  const cols = D.body.layout[0].length;
+  const cols = D.body.baseLayout[0].length + 2; // 확장할 여유 2칸
   const avail = Math.min(window.innerWidth, document.documentElement.clientWidth) - 52;
-  CELL = Math.max(32, Math.min(46, Math.floor(avail / cols)));
+  CELL = Math.max(34, Math.min(48, Math.floor(avail / cols)));
 }
 
 function store(value) {
@@ -112,7 +113,7 @@ function endBattle() {
   const b = S.battle;
   const p = profile();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
-  S.wounds = Math.max(0, p.maxHp - Math.round(b.player.hp));
+  S.wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct || 0)));
   S.fightIndex++;
   S.fightsWon++;
   const plunder = Math.min(2, p.traits.plunder || 0);
@@ -129,46 +130,126 @@ function onBattleEvent(type, data) {
 }
 
 // ---------- 그리드 조작 ----------
+let view = { x0: 0, y0: 0, w: 1, h: 1 }; // 화면에 그리는 그리드 범위
+
 function cellClick(x, y) {
   if (S.phase === 'battle') return;
   const occ = occupancy(D, S.body);
-  const q = occ[y][x];
-  const cell = S.body.cells[y][x];
+  const q = occ[y]?.[x];
   if (S.unlockMode) {
-    if (cell && cell.locked) { cell.locked = false; S.unlockMode = false; }
-    render(); return;
+    const zone = expand(S.body, x, y);
+    if (zone) { S.unlockMode = false; toast(`${D.body.zoneNames[zone]} 칸이 늘었어요`); render(); }
+    else toast('몸에 붙어 있는 빈 칸(점선)을 누르세요');
+    return;
   }
   if (S.digest !== null && S.phase === 'altar') {
     if (S.digest && q) doDigest(q);
     else toast(S.digest ? '장착된 파츠를 누르세요' : '먼저 가방에서 먹일 파츠를 고르세요');
     return;
   }
+  if (S.held && isOrgan(D, S.held)) {
+    // 장기를 들고 파츠를 누르면 그 파츠의 빈 소켓에 넣는다
+    if (q) socketInsert(q, q.organs.length);
+    else toast('장기는 몸통·머리 파츠의 소켓에 넣어요');
+    return;
+  }
   if (S.held) {
-    if (q && canAbsorb(S.held, q)) {
-      q.level++;
-      toast(`${D.parts[q.id].name} 흡수 → Lv${q.level}`);
-      S.held = null; render(); return;
-    }
+    if (q && canAbsorb(S.held, q)) { absorbInto(S.held, q); return; }
     if (placePart(D, S.body, S.held, x, y)) { S.held = null; render(); return; }
+    // 같은 부위 파츠 위면 맞바꾸기: 그 파츠를 들어 올리고 그 자리에 새 파츠를 놓는다
+    if (q && D.parts[q.id].slot === D.parts[S.held.id].slot) {
+      const prev = { x: q.x, y: q.y };
+      removePart(S.body, q);
+      if (placePart(D, S.body, S.held, x, y) || placePart(D, S.body, S.held, prev.x, prev.y)) {
+        hover = { x: prev.x, y: prev.y };
+        toast(`${D.parts[q.id].name}을(를) 떼어 손에 들었어요`);
+        S.held = q; render(); return;
+      }
+      placePart(D, S.body, q, prev.x, prev.y);
+    }
     toast('여기에는 놓을 수 없어요 (부위/공간 확인)');
     return;
   }
   if (q) { hover = { x: q.x, y: q.y }; removePart(S.body, q); S.held = q; render(); }
 }
 
+// 들고 있는 파츠로 q를 맞바꿀 수 있는지 (q를 뗀다고 가정하고 배치 검사)
+function canSwap(q, x, y) {
+  if (!q || !S.held || D.parts[q.id].slot !== D.parts[S.held.id].slot) return false;
+  const i = S.body.parts.indexOf(q);
+  S.body.parts.splice(i, 1);
+  const ok = canPlace(D, S.body, S.held, x, y) || canPlace(D, S.body, S.held, q.x, q.y);
+  S.body.parts.splice(i, 0, q);
+  return ok;
+}
+
+function absorbInto(p, q) {
+  q.level++;
+  toast(`${D.parts[q.id].name} 흡수 → Lv${q.level}`);
+  if (S.held === p) S.held = null;
+  spillOrgans(p);
+  render();
+}
+
+// 사라지는 파츠에 들어 있던 장기는 가방으로
+function spillOrgans(p) {
+  for (const o of p.organs) {
+    if (S.inventory.length < D.config.inventorySize) S.inventory.push(o);
+    else toast(`가방이 가득 차서 ${D.parts[o.id].name}을(를) 잃었어요`);
+  }
+  p.organs = [];
+}
+
+// 소켓 조작: 넣기, 같은 종족 장기 위면 흡수, 다른 장기면 맞바꾸기, 빈손이면 꺼내기
+function socketInsert(host, i) {
+  const type = socketType(D, host);
+  const n = socketCount(D, S.body, host);
+  if (!type || n === 0) { toast('이 파츠에는 소켓이 없어요'); return; }
+  if (D.parts[S.held.id].socket !== type) { toast(`${D.parts[S.held.id].name}은(는) ${D.body.socketNames[D.parts[S.held.id].socket]}에 넣어요`); return; }
+  const cur = host.organs[i];
+  if (!cur) {
+    if (host.organs.length >= n) {
+      const same = host.organs.find((o) => canAbsorb(S.held, o));
+      if (same) { absorbInto(S.held, same); return; }
+      toast('소켓이 가득 찼어요. 장기를 눌러 바꾸세요'); return;
+    }
+    host.organs.push(S.held); S.held = null; render(); return;
+  }
+  if (canAbsorb(S.held, cur)) { absorbInto(S.held, cur); return; }
+  host.organs[i] = S.held; S.held = cur; render();
+}
+
+function socketTap(hostUid, i) {
+  if (S.phase === 'battle') return;
+  const host = S.body.parts.find((p) => p.uid === hostUid);
+  if (!host) return;
+  const organ = host.organs[i];
+  if (S.digest !== null && S.phase === 'altar') {
+    if (S.digest && organ) doDigest(organ); else if (S.digest) cellClick(host.x, host.y); else toast('먼저 가방에서 먹일 파츠를 고르세요');
+    return;
+  }
+  if (S.unlockMode) { toast('몸에 붙어 있는 빈 칸(점선)을 누르세요'); return; }
+  if (S.held && isOrgan(D, S.held)) { socketInsert(host, i); return; }
+  if (S.held) { cellClick(host.x, host.y); return; }
+  if (organ) { host.organs.splice(i, 1); S.held = organ; render(); return; }
+  toast('빈 소켓이에요');
+}
+
 // 그리드 위 탭/클릭 좌표 → 칸 좌표. 파츠가 칸을 덮고 있어도 손가락 아래 칸을 찾는다.
 function gridPos(e, wrap) {
   const r = wrap.getBoundingClientRect();
-  const x = Math.floor((e.clientX - r.left) / CELL), y = Math.floor((e.clientY - r.top) / CELL);
+  const x = view.x0 + Math.floor((e.clientX - r.left) / CELL), y = view.y0 + Math.floor((e.clientY - r.top) / CELL);
   if (x < 0 || y < 0 || x >= S.body.w || y >= S.body.h) return null;
   return { x, y };
 }
 
 function gridTap(e, wrap) {
+  const sock = e.target.closest('[data-sock]');
+  if (sock) { const [u, i] = sock.dataset.sock.split(':').map(Number); socketTap(u, i); return; }
   const pos = gridPos(e, wrap);
   if (!pos) return;
-  // 터치: 첫 탭은 미리보기, 같은 칸을 한 번 더 탭하면 배치
-  if (S.held && lastPointer !== 'mouse' && (!hover || hover.x !== pos.x || hover.y !== pos.y)) {
+  // 터치: 첫 탭은 미리보기, 같은 칸을 한 번 더 탭하면 배치 (장기는 바로 소켓에)
+  if (S.held && !isOrgan(D, S.held) && lastPointer !== 'mouse' && (!hover || hover.x !== pos.x || hover.y !== pos.y)) {
     hover = pos;
     renderBody();
     return;
@@ -178,7 +259,7 @@ function gridTap(e, wrap) {
 
 function canAbsorb(p, q) {
   const a = D.parts[p.id], b = D.parts[q.id];
-  return a.race === b.race && a.slot === b.slot && q.level < D.config.maxPartLevel;
+  return a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel;
 }
 
 function rotateHeld() { if (S.held) { S.held.rot = !S.held.rot; render(); } }
@@ -187,7 +268,13 @@ function stowHeld() {
   if (S.inventory.length >= D.config.inventorySize) { toast('가방이 가득 찼어요. 버리거나 흡수하세요'); return; }
   S.inventory.push(S.held); S.held = null; render();
 }
-function discardHeld() { if (S.held) { toast(`${D.parts[S.held.id].name} 버림`); S.held = null; render(); } }
+function discardHeld() {
+  if (!S.held) return;
+  const n = S.held.organs.length;
+  toast(`${D.parts[S.held.id].name} 버림${n ? ` (장기 ${n}개는 가방으로)` : ''}`);
+  spillOrgans(S.held);
+  S.held = null; render();
+}
 function takeFromInventory(uid) {
   if (S.phase === 'battle') return;
   const i = S.inventory.findIndex((p) => p.uid === uid);
@@ -229,7 +316,7 @@ function doDigest(target) {
 function pickReward(i) {
   const r = S.rewards[i];
   if (r.kind === 'part') { S.held = makePart(r.id); }
-  else if (r.kind === 'flesh') { S.unlockMode = true; toast('잠긴 칸을 눌러 해금하세요'); }
+  else if (r.kind === 'flesh') { S.unlockMode = true; toast('몸에 붙은 빈 칸을 눌러 이어 붙이세요'); }
   else if (r.kind === 'potion') {
     S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * D.config.potionHealPct));
     toast('물약을 그 자리에서 마셨다');
@@ -281,23 +368,29 @@ function renderBody() {
   const p = profile();
   const occ = occupancy(D, S.body);
   const B = S.body;
+  view = bounds(B, S.unlockMode ? 1 : 0);
+  const V = view;
   // 배치 미리보기
   let ghost = null;
-  if (S.held && hover) {
+  const holdingOrgan = S.held && isOrgan(D, S.held);
+  if (S.held && !holdingOrgan && hover) {
     const [w, h] = partSize(D, S.held);
     const target = occ[hover.y]?.[hover.x];
     const absorb = target && canAbsorb(S.held, target);
-    ghost = { x: hover.x, y: hover.y, w, h, ok: absorb || canPlace(D, B, S.held, hover.x, hover.y), absorb, target };
+    ghost = { x: hover.x, y: hover.y, w, h, ok: absorb || canPlace(D, B, S.held, hover.x, hover.y) || canSwap(target, hover.x, hover.y), absorb, target };
   }
   let cells = '';
-  for (let y = 0; y < B.h; y++)
-    for (let x = 0; x < B.w; x++) {
+  for (let y = V.y0; y < V.y0 + V.h; y++)
+    for (let x = V.x0; x < V.x0 + V.w; x++) {
       const c = B.cells[y][x];
-      if (!c) { cells += `<div class="cell void"></div>`; continue; }
-      let cls = `cell z-${c.zone}${c.locked ? ' locked' : ''}`;
-      if (S.unlockMode && c.locked) cls += ' unlockable';
+      if (!c) {
+        const z = S.unlockMode && expansionZone(B, x, y);
+        cells += z ? `<div class="cell cand z-${z}" title="${D.body.zoneNames[z]} 칸으로 확장"></div>` : `<div class="cell void"></div>`;
+        continue;
+      }
+      let cls = `cell z-${c.zone}${c.extra ? ' extra' : ''}`;
       if (ghost && !ghost.absorb && x >= ghost.x && x < ghost.x + ghost.w && y >= ghost.y && y < ghost.y + ghost.h) cls += ghost.ok ? ' ghost-ok' : ' ghost-bad';
-      cells += `<div class="${cls}" data-x="${x}" data-y="${y}"></div>`;
+      cells += `<div class="${cls}"></div>`;
     }
   const parts = B.parts.map((q) => {
     const d = D.parts[q.id];
@@ -305,18 +398,28 @@ function renderBody() {
     const adj = D.config.adjacencySynergy && d.skill ? adjacencyCount(D, B, q) : 0;
     const absorbing = ghost && ghost.absorb && ghost.target === q;
     const digestable = S.digest && S.phase === 'altar';
-    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}" data-uid="${q.uid}"
-      style="left:${q.x * CELL + 2}px;top:${q.y * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
-      <span class="pname">${partShort(q)}</span>
+    const n = socketCount(D, B, q);
+    const fits = holdingOrgan && d.sockets?.type === D.parts[S.held.id].socket;
+    let socks = '';
+    for (let i = 0; i < n; i++) {
+      const o = q.organs[i];
+      socks += o
+        ? `<span class="sock race-${D.parts[o.id].race}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${D.parts[o.id].name.split(' ').at(-1)[0]}${o.level > 1 ? o.level : ''}</span>`
+        : `<span class="sock empty" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}"></span>`;
+    }
+    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}" data-uid="${q.uid}"
+      style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
+      <span class="pname">${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
       ${adj ? `<span class="adj">+${adj}</span>` : ''}
+      ${n ? `<span class="sockets">${socks}</span>` : ''}
     </div>`;
   }).join('');
 
   const held = S.held ? `
     <div class="held">
-      <div class="label">손에 든 파츠: ${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 같은 종족·부위 위에 놓으면 흡수</div>
+      <div class="label">손에 든 파츠: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(테두리가 빛나는 파츠)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 같은 종족·부위 위에 놓으면 흡수`}</div>
       ${partCard(S.held)}
       <div class="row">
         <button data-act="rotate">회전 (R)</button>
@@ -324,15 +427,15 @@ function renderBody() {
         <button data-act="discard" class="danger">버리기</button>
       </div>
     </div>` : '';
-  const unlock = S.unlockMode ? `<div class="held"><div class="label">살점: 잠긴 칸(어두운 칸) 하나를 눌러 해금하세요. 몸통을 늘리면 비대화가 쌓여요.</div></div>` : '';
+  const unlock = S.unlockMode ? `<div class="held"><div class="label">살점: 몸에 붙은 점선 칸 하나를 눌러 이어 붙이세요. 위·아래로 붙은 부위가 우선이에요. 몸통 칸은 소켓 +1, ${D.config.overgrowth.cellsPerStack}칸마다 비대화 1단계.</div></div>` : '';
 
-  const inv = S.inventory.map((q) => `<div class="invitem race-${D.parts[q.id].race}${S.digest === q.uid ? ' sel' : ''}" data-inv="${q.uid}">${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}</div>`).join('');
+  const inv = S.inventory.map((q) => `<div class="invitem race-${D.parts[q.id].race}${S.digest === q.uid ? ' sel' : ''}" data-inv="${q.uid}">${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}${q.organs.length ? ` (장기 ${q.organs.length})` : ''}</div>`).join('');
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
   const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.adj ? ` · 인접 +${s.adj}` : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
-    <div class="gridwrap" style="width:${B.w * CELL}px;height:${B.h * CELL}px">
-      <div class="grid" style="grid-template-columns:repeat(${B.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
+    <div class="gridwrap" style="width:${V.w * CELL}px;height:${V.h * CELL}px">
+      <div class="grid" style="grid-template-columns:repeat(${V.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
       ${parts}
     </div>
     ${held}${unlock}
@@ -374,9 +477,10 @@ function partCard(q, extraCls = '') {
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
   const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(d.skill.power * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
-    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${D.body.zoneNames[d.slot]} · ${d.size[0]}×${d.size[1]}</span></div>
+    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.size[0]}×${d.size[1]}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
+    ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
 }
 function effText(e) {
@@ -437,7 +541,7 @@ function renderRewards() {
   const cards = S.rewards.map((r, i) => {
     let inner;
     if (r.kind === 'part') inner = partCard(makePart(r.id)) + compareText(r.id);
-    else if (r.kind === 'flesh') inner = `<div class="pcard"><div class="pc-title">살점</div><div>잠긴 칸 1개를 즉시 해금. 몸통 칸은 비대화를 유발</div></div>`;
+    else if (r.kind === 'flesh') inner = `<div class="pcard"><div class="pc-title">살점</div><div>몸에 붙은 빈 칸 1개를 즉시 이어 붙임. 몸통 칸은 소켓 +1, 대신 비대화</div></div>`;
     else inner = `<div class="pcard"><div class="pc-title">회복 물약</div><div>즉시 최대 체력의 ${Math.round(D.config.potionHealPct * 100)}% 회복</div></div>`;
     return `<button class="reward" data-reward="${i}">${inner}</button>`;
   }).join('');
@@ -446,6 +550,13 @@ function renderRewards() {
 
 function compareText(id) {
   const d = D.parts[id];
+  if (d.slot === 'organ') {
+    const hosts = S.body.parts.filter((q) => D.parts[q.id].sockets?.type === d.socket);
+    const organs = hosts.flatMap((q) => q.organs);
+    const free = hosts.reduce((n, q) => n + socketCount(D, S.body, q) - q.organs.length, 0);
+    const absorb = organs.find((o) => D.parts[o.id].race === d.race);
+    return `<div class="cmp dim">${D.body.socketNames[d.socket]}: ${organs.map((o) => D.parts[o.id].name).join(', ') || '비어 있음'} · 빈 소켓 ${free}${absorb ? ' · <b>흡수 가능</b>' : ''}</div>`;
+  }
   const same = S.body.parts.filter((q) => D.parts[q.id].slot === d.slot);
   if (!same.length) return `<div class="cmp dim">현재 ${D.body.zoneNames[d.slot]} 비어 있음</div>`;
   const absorb = same.find((q) => D.parts[q.id].race === d.race);
@@ -547,7 +658,7 @@ function flashSkill(u, s) {
 function renderEnd() {
   const won = S.phase === 'victory';
   const mins = ((Date.now() - S.startedAt) / 60000).toFixed(1);
-  const body = S.body.parts.map((q) => `${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}`).join(', ');
+  const body = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${D.parts[q.id].name}${q.level > 1 ? ` Lv${q.level}` : ''}`).join(', ');
   return `<div class="end">
     <h2>${won ? '1층 돌파!' : '사망'}</h2>
     <p>${won ? '탑의 다음 층으로 향하는 문이 열렸다. (프로토타입은 여기까지)' : `${S.fightsWon}번째 전투 이후 쓰러졌다.`}</p>
@@ -593,7 +704,7 @@ function toast(msg) {
 }
 
 function showPartInfo(uid) {
-  const q = S.body.parts.find((p) => p.uid === uid) || S.inventory.find((p) => p.uid === uid);
+  const q = [...S.body.parts, ...S.body.parts.flatMap((p) => p.organs), ...S.inventory].find((p) => p.uid === uid);
   const info = $('#partInfo');
   if (q && info) { info.classList.remove('dim'); info.innerHTML = partCard(q); }
 }
@@ -657,17 +768,16 @@ function bindEvents() {
     if (CELL !== before && S.phase !== 'battle') renderBody();
   });
 
-  document.addEventListener('mouseover', (e) => {
+  document.addEventListener('mousemove', (e) => {
     if (lastPointer !== 'mouse') return;
+    const sock = e.target.closest('[data-sock]');
     const part = e.target.closest('.part[data-uid], [data-inv]');
-    if (part) showPartInfo(Number(part.dataset.uid || part.dataset.inv));
-    if (!S.held) return;
-    const cell = e.target.closest('.cell[data-x]');
-    let pos = cell ? { x: Number(cell.dataset.x), y: Number(cell.dataset.y) } : null;
-    if (!cell && e.target.closest('.part[data-uid]')) {
-      const q = S.body.parts.find((p) => p.uid === Number(e.target.closest('.part').dataset.uid));
-      pos = q ? { x: q.x, y: q.y } : null;
-    }
+    const so = sock && S.body.parts.find((p) => p.uid === Number(sock.dataset.sock.split(':')[0]))?.organs[Number(sock.dataset.sock.split(':')[1])];
+    if (so) showPartInfo(so.uid);
+    else if (part) showPartInfo(Number(part.dataset.uid || part.dataset.inv));
+    if (!S.held || isOrgan(D, S.held)) return;
+    const wrap = e.target.closest('.gridwrap');
+    const pos = wrap ? gridPos(e, wrap) : null;
     if (pos && (!hover || hover.x !== pos.x || hover.y !== pos.y)) { hover = pos; renderBody(); }
   });
 

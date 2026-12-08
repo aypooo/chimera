@@ -18,7 +18,7 @@
   "globalDamageMult": 0.7,
   "battleSpeed": 1.0,
   "overgrowth": {
-    "cellsPerStack": 3,
+    "cellsPerStack": 2,
     "evaZeroAt": 1,
     "slowAt": 2,
     "slowMult": 0.85,
@@ -35,6 +35,7 @@
   "eliteChance": 0.25,
   "inventorySize": 6,
   "sutureHealPct": 0.4,
+  "postBattleHealPct": 0.2,
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "fleshChance": 0.3,

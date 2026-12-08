@@ -12,7 +12,7 @@
       "stats": { "str": 4, "agi": 8, "vit": 4, "int": 2, "dur": 2 },
       "traits": [],
       "skills": [{ "name": "할퀴기", "type": "phys", "cd": 1.8, "power": 0.8 }],
-      "drops": ["goblin_hand", "goblin_legs", "goblin_heart"]
+      "drops": ["goblin_hand", "goblin_leg", "goblin_heart"]
     },
     "goblin_looter": {
       "name": "고블린 약탈자", "race": "goblin", "tier": "elite",
@@ -22,14 +22,14 @@
         { "name": "할퀴기", "type": "phys", "cd": 1.6, "power": 0.8 },
         { "name": "단검 투척", "type": "phys", "cd": 3.0, "power": 1.2 }
       ],
-      "drops": ["goblin_hand", "goblin_head", "goblin_legs", "goblin_heart"]
+      "drops": ["goblin_hand", "goblin_head", "goblin_eye", "goblin_leg", "goblin_heart"]
     },
     "orc_grunt": {
       "name": "오크 보병", "race": "orc", "tier": "normal",
       "stats": { "str": 7, "agi": 3, "vit": 8, "int": 1, "dur": 5 },
       "traits": [],
       "skills": [{ "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 }],
-      "drops": ["orc_arm", "orc_legs", "orc_heart"]
+      "drops": ["orc_arm", "orc_leg", "orc_heart"]
     },
     "orc_warrior": {
       "name": "오크 전사", "race": "orc", "tier": "elite",
@@ -39,14 +39,14 @@
         { "name": "내려찍기", "type": "phys", "cd": 3.2, "power": 1.3 },
         { "name": "박치기", "type": "phys", "cd": 5.5, "power": 0.7, "effects": [{ "type": "stun", "dur": 1.0 }] }
       ],
-      "drops": ["orc_arm", "orc_head", "orc_legs", "orc_heart"]
+      "drops": ["orc_arm", "orc_head", "orc_torso", "orc_leg", "orc_heart"]
     },
     "skeleton": {
       "name": "스켈레톤", "race": "skeleton", "tier": "normal",
       "stats": { "str": 5, "agi": 5, "vit": 5, "int": 3, "dur": 4 },
       "traits": ["undead"],
       "skills": [{ "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 }],
-      "drops": ["bone_arm", "bone_legs", "bone_marrow"]
+      "drops": ["bone_arm", "bone_leg", "bone_marrow"]
     },
     "skeleton_soldier": {
       "name": "스켈레톤 병사", "race": "skeleton", "tier": "elite",
@@ -56,7 +56,7 @@
         { "name": "뼈 찌르기", "type": "phys", "cd": 2.2, "power": 1.0 },
         { "name": "저주", "type": "magic", "cd": 4.5, "power": 1.1, "effects": [{ "type": "poison", "dps": 3, "dur": 4 }] }
       ],
-      "drops": ["bone_arm", "skull_head", "bone_legs", "bone_marrow"]
+      "drops": ["bone_arm", "skull_head", "bone_ribcage", "bone_leg", "bone_marrow", "lich_brain"]
     },
     "orc_warlord": {
       "name": "오크 워로드", "race": "orc", "tier": "boss", "hpMult": 1.5,
