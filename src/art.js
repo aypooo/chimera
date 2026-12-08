@@ -329,6 +329,8 @@ function fallback(D, id, W, H) {
 export const PIXEL_PER_CELL = 12;
 const PAD = 0.12; // 몸통처럼 칸 밖으로 조금 나가는 그림을 위한 여백(비율)
 export const PIXEL = {};
+// 도트 색 보정: sat 채도(1=원래), bright 밝기 배수, tint 더할 색(차갑고 탁하게)
+export const DARK = { sat: 0.7, bright: 0.8, tint: [-6, -4, 2] };
 function vectorInner(D, id, W, H) {
   const inner = ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H);
   const slot = D.parts[id].slot;
@@ -349,20 +351,36 @@ export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
     const cx = cv.getContext('2d', { willReadFrequently: true });
     cx.drawImage(img, 0, 0, pw, ph);
     const im = cx.getImageData(0, 0, pw, ph), d = im.data;
-    const step = 28;
+    const step = 20;
     const solid = new Uint8Array(pw * ph);
     for (let i = 0; i < pw * ph; i++) {
-      const a = d[i * 4 + 3];
-      if (a < 110) { d[i * 4 + 3] = 0; continue; }
-      solid[i] = 1;
-      for (let c = 0; c < 3; c++) d[i * 4 + c] = Math.min(255, Math.round(d[i * 4 + c] / step) * step);
-      d[i * 4 + 3] = 255;
+      if (d[i * 4 + 3] < 110) { d[i * 4 + 3] = 0; continue; }
+      solid[i] = 1; d[i * 4 + 3] = 255;
+    }
+    // 어두운 분위기: 채도를 빼고 어둡게, 위는 밝고 아래·오른쪽은 그늘, 가장자리 안쪽 음영, 때와 마른 핏자국
+    const G = DARK, hash = (x, y) => { let h = (x * 374761393 + y * 668265263 + id.length * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+      const i = y * pw + x;
+      if (!solid[i]) continue;
+      let r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      const l = 0.3 * r + 0.59 * g + 0.11 * b;
+      r = l + (r - l) * G.sat; g = l + (g - l) * G.sat; b = l + (b - l) * G.sat; // 채도 낮춤
+      let k = G.bright * (1.08 - 0.38 * (y / ph)) * (1.04 - 0.14 * (x / pw)); // 위·왼쪽에서 빛
+      const edge = (x > 0 && !solid[i - 1]) || (x < pw - 1 && !solid[i + 1]) || (y > 0 && !solid[i - pw]) || (y < ph - 1 && !solid[i + pw]);
+      if (edge) k *= 0.72; // 가장자리 안쪽 음영
+      const n = hash(x >> 1, y >> 1); // 2×2 덩어리로 얼룩지게
+      if (n < 0.07) k *= 0.85; // 때
+      r = r * k + G.tint[0]; g = g * k + G.tint[1]; b = b * k + G.tint[2];
+      if (hash(x, y) > 0.994 && !edge) { r = 96; g = 26; b = 22; } // 마른 핏자국(드물게)
+      d[i * 4] = Math.max(0, Math.min(255, Math.round(r / step) * step));
+      d[i * 4 + 1] = Math.max(0, Math.min(255, Math.round(g / step) * step));
+      d[i * 4 + 2] = Math.max(0, Math.min(255, Math.round(b / step) * step));
     }
     for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) { // 바깥 1픽셀 외곽선
       const i = y * pw + x;
       if (solid[i]) continue;
       if ((x > 0 && solid[i - 1]) || (x < pw - 1 && solid[i + 1]) || (y > 0 && solid[i - pw]) || (y < ph - 1 && solid[i + pw])) {
-        d[i * 4] = 22; d[i * 4 + 1] = 16; d[i * 4 + 2] = 14; d[i * 4 + 3] = 255;
+        d[i * 4] = 10; d[i * 4 + 1] = 8; d[i * 4 + 2] = 10; d[i * 4 + 3] = 255;
       }
     }
     cx.putImageData(im, 0, 0);
