@@ -39,7 +39,7 @@ export function generateRewards(D, enemyIds, extra) {
   const n = cfg.rewardChoices + extra;
   const out = [];
   const isBoss = enemyIds.some((id) => D.enemies.units[id].tier === 'boss');
-  if (isBoss) out.push(...pool.map((id) => ({ kind: 'part', id })));
+  if (isBoss) out.push(...shuffle(pool).slice(0, n).map((id) => ({ kind: 'part', id })));
   if (Math.random() < cfg.potionChance) out.push({ kind: 'potion' });
   const parts = shuffle(pool);
   let i = 0;
@@ -47,5 +47,5 @@ export function generateRewards(D, enemyIds, extra) {
     out.push({ kind: 'part', id: parts[i % parts.length] });
     i++;
   }
-  return shuffle(out.slice(0, Math.max(n, out.length)));
+  return shuffle(out).slice(0, n); // 보스도 선택지 수는 같다
 }

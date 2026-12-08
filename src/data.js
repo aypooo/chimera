@@ -1,6 +1,7 @@
 // 데이터 로딩. data/*.json을 읽고, 수치 패널에서 바꾼 config는 localStorage 값으로 덮어쓴다.
 const FILES = ['config', 'body', 'parts', 'traits', 'enemies', 'environments'];
-export const CONFIG_KEY = 'chimera.config.override';
+// v2: 예전에는 config 전체를 저장해서, 데이터 파일의 밸런스 수정이 저장된 옛 값에 덮였다. 이제는 바꾼 값만 저장한다.
+export const CONFIG_KEY = 'chimera.config.override.v2';
 
 export async function loadData() {
   // 한 파일 번들(tools/bundle.mjs)로 만든 경우 데이터가 페이지에 들어 있다
@@ -37,4 +38,17 @@ export function deepMerge(target, src) {
     else target[k] = v;
   }
   return target;
+}
+
+// 기본값과 다른 값만 남긴다(수치 패널·전투 속도에서 바꾼 것만 저장되게)
+export function configDiff(cur, def) {
+  const out = {};
+  for (const [k, v] of Object.entries(cur)) {
+    if (k === '_comment') continue;
+    if (v && typeof v === 'object' && !Array.isArray(v) && def?.[k] && typeof def[k] === 'object') {
+      const d = configDiff(v, def[k]);
+      if (Object.keys(d).length) out[k] = d;
+    } else if (JSON.stringify(v) !== JSON.stringify(def?.[k])) out[k] = v;
+  }
+  return out;
 }

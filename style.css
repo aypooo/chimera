@@ -280,3 +280,15 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .modsline { color: #8fd0ff; font-size: 12px; }
 .part.displace { outline: 3px dashed #e05a5a; } .part.shaped.displace .pc { outline: 3px dashed #e05a5a; }
 .part .joint { width: 10px !important; height: 10px !important; border-radius: 50%; opacity: .85; }
+/* 몸 밖 바닥: 열리지 않은 칸. 파츠를 임시로 둘 수 있다 */
+.cell.void { background: #141a21; border: 1px dashed #232c37; }
+.cell.void.ghost-ok { background: #2a4a35; } .cell.void.ghost-bad { background: #4a2228; }
+.part.loose::after { content: ''; position: absolute; inset: -1px; border: 2px dashed #e05a5a; border-radius: 6px; pointer-events: none; z-index: 4; }
+.part.shaped.loose::after { display: none; } .part.shaped.loose .pc { outline: 2px dashed #e05a5a; }
+.part.doomed { animation: doomed .5s ease-in-out 4 alternate; }
+@keyframes doomed { from { filter: none; } to { filter: brightness(1.6) saturate(1.5) drop-shadow(0 0 6px #e05a5a); } }
+.boardbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: -4px 0 10px; font-size: 12px; }
+.boardbar .trash { flex: none; padding: 0 14px; }
+.reroll-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 12px; }
+.part.loose { opacity: .8 !important; filter: grayscale(.3) !important; }
+.part.loose::after { border-color: #ff5a68; }

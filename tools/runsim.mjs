@@ -50,7 +50,7 @@ function equipRandomly(body, p) {
   if (swaps.length && Math.random() < 0.6) {
     const q = pick(swaps), at = [q.x, q.y];
     removePart(body, q);
-    for (const rot of rotations(D, p)) { p.rot = rot; if (placePart(D, body, p, ...at)) { if (q.organs.length && p.organs) p.organs.push(...q.organs.slice(0, socketCount(D, body, p))); return 'swap'; } }
+    for (const rot of rotations(D, p)) { p.rot = rot; if (placePart(D, body, p, ...at) && (connectedSet(D, body).has(p) || (removePart(body, p), false))) { if (q.organs.length && p.organs) p.organs.push(...q.organs.slice(0, socketCount(D, body, p))); return 'swap'; } }
     placePart(D, body, q, ...at);
   }
   return 'discard';
@@ -89,7 +89,7 @@ function run() {
     if (b.result !== 'win') return { won: false, fight };
     wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
     fight++;
-    const rs = generateRewards(D, door.enemyIds, Math.min(2, p.traits.plunder || 0));
+    const rs = generateRewards(D, door.enemyIds, 0);
     const r = pick([...rs, null]);
     // 무작위 플레이어: 보상 후보와 "안 고르기(살점)" 중 하나를 고른다. 살점은 받는 즉시 아무 데나 붙인다.
     if (!r) {

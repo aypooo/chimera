@@ -93,48 +93,140 @@ export function createBody(D) {
   return body;
 }
 
-// 몸통 교체: 몸통 칸은 살점과 상관없이 새 몸통 크기에 맞춰 늘고 준다.
-// 위쪽 끝(머리 쪽)은 그대로 두고 가로는 가운데를 맞춘다. 새 몸통 자리를 차지하던 파츠는 displaced로 돌려준다.
-export function torsoPlan(D, body, newT, oldT) {
+// 몸통 교체: 몸통 칸은 살점과 상관없이 새 몸통 크기에 맞춰 늘고 준다(윗변 고정, 가로 가운데).
+// 몸통에 붙어 있던 파츠는 붙어 있던 변이 움직인 만큼 같이 움직여 계속 붙어 있고,
+// 옮긴 자리가 열리지 않은 칸이면 그 칸을 공짜로 연다(살점·비대화와 무관). 붙일 수 없는 파츠는 dropped로 돌려준다.
+export function resizeTorso(D, body, newT, oldT) {
   const ns = partShape(D, newT.id, 0);
-  let ax, ay;
-  if (oldT) {
-    const [ow] = partSize(D, oldT);
-    ax = oldT.x + Math.floor((ow - ns.w) / 2); ay = oldT.y;
-  } else [ax, ay] = body.torsoAt;
-  ax = Math.max(0, Math.min(body.w - ns.w, ax)); ay = Math.max(0, Math.min(body.h - ns.h, ay));
-  const foot = new Set(ns.cells.map(([dx, dy]) => `${ax + dx},${ay + dy}`));
-  const displaced = body.parts.filter((p) => p !== oldT && D.parts[p.id].slot !== 'torso' && partCells(D, p).some(([dx, dy]) => foot.has(`${p.x + dx},${p.y + dy}`)));
-  return { x: ax, y: ay, cells: ns.cells, displaced };
-}
-export function replaceTorso(D, body, newT, oldT) {
-  const plan = torsoPlan(D, body, newT, oldT);
+  let ox, oy, ow, oh;
+  if (oldT) { [ow, oh] = partSize(D, oldT); ox = oldT.x; oy = oldT.y; }
+  else { [ox, oy] = body.torsoAt; ow = ns.w; oh = ns.h; }
+  const ax = Math.max(0, Math.min(body.w - ns.w, ox + Math.floor((ow - ns.w) / 2)));
+  const ay = Math.max(0, Math.min(body.h - ns.h, oy));
+  const shift = { L: [ax - ox, 0], R: [ax + ns.w - (ox + ow), 0], T: [0, ay - oy], B: [0, ay + ns.h - (oy + oh)] };
+  // 1) 몸통에 직접 닿은 파츠: 어느 변에 붙었는지
+  const occ = occupancy(D, body);
+  const direct = [], side = new Map();
+  if (oldT) for (const p of body.parts) {
+    if (p === oldT || isOrgan(D, p) || !onBody(body, D, p)) continue;
+    const at = partShape(D, p.id, rotOf(p)).attach || [];
+    let sd = null;
+    for (const [cx, cy] of at) {
+      for (const [k, [dx, dy]] of [['R', [-1, 0]], ['L', [1, 0]], ['B', [0, -1]], ['T', [0, 1]]])
+        if (occ[p.y + cy + dy]?.[p.x + cx + dx] === oldT) { sd = k; break; }
+      if (sd) break;
+    }
+    if (sd) { direct.push(p); side.set(p, sd); }
+  }
+  // 2) 그 파츠 끝에 이어진 파츠(사슬)는 부모와 같이 움직인다
+  const parent = new Map(), chain = [];
+  const queue = [...direct], seen = new Set([oldT, ...direct]);
+  while (queue.length) {
+    const p = queue.shift();
+    for (const [dx, dy] of partCells(D, p))
+      for (const [ox2, oy2] of DIRS) {
+        const q = occ[p.y + dy + oy2]?.[p.x + dx + ox2];
+        if (q && !seen.has(q) && !isOrgan(D, q) && onBody(body, D, q) && D.parts[q.id].slot !== 'torso') { seen.add(q); parent.set(q, p); chain.push(q); queue.push(q); }
+      }
+  }
+  const movers = [...direct, ...chain];
+  const from = new Map(movers.map((p) => [p, [p.x, p.y]]));
+  for (const p of movers) removePart(body, p);
+  // 3) 옛 몸통 칸은 자유 칸으로, 새 몸통 자리를 만든다. 그 자리에 남아 있던 파츠는 밀려난다.
+  const oldCells = oldT ? partCells(D, oldT).map(([dx, dy]) => [oldT.x + dx, oldT.y + dy]) : [];
   if (oldT) {
     for (const [dx, dy] of partCells(D, oldT)) { const c = body.cells[oldT.y + dy][oldT.x + dx]; if (c) c.zone = 'open'; }
     removePart(body, oldT);
   }
-  for (const p of plan.displaced) removePart(body, p);
-  for (const [dx, dy] of plan.cells) {
-    const x = plan.x + dx, y = plan.y + dy;
-    body.cells[y][x] = { zone: 'torso', extra: false };
-  }
+  const foot = new Set(ns.cells.map(([dx, dy]) => `${ax + dx},${ay + dy}`));
+  const dropped = body.parts.filter((p) => partCells(D, p).some(([dx, dy]) => foot.has(`${p.x + dx},${p.y + dy}`)));
+  for (const p of dropped) removePart(body, p);
+  for (const [dx, dy] of ns.cells) body.cells[ay + dy][ax + dx] = { zone: 'torso', extra: false };
   newT.rot = 0;
-  placePart(D, body, newT, plan.x, plan.y);
-  body.torsoAt = [plan.x, plan.y];
-  return plan.displaced;
+  placePart(D, body, newT, ax, ay);
+  body.torsoAt = [ax, ay];
+  // 4) 파츠를 다시 붙인다: 변이 움직인 만큼 → 안 되면 변을 따라 1~3칸 밀어 본다
+  const opened = [];
+  const put = (p, x, y, needTouch) => {
+    if (!placePart(D, body, p, x, y)) return false;
+    if (partCells(D, p).some(([dx, dy]) => body.cells[y + dy][x + dx]?.zone === 'torso')) { removePart(body, p); return false; }
+    if (needTouch && !attachTouches(D, p, occupancy(D, body))) { removePart(body, p); return false; }
+    for (const [dx, dy] of partCells(D, p)) if (!body.cells[y + dy][x + dx]) { body.cells[y + dy][x + dx] = { zone: 'open', extra: false }; opened.push([x + dx, y + dy]); }
+    return true;
+  };
+  const moved = new Map();
+  for (const p of direct) {
+    const [sx, sy] = shift[side.get(p)];
+    const [fx, fy] = from.get(p);
+    const along = side.get(p) === 'L' || side.get(p) === 'R' ? [0, 1] : [1, 0];
+    let ok = false;
+    for (const k of [0, -1, 1, -2, 2, -3, 3]) {
+      const mx = sx + along[0] * k, my = sy + along[1] * k;
+      if (put(p, fx + mx, fy + my, true)) { moved.set(p, [mx, my]); ok = true; break; }
+    }
+    if (!ok) dropped.push(p);
+  }
+  for (const p of chain) {
+    const m = moved.get(parent.get(p));
+    const [fx, fy] = from.get(p);
+    if (m && put(p, fx + m[0], fy + m[1], false)) moved.set(p, m);
+    else dropped.push(p);
+  }
+  // 옛 몸통 자리 중 아무도 쓰지 않는 칸은 닫는다(몸통 크기만큼만 공짜, 살점 칸이 공짜로 늘지 않게)
+  if (oldT) {
+    const occ2 = occupancy(D, body);
+    // 파츠가 옮겨 가며 비운 칸도 살점으로 늘린 칸(extra)이 아니면 닫는다: 몸 모양이 파츠를 따라간다
+    const vacated = movers.filter((p) => p.x !== null && from.has(p)).flatMap((p) => partCells(D, p).map(([dx, dy]) => [from.get(p)[0] + dx, from.get(p)[1] + dy]));
+    for (const [x, y] of [...oldCells, ...vacated]) {
+      const c = body.cells[y]?.[x];
+      if (c?.zone === 'open' && !c.extra && !occ2[y][x]) body.cells[y][x] = null;
+    }
+  }
+  for (const p of dropped) { p.x = null; p.y = null; }
+  return { x: ax, y: ay, cells: ns.cells, dropped, opened, moved };
+}
+// 미리보기: 판을 복사해서 결과만 계산한다(드롭될 파츠 uid, 새로 열릴 칸, 옮겨질 파츠 자리)
+export function torsoPlan(D, body, newT, oldT) {
+  const c = structuredClone({ body, newT });
+  const old = oldT ? c.body.parts.find((p) => p.uid === oldT.uid) : null;
+  const r = resizeTorso(D, c.body, c.newT, old);
+  return {
+    x: r.x, y: r.y, cells: r.cells, opened: r.opened,
+    dropped: new Set(r.dropped.map((p) => p.uid)),
+    moves: c.body.parts.filter((p) => r.moved.has(p)).map((p) => ({ uid: p.uid, id: p.id, rot: p.rot, x: p.x, y: p.y })),
+  };
+}
+export function replaceTorso(D, body, newT, oldT) {
+  return resizeTorso(D, body, newT, oldT).dropped;
+}
+
+// 파츠가 몸 위(열린 칸·몸통 칸)에만 있는지. 열리지 않은 칸에 걸친 파츠는 임시로 둔 것(작동 안 함, 확정 때 사라짐)
+export function onBody(body, D, p) {
+  if (p.x === null) return false;
+  return partCells(D, p).every(([dx, dy]) => body.cells[p.y + dy]?.[p.x + dx]);
+}
+// 몸의 중심 몸통: 몸통 칸 위에 있는 몸통 파츠
+export function mainTorso(D, body) {
+  return body.parts.find((p) => D.parts[p.id].slot === 'torso' && body.cells[p.y]?.[p.x]?.zone === 'torso') || null;
 }
 
 // 파츠가 놓일 칸 종류: 몸통 파츠는 몸통 칸, 나머지는 자유 칸
 export const zoneFor = (D, p) => (D.parts[p.id].slot === 'torso' ? 'torso' : 'open');
 
 // 화면에 그릴 범위: 칸이 있는 곳의 경계 상자 (+확장 후보를 보일 때 한 칸 여유)
-export function bounds(body, pad = 0) {
+export function bounds(body, pad = 0, parts = null) {
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
   body.cells.forEach((row, y) => row.forEach((c, x) => {
     if (c) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   }));
   x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
   x1 = Math.min(body.w - 1, x1 + pad); y1 = Math.min(body.h - 1, y1 + pad);
+  // 판 밖(열리지 않은 칸)에 임시로 둔 파츠도 보이게
+  if (parts) for (const p of body.parts) {
+    if (p.x === null) continue;
+    const [w, h] = parts(p);
+    x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + w - 1); y1 = Math.max(y1, p.y + h - 1);
+  }
   return { x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 
@@ -163,21 +255,18 @@ export function occupancy(D, body, ignoreUid = null) {
   return occ;
 }
 
-// 임시 칸: 정비 중 파츠를 잠시 내려놓는 판. 어떤 파츠든 놓을 수 있다.
-export function createStage(w, h) {
-  return { w, h, cells: Array.from({ length: h }, () => Array.from({ length: w }, () => ({ zone: 'stage', extra: false }))), parts: [], stage: true };
-}
 
 export function canPlace(D, body, p, x, y) {
-  const organ = D.parts[p.id].slot === 'organ';
-  const slot = organ ? 'organ' : zoneFor(D, p);
+  // 열리지 않은 칸(빈 바닥)에는 무엇이든 임시로 둘 수 있다. 몸통 칸은 몸통 파츠만, 열린 칸은 몸통 파츠 말고 다.
+  const torso = D.parts[p.id].slot === 'torso';
   const occ = occupancy(D, body, p.uid);
   for (const [dx, dy] of partCells(D, p)) {
     const cx = x + dx, cy = y + dy;
     if (cy < 0 || cy >= body.h || cx < 0 || cx >= body.w) return false;
+    if (occ[cy][cx]) return false;
     const c = body.cells[cy][cx];
-    if (!c || occ[cy][cx]) return false;
-    if (c.zone !== 'stage' && c.zone !== slot) return false;
+    if (!c) continue;
+    if (c.zone === 'torso' ? !torso : torso) return false;
   }
   return true;
 }
@@ -212,20 +301,23 @@ export function socketCount(D, body, p) {
 export function connectedSet(D, body) {
   const occ = occupancy(D, body);
   const seen = new Set();
+  const t = mainTorso(D, body);
+  if (!t) return seen;
+  seen.add(t);
   for (const p of body.parts) {
-    if (D.parts[p.id].slot === 'torso') { seen.add(p); continue; }
-    if (attachTouches(D, p, occ)) seen.add(p);
+    if (p === t || isOrgan(D, p) || !onBody(body, D, p)) continue;
+    if (attachTouches(D, p, occ, t)) seen.add(p);
   }
   return seen;
 }
 // 연결점 칸 중 하나라도 상하좌우로 몸통 파츠에 닿으면 true (방향 무관)
-export function attachTouches(D, p, occ) {
+export function attachTouches(D, p, occ, torso = null) {
   const at = partShape(D, p.id, rotOf(p)).attach;
   if (!at || p.x === null) return false;
   for (const [ax, ay] of at)
     for (const [ox, oy] of DIRS) {
       const q = occ[p.y + ay + oy]?.[p.x + ax + ox];
-      if (q && D.parts[q.id].slot === 'torso') return true;
+      if (q && (torso ? q === torso : D.parts[q.id].slot === 'torso')) return true;
     }
   return false;
 }
@@ -234,14 +326,15 @@ export function attachTouches(D, p, occ) {
 export function attachedSet(D, body) {
   const occ = occupancy(D, body);
   const seen = new Set();
-  const queue = body.parts.filter((p) => D.parts[p.id].slot === 'torso');
+  const t = mainTorso(D, body);
+  const queue = t ? [t] : [];
   queue.forEach((p) => seen.add(p));
   while (queue.length) {
     const p = queue.shift();
     for (const [dx, dy] of partCells(D, p))
       for (const [ox, oy] of DIRS) {
         const q = occ[p.y + dy + oy]?.[p.x + dx + ox];
-        if (q && !seen.has(q)) { seen.add(q); queue.push(q); }
+        if (q && !seen.has(q) && !isOrgan(D, q) && D.parts[q.id].slot !== 'torso' && onBody(body, D, q)) { seen.add(q); queue.push(q); }
       }
   }
   return seen;
@@ -402,6 +495,6 @@ export function computePlayer(D, body) {
   if (!hasLegs) { c.eva *= cfg.noLegs.evaMult; c.speed *= cfg.noLegs.speedMult; }
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
-  const detached = body.parts.length - connectedSet(D, body).size;
+  const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, detached, arms, legs, balance, races, raceBonus: rb, healBonus };
 }
