@@ -28,6 +28,7 @@ export function createBody(D) {
   const body = { w: W, h: H, cells, parts: [], torsoAt: [tx, ty] };
   for (const s of D.body.startingParts) {
     const p = makePart(s.id);
+    p.rot = !!s.rot;
     for (const o of s.organs || []) p.organs.push(makePart(o));
     placePart(D, body, p, tx + s.x, ty + s.y);
   }

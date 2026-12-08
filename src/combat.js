@@ -25,7 +25,8 @@ export function playerUnit(D, profile, hp, manualSet) {
 
 export function enemyUnit(D, id, scale) {
   const def = D.enemies.units[id];
-  const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * scale]));
+  const mult = scale * (D.config.enemyStatMult ?? 1);
+  const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * mult]));
   const c = deriveCombat(D, stats);
   c.maxHp = Math.round(c.maxHp * (def.hpMult || 1));
   const traits = {};

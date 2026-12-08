@@ -173,6 +173,15 @@ function cellClick(x, y) {
   if (q) { hover = { x: q.x, y: q.y }; removePart(S.body, q); S.held = q; render(); }
 }
 
+// 그 자리에 놓으면 몸통에 이어져 작동하는지
+function wouldConnect(p, x, y) {
+  if (D.parts[p.id].slot === 'torso') return true;
+  placePart(D, S.body, p, x, y);
+  const ok = connectedSet(D, S.body).has(p);
+  removePart(S.body, p);
+  return ok;
+}
+
 // 들고 있는 파츠로 q를 맞바꿀 수 있는지 (q를 뗀다고 가정하고 배치 검사)
 function canSwap(q, x, y) {
   if (!q || !S.held || zoneFor(D, q) !== zoneFor(D, S.held)) return false;
@@ -379,6 +388,15 @@ function renderBody() {
     const absorb = target && canAbsorb(S.held, target);
     ghost = { x: hover.x, y: hover.y, w, h, ok: absorb || canPlace(D, B, S.held, hover.x, hover.y) || canSwap(target, hover.x, hover.y), absorb, target };
   }
+  // 들고 있는 파츠를 놓을 수 있는 칸 전부 (불 켜기)
+  const fitCells = new Set();
+  if (S.held && !holdingOrgan) {
+    const [w, h] = partSize(D, S.held);
+    for (let y = V.y0; y < V.y0 + V.h; y++)
+      for (let x = V.x0; x < V.x0 + V.w; x++)
+        if (canPlace(D, B, S.held, x, y) && wouldConnect(S.held, x, y))
+          for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) fitCells.add(`${x + dx},${y + dy}`);
+  }
   let cells = '';
   for (let y = V.y0; y < V.y0 + V.h; y++)
     for (let x = V.x0; x < V.x0 + V.w; x++) {
@@ -388,7 +406,7 @@ function renderBody() {
         cells += z ? `<div class="cell cand" title="이 칸을 이어 붙이기"></div>` : `<div class="cell void"></div>`;
         continue;
       }
-      let cls = `cell z-${c.zone}${c.extra ? ' extra' : ''}`;
+      let cls = `cell z-${c.zone}${c.extra ? ' extra' : ''}${fitCells.has(`${x},${y}`) ? ' can' : ''}`;
       if (ghost && !ghost.absorb && x >= ghost.x && x < ghost.x + ghost.w && y >= ghost.y && y < ghost.y + ghost.h) cls += ghost.ok ? ' ghost-ok' : ' ghost-bad';
       cells += `<div class="${cls}"></div>`;
     }
@@ -401,14 +419,16 @@ function renderBody() {
     const digestable = S.digest && S.phase === 'altar';
     const n = socketCount(D, B, q);
     const fits = holdingOrgan && d.sockets?.type === D.parts[S.held.id].socket;
+    // 맞바꾸기·흡수 가능한 파츠도 불 켜기
+    const canTake = S.held && !holdingOrgan && !absorbing && (canAbsorb(S.held, q) ? 'can-absorb' : canSwap(q, q.x, q.y) ? 'can-swap' : '');
     let socks = '';
     for (let i = 0; i < n; i++) {
       const o = q.organs[i];
       socks += o
         ? `<span class="sock race-${D.parts[o.id].race}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${D.parts[o.id].name.split(' ').at(-1)[0]}${o.level > 1 ? o.level : ''}</span>`
-        : `<span class="sock empty" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}"></span>`;
+        : `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
     }
-    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live.has(q) ? '' : ' detached'}" data-uid="${q.uid}"
+    return `<div class="part race-${d.race}${absorbing ? ' absorb' : ''}${digestable ? ' digestable' : ''}${fits ? ' sock-target' : ''}${canTake ? ` ${canTake}` : ''}${w * h === 1 ? ' tiny' : ''}${live.has(q) ? '' : ' detached'}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       <span class="pname">${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
@@ -420,7 +440,7 @@ function renderBody() {
 
   const held = S.held ? `
     <div class="held">
-      <div class="label">손에 든 파츠: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(테두리가 빛나는 파츠)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 몸통에 이어 붙여야 작동해요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
+      <div class="label">손에 든 파츠: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(테두리가 빛나는 파츠)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '빈칸을 눌러 장착' : '칸을 탭해 미리보기, 한 번 더 탭하면 장착'}. 초록 칸에 놓으면 몸통에 이어져 작동해요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
       ${partCard(S.held)}
       <div class="row">
         <button data-act="rotate">회전 (R)</button>
@@ -439,6 +459,7 @@ function renderBody() {
       <div class="grid" style="grid-template-columns:repeat(${V.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
       ${parts}
     </div>
+    ${!S.held && B.parts.some((q) => q.organs.length < socketCount(D, B, q)) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
     ${held}${unlock}
     <div class="stats">
       <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span>${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
