@@ -54,7 +54,13 @@ function run() {
   let wounds = 0, fight = 0;
   for (const kind of D.config.floor.steps) {
     const p = computePlayer(D, body);
-    if (kind === 'altar') { wounds = Math.max(0, wounds - Math.round(p.maxHp * D.config.sutureHealPct)); continue; }
+    if (kind === 'altar') {
+      // 봉합(회복)과 단련(무작위 파츠 레벨 +1) 중 아무거나
+      const live = [...connectedSet(D, body)].flatMap((q) => [q, ...q.organs]).filter((q) => q.level < D.config.maxPartLevel);
+      if (Math.random() < 0.5 && live.length) pick(live).level++;
+      else wounds = Math.max(0, wounds - Math.round(p.maxHp * D.config.sutureHealPct));
+      continue;
+    }
     const door = pick(generateDoors(D, kind, fight));
     const scale = 1 + D.config.enemyScalePerFight * fight;
     const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, scale)), D.environments[door.envId]);

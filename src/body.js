@@ -193,6 +193,16 @@ export function equippedAll(D, body) {
   return body.parts.filter((p) => live.has(p)).flatMap((p) => [p, ...p.organs]);
 }
 
+// 레벨을 반영한 파츠 하나의 스탯: 양수 스탯마다 레벨당 +levelFlatBonus, 거기에 비율 보너스(levelStatBonus)
+export function partStats(D, p) {
+  const cfg = D.config, def = D.parts[p.id], up = (p.level || 1) - 1;
+  const out = {};
+  for (const [k, v] of Object.entries(def.stats)) {
+    out[k] = v > 0 ? Math.round(v * (1 + (cfg.levelStatBonus || 0) * up)) + (cfg.levelFlatBonus ?? 1) * up : v;
+  }
+  return out;
+}
+
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
 export function computePlayer(D, body) {
   const cfg = D.config;
@@ -202,8 +212,7 @@ export function computePlayer(D, body) {
   let hasLegs = false, scout = false;
   for (const p of equippedAll(D, body)) {
     const def = D.parts[p.id];
-    const lvMult = 1 + cfg.levelStatBonus * (p.level - 1);
-    for (const [k, v] of Object.entries(def.stats)) stats[k] += v > 0 ? Math.round(v * lvMult) : v;
+    for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
     for (const t of partTraits(D, p)) traits[t] = (traits[t] || 0) + 1;
     if (def.slot === 'leg') hasLegs = true;
     if (def.scout) scout = true;
