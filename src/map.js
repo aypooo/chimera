@@ -109,3 +109,22 @@ export function generateRewards(D, enemyIds, extra) {
   while (out.length < n) out.push(mk(base[k++ % base.length])); // 후보가 모자라면 반복
   return shuffle(out).slice(0, n);
 }
+
+// 한 층의 칸 순서: 전투 사이에 무작위 이벤트를 끼워 넣는다('event:종류'). 다음 칸이 무엇인지는 화면에서 숨긴다.
+export function buildPlan(D) {
+  const F = D.config.floor, E = F.events;
+  const fights = F.steps.filter((k) => k !== 'boss').length;
+  if (!E) return [...F.steps];
+  const k = E.min + Math.floor(Math.random() * (E.max - E.min + 1));
+  const slots = [];
+  for (let f = E.minAfterFight ?? 1; f <= fights; f++) slots.push(f);
+  const chosen = new Set();
+  while (chosen.size < Math.min(k, slots.length)) chosen.add(slots[Math.floor(Math.random() * slots.length)]);
+  const kinds = Object.entries(E.kinds), total = kinds.reduce((a, [, w]) => a + w, 0);
+  const pickKind = () => { let r = Math.random() * total; for (const [n, w] of kinds) { if ((r -= w) < 0) return n; } return kinds[0][0]; };
+  const plan = [];
+  for (let f = 1; f <= fights; f++) { plan.push('fight'); if (chosen.has(f)) plan.push(`event:${pickKind()}`); }
+  plan.push('boss');
+  return plan;
+}
+export const isEvent = (k) => typeof k === 'string' && k.startsWith('event:');

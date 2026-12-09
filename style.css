@@ -415,3 +415,9 @@ body.has-tut.has-held { padding-bottom: 240px; }
 
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
 .gridwrap .part, .reward { -webkit-user-drag: none; }
+
+.node.unk { opacity: .6; }
+.sacs { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.sacrow { display: flex; align-items: center; gap: 6px; background: #1b1418; border: 1px solid #3a2a33; border-radius: 8px; padding: 6px 8px; }
+.sacname { flex: 1; min-width: 0; }
+.sacrow button { font-size: 12px; padding: 5px 8px; }

@@ -7,7 +7,7 @@ import {
   connectedSet, expansionZone, expand, socketCount, zoneFor, rotations, replaceTorso,
 } from '../src/body.js';
 import { Battle, playerUnit, enemyUnit } from '../src/combat.js';
-import { generateDoors, generateRewards } from '../src/map.js';
+import { generateDoors, buildPlan, generateRewards } from '../src/map.js';
 
 const load = (f) => { const j = JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))); delete j._comment; return j; };
 const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
@@ -116,9 +116,10 @@ function run() {
   const floors = D.config.floorCount ?? 1;
   for (let floor = 1; floor <= floors; floor++) {
   if (floor > 1) { wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * (D.config.floorClearHealPct ?? 1))); growFlesh(body, D.config.floorClearFlesh ?? 0); fleshTotal += D.config.floorClearFlesh ?? 0; }
-  for (const kind of D.config.floor.steps) {
+  for (const kind of buildPlan(D)) {
     const p = computePlayer(D, body);
-    if (kind === 'altar') {
+    if (kind.startsWith('event:')) {
+      if (kind === 'event:sacrifice') continue; // 봇은 제물을 바치지 않는다
       // 봉합(회복)과 단련(무작위 파츠 레벨 +1) 중 아무거나
       const live = [...connectedSet(D, body)].flatMap((q) => [q, ...q.organs]).filter((q) => q.level < D.config.maxPartLevel);
       const r = Math.random();
@@ -155,7 +156,7 @@ function run() {
   return { won: true, fight };
 }
 
-const PER = D.config.floor.steps.filter((k) => k !== 'altar').length;
+const PER = D.config.floor.steps.length;
 const TOTAL = PER * (D.config.floorCount ?? 1);
 const deaths = Array(TOTAL + 1).fill(0);
 let wins = 0; const cause = {}; const prof = { maxHp: 0, atk: 0, matk: 0, def: 0, mdef: 0, n: 0 };

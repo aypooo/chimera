@@ -7,7 +7,7 @@ import {
   partStats, resizeTorso,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
-import { generateDoors, generateRewards } from './map.js';
+import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -51,6 +51,7 @@ function newRun() {
     held: null,
     wounds: 0,
     step: 0,
+    plan: buildPlan(D),
     fightIndex: 0,
     floor: 1,
     doors: null,
@@ -77,27 +78,30 @@ function nextFloor() {
   commitLoose();
   S.floor++;
   S.step = 0;
+  S.plan = buildPlan(D);
   S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * (D.config.floorClearHealPct ?? 1)));
   S.flesh += D.config.floorClearFlesh ?? 0;
   prepareStep();
   render();
 }
-function floorFight() { return D.config.floor.steps.slice(0, S.step + 1).filter((k) => k !== 'altar').length; }
-function stepKind() { return D.config.floor.steps[S.step]; }
+function floorFight() { return S.plan.slice(0, S.step + 1).filter((k) => k === 'fight').length; }
+function stepKind() { return S.plan[S.step]; }
 function profile() { return computePlayer(D, S.body); }
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
 function busy() { return S.unlockMode || !!S.held; }
 
 function prepareStep() {
   const kind = stepKind();
-  S.doors = kind === 'altar' ? null : generateDoors(D, kind, S.fightIndex, S.floor);
-  S.phase = kind === 'altar' ? 'altar' : 'map';
+  S.doors = isEvent(kind) ? null : generateDoors(D, kind, S.fightIndex, S.floor);
+  S.phase = isEvent(kind) ? 'altar' : 'map';
+  S.eventKind = isEvent(kind) ? kind.split(':')[1] : null;
   S.levelPick = false;
+  S.sacMode = false;
 }
 
 function nextStep() {
   S.step++;
-  if (S.step >= D.config.floor.steps.length) {
+  if (S.step >= S.plan.length) {
     S.phase = S.floor < (D.config.floorCount ?? 1) ? 'floorclear' : 'victory';
     render(); return;
   }
@@ -827,7 +831,7 @@ function nextTutStep() {
 // 안정된 시점(문 고르기·전리품·제단·층 정리)마다 자동 저장한다. 전투 중에는 저장하지 않으므로 새로고침하면 그 전투를 고르기 직전으로 돌아간다.
 // 저장 데이터에는 버전을 넣어, 데이터 구조가 바뀌면 깨진 저장은 안전하게 버린다. 브라우저 저장소가 막힌 환경에선 '저장 코드'(복사·붙여넣기)로 옮길 수 있다.
 const SAVE_KEY = 'chimera.save';
-const SAVE_VER = 1;
+const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
@@ -837,7 +841,7 @@ function snapshotRun() {
 }
 function validRun(run) {
   try {
-    if (!run || !run.body || !Array.isArray(run.body.parts) || !['map', 'reward', 'altar', 'floorclear'].includes(run.phase)) return false;
+    if (!run || !run.body || !Array.isArray(run.body.parts) || !Array.isArray(run.plan) || !['map', 'reward', 'altar', 'floorclear'].includes(run.phase)) return false;
     const okPart = (p) => D.parts[p.id] && (p.organs || []).every((o) => D.parts[o.id]);
     if (!run.body.parts.every(okPart)) return false;
     if (run.held && !D.parts[run.held.id]) return false;
@@ -1032,16 +1036,19 @@ function tutFrame() {
 }
 
 function renderHeader() {
-  const steps = D.config.floor.steps;
-  // 칸이 많으면 현재 위치 주변만 보여 준다 (지난 2칸 + 앞으로 8칸 + 보스)
+  const steps = S.plan;
+  // 칸이 많으면 현재 위치 주변만 보여 준다 (지난 2칸 + 앞으로 8칸 + 보스). 앞 칸이 전투인지 이벤트인지는 도착 전까지 모른다.
   const from = Math.max(0, S.step - 2), to = Math.min(steps.length - 1, S.step + 8);
+  const EV = { sanctuary: ['⛩', '성소'], sacrifice: ['🩸', '제물의 제단'] };
   const node = (k, i) => {
     const cls = i < S.step ? 'done' : i === S.step ? 'cur' : '';
-    const icon = k === 'altar' ? '⛩' : k === 'boss' ? '👑' : '⚔';
-    return `<span class="node ${cls}" title="${k === 'altar' ? '육체의 제단' : k === 'boss' ? '보스' : '전투'}">${icon}</span>`;
+    if (k === 'boss') return `<span class="node ${cls}" title="보스">👑</span>`;
+    if (i > S.step) return `<span class="node unk ${cls}" title="아직 알 수 없는 칸">？</span>`;
+    const ev = isEvent(k) ? EV[k.split(':')[1]] : null;
+    return `<span class="node ${cls}" title="${ev ? ev[1] : '전투'}">${ev ? ev[0] : '⚔'}</span>`;
   };
-  const fightNo = steps.slice(0, S.step + 1).filter((k) => k !== 'altar').length;
-  const total = steps.filter((k) => k !== 'altar').length;
+  const fightNo = steps.slice(0, S.step + 1).filter((k) => k === 'fight').length;
+  const total = steps.filter((k) => k === 'fight').length;
   const icons = `<span class="dim tcount">${fightNo}/${total}</span>${from > 0 ? '<span class="dim">…</span>' : ''}`
     + steps.slice(from, to + 1).map((k, j) => node(k, from + j)).join('')
     + (to < steps.length - 1 ? `<span class="dim">…</span>${node(steps.at(-1), steps.length - 1)}` : '');
@@ -1361,7 +1368,7 @@ function renderDoors() {
       ${intel}
     </button>`;
   }).join('');
-  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>${hpStrip()}
+  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${S.plan.filter((k) => k === 'fight').length}`}</h2>${hpStrip()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓아야 문에 들어갈 수 있어요.</p>' : ''}
     ${looseParts().length ? `<p class="warn">문에 들어가면 몸에 붙지 않은 파츠 ${looseParts().length}개가 사라져요.</p>` : '<p class="dim">문을 골라 들어가세요. 들어가면 자동 전투가 시작돼요.</p>'}
     <div class="doors">${doors}</div>`;
@@ -1377,7 +1384,8 @@ function hpStrip(after = false) {
 }
 
 function renderAltar() {
-  return `<h2>⛩ 육체의 제단</h2>${hpStrip()}
+  if (S.eventKind === 'sacrifice') return renderSacrifice();
+  return `<h2>⛩ 성소</h2><p class="dim flavor">"무너진 성소에 아직 온기가 남아 있다."</p>${hpStrip()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">하나만 고를 수 있어요. 고르면 몸에 붙지 않은 파츠는 사라져요.</p>'}
     <div class="doors">
       <button class="door" data-act="suture" ${busy() ? 'disabled' : ''}>
@@ -1390,6 +1398,57 @@ function renderAltar() {
         <div class="env">단련</div><div class="effect">몸에 붙은 파츠나 장기 하나를 골라 레벨 +1 (레벨마다 양수 스탯 +${D.config.levelFlatBonus ?? 1}, 스킬 위력 +${Math.round(D.config.levelSkillBonus * 100)}%)</div>
       </button>
     </div>`;
+}
+
+// ---------- 제물의 제단 ----------
+function sacValue(q) {
+  const d = D.parts[q.id], C = D.config.sacrifice;
+  const cells = isOrgan(D, q) ? 1 : partSize(D, q)[0] * partSize(D, q)[1];
+  const gm = C.gradeMult[d.grade || 'normal'] ?? 1, lv = q.level || 1;
+  return {
+    cells,
+    flesh: Math.max(1, Math.round((cells * C.fleshPerCell + (lv - 1) * C.fleshPerLevel) * gm)),
+    heal: Math.min(1, (C.healPctBase + cells * C.healPctPerCell + (lv - 1) * C.healPctPerLevel) * gm),
+  };
+}
+function sacCandidates() {
+  const live = attachedSet(D, S.body), torso = mainTorso(D, S.body), out = [];
+  for (const q of S.body.parts) {
+    if (!live.has(q)) continue;
+    if (q !== torso) out.push(q);
+    for (const o of q.organs) out.push(o);
+  }
+  return out;
+}
+function renderSacrifice() {
+  const list = sacCandidates().map((q) => {
+    const d = D.parts[q.id], v = sacValue(q);
+    return `<div class="sacrow"><div class="sacname"><b>${d.name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${v.cells}칸`}</span></div>
+      <button data-act="sac" data-uid="${q.uid}" data-mode="flesh">살점 +${v.flesh}</button>
+      <button data-act="sac" data-uid="${q.uid}" data-mode="heal">체력 +${Math.round(v.heal * 100)}%</button></div>`;
+  }).join('') || '<p class="dim">바칠 파츠가 없어요.</p>';
+  return `<h2>🩸 제물의 제단</h2><p class="dim flavor">"몸의 일부를 바치면 제단이 대가를 돌려준다."</p>${hpStrip()}
+    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">몸에 붙은 파츠(몸통 제외)를 바쳐 살점이나 체력을 얻어요. 크기·레벨·등급이 클수록 많이 줘요. 여러 번 바칠 수 있고, 바친 파츠는 사라져요. 떼어낸 파츠에 이어진 파츠는 작동하지 않을 수 있어요.</p>'}
+    <div class="sacs">${list}</div>
+    <div class="reroll-row"><button class="big" data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
+}
+function doSacrifice(uid, mode) {
+  if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; }
+  const q = sacCandidates().find((x) => x.uid === uid);
+  if (!q) return;
+  const v = sacValue(q), p = profile();
+  const name = D.parts[q.id].name;
+  const host = S.body.parts.find((h) => h.organs.includes(q));
+  if (host) host.organs.splice(host.organs.indexOf(q), 1);
+  else { removePart(S.body, q); spillOrgans(q); }
+  if (mode === 'flesh') { S.flesh += v.flesh; toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`); }
+  else { S.wounds = Math.max(0, S.wounds - Math.round(p.maxHp * v.heal)); toast(`${name}을(를) 바쳐 체력 ${Math.round(v.heal * 100)}% 회복`); }
+  render();
+}
+function leaveEvent() {
+  if (busy() || !looseGuard()) return;
+  commitLoose();
+  nextStep();
 }
 
 function renderRewards() {
@@ -1650,7 +1709,8 @@ function bindEvents() {
     const tr = t.closest('[data-trait]');
     if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
-    const act = t.closest('[data-act]')?.dataset.act;
+    const actEl = t.closest('[data-act]');
+    const act = actEl?.dataset.act;
     if (act) {
       ({
         restart: () => { if (S.phase === 'gameover' || S.phase === 'victory' || confirmRestart()) newRun(); },
@@ -1664,6 +1724,8 @@ function bindEvents() {
         'next-floor': nextFloor,
         rotate: rotateHeld, flip: flipHeld, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
+        sac: () => doSacrifice(Number(actEl.dataset.uid), actEl.dataset.mode),
+        'event-leave': leaveEvent,
         reroll: rerollRewards,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (!looseGuard()) return; S.levelPick = true; render(); },
         'level-cancel': () => { S.levelPick = false; render(); },
