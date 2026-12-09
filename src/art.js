@@ -378,6 +378,7 @@ export const ART = {
   matriarch_leg: (W, H, D) => chain(D, 'matriarch_leg', { width: 30, chitin: true }),
   spider_head: (W, H) => head(W, H, { eyes: 'many', fangs: true }),
   spider_gland: (W, H) => gland(W, H),
+  web_gland: (W, H) => gland(W, H),
   spider_torso: (W, H) => spiderTorso(W, H),
   harpy_wing: (W, H) => wing(W, H),
   harpy_talon: (W, H, D) => chain(D, 'harpy_talon', { width: 28 }),

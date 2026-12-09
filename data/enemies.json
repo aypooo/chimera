@@ -54,9 +54,13 @@
       "normal": [
         "cave_spider"
       ],
-      "elite": [],
+      "elite": [
+        "venom_spider"
+      ],
       "rank": "D",
-      "chief": [],
+      "chief": [
+        "web_hunter"
+      ],
       "transcend": [
         "spider_matriarch"
       ]
@@ -597,7 +601,9 @@
         "spider_gland",
         "matriarch_leg",
         "spider_torso",
-        "spider_eyes"
+        "spider_eyes",
+        "spider_foreleg",
+        "web_gland"
       ],
       "grade": "transcend",
       "rank": "B"
@@ -3116,6 +3122,83 @@
         "minotaur_brain"
       ],
       "grade": "transcend"
+    },
+    "venom_spider": {
+      "name": "맹독 거미",
+      "race": "insect",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 9,
+        "vit": 5,
+        "int": 3,
+        "dur": 3,
+        "spi": 2
+      },
+      "traits": [
+        "venom",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "독니",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.75
+        }
+      ],
+      "drops": [
+        "spider_leg",
+        "spider_head",
+        "spider_gland",
+        "spider_foreleg"
+      ],
+      "grade": "elite"
+    },
+    "web_hunter": {
+      "name": "그물 사냥꾼",
+      "race": "insect",
+      "tier": "elite",
+      "stats": {
+        "str": 4,
+        "agi": 9,
+        "vit": 5,
+        "int": 3,
+        "dur": 3,
+        "spi": 2
+      },
+      "traits": [
+        "venom",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "독니",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.8
+        },
+        {
+          "name": "거미줄",
+          "type": "magic",
+          "cd": 6.0,
+          "power": 0.3,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "spider_leg",
+        "spider_head",
+        "spider_gland",
+        "spider_foreleg",
+        "web_gland"
+      ],
+      "grade": "chief"
     }
   },
   "bossRankByFloor": [

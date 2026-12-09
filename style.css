@@ -376,3 +376,17 @@ body.has-tut.has-held { padding-bottom: 240px; }
   font: 700 10px/1 sans-serif; color: #fff; background: #c0283c; padding: 2px 5px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .part.detached:not(.loose) .badtag { background: #8a5a2a; }
 .part.detached { opacity: .6; }
+
+/* 강화 레벨별 색: 1 기본 → 2 초록 → 3 파랑 → 4 보라 → 5 금색 */
+.part.lv2 { --lvc: #6fd39a; } .part.lv3 { --lvc: #5aa8ff; } .part.lv4 { --lvc: #b07aff; } .part.lv5 { --lvc: #ffc94a; }
+.part.lv2, .part.lv3, .part.lv4, .part.lv5 { box-shadow: 0 0 0 2px var(--lvc), 0 0 10px var(--lvc); }
+.part.lv2 .lv, .part.lv3 .lv, .part.lv4 .lv, .part.lv5 .lv { background: var(--lvc); color: #101010; text-shadow: none; border-radius: 4px; padding: 0 3px; }
+.part.shaped.lv2, .part.shaped.lv3, .part.shaped.lv4, .part.shaped.lv5 { box-shadow: none; }
+.part.shaped.lv2 .pc, .part.shaped.lv3 .pc, .part.shaped.lv4 .pc, .part.shaped.lv5 .pc { border-color: var(--lvc); box-shadow: 0 0 8px var(--lvc); }
+.part.lv5 { animation: lvgold 1.6s ease-in-out infinite alternate; }
+@keyframes lvgold { from { filter: brightness(1); } to { filter: brightness(1.25); } }
+/* 합쳐서 강화할 수 있는 파츠 */
+.part.can-up:not(.shaped) { outline: 2px dashed var(--cd); }
+.part.shaped.can-up .pc { outline: 2px dashed var(--cd); }
+.part .uptag { position: absolute; right: 2px; top: 2px; z-index: 6; pointer-events: none; white-space: nowrap; font: 700 10px/1 sans-serif; background: var(--cd); color: #101010; padding: 2px 4px; border-radius: 4px; animation: uppulse 1.1s ease-in-out infinite alternate; }
+@keyframes uppulse { from { transform: translateY(0); } to { transform: translateY(-2px); } }

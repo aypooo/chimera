@@ -892,6 +892,9 @@ function gridHtml(g) {
     }
   const live = connectedSet(D, G);
   const kept = attachedSet(D, G);
+  // 남아 있는 파츠끼리 합쳐 강화할 수 있는 것(같은 종족·부위, 최대 레벨 아님): 손에 든 게 없을 때 표시
+  const upg = new Set();
+  if (!S.held && S.phase !== 'battle') for (const a of G.parts) for (const b of G.parts) if (a !== b && canAbsorb(a, b)) { upg.add(a.uid); upg.add(b.uid); }
   const parts = [...G.parts].map((q) => { // 복사본: 미리보기 계산이 판을 잠시 건드림
     const d = D.parts[q.id];
     const [w, h] = partSize(D, q);
@@ -921,11 +924,12 @@ function gridHtml(g) {
     }
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';
-    return `<div class="part race-${d.race}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
+    return `<div class="part race-${d.race} lv${q.level}${upg.has(q.uid) ? ' can-up' : ''}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
+      ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
     </div>`;
