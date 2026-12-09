@@ -75,6 +75,7 @@
   ],
   "sutureHealPct": 0.4,
   "postBattleHealPct": 0,
+  "healPerVit": 0.005,
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "rerollCost": 1,

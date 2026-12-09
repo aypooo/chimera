@@ -1366,7 +1366,7 @@ function statDesc(k) {
   return ({
     str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 공격은 물리 스킬 피해의 바탕이에요(피해 = 공격 × 스킬 위력%).`,
     agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 충전 속도 +${Math.round(d.speedPerAgi * 100)}%.`,
-    vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}.`,
+    vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}, 전투 후 회복 +${(D.config.healPerVit * 100).toFixed(1)}%p(최대 체력 대비).`,
     int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}, 마방 +${d.mdefPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
     atk: `<b>공격 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 물리 스킬 피해 = 공격 × 스킬 위력%.`,

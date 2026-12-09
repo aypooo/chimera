@@ -507,7 +507,7 @@ export function computePlayer(D, body) {
     if (b.speed) c.speed *= b.speed;
     if (b.eva) c.eva = Math.min(D.config.derive.evaCap, c.eva + b.eva);
   }
-  const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0);
+  const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   const B = cfg.bodyBalance;
