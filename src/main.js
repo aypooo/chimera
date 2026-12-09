@@ -775,7 +775,7 @@ const TUTORIALS = {
         : '빈 자리가 없으면 <b>밝게 표시된 파츠 위</b>에 놓아 <b>교체</b>해요. 첫 탭이 미리보기(능력치 비교가 떠요), 같은 곳을 한 번 더 누르면 바뀌어요. 떼어낸 파츠는 확정하면 사라져요.'),
       done: () => !!S.rewardOut && !S.held },
     { target: () => q$('[data-reward="1"]'), text: '이번엔 <b>두 번째 카드</b>를 눌러 보세요. 방금 배치는 자동으로 되돌려지고 그 파츠를 들어요. 몸에 이미 있는 것과 <b>같은 파츠</b>예요.', done: () => S.rewardOut?.i === 1 && !!S.held },
-    { target: () => q$('[data-grid=body] .part.can-absorb'), text: '노란 테두리 파츠가 같은 파츠예요. 그 위에 놓으면 교체하지 않고 <b>흡수해서 강화</b>돼요(레벨당 능력치 +0.5, 스킬 +15%, 최대 Lv5). 눌러서 흡수해 보세요.', done: () => !S.held },
+    { target: () => q$('[data-grid=body] .part.can-absorb, [data-grid=body] .part.absorb'), text: '노란 테두리 파츠가 같은 파츠예요. 그 위에 놓으면 교체하지 않고 <b>흡수해서 강화</b>돼요(레벨당 능력치 +0.5, 스킬 +15%, 최대 Lv5). 눌러서 흡수해 보세요.', done: () => !S.held },
     { target: () => q$('[data-act=confirm]'), text: '마음에 들면 <b>확정하고 다음으로</b>를 누르세요. 몸에 붙지 않은 파츠(빨간 점선)는 이때 사라져요.', done: () => S.phase !== 'reward' },
     { target: () => q$('.flesh-bar'), enter: () => { S.flesh += 2; tut.flesh0 = S.flesh; render(); }, info: true, text: '연습용으로 <b>살점 2개</b>를 드렸어요. 살점은 보상을 고르지 않거나 제단·층 돌파 때 얻고, 몸 바깥으로 칸을 한 칸씩 늘리는 데 써요.' },
     { target: () => q$('.flesh-bar'), text: '<b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
