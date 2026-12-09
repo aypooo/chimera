@@ -66,7 +66,6 @@ function newRun() {
     startedAt: Date.now(),
     fightsWon: 0,
     bodyOpen: true,
-    sheet: 'closed',
   };
   globalThis.__chimera = S; // 디버그용
   prepareStep();
@@ -270,6 +269,32 @@ function planDrop(g, x, y) {
     if (sf) return { type: 'swap', q, fit: sf };
   }
   return null;
+}
+
+// 들고 있는 파츠를 알아서 놓는다: 같은 파츠에 흡수 > 장기는 빈 소켓 > 몸통에 가장 가까운 빈자리. 못 놓으면 false(손에 그대로)
+function autoPlaceHeld() {
+  const h = S.held;
+  if (!h || S.phase === 'battle' || D.parts[h.id].slot === 'torso') return false;
+  const same = S.body.parts.flatMap((p) => [p, ...p.organs]).find((q) => canAbsorb(h, q));
+  if (same) { absorbInto(h, same); return !S.held; }
+  if (isOrgan(D, h)) {
+    const host = S.body.parts.find((p) => socketType(D, p) === D.parts[h.id].socket && socketFree(D, S.body, p) >= organSlots(D, h));
+    if (!host) return false;
+    host.organs.push(h); S.held = null; return true;
+  }
+  const t = curTorso(), tc = t ? [t.x + partSize(D, t)[0] / 2, t.y + partSize(D, t)[1] / 2] : [S.body.w / 2, S.body.h / 2];
+  let best = null;
+  const occ = occupancy(D, S.body);
+  for (let y = 0; y < S.body.h; y++) for (let x = 0; x < S.body.w; x++) {
+    if (occ[y]?.[x]) continue;
+    const plan = planDrop('body', x, y);
+    if (plan?.type !== 'place') continue;
+    const d = Math.abs(plan.fit.x - tc[0]) + Math.abs(plan.fit.y - tc[1]);
+    if (!best || d < best.d) best = { d, fit: plan.fit };
+  }
+  if (!best) return false;
+  placeAt('body', h, best.fit); S.held = null; hover = null;
+  return true;
 }
 
 function cellClick(g, x, y) {
@@ -582,6 +607,11 @@ function takeReward(i) {
     S.held = makePart(r.id, r.level || 1);
     S.rewardOut = { i, kind: 'part', uid: S.held.uid, snap };
     hover = null;
+    // 터치: 스크롤 없이 바로 자동 배치(흡수 > 소켓 > 몸통에 가까운 빈자리). 마음에 안 들면 카드를 다시 눌러 되돌린다
+    if (lastPointer !== 'mouse' && !S.tutRun) {
+      const name = D.parts[S.held.id].name;
+      if (autoPlaceHeld()) { S.rewardOut.autoPlaced = true; toast(`${name}을(를) 자동으로 붙였어요. 카드를 다시 누르면 되돌려요`); render(); return; }
+    }
   } else {
     const heal = Math.round(profile().maxHp * D.config.potionHealPct);
     S.rewardOut = { i, kind: 'potion', snap };
@@ -589,6 +619,7 @@ function takeReward(i) {
     toast('물약을 마셨어요');
   }
   render();
+  if (isNarrow() && S.held && !S.rewardOut?.autoPlaced) document.getElementById('body')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function revertReward(quiet = false) {
@@ -808,17 +839,8 @@ function saveTut(st) { try { localStorage.setItem(TUT_KEY, JSON.stringify(st)); 
 function enterTutStep() {
   const st = TUTORIALS[tut.id].steps[tut.step];
   st.enter?.();
-  if (isNarrow() && S.phase !== 'battle') {
-    // 장비창 시트가 닫혀 있으면 안의 대상은 보이지 않으므로, 일단 열어 보고 대상이 장비창 밖이면 다시 닫는다
-    const wasClosed = S.sheet === 'closed';
-    if (wasClosed) { S.sheet = 'half'; render(); }
-    const t0 = st.target()[0];
-    const inBody = t0 && t0.closest('#body');
-    if (!inBody && !S.held && t0) { if (S.sheet !== 'closed') { S.sheet = 'closed'; render(); } }
-    else if (!inBody && wasClosed && !t0) { S.sheet = 'closed'; render(); }
-  }
   const t = st.target();
-  if (t[0] && !t[0].closest('#body')) setTimeout(() => t[0].scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
+  if (t[0]) setTimeout(() => t[0].scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
 }
 function startGuide() {
   newRun();
@@ -1225,7 +1247,7 @@ function renderHeader() {
       <span>${hp} / ${p.maxHp}</span>
     </div>
     <div class="hbtns">
-      <button data-act="toggle-body">${(isNarrow() ? S.sheet !== 'closed' : S.bodyOpen) ? '장비창 닫기' : '장비창 열기'}</button>
+      <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
       <button data-act="savenow">저장</button>
@@ -1358,29 +1380,10 @@ function gridHtml(g) {
     </div>`;
 }
 
-let sheetNeed = false;
-function renderSheetFab(show) {
-  let f = document.getElementById('sheetfab');
-  if (!f) { f = document.createElement('button'); f.id = 'sheetfab'; f.dataset.act = 'sheet-open'; document.body.appendChild(f); }
-  f.hidden = !show;
-  f.textContent = '🧍 장비창';
-}
 function renderBody() {
   const panel = $('#body');
-  const narrow = isNarrow();
-  if (!S.sheet) S.sheet = 'closed';
-  const needSheet = !!(S.held || S.unlockMode || S.levelPick);
-  if (narrow && needSheet && !sheetNeed && S.sheet === 'closed' && S.phase !== 'battle') S.sheet = 'half';
-  sheetNeed = needSheet;
-  const sheetState = !narrow || S.phase === 'battle' ? 'closed' : S.sheet;
-  document.body.classList.toggle('sheet-half', narrow && sheetState === 'half');
-  document.body.classList.toggle('sheet-full', narrow && sheetState === 'full');
-  panel.classList.toggle('sheet', narrow);
-  panel.classList.toggle('sheet-closed', narrow && sheetState === 'closed');
-  panel.classList.toggle('sheet-full', narrow && sheetState === 'full');
-  renderSheetFab(narrow && sheetState === 'closed' && S.phase !== 'battle');
-  panel.classList.toggle('closed', !narrow && !S.bodyOpen);
-  if (!narrow && !S.bodyOpen) { panel.innerHTML = ''; return; }
+  panel.classList.toggle('closed', !S.bodyOpen);
+  if (!S.bodyOpen) { panel.innerHTML = ''; return; }
   const p = profile();
   const B = S.body;
   const holdingOrgan = S.held && isOrgan(D, S.held);
@@ -1404,7 +1407,6 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
-    ${narrow ? `<div class="sheethd"><b>장비창</b><span><button data-act="sheet-size">${S.sheet === 'full' ? '⬇ 작게' : '⬆ 크게'}</button><button data-act="sheet-close">✕ 닫기</button></span></div>` : ''}
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '👁 편집으로 돌아가기' : '👁 몸만 보기'}</button></div>
     <div class="boards">
       <div class="board">${gridHtml('body')}</div>
@@ -1908,39 +1910,7 @@ function bindEvents() {
           Promise.resolve(navigator.clipboard?.writeText(JSON.stringify(D.config, null, 2)))
             .then(() => toast('config JSON을 복사했어요'), () => toast('복사가 막혀 있어요'));
         },
-        'toggle-body': () => { if (isNarrow()) { if (S.phase === 'battle') { toast('전투 중에는 장비창을 열 수 없어요'); return; } S.sheet = S.sheet === 'closed' ? 'half' : 'closed'; } else S.bodyOpen = !S.bodyOpen; render(); },
-        'sheet-open': () => { if (S.phase === 'battle') { toast('전투 중에는 장비창을 열 수 없어요'); return; } S.sheet = 'half'; render(); },
-        'sheet-close': () => { if (S.held) { toast('손에 든 파츠를 먼저 놓거나 내려놓으세요'); return; } S.sheet = 'closed'; render(); },
-        'sheet-size': () => { S.sheet = S.sheet === 'full' ? 'half' : 'full'; render(); },
-        'next-floor': nextFloor,
-        rotate: rotateHeld, flip: flipHeld, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
-        suture: doSuture,
-        sac: () => doSacrifice(Number(actEl.dataset.uid), actEl.dataset.mode),
-        'event-leave': leaveEvent,
-        reroll: rerollRewards,
-        levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (!looseGuard()) return; S.levelPick = true; render(); },
-        'level-cancel': () => { S.levelPick = false; render(); },
-        flesh: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh > 0) { S.unlockMode = 'multi'; render(); } },
-        'flesh-done': () => { S.unlockMode = false; render(); },
-        'altar-flesh': () => { if (busy() || !looseGuard()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
-        pause: () => { S.paused = !S.paused; renderStageControls(); },
-        'tut-next': nextTutStep,
-        'title-start': () => {
-          if (readSave() && !(title.armed && Date.now() - title.armed < 5000)) { title.armed = Date.now(); const b = document.querySelector('[data-act=title-start]'); if (b) b.textContent = '저장이 지워져요. 한 번 더'; return; }
-          clearSave(); lastSaved = ''; saveOn = true;
-          startRace = document.getElementById('start-race')?.value || 'human';
-          document.getElementById('title')?.remove();
-          unlockedRace = document.getElementById('start-unlocked')?.value || unlockedRace;
-          if (!raceUnlocked(unlockedRace)) unlockedRace = 'human';
-          if (startRace !== 'human') { newRun(); S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); }
-          else if (unlockedRace !== 'human') { newRun(); S.body = createRaceBody(D, unlockedRace, { organs: D.config.meta.unlockedStartOrgans }); S.race = unlockedRace; render(); }
-          else if (tutState().skip) newRun(); else startGuide();
-        },
-        'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
-        'code-import': () => showCodeBox('import'),
-        'view-toggle': () => { if (S.held && !S.view) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.view = !S.view; renderBody(); },
-        'meta-open': showMetaBox,
-        'unlock-race': () => unlockRace(actEl.dataset.race),
+        'toggle-body': () => { S.bodyOpen = !S.bodyOpen; render(); },
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
         'unlock-vault': unlockVault,
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },

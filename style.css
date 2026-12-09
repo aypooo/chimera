@@ -471,31 +471,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .sock.wide { width: 67px !important; border-radius: 12px; }
 .part.tiny .sock.wide { width: 47px !important; }
 @media (max-width: 700px) { .sock.wide { width: 59px !important; } .part.tiny .sock.wide { width: 43px !important; } }
-
-#sheetfab { display: none; }
-@media (max-width: 899px) {
-  #body.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; height: 46vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 14px 14px 0 0; border-bottom: none; box-shadow: 0 -6px 18px rgba(0,0,0,.55); padding-top: 0; }
-  #body.sheet.sheet-full { height: 88vh; }
-  #body.sheet.sheet-closed { display: none; }
-  body.sheet-half { padding-bottom: 48vh; }
-  body.sheet-full { padding-bottom: 12vh; }
-  .sheethd { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; background: #1b1722; padding: 8px 4px; margin: 0 -4px 6px; border-bottom: 1px solid #3a2f44; }
-  .sheethd button { margin-left: 6px; padding: 6px 10px; }
-  body.sheet-half #heldbar { bottom: calc(46vh + 6px); }
-  body.sheet-full #heldbar { bottom: calc(88vh + 6px); }
-  #sheetfab { display: block; position: fixed; right: 12px; bottom: 14px; z-index: 45; padding: 12px 16px; border-radius: 24px; background: #3b2a55; color: #fff; border: 1px solid #7a5cb0; font-size: 15px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
-  #sheetfab[hidden] { display: none; }
-  body.has-held #sheetfab { display: none; }
-}
+.vslot.toobig { border-color: #8a2a3a; color: #ff9aa8; }
 @media (max-width: 899px) {
   #heldbar { left: 8px; right: 8px; transform: none; width: auto; max-width: none; padding: 6px; }
   #heldbar .hb { flex: 1 1 0; min-width: 0; }
-  #body.sheet:not(.sheet-full) { height: 50vh; }
-  body.sheet-half { padding-bottom: 52vh; }
-  body.sheet-half #heldbar { bottom: calc(50vh + 6px); }
 }
-@media (max-width: 899px) {
-  body.has-held #body .viewbar { display: none; }
-  #body .held .dim { display: none; }
-}
-.vslot.toobig { border-color: #8a2a3a; color: #ff9aa8; }
