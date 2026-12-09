@@ -19,7 +19,7 @@
     "mods": {
       "speedMult": 0.8
     },
-    "effectText": "모두 행동이 느려집니다."
+    "effectText": "행동이 느려집니다."
   },
   "plague": {
     "name": "역병 지대",
@@ -41,7 +41,7 @@
       "speedMult": 0.9,
       "evaAdd": -5
     },
-    "effectText": "모두 행동이 느려지고 몸놀림이 둔해집니다."
+    "effectText": "행동이 느려지고 몸놀림이 둔해집니다."
   },
   "cliff": {
     "name": "벼랑 끝",
@@ -51,7 +51,7 @@
     "mods": {
       "evaAdd": 5
     },
-    "effectText": "모두 몸놀림이 가벼워집니다."
+    "effectText": "몸놀림이 가벼워집니다."
   },
   "swamp": {
     "name": "늪지",
@@ -75,7 +75,7 @@
         "dur": 6
       }
     },
-    "effectText": "흡혈이 강해지고, 모두 출혈로 시작합니다."
+    "effectText": "흡혈이 강해지고, 출혈로 시작합니다."
   },
   "dark": {
     "name": "칠흑의 어둠",
@@ -94,7 +94,7 @@
     "mods": {
       "speedMult": 1.1
     },
-    "effectText": "모두 행동이 빨라집니다."
+    "effectText": "행동이 빨라집니다."
   },
   "quarry": {
     "name": "무너진 채석장",
@@ -104,7 +104,7 @@
     "mods": {
       "evaAdd": -5
     },
-    "effectText": "모두 몸놀림이 약간 둔해집니다."
+    "effectText": "몸놀림이 약간 둔해집니다."
   },
   "wasteland": {
     "name": "붉은 황야",
@@ -122,7 +122,7 @@
     "mods": {
       "speedMult": 1.05
     },
-    "effectText": "모두 행동이 약간 빨라집니다."
+    "effectText": "행동이 약간 빨라집니다."
   },
   "oldgrove": {
     "name": "고대의 숲",
@@ -142,7 +142,7 @@
     "mods": {
       "evaAdd": -5
     },
-    "effectText": "모두 몸놀림이 약간 둔해집니다."
+    "effectText": "몸놀림이 약간 둔해집니다."
   },
   "crypt": {
     "name": "시체 안치소",
@@ -172,7 +172,7 @@
     "mods": {
       "evaAdd": -3
     },
-    "effectText": "모두 몸놀림이 약간 둔해집니다."
+    "effectText": "몸놀림이 약간 둔해집니다."
   },
   "sporecave": {
     "name": "포자 동굴",
@@ -192,7 +192,7 @@
     "mods": {
       "evaAdd": 2
     },
-    "effectText": "모두 몸놀림이 가벼워집니다."
+    "effectText": "몸놀림이 가벼워집니다."
   },
   "labyrinth": {
     "name": "미궁",
@@ -202,7 +202,7 @@
     "mods": {
       "evaAdd": -3
     },
-    "effectText": "모두 몸놀림이 약간 둔해집니다."
+    "effectText": "몸놀림이 약간 둔해집니다."
   },
   "ogrecamp": {
     "name": "오우거의 야영지",
@@ -212,7 +212,7 @@
     "mods": {
       "evaAdd": -3
     },
-    "effectText": "모두 몸놀림이 약간 둔해집니다."
+    "effectText": "몸놀림이 약간 둔해집니다."
   },
   "slimepit": {
     "name": "슬라임 웅덩이",
