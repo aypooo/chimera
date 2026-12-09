@@ -107,6 +107,7 @@ function prepareStep() {
   S.eventKind = isEvent(kind) ? kind.split(':')[1] : null;
   S.levelPick = false;
   S.sacMode = false;
+  S.sacPick = null;
 }
 
 function nextStep() {
@@ -295,6 +296,7 @@ function cellClick(g, x, y) {
     return;
   }
   if (S.levelPick) { if (q) levelPick(q); return; }
+  if (sacPhase() && !S.held) { if (q) sacSelect(q); return; }
   if (S.held) {
     const plan = planDrop(g, x, y);
     if (!plan) { toast(isOrgan(D, S.held) ? '장기는 몸통·머리 파츠의 소켓이나 몸 밖 바닥에 놓아요' : '여기에는 놓을 수 없어요'); return; }
@@ -429,6 +431,7 @@ function socketTap(g, hostUid, i) {
   if (!host) return;
   const organ = host.organs[i];
   if (S.levelPick) { levelPick(organ || host); return; }
+  if (sacPhase() && !S.held) { if (organ) sacSelect(organ); else toast('빈 소켓이에요. 바칠 장기나 파츠를 누르세요'); return; }
   if (S.unlockMode) { toast('몸 바깥쪽 점선 칸을 누르세요'); return; }
   if (S.held && isOrgan(D, S.held)) { socketInsert(host, i); return; }
   if (S.held) { cellClick(g, host.x, host.y); return; }
@@ -654,10 +657,13 @@ function confirmReward() {
 }
 
 // ---------- 렌더링 ----------
+let focusShown = false;
 let focusJump = null; // 'body': 장비창을 화면 중앙으로, 'top': 선택 화면 맨 위로
 function applyFocus() {
-  const on = !!(S.focus === 'body' && S.phase === 'reward' && isNarrow() && !S.tutRun);
+  const on = !!(isNarrow() && !S.tutRun && ((S.focus === 'body' && S.phase === 'reward') || sacPhase()));
   if (S.focus && !on) S.focus = null;
+  if (on && sacPhase() && !focusShown) { focusShown = true; focusJump = true; }
+  if (!sacPhase()) focusShown = false;
   document.body.classList.toggle('focus-body', on);
   document.body.classList.toggle('reward-pick', !!(isNarrow() && S.phase === 'reward' && !S.focus && !S.tutRun));
   if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
@@ -880,7 +886,7 @@ const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
-  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus' && k !== 'menuOpen') o[k] = S[k];
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus' && k !== 'menuOpen' && k !== 'sacPick') o[k] = S[k];
   o.manual = [...S.manual];
   return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
 }
@@ -1306,6 +1312,7 @@ function renderHeader() {
       <span>${hp} / ${p.maxHp}</span>
     </div>
     <div class="hbtns hmenu">
+      <button data-act="to-title">🏠 시작 화면</button>
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
@@ -1396,12 +1403,12 @@ function gridHtml(g) {
     let socks = '';
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
-      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
     });
     for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
       socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
     }
-    const reward = S.rewardOut?.uid === q.uid ? ' reward-part' : '';
+    const reward = (S.rewardOut?.uid === q.uid ? ' reward-part' : '') + sacCls(q);
     const shp = partShape(D, q.id, rotOf(q));
     const art = artSvg(D, q.id, visualRot(g, q, shp));
     // 연결점 표시: 이 칸이 몸통에 (어느 방향으로든) 닿아야 작동
@@ -1483,7 +1490,7 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
-    ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}
+    ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}${sacPhase() ? sacBarHtml() : ''}
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
     <div class="boards">
       <div class="board">${gridHtml('body')}</div>
@@ -1688,16 +1695,26 @@ function sacCandidates() {
   }
   return out;
 }
+const sacPhase = () => S.phase === 'altar' && S.eventKind === 'sacrifice';
+const sacCls = (q) => (sacPhase() ? ` ${sacCandidates().includes(q) ? 'sac-ok' : ''}${S.sacPick === q.uid ? ' sac-pick' : ''}` : '');
+// 장비창에서 바칠 파츠를 직접 눌러 고른다(다시 누르면 취소)
+function sacSelect(q) {
+  if (!q) return;
+  if (!sacCandidates().includes(q)) { toast('몸통과 몸에 붙지 않은 파츠는 바칠 수 없어요'); return; }
+  S.sacPick = S.sacPick === q.uid ? null : q.uid;
+  render();
+}
+function sacBarHtml() {
+  const q = S.sacPick ? sacCandidates().find((x) => x.uid === S.sacPick) : null;
+  const v = q && sacValue(q);
+  const info = q ? `<div class="sacinfo"><b>${D.parts[q.id].name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${v.cells}칸`}</span></div>
+      <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 살점 +${v.flesh}</button><button data-act="sac" data-uid="${q.uid}" data-mode="heal">🩸 체력 +${Math.round(v.heal * 100)}%</button></div>`
+    : '<div class="sacinfo dim">바칠 파츠를 장비창에서 눌러 고르세요(붉은 점선 = 바칠 수 있음)</div>';
+  return `<div class="sacbar">${info}<button data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
+}
 function renderSacrifice() {
-  const list = sacCandidates().map((q) => {
-    const d = D.parts[q.id], v = sacValue(q);
-    return `<div class="sacrow"><div class="sacname"><b>${d.name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${v.cells}칸`}</span></div>
-      <button data-act="sac" data-uid="${q.uid}" data-mode="flesh">살점 +${v.flesh}</button>
-      <button data-act="sac" data-uid="${q.uid}" data-mode="heal">체력 +${Math.round(v.heal * 100)}%</button></div>`;
-  }).join('') || '<p class="dim">바칠 파츠가 없어요.</p>';
   return `<h2>🩸 제물의 제단</h2><p class="dim flavor">"몸의 일부를 바치면 제단이 대가를 돌려준다."</p>${hpStrip()}
-    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">몸에 붙은 파츠(몸통 제외)를 바쳐 살점이나 체력을 얻어요. 크기·레벨·등급이 클수록 많이 줘요. 여러 번 바칠 수 있고, 바친 파츠는 사라져요. 떼어낸 파츠에 이어진 파츠는 작동하지 않을 수 있어요.</p>'}
-    <div class="sacs">${list}</div>
+    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">장비창에서 바칠 파츠(몸통 제외)를 직접 눌러 고른 뒤 살점이나 체력으로 바쳐요. 크기·레벨·등급이 클수록 많이 줘요. 여러 번 바칠 수 있고, 바친 파츠는 사라져요. 떼어낸 파츠에 이어진 파츠는 작동하지 않을 수 있어요.</p>'}
     <div class="reroll-row"><button class="big" data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
 }
 function doSacrifice(uid, mode) {
@@ -1711,6 +1728,7 @@ function doSacrifice(uid, mode) {
   else { removePart(S.body, q); spillOrgans(q); }
   if (mode === 'flesh') { S.flesh += v.flesh; toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`); }
   else { S.wounds = Math.max(0, S.wounds - Math.round(p.maxHp * v.heal)); toast(`${name}을(를) 바쳐 체력 ${Math.round(v.heal * 100)}% 회복`); }
+  S.sacPick = null;
   render();
 }
 function leaveEvent() {
@@ -2022,6 +2040,11 @@ function bindEvents() {
         'meta-open': showMetaBox,
         'unlock-race': () => unlockRace(actEl.dataset.race),
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
+        'to-title': () => {
+          if (S.phase === 'battle') { toast('전투 중에는 시작 화면으로 갈 수 없어요'); return; }
+          if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; }
+          autoSave(); showTitle();
+        },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },

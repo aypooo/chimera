@@ -524,3 +524,11 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 #header.menuopen .hmenu { display: flex; position: absolute; right: 8px; top: 100%; z-index: 30; flex-wrap: wrap; gap: 6px; width: min(340px, calc(100vw - 16px)); padding: 10px; background: #1b1722; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.6); margin: 0; }
 #header.menuopen .hmenu button { flex: 1 1 45%; padding: 8px 6px; font-size: 13px; }
 @media (max-width: 900px) { #header { position: sticky; } .trackrow { order: 3; width: 100%; } .trackrow .track { order: 0; width: auto; flex: 1; overflow-x: auto; } #header.menuopen .hmenu { width: min(340px, calc(100vw - 16px)); } }
+
+.sacbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; padding: 8px; border: 1px solid #6a2a3a; border-radius: 8px; background: #2a1620; }
+.sacbar .sacinfo { flex: 1 1 100%; }
+.sacbar .sacbtns { display: flex; gap: 6px; flex: 1 1 auto; }
+.sacbar .sacbtns button { flex: 1; padding: 8px 6px; }
+.sacbar > button[data-act=event-leave] { flex: 0 0 auto; padding: 8px 12px; }
+.part.sac-ok, .sock.sac-ok { outline: 2px dashed #c0506a; outline-offset: -2px; cursor: pointer; }
+.part.sac-pick, .sock.sac-pick { outline: 3px solid #ff5a7a; outline-offset: -2px; box-shadow: 0 0 12px rgba(255,90,122,.7); }
