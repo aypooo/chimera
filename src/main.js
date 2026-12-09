@@ -1616,7 +1616,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠: 능력치 보너스 대신 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
+  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠(4칸 이상): 칸당 능력치 보너스가 더 붙는 대신 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
@@ -1981,7 +1981,7 @@ function statDesc(k) {
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
     eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 비대화로 내려가요. 최대 ${d.evaCap}%.`,
-    speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리로 오르고 팔 추가·무게·비대화로 내려가요.`,
+    speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리·날개로 오르고 팔 추가·다리 부족·비대화로 내려가요.`,
   })[k] || '';
 }
 
