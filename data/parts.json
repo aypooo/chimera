@@ -409,7 +409,8 @@
     ],
     "stats": {
       "dur": 1,
-      "spi": 1
+      "spi": 1,
+      "vit": 1
     },
     "traits": [
       "spiked"
@@ -452,7 +453,8 @@
     ],
     "stats": {
       "dur": 1,
-      "spi": 1
+      "spi": 1,
+      "vit": 1
     },
     "traits": [
       "hardened",
