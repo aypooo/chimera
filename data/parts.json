@@ -2951,7 +2951,7 @@
     },
     "sockets": {
       "type": "torso",
-      "count": 8
+      "count": 6
     },
     "grade": "elite",
     "rank": "D"
@@ -3252,7 +3252,7 @@
   },
   "slime_tooth": {
     "traits": [],
-    "name": "슬라임 이빨",
+    "name": "슬라임 포식낭",
     "race": "slime",
     "slot": "organ",
     "socket": "torso",
@@ -3264,10 +3264,10 @@
       "str": 1
     },
     "skill": {
-      "name": "물어뜯기",
+      "name": "집어삼키기",
       "type": "phys",
-      "cd": 2.4,
-      "power": 0.8,
+      "cd": 5.5,
+      "power": 1.9,
       "base": "str"
     },
     "grade": "normal",
