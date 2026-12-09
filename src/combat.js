@@ -71,6 +71,7 @@ export class Battle {
   takenMultOf(u) {
     let m = 1 - Math.min(0.6, ((u.traits.hardened || 0) * this.T.hardened.pct) / 100);
     if (u.overgrowth >= this.cfg.overgrowth.bigTargetAt) m += this.cfg.overgrowth.dmgTakenAdd;
+    m += u.takenBonus || 0;
     return m;
   }
 

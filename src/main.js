@@ -703,6 +703,8 @@ function cmpRows(a, b) {
   const ta = Object.keys(a.traits), tb = Object.keys(b.traits);
   for (const t of tb.filter((t) => !ta.includes(t))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t}</span>`);
   for (const t of ta.filter((t) => !tb.includes(t))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t}</span>`);
+  const td = Math.round((b.takenBonus - a.takenBonus) * 100);
+  if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}">받는 피해 ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '+' : ''}${td}%</b></span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
   return rows;
 }
@@ -1113,7 +1115,7 @@ function balanceHtml(p) {
     next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
   }
   const hv = p.balance.heavy;
-  const heavy = hv && hv.dmg ? `<div class="up">큰 파츠 보너스: 주는 피해 +${Math.round(hv.dmg * 100)}%</div>` : '';
+  const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
   return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
     <div class="dim">팔이 많으면 공격 횟수↑ 대신 속도·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 속도·방어↑. 다리가 많으면 속도·회피↑ 대신 스킬 위력↓, 적으면 회피·속도↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
@@ -1152,6 +1154,7 @@ function modsText(m) {
   const t = [];
   if (m.evaAdd) t.push(`회피 ${m.evaAdd > 0 ? '+' : ''}${m.evaAdd}`);
   if (m.speedMult) t.push(`속도 ${m.speedMult > 1 ? '+' : ''}${Math.round((m.speedMult - 1) * 100)}%`);
+  if (m.takenAdd) t.push(`받는 피해 +${Math.round(m.takenAdd * 100)}%`);
   if (m.defMult) t.push(`방어 ${m.defMult > 1 ? '+' : ''}${Math.round((m.defMult - 1) * 100)}%`);
   if (m.penaltyRelief) t.push(`균형: 체형 페널티 ${Math.round(m.penaltyRelief * 100)}% 감소`);
   return `<div class="modsline">특수: ${t.join(', ')}</div>`;
@@ -1161,7 +1164,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy && D.config.sizeBonus.heavyDmgPerCell) t.push(`<span class="up">큰 파츠: 주는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyDmgPerCell * 100)}%</span>`);
+  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠: 능력치 보너스 대신 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {

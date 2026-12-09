@@ -469,12 +469,10 @@
       1
     ],
     "stats": {
-      "int": 1,
+      "int": 2,
       "spi": 1
     },
-    "traits": [
-      "lifesteal"
-    ],
+    "traits": [],
     "grade": "elite",
     "rank": "D"
   },
@@ -641,9 +639,9 @@
     },
     "traits": [],
     "mods": {
-      "evaAdd": 6,
-      "speedMult": 1.05,
-      "defMult": 0.9
+      "evaAdd": 8,
+      "speedMult": 1.08,
+      "takenAdd": 0.1
     },
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "normal",
@@ -675,7 +673,7 @@
       "name": "발톱 할퀴기",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.255,
+      "power": 0.3,
       "effects": [
         {
           "type": "bleed",
@@ -683,7 +681,7 @@
           "dur": 3
         }
       ],
-      "base": "agi",
+      "base": "hybrid",
       "hits": 2
     },
     "grade": "normal",
@@ -759,11 +757,13 @@
     ],
     "stats": {
       "vit": 1,
-      "str": 1
+      "str": 1,
+      "dur": 1
     },
     "traits": [],
     "mods": {
-      "penaltyRelief": 0.5
+      "penaltyRelief": 0.5,
+      "speedMult": 0.95
     },
     "skill": {
       "name": "꼬리치기",
@@ -931,12 +931,14 @@
       "str": 1,
       "agi": 1
     },
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "skill": {
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.8,
-      "power": 0.297,
+      "power": 0.35,
       "effects": [
         {
           "type": "bleed",
@@ -944,7 +946,7 @@
           "dur": 3
         }
       ],
-      "base": "agi",
+      "base": "hybrid",
       "hits": 2
     },
     "grade": "normal",
@@ -1000,7 +1002,7 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.2,
-      "power": 0.383,
+      "power": 0.45,
       "effects": [
         {
           "type": "bleed",
@@ -1008,7 +1010,7 @@
           "dur": 3
         }
       ],
-      "base": "agi",
+      "base": "hybrid",
       "hits": 2
     },
     "sockets": {
@@ -1147,19 +1149,21 @@
     ],
     "stats": {
       "str": 1,
-      "agi": 1
+      "agi": 1,
+      "dur": 1
     },
     "traits": [
       "venom"
     ],
     "mods": {
-      "penaltyRelief": 0.3
+      "penaltyRelief": 0.3,
+      "speedMult": 0.97
     },
     "skill": {
       "name": "독침",
       "type": "phys",
       "cd": 3.0,
-      "power": 0.34,
+      "power": 0.4,
       "effects": [
         {
           "type": "poison",
@@ -1167,7 +1171,7 @@
           "dur": 4
         }
       ],
-      "base": "agi",
+      "base": "hybrid",
       "hits": 2
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
@@ -1197,9 +1201,9 @@
     },
     "traits": [],
     "mods": {
-      "evaAdd": 4,
-      "speedMult": 1.04,
-      "defMult": 0.95
+      "evaAdd": 5,
+      "speedMult": 1.05,
+      "takenAdd": 0.06
     },
     "grade": "elite",
     "rank": "B"
@@ -1328,7 +1332,9 @@
     "rank": "D"
   },
   "wolf_nose": {
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "name": "늑대인간 후각",
     "race": "wolf",
     "slot": "organ",
@@ -1485,8 +1491,9 @@
       "spi": 1
     },
     "mods": {
-      "evaAdd": 3,
-      "speedMult": 1.03
+      "evaAdd": 4,
+      "speedMult": 1.06,
+      "takenAdd": 0.04
     },
     "_note": "작은 날개: 회피 +3, 속도 +3%",
     "grade": "normal",
@@ -1657,10 +1664,12 @@
     ],
     "stats": {
       "vit": 1,
-      "spi": 1
+      "spi": 1,
+      "dur": 2
     },
     "mods": {
-      "penaltyRelief": 0.4
+      "penaltyRelief": 0.4,
+      "speedMult": 0.93
     },
     "skill": {
       "name": "휘감기",
@@ -1937,7 +1946,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 2.0,
-      "power": 0.34,
+      "power": 0.4,
       "effects": [
         {
           "type": "poison",
@@ -1945,7 +1954,7 @@
           "dur": 3
         }
       ],
-      "base": "agi",
+      "base": "hybrid",
       "hits": 2
     },
     "grade": "normal",
@@ -2212,7 +2221,9 @@
       "dur": 1
     },
     "mods": {
-      "evaAdd": 2,
+      "evaAdd": 3,
+      "speedMult": 1.03,
+      "takenAdd": 0.02,
       "defMult": 1.1
     },
     "_note": "돌날개: 회피 +2, 방어 +10%",
@@ -2759,8 +2770,8 @@
       "name": "독침",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.383,
-      "base": "agi",
+      "power": 0.45,
+      "base": "hybrid",
       "hits": 2
     },
     "grade": "elite",

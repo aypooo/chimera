@@ -79,6 +79,7 @@
   "postBattleHealPct": 0,
   "healPerVit": 0.005,
   "lifestealMin": 0,
+  "noLifestealRaces": ["skeleton"],
   "rewardLevelBonus": { "_comment": "잡은 적 최고 등급별 보상 파츠(정예 이상 등급) 추가 레벨", "normal": 0, "elite": 0, "chief": 1, "transcend": 2 },
   "rewardGradeWeight": { "normal": 1, "elite": 3, "chief": 6, "transcend": 10 },
   "skillBase": { "_comment": "플레이어 스킬 피해 배수(바탕 능력치별). 힘은 한 방이 세고 민첩은 낮은 대신 다단 히트", "str": { "mult": 1.3 }, "agi": { "mult": 0.9 }, "hybrid": { "mult": 1.1 }, "int": { "mult": 1 } },
@@ -418,7 +419,9 @@
     "heavyFrom": 4,
     "heavySpeedPerCell": 0,
     "heavyEvaPerCell": 0,
-    "heavyDmgPerCell": 0.03
+    "heavyDmgPerCell": 0,
+    "heavyStatPerCell": 0.5,
+    "heavyTakenPerCell": 0.04
   },
   "floor": {
     "steps": [

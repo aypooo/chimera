@@ -9,7 +9,7 @@
       "overgrownEvaPenalty": 30,
       "overgrownSpeedMult": 0.85
     },
-    "effectText": "비대화 상태면 회피 -30, 속도 -15%"
+    "effectText": "몸이 비대해진 상태라면 좁은 굴에서 몸을 가누기 어려워 몸놀림이 크게 둔해지고 행동도 느려집니다."
   },
   "mud": {
     "name": "진흙탕",
@@ -19,7 +19,7 @@
     "mods": {
       "speedMult": 0.8
     },
-    "effectText": "모두 속도 -20%"
+    "effectText": "발이 푹푹 빠져 모두의 행동이 눈에 띄게 느려집니다."
   },
   "plague": {
     "name": "역병 지대",
@@ -30,7 +30,7 @@
       "healMult": 0.5,
       "undeadRegenPct": 1
     },
-    "effectText": "회복 -50%, 언데드는 초당 1% 회복"
+    "effectText": "상처가 잘 아물지 않습니다. 다만 언데드는 시체의 독기로 조금씩 회복합니다."
   },
   "nest": {
     "name": "거미줄 둥지",
@@ -41,7 +41,7 @@
       "speedMult": 0.9,
       "evaAdd": -5
     },
-    "effectText": "모두 속도 -10%, 회피 -5"
+    "effectText": "끈적한 실에 걸려 모두의 행동이 느려지고 몸놀림도 둔해집니다."
   },
   "cliff": {
     "name": "벼랑 끝",
@@ -51,7 +51,7 @@
     "mods": {
       "evaAdd": 5
     },
-    "effectText": "모두 회피 +5"
+    "effectText": "거센 바람을 타고 모두의 몸놀림이 약간 가벼워집니다."
   },
   "swamp": {
     "name": "늪지",
@@ -62,7 +62,7 @@
       "healMult": 1.3,
       "speedMult": 0.92
     },
-    "effectText": "회복 +30%, 모두 속도 -8%"
+    "effectText": "물에 젖어 행동은 조금 느려지지만, 상처는 잘 아뭅니다."
   },
   "bloody": {
     "name": "피비린내",
@@ -75,7 +75,7 @@
         "dur": 6
       }
     },
-    "effectText": "흡혈 +50%, 모두 출혈 상태로 시작"
+    "effectText": "피 냄새에 흡혈이 더 강해지지만, 모두 출혈 상태로 시작합니다."
   },
   "dark": {
     "name": "칠흑의 어둠",
@@ -84,7 +84,7 @@
     "mods": {
       "evaAdd": 15
     },
-    "effectText": "모두 회피 +15"
+    "effectText": "앞이 보이지 않아 서로의 공격이 자주 빗나갑니다. 모두의 몸놀림이 매우 빨라집니다."
   },
   "moonforest": {
     "name": "달빛 숲",
@@ -94,7 +94,7 @@
     "mods": {
       "speedMult": 1.1
     },
-    "effectText": "모두 속도 +10%"
+    "effectText": "달빛에 홀린 듯 모두의 행동이 빨라집니다."
   },
   "quarry": {
     "name": "무너진 채석장",
@@ -104,7 +104,7 @@
     "mods": {
       "evaAdd": -5
     },
-    "effectText": "모두 회피 -5"
+    "effectText": "발밑이 불안해 모두의 몸놀림이 약간 둔해집니다."
   },
   "wasteland": {
     "name": "붉은 황야",
@@ -112,7 +112,7 @@
     "raceBias": "manticore",
     "bias": 0.7,
     "mods": {},
-    "effectText": "특별한 효과 없음 · 높은 랭크의 맨티코어가 사냥하는 곳"
+    "effectText": "특별한 효과는 없습니다. 높은 등급의 맨티코어가 사냥하는 곳이에요."
   },
   "volcano": {
     "name": "화산 균열",
@@ -122,7 +122,7 @@
     "mods": {
       "speedMult": 1.05
     },
-    "effectText": "모두 속도 +5%"
+    "effectText": "열기에 달아올라 모두의 행동이 조금 빨라집니다."
   },
   "oldgrove": {
     "name": "고대의 숲",
@@ -132,7 +132,7 @@
     "mods": {
       "healMult": 1.3
     },
-    "effectText": "회복 +30%"
+    "effectText": "숲의 기운 덕에 상처가 잘 아뭅니다."
   },
   "sunkentemple": {
     "name": "가라앉은 신전",
@@ -142,7 +142,7 @@
     "mods": {
       "evaAdd": -5
     },
-    "effectText": "모두 회피 -5"
+    "effectText": "차오른 물에 발이 무거워져 모두의 몸놀림이 약간 둔해집니다."
   },
   "crypt": {
     "name": "시체 안치소",
@@ -152,7 +152,7 @@
     "mods": {
       "lifestealMult": 1.5
     },
-    "effectText": "흡혈 +50%"
+    "effectText": "죽음의 기운이 짙어 흡혈이 더 강해집니다."
   },
   "bridge": {
     "name": "트롤의 다리",
@@ -162,7 +162,7 @@
     "mods": {
       "healMult": 1.2
     },
-    "effectText": "회복 +20%"
+    "effectText": "상처가 조금 더 잘 아뭅니다."
   },
   "cathedral": {
     "name": "무너진 대성당",
@@ -172,7 +172,7 @@
     "mods": {
       "evaAdd": -3
     },
-    "effectText": "모두 회피 -3"
+    "effectText": "석상들 사이라 모두의 몸놀림이 약간 둔해집니다."
   },
   "sporecave": {
     "name": "포자 동굴",
@@ -182,7 +182,7 @@
     "mods": {
       "healMult": 0.85
     },
-    "effectText": "회복 -15%"
+    "effectText": "포자 때문에 상처가 더디게 아뭅니다."
   },
   "giantsteps": {
     "name": "거인의 발자국",
@@ -192,7 +192,7 @@
     "mods": {
       "evaAdd": 2
     },
-    "effectText": "탁 트여 모두 회피 +2"
+    "effectText": "탁 트인 곳이라 모두의 몸놀림이 약간 가벼워집니다."
   },
   "labyrinth": {
     "name": "미궁",
@@ -202,6 +202,6 @@
     "mods": {
       "evaAdd": -3
     },
-    "effectText": "길이 좁아 모두 회피 -3"
+    "effectText": "길이 좁아 모두의 몸놀림이 약간 둔해집니다."
   }
 }

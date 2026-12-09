@@ -403,18 +403,18 @@ export function partStats(D, p) {
 }
 
 // 크기: 칸을 많이 차지하는 파츠일수록 주 스탯(가장 높은 양수 스탯)이 오르고,
-// heavyFrom칸 이상이면 칸마다 피해 +heavyDmgPerCell(예전엔 속도·회피 페널티). 몸통·장기는 제외.
+// heavyFrom칸 이상이면 넘친 칸마다 주 스탯 +heavyStatPerCell, 받는 피해 +heavyTakenPerCell. 몸통·장기는 제외.
 export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
-  const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0, dmg: 0 };
+  const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0, dmg: 0, taken: 0 };
   if (!S || def.slot === 'organ' || def.slot === 'torso' || def.slot === 'head') return none;
   const cells = partShape(D, id, 0).cells.length;
   const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell + 1e-9) : 0;
   const heavy = Math.max(0, cells - S.heavyFrom + 1);
+  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell + heavy * (S.heavyStatPerCell || 0) + 1e-9) : 0;
   return {
     cells, stat: amount ? pos[0][0] : null, amount,
-    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy,
+    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: (S.heavyTakenPerCell || 0) * heavy,
   };
 }
 
@@ -482,7 +482,7 @@ export function computePlayer(D, body) {
   for (const host of body.parts.filter((h) => connectedSet(D, body).has(h))) {
     const sk = skills.find((x) => x.partUid === host.uid); if (!sk) continue;
     const bound = {};
-    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (t === 'lifesteal' || t === 'venom') bound[t] = (bound[t] || 0) + 1;
+    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if ((t === 'lifesteal' && !(D.config.noLifestealRaces || []).includes(D.parts[host.id].race)) || t === 'venom') bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
   const og = overgrowthStacks(D, body);
@@ -497,12 +497,13 @@ export function computePlayer(D, body) {
   c.speed *= balance.speedMult;
   c.def = Math.round(c.def * balance.defMult);
   // 큰 파츠의 무게 페널티
-  let heavySpeed = 1, heavyEva = 0, heavyDmg = 0;
-  for (const p of equippedAll(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; }
+  let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
+  for (const p of equippedAll(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
-  c.dmgBonus = heavyDmg; // 큰 파츠 보너스: 주는 피해 +%
-  balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg };
+  c.dmgBonus = heavyDmg;
+  c.takenBonus = heavyTaken + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
+  balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg, taken: heavyTaken };
   for (const m of mods) {
     if (m.evaAdd) c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva + m.evaAdd));
     if (m.speedMult) c.speed *= m.speedMult;
