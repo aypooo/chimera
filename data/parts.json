@@ -9,8 +9,9 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "int": 3,
+      "spi": 2,
+      "vit": -1
     },
     "traits": [],
     "sockets": {
@@ -29,8 +30,8 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 4,
+      "int": -1
     },
     "traits": [],
     "skill": {
@@ -53,16 +54,16 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "str": 1
+      "vit": 4,
+      "str": 3,
+      "dur": -1
     },
     "traits": [],
     "sockets": {
       "type": "torso",
       "count": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "human_leg": {
@@ -74,8 +75,8 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 4,
+      "dur": -1
     },
     "traits": [],
     "grade": "normal",
@@ -91,8 +92,8 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 2,
+      "int": -1
     },
     "traits": [],
     "grade": "normal",
@@ -108,8 +109,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "int": 2,
+      "vit": -1
     },
     "traits": [],
     "grade": "normal",
@@ -124,7 +125,9 @@
       2
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 1,
+      "str": -1
     },
     "traits": [
       "venom"
@@ -137,7 +140,7 @@
       "base": "agi",
       "hits": 2
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "goblin_head": {
@@ -149,7 +152,9 @@
       2
     ],
     "stats": {
-      "int": 1
+      "int": 5,
+      "vit": 1,
+      "dur": -1
     },
     "traits": [
       "plunder"
@@ -171,7 +176,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "int": 1
     },
     "traits": [],
@@ -188,8 +192,7 @@
       2
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 1
     },
     "traits": [
       "agile"
@@ -211,8 +214,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -227,8 +229,8 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "vit": 1,
+      "str": 4,
+      "vit": 2,
       "agi": -1
     },
     "traits": [
@@ -241,7 +243,7 @@
       "power": 1.5,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "orc_head": {
@@ -253,7 +255,8 @@
       2
     ],
     "stats": {
-      "str": 2
+      "str": 4,
+      "int": -1
     },
     "traits": [],
     "sockets": {
@@ -285,9 +288,9 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "agi": -1
+      "vit": 4,
+      "dur": 2,
+      "int": -1
     },
     "traits": [
       "regen"
@@ -308,8 +311,7 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -325,8 +327,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "traits": [
       "tenacity"
@@ -343,8 +344,8 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 3,
+      "str": -1
     },
     "traits": [
       "execution"
@@ -364,7 +365,7 @@
       "base": "agi",
       "hits": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "skull_head": {
@@ -376,7 +377,9 @@
       2
     ],
     "stats": {
-      "spi": 1
+      "spi": 4,
+      "int": 3,
+      "vit": -1
     },
     "traits": [
       "undead"
@@ -399,7 +402,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "bone_ribcage": {
@@ -411,8 +414,9 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 4,
+      "dur": 4,
+      "str": -1
     },
     "traits": [
       "spiked"
@@ -433,11 +437,11 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 3,
+      "dur": -1
     },
     "traits": [],
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D",
     "mods": {
       "evaAdd": 2,
@@ -454,14 +458,13 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 1
     },
     "traits": [
       "hardened",
       "undead"
     ],
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "lich_brain": {
@@ -474,7 +477,8 @@
       1
     ],
     "stats": {
-      "spi": 1
+      "spi": 3,
+      "vit": -1
     },
     "traits": [
       "lifesteal"
@@ -501,10 +505,12 @@
       ".X"
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 3,
+      "str": -1
     },
     "traits": [],
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D",
     "mods": {
       "evaAdd": 2,
@@ -520,7 +526,8 @@
       2
     ],
     "stats": {
-      "agi": 1
+      "agi": 3,
+      "dur": -1
     },
     "traits": [
       "venom"
@@ -582,12 +589,14 @@
       "..X"
     ],
     "stats": {
-      "agi": 1
+      "agi": 5,
+      "vit": 3,
+      "int": -1
     },
     "traits": [
       "agile"
     ],
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D",
     "mods": {
       "evaAdd": 2,
@@ -603,8 +612,9 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1,
+      "vit": 2,
+      "agi": 2,
+      "int": -1,
       "str": 1
     },
     "traits": [],
@@ -617,7 +627,7 @@
       "legs": 4
     },
     "_note": "다리 기준 4개: 다리 3~4개까지는 추가 다리 페널티·이득이 없고, 2개면 다리 부족 페널티",
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "harpy_wing": {
@@ -638,7 +648,9 @@
       "XX."
     ],
     "stats": {
-      "agi": 1
+      "agi": 6,
+      "vit": 2,
+      "str": -1
     },
     "traits": [],
     "mods": {
@@ -647,7 +659,7 @@
       "takenAdd": 0.1
     },
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "harpy_talon": {
@@ -668,7 +680,9 @@
       "XX"
     ],
     "stats": {
-      "agi": 1
+      "agi": 3,
+      "vit": 2,
+      "dur": -1
     },
     "traits": [],
     "skill": {
@@ -698,8 +712,8 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "agi": 1
+      "int": 3,
+      "vit": -1
     },
     "traits": [],
     "skill": {
@@ -732,8 +746,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -758,8 +771,9 @@
       ".X"
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 4,
+      "agi": 3,
+      "int": -1
     },
     "traits": [],
     "mods": {
@@ -781,7 +795,7 @@
       "hits": 2
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "lizard_arm": {
@@ -793,8 +807,8 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 4,
+      "dur": -1
     },
     "traits": [],
     "skill": {
@@ -817,8 +831,8 @@
       2
     ],
     "stats": {
-      "agi": 1,
-      "str": 1
+      "agi": 4,
+      "vit": -1
     },
     "traits": [],
     "skill": {
@@ -853,8 +867,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "traits": [
       "regen"
@@ -872,8 +885,9 @@
     ],
     "unique": true,
     "stats": {
-      "str": 1,
-      "agi": -1
+      "str": 4,
+      "vit": 2,
+      "dur": -1
     },
     "traits": [
       "execution",
@@ -886,7 +900,7 @@
       "power": 2.4,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "goblin_crown": {
@@ -899,7 +913,9 @@
     ],
     "unique": true,
     "stats": {
-      "agi": 1
+      "agi": 5,
+      "vit": 2,
+      "int": -1
     },
     "traits": [
       "plunder",
@@ -918,7 +934,7 @@
       "hits": 3,
       "base": "agi"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "wolf_claw": {
@@ -930,7 +946,9 @@
       3
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 2,
+      "int": -1
     },
     "traits": [
       "lifesteal"
@@ -950,7 +968,7 @@
       "base": "agi",
       "hits": 2
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "wolf_leg": {
@@ -972,10 +990,12 @@
       ".X"
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 3,
+      "dur": -1
     },
     "traits": [],
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D",
     "mods": {
       "evaAdd": 2,
@@ -991,8 +1011,8 @@
       2
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 3,
+      "vit": -1
     },
     "traits": [
       "frenzy",
@@ -1030,8 +1050,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -1046,8 +1065,11 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": -1
+      "str": 6,
+      "vit": 2,
+      "dur": 2,
+      "agi": -1,
+      "int": -1
     },
     "traits": [
       "hardened"
@@ -1077,10 +1099,11 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "str": 1,
-      "agi": -1
+      "dur": 8,
+      "vit": 6,
+      "str": 4,
+      "agi": -2,
+      "int": -2
     },
     "traits": [
       "hardened"
@@ -1101,8 +1124,11 @@
       3
     ],
     "stats": {
-      "dur": 1,
-      "agi": -1
+      "dur": 4,
+      "vit": 4,
+      "str": 2,
+      "agi": -1,
+      "int": -1
     },
     "traits": [],
     "grade": "elite",
@@ -1118,7 +1144,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "dur": 1
     },
     "traits": [
@@ -1146,8 +1171,10 @@
       ".X"
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 3,
+      "agi": 3,
+      "vit": 3,
+      "dur": -1
     },
     "traits": [
       "venom"
@@ -1172,7 +1199,7 @@
       "hits": 2
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "B"
   },
   "manticore_wing": {
@@ -1193,7 +1220,9 @@
       "XX."
     ],
     "stats": {
-      "agi": 1
+      "agi": 5,
+      "vit": 2,
+      "dur": 1
     },
     "traits": [],
     "mods": {
@@ -1213,8 +1242,9 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "str": 1
+      "int": 5,
+      "str": 1,
+      "vit": -1
     },
     "traits": [],
     "skill": {
@@ -1247,8 +1277,8 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 3,
+      "dur": -1
     },
     "traits": [
       "frenzy"
@@ -1267,7 +1297,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1300,7 +1330,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "int": 1
     },
     "scout": true,
@@ -1320,7 +1349,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1338,7 +1367,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "agi": 1
     },
     "scout": true,
@@ -1356,7 +1384,7 @@
       1
     ],
     "stats": {
-      "dur": 2
+      "dur": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -1374,7 +1402,8 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 3,
+      "vit": -1
     },
     "grade": "normal",
     "rank": "B"
@@ -1392,7 +1421,8 @@
       1
     ],
     "stats": {
-      "spi": 1
+      "spi": 3,
+      "vit": -1
     },
     "grade": "elite",
     "rank": "D"
@@ -1407,7 +1437,7 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1
     },
     "skill": {
       "name": "화염구",
@@ -1436,7 +1466,9 @@
       2
     ],
     "stats": {
-      "spi": 1
+      "spi": 4,
+      "int": 3,
+      "str": -1
     },
     "sockets": {
       "type": "head",
@@ -1456,7 +1488,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "imp_wing": {
@@ -1478,7 +1510,9 @@
       "X."
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 2,
+      "dur": -1
     },
     "mods": {
       "evaAdd": 4,
@@ -1486,7 +1520,7 @@
       "takenAdd": 0.04
     },
     "_note": "작은 날개: 회피 +3, 속도 +3%",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "imp_heart": {
@@ -1500,7 +1534,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "int": 1
     },
     "grade": "normal",
@@ -1517,7 +1550,8 @@
       1
     ],
     "stats": {
-      "spi": 1
+      "spi": 3,
+      "agi": -1
     },
     "grade": "elite",
     "rank": "D"
@@ -1534,8 +1568,7 @@
       3
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "int": 1
     },
     "skill": {
       "name": "가시덩굴",
@@ -1551,7 +1584,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "dryad_head": {
@@ -1564,14 +1597,14 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "spi": 4,
+      "str": -1
     },
     "sockets": {
       "type": "head",
       "count": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "dryad_torso": {
@@ -1586,7 +1619,9 @@
       3
     ],
     "stats": {
-      "vit": 1
+      "vit": 5,
+      "int": 3,
+      "agi": -1
     },
     "sockets": {
       "type": "torso",
@@ -1605,11 +1640,9 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "agi": -1
+      "vit": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "dryad_seed": {
@@ -1625,9 +1658,10 @@
       1
     ],
     "stats": {
-      "spi": 1
+      "spi": 4,
+      "dur": -1
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "naga_tail": {
@@ -1650,8 +1684,9 @@
       ".X"
     ],
     "stats": {
-      "str": 2,
-      "vit": 1
+      "str": 6,
+      "vit": 2,
+      "agi": -1
     },
     "mods": {
       "penaltyRelief": 0.4,
@@ -1671,7 +1706,7 @@
       "base": "str"
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "naga_arm": {
@@ -1684,7 +1719,9 @@
       3
     ],
     "stats": {
-      "int": 2
+      "int": 4,
+      "vit": 1,
+      "dur": -1
     },
     "skill": {
       "name": "물의 창",
@@ -1706,8 +1743,9 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "spi": 4,
+      "int": 3,
+      "vit": -1
     },
     "sockets": {
       "type": "head",
@@ -1740,8 +1778,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "int": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -1759,8 +1796,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "spi": 3,
+      "agi": -1
     },
     "grade": "normal",
     "rank": "C"
@@ -1777,15 +1814,15 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1,
+      "vit": 2,
+      "int": -1,
       "str": 1
     },
     "sockets": {
       "type": "torso",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "harpy_torso": {
@@ -1798,15 +1835,15 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1,
-      "str": 1
+      "vit": 2,
+      "agi": 2,
+      "str": 0
     },
     "sockets": {
       "type": "torso",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "lizard_torso": {
@@ -1821,14 +1858,15 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 5,
+      "dur": 3,
+      "int": -1
     },
     "sockets": {
       "type": "torso",
       "count": 2
     },
-    "grade": "chief",
+    "grade": "elite",
     "rank": "D"
   },
   "wolf_torso": {
@@ -1843,14 +1881,15 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1
+      "vit": 3,
+      "agi": 2,
+      "int": -1
     },
     "sockets": {
       "type": "torso",
       "count": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "manticore_torso": {
@@ -1863,8 +1902,9 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 3,
+      "str": 3,
+      "dur": 2
     },
     "sockets": {
       "type": "torso",
@@ -1874,7 +1914,7 @@
       "arms": 2,
       "legs": 4
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "B"
   },
   "imp_torso": {
@@ -1887,14 +1927,14 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "int": 1
+      "int": 3,
+      "vit": -1
     },
     "sockets": {
       "type": "torso",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "naga_torso": {
@@ -1907,14 +1947,16 @@
       4
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 3,
+      "int": 3,
+      "dur": 3,
+      "agi": -1
     },
     "sockets": {
       "type": "torso",
       "count": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "ghoul_claw": {
@@ -1929,7 +1971,9 @@
       3
     ],
     "stats": {
-      "str": 1
+      "str": 3,
+      "agi": 3,
+      "int": -1
     },
     "skill": {
       "name": "할퀴기",
@@ -1946,7 +1990,7 @@
       "base": "hybrid",
       "hits": 2
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "ghoul_leg": {
@@ -1959,8 +2003,7 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 1
     },
     "grade": "normal",
     "rank": "D",
@@ -1981,8 +2024,8 @@
       2
     ],
     "stats": {
-      "agi": 1,
-      "str": 1
+      "agi": 4,
+      "dur": -1
     },
     "sockets": {
       "type": "head",
@@ -2018,8 +2061,9 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 5,
+      "str": 3,
+      "dur": -1
     },
     "sockets": {
       "type": "torso",
@@ -2039,8 +2083,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -2058,7 +2101,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -2075,7 +2118,11 @@
       3
     ],
     "stats": {
-      "str": 1
+      "str": 6,
+      "vit": 2,
+      "dur": 2,
+      "agi": -1,
+      "int": -1
     },
     "skill": {
       "name": "후려치기",
@@ -2099,7 +2146,9 @@
       3
     ],
     "stats": {
-      "vit": 1
+      "vit": 3,
+      "str": 3,
+      "dur": -1
     },
     "grade": "normal",
     "rank": "C"
@@ -2114,13 +2163,14 @@
       2
     ],
     "stats": {
-      "vit": 2
+      "vit": 4,
+      "agi": -1
     },
     "sockets": {
       "type": "head",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "troll_torso": {
@@ -2136,13 +2186,17 @@
       3
     ],
     "stats": {
-      "vit": 1
+      "vit": 12,
+      "dur": 4,
+      "str": 3,
+      "int": -2,
+      "agi": -2
     },
     "sockets": {
       "type": "torso",
       "count": 3
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "troll_heart": {
@@ -2158,7 +2212,8 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 4,
+      "dur": -1
     },
     "grade": "elite",
     "rank": "C"
@@ -2176,9 +2231,9 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "gargoyle_wing": {
@@ -2200,7 +2255,10 @@
       "XX."
     ],
     "stats": {
-      "dur": 1
+      "dur": 5,
+      "vit": 2,
+      "agi": 2,
+      "str": -1
     },
     "mods": {
       "evaAdd": 3,
@@ -2209,7 +2267,7 @@
       "defMult": 1.1
     },
     "_note": "돌날개: 회피 +2, 방어 +10%",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "gargoyle_arm": {
@@ -2224,8 +2282,8 @@
       3
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "int": 4,
+      "agi": -1
     },
     "skill": {
       "name": "석화 파동",
@@ -2247,8 +2305,9 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "int": 4,
+      "spi": 2,
+      "vit": -1
     },
     "sockets": {
       "type": "head",
@@ -2282,13 +2341,17 @@
       3
     ],
     "stats": {
-      "dur": 1
+      "dur": 7,
+      "vit": 4,
+      "int": 2,
+      "agi": -2,
+      "str": -2
     },
     "sockets": {
       "type": "torso",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "gargoyle_core": {
@@ -2304,7 +2367,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "dur": 1
     },
     "grade": "normal",
@@ -2321,8 +2383,7 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "int": 1
     },
     "scout": true,
     "grade": "normal",
@@ -2340,8 +2401,7 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "int": 1
     },
     "skill": {
       "name": "포자 뿜기",
@@ -2357,7 +2417,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "mycoid_leg": {
@@ -2372,10 +2432,9 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "mycoid_head": {
@@ -2388,8 +2447,8 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "spi": 4,
+      "str": -1
     },
     "sockets": {
       "type": "head",
@@ -2408,7 +2467,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "mycoid_torso": {
@@ -2423,7 +2482,9 @@
       2
     ],
     "stats": {
-      "vit": 1
+      "vit": 4,
+      "int": 2,
+      "agi": -1
     },
     "sockets": {
       "type": "torso",
@@ -2445,7 +2506,8 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 3,
+      "dur": -1
     },
     "grade": "elite",
     "rank": "D"
@@ -2461,10 +2523,11 @@
       1
     ],
     "stats": {
+      "spi": 4,
       "int": 1,
-      "spi": 1
+      "vit": -1
     },
-    "grade": "elite",
+    "grade": "transcend",
     "rank": "D"
   },
   "cyclops_arm": {
@@ -2477,7 +2540,10 @@
       3
     ],
     "stats": {
-      "str": 1
+      "str": 7,
+      "vit": 3,
+      "dur": 2,
+      "agi": -2
     },
     "skill": {
       "name": "바위 던지기",
@@ -2486,7 +2552,7 @@
       "power": 1.62,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "B"
   },
   "cyclops_leg": {
@@ -2499,7 +2565,9 @@
       3
     ],
     "stats": {
-      "vit": 1
+      "vit": 4,
+      "str": 3,
+      "dur": -1
     },
     "grade": "normal",
     "rank": "B"
@@ -2514,8 +2582,11 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "int": 1
+      "int": 6,
+      "vit": 2,
+      "str": 2,
+      "dur": -1,
+      "agi": -1
     },
     "sockets": {
       "type": "head",
@@ -2534,7 +2605,7 @@
       ],
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "B"
   },
   "cyclops_torso": {
@@ -2549,15 +2620,16 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "agi": -1
+      "vit": 7,
+      "str": 5,
+      "dur": 3,
+      "agi": -2
     },
     "sockets": {
       "type": "torso",
       "count": 3
     },
-    "grade": "chief",
+    "grade": "normal",
     "rank": "B"
   },
   "cyclops_heart": {
@@ -2571,8 +2643,8 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 3,
+      "dur": -1
     },
     "grade": "normal",
     "rank": "B"
@@ -2588,10 +2660,12 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 5,
+      "dur": 1,
+      "agi": -1
     },
     "scout": true,
-    "grade": "elite",
+    "grade": "chief",
     "rank": "B"
   },
   "minotaur_axe_arm": {
@@ -2606,8 +2680,9 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "vit": 1
+      "str": 5,
+      "vit": 2,
+      "int": -1
     },
     "skill": {
       "name": "참수",
@@ -2616,7 +2691,7 @@
       "power": 2.0,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "minotaur_leg": {
@@ -2629,8 +2704,8 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 4,
+      "dur": -1
     },
     "mods": {
       "speedMult": 1.04
@@ -2649,7 +2724,9 @@
       2
     ],
     "stats": {
-      "str": 1
+      "str": 5,
+      "vit": 2,
+      "int": -1
     },
     "sockets": {
       "type": "head",
@@ -2684,14 +2761,15 @@
       3
     ],
     "stats": {
-      "vit": 2,
-      "str": 1
+      "vit": 5,
+      "str": 3,
+      "dur": -1
     },
     "sockets": {
       "type": "torso",
       "count": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "minotaur_heart": {
@@ -2707,8 +2785,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -2724,7 +2801,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "scout": true,
     "grade": "normal",
@@ -2739,7 +2816,9 @@
       3
     ],
     "stats": {
-      "agi": 1
+      "agi": 4,
+      "vit": 1,
+      "dur": -1
     },
     "traits": [
       "venom"
@@ -2783,7 +2862,11 @@
       3
     ],
     "stats": {
-      "str": 1
+      "str": 6,
+      "vit": 2,
+      "dur": 2,
+      "agi": -1,
+      "int": -1
     },
     "skill": {
       "name": "몽둥이 내려치기",
@@ -2805,7 +2888,9 @@
       3
     ],
     "stats": {
-      "vit": 1
+      "vit": 3,
+      "str": 3,
+      "dur": -1
     },
     "grade": "normal",
     "rank": "C"
@@ -2820,11 +2905,10 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 1
     },
     "socket": "torso",
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "ogre_head": {
@@ -2837,8 +2921,8 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "str": 4,
+      "vit": -1
     },
     "sockets": {
       "type": "head",
@@ -2857,7 +2941,7 @@
       ],
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "ogre_torso": {
@@ -2872,15 +2956,17 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1,
-      "agi": -1
+      "vit": 10,
+      "dur": 5,
+      "str": 4,
+      "agi": -2,
+      "int": -2
     },
     "sockets": {
       "type": "torso",
       "count": 4
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "ogre_gut": {
@@ -2895,10 +2981,12 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 3,
+      "dur": 2,
+      "agi": -1
     },
     "socket": "torso",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C"
   },
   "slime_torso": {
@@ -2913,15 +3001,17 @@
       4
     ],
     "stats": {
-      "vit": 3,
-      "str": 1,
-      "agi": -1
+      "vit": 11,
+      "str": 5,
+      "dur": 2,
+      "agi": -2,
+      "int": -2
     },
     "sockets": {
       "type": "torso",
       "count": 6
     },
-    "grade": "transcend",
+    "grade": "normal",
     "rank": "D"
   },
   "beholder_head": {
@@ -2934,8 +3024,12 @@
       3
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "spi": 8,
+      "int": 5,
+      "vit": 2,
+      "dur": 1,
+      "str": -2,
+      "agi": -2
     },
     "sockets": {
       "type": "head",
@@ -2961,13 +3055,13 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "int": 1
     },
     "sockets": {
       "type": "torso",
       "count": 1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "beholder_arm": {
@@ -2980,8 +3074,8 @@
       3
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "int": 4,
+      "dur": -1
     },
     "skill": {
       "name": "정신 채찍",
@@ -2990,7 +3084,7 @@
       "power": 0.95,
       "base": "int"
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "beholder_leg": {
@@ -3003,10 +3097,10 @@
       3
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 4,
+      "str": -1
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "beholder_eye": {
@@ -3019,11 +3113,12 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "spi": 2
+      "spi": 4,
+      "int": 2,
+      "vit": -1
     },
     "socket": "head",
-    "grade": "chief",
+    "grade": "transcend",
     "rank": "C",
     "slots": 2
   },
@@ -3037,11 +3132,10 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "int": 1
     },
     "socket": "torso",
-    "grade": "elite",
+    "grade": "normal",
     "rank": "C"
   },
   "golem_head": {
@@ -3056,7 +3150,9 @@
       2
     ],
     "stats": {
-      "dur": 2
+      "dur": 4,
+      "vit": 1,
+      "agi": -1
     },
     "sockets": {
       "type": "head",
@@ -3075,8 +3171,9 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "vit": 1
+      "str": 5,
+      "vit": 2,
+      "dur": -1
     },
     "skill": {
       "name": "발톱 후리기",
@@ -3106,8 +3203,9 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 5,
+      "vit": 1,
+      "dur": -1
     },
     "grade": "normal",
     "rank": "B"
@@ -3125,9 +3223,10 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 4,
+      "str": -1
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "imp_leg": {
@@ -3140,8 +3239,7 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -3158,8 +3256,8 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "dur": 3,
+      "vit": -1
     },
     "grade": "normal",
     "rank": "C"
@@ -3190,8 +3288,7 @@
       2
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -3207,7 +3304,8 @@
       1
     ],
     "stats": {
-      "str": 1
+      "str": 4,
+      "dur": -1
     },
     "skill": {
       "name": "산성 뱉기",
@@ -3217,7 +3315,7 @@
       "pierce": 0.4,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "slime_tooth": {
@@ -3231,7 +3329,8 @@
       1
     ],
     "stats": {
-      "str": 1
+      "str": 4,
+      "vit": -1
     },
     "skill": {
       "name": "집어삼키기",
@@ -3240,7 +3339,7 @@
       "power": 1.9,
       "base": "str"
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   },
   "slime_mucus": {
@@ -3256,9 +3355,10 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 4,
+      "dur": -1
     },
-    "grade": "elite",
+    "grade": "chief",
     "rank": "D"
   }
 }

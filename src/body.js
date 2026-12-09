@@ -178,14 +178,13 @@ export function resizeTorso(D, body, newT, oldT) {
     if (m && put(p, fx + m[0], fy + m[1], false)) moved.set(p, m);
     else dropped.push(p);
   }
-  // 옛 몸통 자리 중 아무도 쓰지 않는 칸은 닫는다(몸통 크기만큼만 공짜, 살점 칸이 공짜로 늘지 않게)
+  // 옛 몸통 자리·파츠가 비운 칸은 닫지 않고 열린 칸으로 남긴다
   if (oldT) {
     const occ2 = occupancy(D, body);
-    // 파츠가 옮겨 가며 비운 칸도 살점으로 늘린 칸(extra)이 아니면 닫는다: 몸 모양이 파츠를 따라간다
     const vacated = movers.filter((p) => p.x !== null && from.has(p)).flatMap((p) => partCells(D, p).map(([dx, dy]) => [from.get(p)[0] + dx, from.get(p)[1] + dy]));
     for (const [x, y] of [...oldCells, ...vacated]) {
       const c = body.cells[y]?.[x];
-      if (c?.zone === 'open' && !c.extra && !occ2[y][x]) body.cells[y][x] = null;
+      if (c?.zone === 'open' && !c.extra && !occ2[y][x]) c.extra = true; // 비운 칸도 닫지 않고 몸으로 남긴다(작은 몸통으로 바꿔도 아래 칸이 남아, 다시 큰 몸통으로 바꿀 때 살점이 덜 든다)
     }
   }
   for (const p of dropped) { p.x = null; p.y = null; }
@@ -301,13 +300,18 @@ export function equippedCells(D, body) {
   let n = 0;
   for (const p of connectedSet(D, body)) {
     const slot = D.parts[p.id].slot;
-    if (slot !== 'torso' && slot !== 'organ') n += partCells(D, p).length;
+    if (slot !== 'organ') n += partCells(D, p).length; // 비대화·소형화 기준: 장기를 뺀 모든 파츠(몸통 포함)
   }
   return n;
 }
 export function overgrowthStacks(D, body) {
   const o = D.config.overgrowth;
-  return Math.floor(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 16)) / o.cellsPerStack);
+  return Math.floor(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack);
+}
+// 소형화: 장기를 뺀 칸 합이 smallBonus.below 미만이면 모자란 칸마다 민첩·회피 보너스
+export function smallDeficit(D, body) {
+  const s = D.config.smallBonus;
+  return s ? Math.max(0, s.below - equippedCells(D, body)) : 0;
 }
 
 export function socketCount(D, body, p) {
@@ -367,10 +371,11 @@ export function partTraits(D, p) {
   return [...D.parts[p.id].traits, ...p.extraTraits];
 }
 
-export function deriveCombat(D, stats) {
+export function deriveCombat(D, stats, enemy = false) {
   const d = D.config.derive;
   return {
-    maxHp: Math.max(1, Math.round(stats.vit * d.hpPerVit)),
+    // 플레이어: 기본 체력(hpBase) + 건강 × hpPerVit. 적은 예전 방식(건강 × enemyHpPerVit)을 유지해 적 난이도를 그대로 둔다.
+    maxHp: Math.max(1, Math.round(enemy ? stats.vit * (d.enemyHpPerVit ?? 10) : (d.hpBase ?? 0) + stats.vit * d.hpPerVit)),
     atk: Math.max(1, stats.str * d.atkPerStr),
     dex: Math.max(1, stats.agi * (d.dexPerAgi ?? 2)),
     matk: Math.max(1, stats.int * d.matkPerInt),
@@ -411,11 +416,12 @@ export function partStats(D, p) {
 export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
   const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0, dmg: 0, taken: 0 };
-  if (!S || def.slot === 'organ' || def.slot === 'torso' || def.slot === 'head') return none;
+  if (!S || def.slot === 'organ') return none;
+  const bodySlot = def.slot === 'torso' || def.slot === 'head'; // 몸통·머리는 크기 보너스 없이 크기 페널티만(기준 bodyHeavyFrom)
   const cells = partShape(D, id, 0).cells.length;
   const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-  const heavy = Math.max(0, cells - S.heavyFrom + 1);
-  const amount = pos.length ? Math.floor((cells - 1) * S.statPerCell + heavy * (S.heavyStatPerCell || 0) + 1e-9) : 0;
+  const heavy = Math.max(0, cells - (bodySlot ? (S.bodyHeavyFrom ?? 8) : S.heavyFrom) + 1);
+  const amount = pos.length && !bodySlot ? Math.floor((cells - 1) * S.statPerCell + heavy * (S.heavyStatPerCell || 0) + 1e-9) : 0;
   return {
     cells, stat: amount ? pos[0][0] : null, amount,
     heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: (S.heavyTakenPerCell || 0) * heavy,
@@ -506,7 +512,10 @@ export function computePlayer(D, body) {
     sk.bound = bound;
   }
   const og = overgrowthStacks(D, body);
+  const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
+  stats.agi += Math.floor(smallDef * (SB.agiPerCell || 0) + 1e-9) - og * (OG.agiPerStack || 0); // 소형화 +민첩, 비대화 -민첩
   const c = deriveCombat(D, stats);
+  c.eva = Math.min(cfg.derive.evaCap, c.eva + smallDef * (SB.evaPerCell || 0));
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
   const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
@@ -522,7 +531,7 @@ export function computePlayer(D, body) {
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgBonus = heavyDmg;
-  c.takenBonus = heavyTaken + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
+  c.takenBonus = heavyTaken + og * (OG.takenPerStack || 0) + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg, taken: heavyTaken };
   for (const m of mods) {
     if (m.evaAdd) c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva + m.evaAdd));
@@ -551,7 +560,7 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

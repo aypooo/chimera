@@ -29,7 +29,7 @@ export function enemyUnit(D, id, scale) {
   const gm = G ? (G.rankMult[rank] ?? 1) * (G.enemyMult[def.grade] ?? 1) : 1; // 랭크 × 등급
   const mult = scale * (D.config.enemyStatMult ?? 1) * gm;
   const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * mult]));
-  const c = deriveCombat(D, stats);
+  const c = deriveCombat(D, stats, true);
   c.maxHp = Math.round(c.maxHp * (def.hpMult || 1));
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;

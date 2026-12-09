@@ -10,14 +10,16 @@
   },
   "derive": {
     "atkPerStr": 2,
-    "hpPerVit": 10,
+    "hpPerVit": 5,
     "defPerDur": 2,
     "matkPerInt": 2,
     "mdefPerSpi": 1,
     "dexPerAgi": 2,
     "evaPerAgi": 1,
     "evaCap": 40,
-    "speedPerAgi": 0.02
+    "speedPerAgi": 0.02,
+    "hpBase": 100,
+    "enemyHpPerVit": 10
   },
   "noLegs": {
     "evaMult": 0,
@@ -55,13 +57,15 @@
   "battleSpeed": 1.0,
   "overgrowth": {
     "cellsPerStack": 3,
-    "evaZeroAt": 1,
-    "slowAt": 2,
+    "baseCells": 30,
+    "agiPerStack": 1,
+    "takenPerStack": 0.08,
+    "evaZeroAt": 99,
+    "slowAt": 99,
     "slowMult": 0.8,
-    "bigTargetAt": 3,
+    "bigTargetAt": 99,
     "dmgTakenAdd": 0.3,
-    "baseCells": 21,
-    "_comment": "비대화: 작동 중인 파츠(몸통·장기 제외)가 차지한 칸이 baseCells를 넘으면, 넘은 칸 cellsPerStack개마다 1단계(시작 몸은 16칸)."
+    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계마다 민첩 -agiPerStack, 받는 피해 +takenPerStack. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)"
   },
   "levelFlatBonus": 0.5,
   "levelStatBonus": 0,
@@ -112,7 +116,7 @@
   "rerollCost": 1,
   "pixelArt": true,
   "grades": {
-    "_comment": "기획서의 종족 랭크(D~S)와 종족 내부 등급(일반·정예·우두머리·초월). 적 능력치 = stats × rankMult × enemyMult. 파츠의 양수 스탯 = stats × partRankMult × partMult(반올림). floorWeights는 층별 [일반, 정예, 우두머리, 초월] 등장 가중치(마지막 줄이 이후 층에도 쓰임), rankChance는 층별로 B랭크 유닛이 나올 수 있는 확률.",
+    "_comment": "기획서의 종족 랭크(D~S)와 종족 내부 등급(일반·정예·우두머리·초월). 적 능력치 = stats × rankMult × enemyMult. 파츠의 양수 스탯 = stats × partRankMult × partMult(반올림). floorWeights는 층별 [일반, 정예, 우두머리, 초월] 등장 가중치(마지막 줄이 이후 층에도 쓰임), rankChance는 층별로 B랭크 유닛이 나올 수 있는 확률. (12/10: 파츠 능력치는 칸수+랭크·핵심 가산으로 직접 정하므로 partMult·partRankMult는 모두 1)",
     "names": {
       "normal": "일반",
       "elite": "정예",
@@ -134,16 +138,16 @@
     },
     "partMult": {
       "normal": 1,
-      "elite": 1.5,
-      "chief": 2,
-      "transcend": 2.5
+      "elite": 1,
+      "chief": 1,
+      "transcend": 1
     },
     "partRankMult": {
       "D": 1,
-      "C": 1.5,
-      "B": 2,
-      "A": 3,
-      "S": 4
+      "C": 1,
+      "B": 1,
+      "A": 1,
+      "S": 1
     },
     "floorWeights": [
       [
@@ -475,14 +479,15 @@
   "floorClearFlesh": 2,
   "eliteChancePerFloor": 0.1,
   "sizeBonus": {
-    "_comment": "파츠 칸 수에 따른 보너스·페널티(몸통·장기 제외). 주 스탯 +floor((칸-1)×statPerCell). heavyFrom칸 이상이면 넘친 칸마다 속도 -heavySpeedPerCell, 회피 -heavyEvaPerCell",
-    "statPerCell": 0.5,
+    "_comment": "크기 보너스는 없앴다(statPerCell=0). 크기 페널티만: 팔·다리·날개·꼬리는 heavyFrom칸부터, 몸통·머리는 bodyHeavyFrom칸부터 넘친 칸마다 받는 피해 +heavyTakenPerCell",
+    "statPerCell": 0,
     "heavyFrom": 4,
     "heavySpeedPerCell": 0,
     "heavyEvaPerCell": 0,
     "heavyDmgPerCell": 0,
-    "heavyStatPerCell": 0.5,
-    "heavyTakenPerCell": 0.07
+    "heavyStatPerCell": 0,
+    "heavyTakenPerCell": 0.07,
+    "bodyHeavyFrom": 10
   },
   "floor": {
     "steps": [
@@ -653,5 +658,11 @@
         "slime_mucus"
       ]
     }
+  },
+  "smallBonus": {
+    "below": 18,
+    "agiPerCell": 0.5,
+    "evaPerCell": 1,
+    "_comment": "소형화: 장기를 뺀 칸 합이 below 미만이면 모자란 칸마다 민첩 +agiPerCell(내림), 회피 +evaPerCell"
   }
 }

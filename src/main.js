@@ -790,6 +790,15 @@ function compareSocketHtml() {
   return cmpBlock(label, profile(), computePlayer(D, B), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
 }
 
+// 미리보기 중인 자리가 교체(파츠·몸통)일 때 하단 줄에 나오는 교체 버튼: 같은 칸을 한 번 더 누르는 것과 같다
+function swapBtn(b) {
+  if (!S.held || !hover || (isOrgan(D, S.held) && hoverSock)) return '';
+  const plan = planDrop(hover.g, hover.x, hover.y);
+  if (!plan) return '';
+  if (plan.type === 'swap') return b('swap', '⇄', '교체', 'primary');
+  if (plan.type === 'torso' || plan.type === 'torso-poor') return b('swap', '⇄', '몸통 교체', 'primary');
+  return '';
+}
 function renderHeldBar() {
   let el = document.getElementById('heldbar');
   const on = S.held && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory';
@@ -800,6 +809,7 @@ function renderHeldBar() {
   const b = (act, icon, label, cls = '') => `<button class="hb ${cls}" data-act="${act}"><span class="ic">${icon}</span><span class="lb">${label}</span></button>`;
   el.innerHTML = compareHtml() + `<span class="hname">${D.parts[S.held.id].name}</span>`
     + (organ ? '' : b('rotate', '↻', '회전') + b('flip', MIRROR_SVG, '좌우반전'))
+    + swapBtn(b)
     + b('stash', '⤓', '내려놓기')
     + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : b('trash', '🗑', '버리기', 'danger'));
 }
@@ -1566,17 +1576,15 @@ function balanceHtml(p) {
   }
   const hv = p.balance.heavy;
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
-  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 16}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.cellsPerStack}칸 넘을 때마다 1단계)`}</div>`;
+  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.cellsPerStack}칸 넘을 때마다 1단계: 민첩 -${o.agiPerStack}, 받는 피해 +${Math.round(o.takenPerStack * 100)}%)`}</div>`;
+  const sbn = D.config.smallBonus, smallLine = sbn ? `<div class="${p.smallDeficit ? 'dim' : 'dim'}">소형화: ${p.smallDeficit ? `${p.smallDeficit}칸 부족 → 민첩 +${Math.floor(p.smallDeficit * sbn.agiPerCell)}, 회피 +${p.smallDeficit * sbn.evaPerCell}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때)`}</div>` : '';
   const nl = D.config.noLegs, legLine = `<div class="${p.hasLegs ? 'dim' : 'warnc'}">이동 부위(다리·날개·꼬리): ${p.hasLegs ? '있음' : `없음 → 회피 ${nl.evaMult ? "×" + nl.evaMult : "0"}, 속도 ×${nl.speedMult}`}</div>`;
-  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${legLine}${next}</div>`;
+  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${smallLine}${legLine}${next}</div>`;
 }
 
 function overgrowthText(n) {
-  const o = D.config.overgrowth, t = [];
-  if (n >= o.evaZeroAt) t.push('회피 0');
-  if (n >= o.slowAt) t.push(`속도 ×${o.slowMult}`);
-  if (n >= o.bigTargetAt) t.push(`받는 피해 +${o.dmgTakenAdd * 100}%`);
-  return t.join(', ');
+  const o = D.config.overgrowth;
+  return `민첩 -${n * o.agiPerStack}, 받는 피해 +${Math.round(n * o.takenPerStack * 100)}%`;
 }
 
 function traitDesc(t) {
@@ -1615,7 +1623,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠(4칸+): 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
+  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠: 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
@@ -2023,7 +2031,7 @@ function bindEvents() {
         },
         'toggle-body': () => { if (isNarrow() && S.phase === 'reward' && !S.tutRun) { S.focus = S.focus ? null : 'body'; focusJump = S.focus ? true : 'top'; render(); return; } S.bodyOpen = !S.bodyOpen; render(); },
         'next-floor': nextFloor,
-        rotate: rotateHeld, flip: flipHeld, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
+        rotate: rotateHeld, flip: flipHeld, swap: () => { if (hover) cellClick(hover.g, hover.x, hover.y); }, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
         sac: () => doSacrifice(Number(actEl.dataset.uid), actEl.dataset.mode),
         'event-leave': leaveEvent,

@@ -361,6 +361,7 @@ body.has-tut { padding-bottom: 220px; }
 #heldbar .hb .ic { font-size: 20px; }
 #heldbar .hb .lb { font-size: 11px; margin-top: 2px; }
 #heldbar .hb.danger { border-color: #8a2a3a; color: #ff9aa8; }
+#heldbar .hb.primary { border-color: #c08450; color: #f2c9a0; background: #3a2a22; }
 body.has-held { padding-bottom: 84px; }
 body.has-tut.has-held { padding-bottom: 240px; }
 .part.preview { opacity: .62; pointer-events: none; z-index: 6; outline: 2px dashed #7fe0a0; background: rgba(60,160,110,.12) !important; }
