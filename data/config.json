@@ -14,6 +14,7 @@
     "defPerDur": 2,
     "matkPerInt": 2,
     "mdefPerSpi": 1,
+    "dexPerAgi": 2,
     "evaPerAgi": 1,
     "evaCap": 40,
     "speedPerAgi": 0.02
@@ -59,7 +60,7 @@
     "slowMult": 0.8,
     "bigTargetAt": 3,
     "dmgTakenAdd": 0.3,
-    "baseCells": 18,
+    "baseCells": 21,
     "_comment": "비대화: 작동 중인 파츠(몸통·장기 제외)가 차지한 칸이 baseCells를 넘으면, 넘은 칸 cellsPerStack개마다 1단계(시작 몸은 16칸)."
   },
   "levelFlatBonus": 0.5,
@@ -77,6 +78,8 @@
   "sutureHealPct": 0.4,
   "postBattleHealPct": 0,
   "healPerVit": 0.005,
+  "lifestealMin": 1,
+  "skillBase": { "_comment": "플레이어 스킬 피해 배수(바탕 능력치별). 힘은 한 방이 세고 민첩은 낮은 대신 다단 히트", "str": { "mult": 1.3 }, "agi": { "mult": 0.9 }, "int": { "mult": 1 } },
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "rerollCost": 1,

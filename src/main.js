@@ -31,6 +31,8 @@ function store(value) {
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
 const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '거미', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', minotaur: '미노타우로스' };
+const SK_BASE = { str: '힘', agi: '민첩', int: '지능' };
+const skBase = (s) => SK_BASE[s.base || (s.type === 'magic' ? 'int' : 'str')];
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', spi: '정신', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
 const gradeName = (g) => D.config.grades?.names?.[g] || '';
@@ -38,6 +40,7 @@ const gradeName = (g) => D.config.grades?.names?.[g] || '';
 let D; // 데이터
 let S; // 런 상태
 let hover = null; // 그리드 위 마우스 위치
+let hoverSock = null; // 장기를 든 채 가리키는 소켓 { uid, i } (비교창용)
 
 // ---------- 런 상태 ----------
 function newRun() {
@@ -379,6 +382,7 @@ function stashPart(p) {
 
 // 소켓 조작: 넣기, 같은 종족 장기 위면 흡수, 다른 장기면 맞바꾸기
 function socketInsert(host, i) {
+  hoverSock = null;
   const type = socketType(D, host);
   const n = socketCount(D, S.body, host);
   if (!type || n === 0) { toast('이 파츠에는 소켓이 없어요'); return; }
@@ -426,7 +430,12 @@ function gridPos(e, wrap) {
 
 function gridTap(e, wrap) {
   const sock = e.target.closest('[data-sock]');
-  if (sock && !(S.held && !isOrgan(D, S.held))) { const [u, i] = sock.dataset.sock.split(':').map(Number); socketTap(wrap.dataset.grid, u, i); return; }
+  if (sock && !(S.held && !isOrgan(D, S.held))) {
+    const [u, i] = sock.dataset.sock.split(':').map(Number);
+    // 터치로 장기를 든 채 소켓을 처음 누르면 비교만 보여 주고, 같은 소켓을 다시 누르면 넣는다
+    if (S.held && isOrgan(D, S.held) && lastPointer !== 'mouse' && !(hoverSock && hoverSock.uid === u && hoverSock.i === i)) { hoverSock = { uid: u, i }; renderHeldBar(); return; }
+    socketTap(wrap.dataset.grid, u, i); return;
+  }
   const pos = gridPos(e, wrap);
   if (!pos) return;
   // 터치: 첫 탭은 미리보기, 같은 칸을 한 번 더 탭하면 놓기
@@ -633,9 +642,11 @@ function render() {
 // 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
 
 // 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
-const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
+const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['dex', '연타', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
 function compareHtml() {
-  if (!S.held || !hover || S.phase === 'battle') return '';
+  if (!S.held || S.phase === 'battle') return '';
+  if (isOrgan(D, S.held) && hoverSock) { const h = compareSocketHtml(); if (h) return h; }
+  if (!hover) return '';
   const plan = planDrop(hover.g, hover.x, hover.y);
   if (!plan || !['place', 'swap', 'absorb', 'socket', 'torso', 'torso-poor'].includes(plan.type)) return '';
   let B = JSON.parse(JSON.stringify(S.body));
@@ -666,19 +677,7 @@ function compareHtml() {
     }
   } catch (e) { return ''; }
   const a = profile(), b = computePlayer(D, B);
-  const rows = [];
-  for (const [k, name, , unit = '', pre = ''] of CMP_ROWS) {
-    const d = b[k] - a[k]; const dd = k === 'speed' ? Math.round(d * 100) / 100 : Math.round(d);
-    if (!dd) continue;
-    const show = (v) => pre + (k === 'speed' ? v.toFixed(2) : Math.round(v)) + unit;
-    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}">${name} ${show(a[k])}→${show(b[k])} <b>${dd > 0 ? '+' : ''}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
-  }
-  const names = (pl) => pl.skills.map((x) => x.name);
-  const sa = names(a), sb = names(b);
-  const added = sb.filter((n) => !sa.includes(n)), lost = sa.filter((n) => !sb.includes(n));
-  for (const n of added) rows.push(`<span class="cmp up">스킬 + ${n}</span>`);
-  for (const n of lost) rows.push(`<span class="cmp dn">스킬 − ${n}</span>`);
-  if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
+  const rows = cmpRows(a, b);
   if (tInfo) {
     const t = tInfo;
     rows.unshift(`<span class="cmp ${t.poor ? 'dn' : ''}">몸통 ${t.w}×${t.h} · 살점 ${t.opened}개 필요(보유 ${S.flesh})${t.poor ? ' — 모자라서 교체 불가' : ''}</span>`);
@@ -689,7 +688,50 @@ function compareHtml() {
   return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
+function cmpRows(a, b) {
+  const rows = [];
+  for (const [k, name, , unit = '', pre = ''] of CMP_ROWS) {
+    const d = b[k] - a[k]; const dd = k === 'speed' ? Math.round(d * 100) / 100 : Math.round(d);
+    if (!dd) continue;
+    const show = (v) => pre + (k === 'speed' ? v.toFixed(2) : Math.round(v)) + unit;
+    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}">${name} ${show(a[k])}→${show(b[k])} <b>${dd > 0 ? '+' : ''}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
+  }
+  const names = (pl) => pl.skills.map((x) => x.name);
+  const sa = names(a), sb = names(b);
+  for (const n of sb.filter((n) => !sa.includes(n))) rows.push(`<span class="cmp up">스킬 + ${n}</span>`);
+  for (const n of sa.filter((n) => !sb.includes(n))) rows.push(`<span class="cmp dn">스킬 − ${n}</span>`);
+  const ta = Object.keys(a.traits), tb = Object.keys(b.traits);
+  for (const t of tb.filter((t) => !ta.includes(t))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t}</span>`);
+  for (const t of ta.filter((t) => !tb.includes(t))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t}</span>`);
+  if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
+  return rows;
+}
+function cmpBlock(label, a, b, extra = '', hint = '') {
+  const rows = cmpRows(a, b);
+  return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : hint}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}${extra}</div>`;
+}
+
 const MIRROR_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v17H2z"/><path d="M15 3v17h7z"/><path d="M12 1v22" stroke="#e8707e" stroke-width="1.4" stroke-dasharray="3 2"/></svg>';
+// 장기를 가리킨 소켓에 넣을 때: 비어 있으면 그냥 장착, 차 있으면 기존 장기를 밀어낸다(몸 밖 바닥으로)
+function compareSocketHtml() {
+  const host = S.body.parts.find((x) => x.uid === hoverSock.uid);
+  if (!host || !isOrgan(D, S.held) || D.parts[S.held.id].socket !== socketType(D, host)) return '';
+  const n = socketCount(D, S.body, host), cur = host.organs[hoverSock.i];
+  const B = JSON.parse(JSON.stringify(S.body));
+  const bh = B.parts.find((x) => x.uid === host.uid), held = JSON.parse(JSON.stringify(S.held));
+  let label, pushed = null;
+  if (cur) {
+    if (canAbsorb(S.held, cur)) { bh.organs[hoverSock.i].level++; label = `${D.parts[cur.id].name} Lv${cur.level}→${cur.level + 1} 강화`; }
+    else if (sameKind(S.held, cur)) return '';
+    else { bh.organs[hoverSock.i] = held; pushed = cur; label = `장기 교체: ${D.parts[cur.id].name} 대신`; }
+  } else if (host.organs.length >= n) {
+    const same = host.organs.find((o) => canAbsorb(S.held, o));
+    if (!same) return '';
+    bh.organs.find((o) => o.uid === same.uid).level++; label = `${D.parts[same.id].name} 강화`;
+  } else { bh.organs.push(held); label = '소켓에 장착'; }
+  return cmpBlock(label, profile(), computePlayer(D, B), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
+}
+
 function renderHeldBar() {
   let el = document.getElementById('heldbar');
   const on = S.held && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory';
@@ -729,7 +771,7 @@ const TUTORIALS = {
     { target: () => q$('.flesh-bar'), text: '살점이 생겼어요. 살점 1개로 몸에 칸을 하나 늘릴 수 있어요. <b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
     { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < (tut?.flesh0 ?? 0) || !S.unlockMode },
     { target: () => q$('[data-act=flesh-done]'), text: '다 늘렸으면 <b>완료</b>를 눌러요.', done: () => !S.unlockMode },
-    { target: () => [], text: '살점은 더 큰 몸통으로 바꿀 때(늘어나는 칸 수만큼)와 전리품 다시 뽑기(1개)에도 써요. 몸에 단 파츠가 18칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 속도이 느려지고 받는 피해가 늘어요.', info: true },
+    { target: () => [], text: '살점은 더 큰 몸통으로 바꿀 때(늘어나는 칸 수만큼)와 전리품 다시 뽑기(1개)에도 써요. 몸에 단 파츠가 21칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 속도이 느려지고 받는 피해가 늘어요.', info: true },
   ] },
 };
 let tut = null; // { id, step, flesh0 }
@@ -1003,7 +1045,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
     <div class="boards">
@@ -1017,7 +1059,7 @@ function renderBody() {
     <div class="stats">
       <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
       <div class="statrow">
-        <span class="stat" data-stat="atk">공격 <b>${p.atk}</b></span><span class="stat" data-stat="matk">마공 <b>${p.matk}</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
+        <span class="stat" data-stat="atk">공격 <b>${p.atk}</b></span><span class="stat" data-stat="dex">연타 <b>${p.dex}</b></span><span class="stat" data-stat="matk">마공 <b>${p.matk}</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
         <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
       <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
@@ -1096,7 +1138,7 @@ function partCard(q, extraCls = '') {
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
-  const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
+  const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${d.grade && d.grade !== 'normal' || (d.rank && d.rank !== 'D') ? ` <span class="grade g-${d.grade}">${d.rank && d.rank !== 'D' ? `${d.rank}급 ` : ''}${gradeName(d.grade)}</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
@@ -1396,13 +1438,14 @@ function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
   const red = (v) => Math.round((1 - C / (C + v)) * 100);
   return ({
-    str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 공격은 물리 스킬 피해의 바탕이에요(피해 = 공격 × 스킬 위력%).`,
-    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%.`,
+    str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 힘 기반 스킬(내려찍기·참수 등 큰 한 방)의 피해 바탕이에요(피해 = 공격 × 스킬 위력%).`,
+    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%, 연타 +${d.dexPerAgi}. 연타는 민첩 기반 스킬(할퀴기·독니 등 여러 번 때리는 공격)의 피해 바탕이에요.`,
     vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}, 전투 후 회복 +${(D.config.healPerVit * 100).toFixed(1)}%p(최대 체력 대비).`,
     int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
     spi: `<b>정신</b><br>1당 마방 +${d.mdefPerSpi}. 마법 피해를 줄여 줘요.`,
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
     atk: `<b>공격 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 물리 스킬 피해 = 공격 × 스킬 위력%.`,
+    dex: `<b>연타 ${p.dex}</b><br>민첩 × ${d.dexPerAgi}에 종족 공격 보너스를 곱한 값. 민첩 기반 스킬 피해 = 연타 × 위력% × 타수(타수마다 회피·치명타를 따로 굴리고, 독·출혈·기절은 한 번만 걸려요).`,
     matk: `<b>마공 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 마공 × 스킬 위력%.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
@@ -1530,6 +1573,10 @@ function bindEvents() {
     else if (part) showTip(Number(part.dataset.uid), e);
     else if (!$('#tip')?.dataset.text) hideTip();
     if (!S.held) return;
+    if (isOrgan(D, S.held)) {
+      const sk = sock ? sock.dataset.sock.split(':').map(Number) : null;
+      if ((sk && (!hoverSock || hoverSock.uid !== sk[0] || hoverSock.i !== sk[1])) || (!sk && hoverSock)) { hoverSock = sk ? { uid: sk[0], i: sk[1] } : null; renderHeldBar(); }
+    }
     const wrap = e.target.closest('.gridwrap');
     const pos = wrap ? gridPos(e, wrap) : null;
     if (pos && (!hover || hover.g !== pos.g || hover.x !== pos.x || hover.y !== pos.y)) { hover = pos; renderBody(); renderHeldBar(); }

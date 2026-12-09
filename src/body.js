@@ -368,6 +368,7 @@ export function deriveCombat(D, stats) {
   return {
     maxHp: Math.max(1, Math.round(stats.vit * d.hpPerVit)),
     atk: Math.max(1, stats.str * d.atkPerStr),
+    dex: Math.max(1, stats.agi * (d.dexPerAgi ?? 2)),
     matk: Math.max(1, stats.int * d.matkPerInt),
     def: Math.max(0, stats.dur * d.defPerDur),
     mdef: Math.max(0, stats.spi * d.mdefPerSpi),
@@ -504,6 +505,7 @@ export function computePlayer(D, body) {
   const rb = raceBonuses(D, races);
   for (const b of rb.filter((x) => x.on)) {
     for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
+    if (b.atk) c.dex = Math.round(c.dex * b.atk); // 공격 보너스는 연타(민첩 공격)에도
     if (b.speed) c.speed *= b.speed;
     if (b.eva) c.eva = Math.min(D.config.derive.evaCap, c.eva + b.eva);
   }
