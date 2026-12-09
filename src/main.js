@@ -637,11 +637,23 @@ const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['matk', '마공
 function compareHtml() {
   if (!S.held || !hover || S.phase === 'battle') return '';
   const plan = planDrop(hover.g, hover.x, hover.y);
-  if (!plan || !['place', 'swap', 'absorb', 'socket'].includes(plan.type)) return '';
-  const B = JSON.parse(JSON.stringify(S.body));
+  if (!plan || !['place', 'swap', 'absorb', 'socket', 'torso', 'torso-poor'].includes(plan.type)) return '';
+  let B = JSON.parse(JSON.stringify(S.body));
   const held = JSON.parse(JSON.stringify(S.held));
+  let tInfo = null;
   try {
-    if (plan.type === 'absorb') { const q = B.parts.find((x) => x.uid === plan.q.uid); if (!q) return ''; q.level++; }
+    if (plan.type === 'torso' || plan.type === 'torso-poor') {
+      // 몸통 교체: 실제 교체와 같은 계산을 복제 몸에서 돌려 능력치·살점·밀려나는 파츠를 본다
+      const c = structuredClone({ B: S.body, nt: S.held });
+      const old = plan.q ? c.B.parts.find((x) => x.uid === plan.q.uid) : null;
+      if (old && socketType(D, old) === socketType(D, c.nt)) while (old.organs.length && c.nt.organs.length < socketCount(D, c.B, c.nt)) c.nt.organs.push(old.organs.shift());
+      if (c.B.parts.some((x) => x.uid === c.nt.uid)) c.B.parts = c.B.parts.filter((x) => x.uid !== c.nt.uid);
+      const r = resizeTorso(D, c.B, c.nt, old);
+      if (old) c.B.parts = c.B.parts.filter((x) => x.uid !== old.uid);
+      B = c.B;
+      const [tw, th] = partSize(D, c.nt);
+      tInfo = { opened: r.opened.length, dropped: r.dropped.length, moved: [...r.moved.values()].filter(([mx, my]) => mx || my).length, w: tw, h: th, poor: plan.type === 'torso-poor' };
+    } else if (plan.type === 'absorb') { const q = B.parts.find((x) => x.uid === plan.q.uid); if (!q) return ''; q.level++; }
     else if (plan.type === 'socket') { const q = B.parts.find((x) => x.uid === plan.q.uid); if (!q) return ''; q.organs.push(held); }
     else {
       if (plan.type === 'swap') B.parts = B.parts.filter((x) => x.uid !== plan.q.uid);
@@ -667,7 +679,13 @@ function compareHtml() {
   for (const n of added) rows.push(`<span class="cmp up">스킬 + ${n}</span>`);
   for (const n of lost) rows.push(`<span class="cmp dn">스킬 − ${n}</span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
-  const label = plan.type === 'absorb' ? `${D.parts[plan.q.id].name} Lv${plan.q.level}→${plan.q.level + 1} 강화` : plan.type === 'swap' ? `교체: ${D.parts[plan.q.id].name} 대신` : plan.type === 'socket' ? '소켓에 장착' : '장착';
+  if (tInfo) {
+    const t = tInfo;
+    rows.unshift(`<span class="cmp ${t.poor ? 'dn' : ''}">몸통 ${t.w}×${t.h} · 살점 ${t.opened}개 필요(보유 ${S.flesh})${t.poor ? ' — 모자라서 교체 불가' : ''}</span>`);
+    if (t.moved) rows.push(`<span class="cmp">붙은 파츠 ${t.moved}개를 몸통에 맞춰 옮겨요</span>`);
+    if (t.dropped) rows.push(`<span class="cmp dn">자리가 없어 몸 밖으로 밀려나는 파츠 ${t.dropped}개</span>`);
+  }
+  const label = tInfo ? '몸통 교체' : plan.type === 'absorb' ? `${D.parts[plan.q.id].name} Lv${plan.q.level}→${plan.q.level + 1} 강화` : plan.type === 'swap' ? `교체: ${D.parts[plan.q.id].name} 대신` : plan.type === 'socket' ? '소켓에 장착' : '장착';
   return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
