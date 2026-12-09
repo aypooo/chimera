@@ -43,9 +43,9 @@ export function stageMult(D, ctx) {
 export function enemyUnit(D, id, ctx) {
   const def = D.enemies.units[id];
   const G = D.config.grades, rank = def.rank || D.enemies.races[def.race]?.rank || 'D';
-  const gm = G?.enemyMult?.[def.grade] ?? 1;
+  const g0 = G?.enemyMult?.[def.grade] ?? 1, gm = g0 * (G?.enemyRankMult?.[rank] ?? 1); // 체력·공격은 등급×랭크 배수
   const P = raceProfile(D, def.race), st = stageMult(D, ctx), tut = (ctx.tut ?? 1) * (ctx.diff ?? 1); // diff: 테스트 탭 난이도 배율(체력·공격에 곱함)
-  const dm = 1 + (gm - 1) * 0.5; // 방어는 등급 효과를 절반만
+  const dm = 1 + (g0 - 1) * 0.5; // 방어는 등급 효과를 절반만
   const c = {
     maxHp: Math.max(1, Math.round(P.maxHp * gm * st.hp * tut * (def.hpMult || 1))),
     atk: P.atk * gm * st.atk * tut, dex: P.dex * gm * st.atk * tut, matk: P.matk * gm * st.atk * tut,

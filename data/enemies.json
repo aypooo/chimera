@@ -1,5 +1,5 @@
 {
-  "_comment": "적. tier: normal/elite/boss. 스탯은 플레이어와 같은 5대 스탯 공식을 쓴다. hpMult는 보스 체력 보정. drops는 보상 후보 파츠. 등급(grade): normal 일반·elite 정예·chief 우두머리·transcend 초월. 종족 랭크(rank, 유닛에 rank가 있으면 그것)와 등급의 배수(config.grades)가 적 능력치를 정한다. stats는 그 종족 일반 기준값.",
+  "_comment": "적. tier: normal/elite/boss. 스탯은 플레이어와 같은 5대 스탯 공식을 쓴다. hpMult는 보스 체력 보정. drops는 보상 후보 파츠. 등급(grade): normal 일반·elite 정예·chief 영웅·transcend 초월. 종족 랭크(rank, 유닛에 rank가 있으면 그것)와 등급의 배수(config.grades)가 적 능력치를 정한다. stats는 그 종족 일반 기준값.",
   "races": {
     "goblin": {
       "name": "고블린",
@@ -714,7 +714,7 @@
       "grade": "normal"
     },
     "harpy_matron": {
-      "name": "하피 우두머리",
+      "name": "하피 영웅",
       "race": "harpy",
       "tier": "elite",
       "stats": {
@@ -1167,7 +1167,7 @@
       "grade": "elite"
     },
     "alpha_werewolf": {
-      "name": "우두머리 늑대인간",
+      "name": "영웅 늑대인간",
       "race": "wolf",
       "tier": "elite",
       "stats": {

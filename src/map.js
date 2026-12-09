@@ -1,3 +1,4 @@
+import { rollQuality } from './body.js';
 // 갈림길 생성. 문마다 환경 태그와 조우(종족·등급)가 정해진다. 환경은 종족 출현 확률을 기울인다.
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -91,7 +92,7 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   const topGrade = Object.keys(GI)[topIdx];
   const gi = (id) => GI[D.parts[id].grade || 'normal'];
   const bonus = cfg.rewardLevelBonus?.[topGrade] || 0;
-  const mk = (id) => ({ kind: 'part', id, level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
+  const mk = (id) => ({ kind: 'part', id, q: rollQuality(D), level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
   const isTorso = (id) => D.parts[id]?.slot === 'torso';
   const torsos = pool.filter(isTorso);
   if (torsos.length && (isBoss || Math.random() < (cfg.torsoRewardChance ?? 0.3))) out.push(mk(pick(torsos)));

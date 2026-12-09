@@ -4,7 +4,7 @@ import {
   computePlayer, partTraits, bounds, expansionZone, expand,
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
-  partStats, resizeTorso,
+  partStats, resizeTorso, qualityName,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
@@ -357,6 +357,7 @@ function swapTorso(nt, old) {
 
 function absorbInto(p, q) {
   q.level++;
+  if ((p.q || 0) > (q.q || 0)) q.q = p.q; // 흡수하면 더 좋은 품질을 이어받는다
   toast(`${D.parts[q.id].name} 흡수 → Lv${q.level}`);
   if (S.held === p) S.held = null;
   spillOrgans(p);
@@ -591,7 +592,7 @@ function takeReward(i) {
   const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh });
   if (r.kind === 'part') {
     if (S.held && !stashPart(S.held)) { toast('손에 든 파츠를 먼저 내려놓으세요'); return; }
-    S.held = makePart(r.id, r.level || 1);
+    S.held = makePart(r.id, r.level || 1, r.q || 0);
     S.rewardOut = { i, kind: 'part', uid: S.held.uid, snap };
     hover = null;
     // 폰: 파츠를 쥔 채 장비창 화면으로 전환(취소하면 다시 선택 화면). 튜토리얼은 기존 흐름(스크롤)을 쓴다
@@ -1222,7 +1223,7 @@ function refreshUnlockBox() { const b = document.querySelector('#codebox .unlock
 
 // ---------- 테스트: 전투 시뮬레이션 ----------
 // 플레이어 규칙을 받는 종족(시작 몸)과 적 규칙을 받는 종족(유닛 직접값)을 골라 헤드리스로 여러 판 싸운다.
-const SIM_GRADES = [['normal', '일반'], ['elite', '정예'], ['chief', '우두머리'], ['transcend', '초월']];
+const SIM_GRADES = [['normal', '일반'], ['elite', '정예'], ['chief', '영웅'], ['transcend', '초월']];
 function simPanelHtml() {
   const opt = (list, sel) => list.map(([k, n]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${n}</option>`).join('');
   const plRaces = Object.entries(RACE_NAMES).filter(([k]) => Object.values(D.parts).some((p) => p.race === k));
@@ -1648,14 +1649,14 @@ function traitDesc(t) {
 function partCard(q, extraCls = '') {
   const d = D.parts[q.id ?? q];
   const lv = q.level || 1;
-  const ps = partStats(D, { id: q.id ?? q, level: lv });
+  const qv = q.q || 0, ps = partStats(D, { id: q.id ?? q, level: lv, q: qv });
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
   const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
-    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${d.grade && d.grade !== 'normal' || (d.rank && d.rank !== 'D') ? ` <span class="grade g-${d.grade}">${d.rank && d.rank !== 'D' ? `${d.rank}급 ` : ''}${gradeName(d.grade)}</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
+    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)} ${qv > 0 ? '+' : ''}${qv}</span>` : ''}${d.core ? ' <span class="grade g-core" title="핵심 파츠: 칸수 합계에 +1">핵심</span>' : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
@@ -1809,7 +1810,7 @@ function renderRewards() {
   const ro = S.rewardOut;
   const cards = S.rewards.map((r, i) => {
     let inner;
-    if (r.kind === 'part') inner = partCard(makePart(r.id, r.level || 1)) + compareText(r.id);
+    if (r.kind === 'part') inner = partCard(makePart(r.id, r.level || 1, r.q || 0)) + compareText(r.id);
     else inner = `<div class="pcard"><div class="pc-title">회복 물약</div><div>최대 체력의 ${Math.round(D.config.potionHealPct * 100)}% 회복</div></div>`;
     const taken = ro && ro.i === i;
     const state = taken ? `<div class="rstate">꺼냄 · 다시 누르면 되돌리기</div>` : '';
@@ -2004,8 +2005,8 @@ function showTip(uid, e) {
   let tip = $('#tip');
   if (!q) { if (tip) tip.hidden = true; return; }
   if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; document.body.appendChild(tip); }
-  if (tip.dataset.uid !== String(uid) || tip.dataset.lv !== String(q.level) || tip.hidden) {
-    tip.innerHTML = partCard(q); tip.dataset.uid = uid; tip.dataset.lv = q.level; tip.dataset.text = '';
+  if (tip.dataset.uid !== String(uid) || tip.dataset.lv !== String(q.level) + ':' + (q.q || 0) || tip.hidden) {
+    tip.innerHTML = partCard(q); tip.dataset.uid = uid; tip.dataset.lv = String(q.level) + ':' + (q.q || 0); tip.dataset.text = '';
   }
   tip.hidden = false;
   const pad = 16, r = tip.getBoundingClientRect();

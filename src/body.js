@@ -2,9 +2,19 @@
 // 그리드에는 머리·팔·몸통·다리 파츠를 놓고, 장기(organ)는 몸통·머리 파츠의 소켓에 넣는다.
 let uidSeq = 1;
 
-export function makePart(id, level = 1) {
-  return { uid: uidSeq++, id, level, rot: 0, x: null, y: null, extraTraits: [], organs: [] };
+export function makePart(id, level = 1, q = 0) {
+  return { uid: uidSeq++, id, level, q, rot: 0, x: null, y: null, extraTraits: [], organs: [] };
 }
+
+// 품질: 파츠가 나올 때마다 -2~+2 보정이 붙는다(폐품 -2·저열 -1·정예 +1·영웅 +2, 0은 태그 없음). 확률은 config.quality.chance.
+export function rollQuality(D) {
+  const ch = D.config.quality?.chance;
+  if (!ch) return 0;
+  let r = Math.random();
+  for (const k of ['-2', '-1', '1', '2']) { if ((r -= ch[k] || 0) < 0) return Number(k); }
+  return 0;
+}
+export const qualityName = (D, q) => (q ? D.config.quality?.names?.[String(q)] || '' : '');
 
 export const isOrgan = (D, p) => D.parts[p.id].slot === 'organ';
 
@@ -408,6 +418,10 @@ export function partStats(D, p) {
   }
   const sb = sizeBonus(D, p.id);
   if (sb.stat) out[sb.stat] += sb.amount;
+  if (p.q) { // 품질 보정은 그 파츠의 주 스탯(가장 높은 양수 스탯, 없으면 가장 높은 스탯)에 더한다
+    const keys = Object.keys(def.stats);
+    if (keys.length) { const main = keys.reduce((a, k) => (def.stats[k] > def.stats[a] ? k : a)); out[main] += p.q; }
+  }
   return out;
 }
 

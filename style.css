@@ -297,6 +297,9 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .part.maxed { outline: 3px dashed #8a8f99; } .part.maxed::before { content: 'MAX'; position: absolute; right: 2px; bottom: 2px; font: 700 9px/1 sans-serif; color: #fff; background: #555; padding: 1px 3px; border-radius: 3px; z-index: 5; }
 .part, .sock, .gridwrap { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .grade { font-size: 10px; padding: 1px 5px; border-radius: 8px; background: #3a3f4a; color: #e8e8e8; vertical-align: 1px; }
+.grade.g-core { background: #5a6a3a; } .grade.g-C { background: #2f5d8a; } .grade.g-B { background: #8a3a3a; }
+.qtag { font-size: 10px; padding: 1px 5px; border-radius: 8px; vertical-align: 1px; font-weight: 700; }
+.qtag.qm2 { background: #4a3020; color: #d9a070; } .qtag.qm1 { background: #3a3a3a; color: #bdbdbd; } .qtag.qp1 { background: #2f5d8a; color: #cfe6ff; } .qtag.qp2 { background: #a0722a; color: #fff0c0; box-shadow: 0 0 6px #e0b050; }
 .grade.g-elite { background: #2f5d8a; } .grade.g-chief { background: #7a4fa0; } .grade.g-transcend { background: #a0722a; }
 :root { --wolf: #8c8f9e; --golem: #a3927a; --manticore: #c8553d; }
 .race-wolf { background: var(--wolf); --rc: var(--wolf); } .race-golem { background: var(--golem); --rc: var(--golem); } .race-manticore { background: var(--manticore); --rc: var(--manticore); }
