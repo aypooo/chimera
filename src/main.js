@@ -1220,6 +1220,57 @@ function showMetaBox() {
 }
 function refreshUnlockBox() { const b = document.querySelector('#codebox .unlock'); if (b) b.innerHTML = unlockBoxHtml(); }
 
+// ---------- 테스트: 전투 시뮬레이션 ----------
+// 플레이어 규칙을 받는 종족(시작 몸)과 적 규칙을 받는 종족(유닛 직접값)을 골라 헤드리스로 여러 판 싸운다.
+const SIM_GRADES = [['normal', '일반'], ['elite', '정예'], ['chief', '우두머리'], ['transcend', '초월']];
+function simPanelHtml() {
+  const opt = (list, sel) => list.map(([k, n]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${n}</option>`).join('');
+  const plRaces = Object.entries(RACE_NAMES).filter(([k]) => Object.values(D.parts).some((p) => p.race === k));
+  const enRaces = Object.entries(D.enemies.races).map(([k, v]) => [k, `${v.name} (${v.rank || 'D'})`]);
+  return `<details class="simbox"><summary>전투 시뮬레이션 (플레이어 규칙 vs 적 규칙)</summary>
+    <div class="simgrid">
+      <label>플레이어 종족(시작 몸)<select id="sim-pl">${opt(plRaces, 'human')}</select></label>
+      <label>적 종족<select id="sim-en">${opt(enRaces, 'orc')}</select></label>
+      <label>적 등급<select id="sim-gr">${opt(SIM_GRADES, 'normal')}</select></label>
+      <label>적 수<select id="sim-cnt">${opt([['1', '1'], ['2', '2'], ['3', '3']], '1')}</select></label>
+      <label>층<select id="sim-fl">${opt([['1', '1층'], ['2', '2층'], ['3', '3층'], ['4', '4층']], '1')}</select></label>
+      <label>전투 번호(0부터)<input id="sim-fi" type="number" min="0" max="80" value="0"></label>
+      <label>판 수<select id="sim-n">${opt([['50', '50'], ['100', '100'], ['300', '300']], '100')}</select></label>
+    </div>
+    <button class="small" data-act="sim-run">시뮬레이션 실행</button>
+    <div id="sim-out" class="dim">종족을 고르고 실행하세요. 적 등급에 유닛이 없으면 일반으로 대신해요.</div>
+    <p class="dim">플레이어는 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적은 유닛 직접값×배율(전역 ${D.config.enemyStatMult} · 전투당 +${D.config.enemyScalePerFight * 100}% · 랭크 · 등급)과 체력 건강×10을 써요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p></details>`;
+}
+function simRun() {
+  const out = document.getElementById('sim-out');
+  const v = (id) => document.getElementById(id)?.value;
+  const plRace = v('sim-pl'), enRace = v('sim-en'), gr = v('sim-gr'), cnt = Number(v('sim-cnt')), fl = Number(v('sim-fl')), fi = Number(v('sim-fi')), N = Number(v('sim-n'));
+  const R = D.enemies.races[enRace];
+  let grade = gr, ids = R[grade] || [];
+  if (!ids.length) { grade = 'normal'; ids = R.normal || []; }
+  if (!ids.length) { out.textContent = '그 종족에는 쓸 수 있는 유닛이 없어요.'; return; }
+  const scale = (1 + D.config.enemyScalePerFight * fi) * (D.config.enemyFloorMult ?? 1) ** (fl - 1);
+  const pBody = createRaceBody(D, plRace), P = computePlayer(D, pBody);
+  const eu = enemyUnit(D, ids[0], scale);
+  const fmt = (u, hp) => `체력 ${Math.round(hp)} · 공격 ${u.atk.toFixed(1)} · 마공 ${u.matk.toFixed(1)} · 방어 ${u.def.toFixed(1)} · 회피 ${u.eva.toFixed(1)}% · 속도 ${u.speed.toFixed(2)}`;
+  const head = `<div><b>${RACE_NAMES[plRace]}</b> (플레이어): ${fmt(P, P.maxHp)}</div><div><b>${D.enemies.units[ids[0]].name}</b> ×${cnt} (${SIM_GRADES.find((x) => x[0] === grade)[1]}, 배율 ×${scale.toFixed(2)}): ${fmt(eu, eu.maxHp)}</div>`;
+  let w = 0, lose = 0, draw = 0, hpSum = 0, hpWin = 0, tSum = 0, i = 0;
+  const step = () => {
+    const end = Math.min(N, i + 10);
+    for (; i < end; i++) {
+      const en = Array.from({ length: cnt }, (_, k) => enemyUnit(D, ids[k % ids.length], scale));
+      const b = new Battle(D, playerUnit(D, P, P.maxHp, new Set()), en, null);
+      let t = 0;
+      while (!b.result && t < 120) { b.update(0.05); t += 0.05; }
+      if (b.result === 'win') { w++; hpWin += b.player.hp / b.player.maxHp; } else if (b.result) lose++; else draw++;
+      hpSum += Math.max(0, b.player.hp) / b.player.maxHp; tSum += b.time;
+    }
+    if (i < N) { out.innerHTML = head + `<div class="dim">진행 ${i}/${N}…</div>`; setTimeout(step, 0); return; }
+    out.innerHTML = head + `<table class="simres"><tr><th>승률</th><th>패배</th><th>시간 초과</th><th>평균 남은 체력(전체)</th><th>평균 남은 체력(승리 시)</th><th>평균 전투 시간</th></tr><tr><td><b>${(w / N * 100).toFixed(0)}%</b> (${w}/${N})</td><td>${lose}</td><td>${draw}</td><td>${(hpSum / N * 100).toFixed(0)}%</td><td>${w ? (hpWin / w * 100).toFixed(0) + '%' : '-'}</td><td>${(tSum / N).toFixed(1)}초</td></tr></table>`;
+  };
+  out.innerHTML = head + '<div class="dim">계산 중…</div>';
+  setTimeout(step, 0);
+}
 function showTitle() {
   if (document.getElementById('title')) return;
   const st = tutState(), sv = readSave();
@@ -1233,7 +1284,7 @@ function showTitle() {
     <div class="tab-normal">
       ${meta.races.length > 1 ? `<div class="title-btns"><label class="small racepick">시작 종족 <select id="start-unlocked">${meta.races.map((r) => `<option value="${r}" ${unlockedRace === r ? 'selected' : ''}>${RACE_NAMES[r] || r}</option>`).join('')}</select></label></div>` : ''}
     </div>
-    <div class="tab-test" hidden><div class="title-btns">${testSel}</div><p class="dim">종족을 고르면 그 런은 업적·포인트가 쌓이지 않아요.</p></div>
+    <div class="tab-test" hidden><div class="title-btns">${testSel}</div><p class="dim">종족을 고르면 그 런은 업적·포인트가 쌓이지 않아요.</p>${simPanelHtml()}</div>
     <div class="title-btns">
       ${sv ? `<button class="big" data-act="title-continue">이어하기<small>${saveSummary(sv)}</small></button>` : ''}
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
@@ -2054,6 +2105,7 @@ function bindEvents() {
           else if (unlockedRace !== 'human') { newRun(); S.body = createRaceBody(D, unlockedRace, { organs: D.config.meta.unlockedStartOrgans }); S.race = unlockedRace; render(); }
           else if (tutState().skip) newRun(); else startGuide();
         },
+        'sim-run': simRun,
         'title-tab': () => {
           titleTab = actEl.dataset.tab === 'test' ? 'test' : 'normal';
           document.querySelectorAll('#title .title-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === titleTab));
@@ -2110,7 +2162,7 @@ function bindEvents() {
     }
   });
 
-  document.addEventListener('change', (e) => { if (e.target.id === 'start-race') startRace = e.target.value; if (e.target.id === 'start-unlocked') unlockedRace = e.target.value; });
+  document.addEventListener('change', (e) => { if (e.target.id === 'sim-fl') { const f = document.getElementById('sim-fi'); if (f) f.value = (Number(e.target.value) - 1) * 15; } if (e.target.id === 'start-race') startRace = e.target.value; if (e.target.id === 'start-unlocked') unlockedRace = e.target.value; });
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.manual) {

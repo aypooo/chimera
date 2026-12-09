@@ -561,3 +561,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .title-tabs button { padding: 6px 22px; border-radius: 16px; opacity: .6; }
 .title-tabs button.on { opacity: 1; background: #3a2540; border-color: #a35a8a; }
 .title-box [hidden] { display: none !important; }
+
+.simbox { margin-top: 10px; text-align: left; font-size: 12.5px; }
+.simbox summary { cursor: pointer; font-weight: 600; }
+.simgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; }
+.simgrid label { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: var(--dim); }
+.simgrid select, .simgrid input { font-size: 13px; padding: 3px; }
+.simres { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.simres th, .simres td { border: 1px solid #3a3045; padding: 3px 5px; font-size: 11.5px; text-align: left; }
+#sim-out { margin-top: 8px; line-height: 1.5; }
