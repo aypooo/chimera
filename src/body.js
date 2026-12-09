@@ -599,7 +599,7 @@ export function createRaceBody(D, race, opts = {}) {
   const [hw, hh] = head ? partSize(D, makePart(head)) : [2, 2];
   const placed = {};
   if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
-  const arm = pickId('arm');
+  const arm = (D.config.noStartArms || []).includes(race) ? null : pickId('arm');
   if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
   const legIds = idsOf(race, 'leg'), leg = legIds.find((k) => !D.parts[k].startPair), extraLeg = legIds.find((k) => D.parts[k].startPair), tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
   if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th + 0.5], 'R'); }

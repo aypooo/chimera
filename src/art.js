@@ -456,7 +456,6 @@ export const ART = {
   golem_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   golem_leg: (W, H) => leg(W, H, { thick: 0.7, footLen: 30 }),
   golem_head: (W, H) => head(W, H, { brow: true }),
-  harpy_arm: (W, H) => arm(W, H, { thick: 0.38, claw: true }),
   manticore_arm: (W, H) => arm(W, H, { thick: 0.5, claw: true }),
   manticore_leg: (W, H) => leg(W, H, { thick: 0.5 }),
   dryad_sap: (W, H) => heart(W, H, '#6aa84f'),

@@ -709,8 +709,7 @@
         "harpy_wing",
         "harpy_talon",
         "harpy_heart",
-        "harpy_torso",
-        "harpy_arm"
+        "harpy_torso"
       ],
       "grade": "normal"
     },
@@ -758,8 +757,7 @@
         "harpy_head",
         "harpy_heart",
         "harpy_eye",
-        "harpy_torso",
-        "harpy_arm"
+        "harpy_torso"
       ],
       "grade": "chief"
     },
@@ -2680,8 +2678,7 @@
         "harpy_head",
         "harpy_heart",
         "harpy_torso",
-        "harpy_eye",
-        "harpy_arm"
+        "harpy_eye"
       ],
       "grade": "transcend"
     },
