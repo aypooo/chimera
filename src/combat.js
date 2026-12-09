@@ -137,7 +137,7 @@ export class Battle {
       return;
     }
     const magic = s.type === 'magic';
-    const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘(공격)·민첩(연타)·지능(마공)
+    const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘(강타)·민첩(연타)·지능(주문력)
     const stat = base === 'int' ? a.matk : base === 'agi' ? (a.dex ?? a.atk) : base === 'hybrid' ? (a.atk + (a.dex ?? a.atk)) / 2 : a.atk;
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a);
     const crit = rnd() < this.cfg.critChance;

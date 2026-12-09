@@ -696,7 +696,7 @@ function render() {
 // 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
 
 // 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
-const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['dex', '연타', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
+const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '강타', 1], ['dex', '연타', 1], ['matk', '주문력', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
 function compareHtml() {
   if (!S.held || S.phase === 'battle') return '';
   if (isOrgan(D, S.held) && hoverSock) { const h = compareSocketHtml(); if (h) return h; }
@@ -1957,7 +1957,7 @@ function skillDesc(s) {
   const d = D.config.derive, p = profile(), g = D.config.globalDamageMult;
   const base = s.base || (s.type === 'magic' ? 'int' : 'str');
   const mult = D.config.skillBase?.[base]?.mult ?? 1;
-  const stat = { str: ['공격', p.atk], agi: ['연타', p.dex], hybrid: ['(공격+연타)/2', Math.round((p.atk + p.dex) / 2)], int: ['마공', p.matk] }[base] || ['공격', p.atk];
+  const stat = { str: ['강타', p.atk], agi: ['연타', p.dex], hybrid: ['(강타+연타)/2', Math.round((p.atk + p.dex) / 2)], int: ['주문력', p.matk] }[base] || ['강타', p.atk];
   const per = Math.round(stat[1] * s.power * mult * g * 10) / 10;
   const src = { str: `힘 × ${d.atkPerStr}`, agi: `민첩 × ${d.dexPerAgi}`, hybrid: `힘·민첩 환산의 평균`, int: `지능 × ${d.matkPerInt}` }[base];
   return `<b>${s.name}</b><br>${stat[0]}(${src}${base === 'int' ? '' : ', 종족 보너스 포함'}) <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}만큼 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
@@ -1966,15 +1966,15 @@ function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
   const red = (v) => Math.round((1 - C / (C + v)) * 100);
   return ({
-    str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 힘 기반 스킬(내려찍기·참수 등 큰 한 방)의 피해 바탕이에요(피해 = 공격 × 스킬 위력%).`,
+    str: `<b>힘</b><br>1당 강타 +${d.atkPerStr}. 힘 기반 스킬(내려찍기·참수 등 큰 한 방)의 피해 바탕이에요(피해 = 강타 × 스킬 위력%).`,
     agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%, 연타 +${d.dexPerAgi}. 연타는 민첩 기반 스킬(할퀴기·독니 등 여러 번 때리는 공격)의 피해 바탕이에요.`,
     vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}, 전투 후 회복 +${(D.config.healPerVit * 100).toFixed(1)}%p(최대 체력 대비).`,
-    int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
+    int: `<b>지능</b><br>1당 주문력 +${d.matkPerInt}. 주문력은 마법 스킬 피해의 바탕이에요.`,
     spi: `<b>정신</b><br>1당 마방 +${d.mdefPerSpi}. 마법 피해를 줄여 줘요.`,
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
-    atk: `<b>공격 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 물리 스킬 피해 = 공격 × 스킬 위력%.`,
-    dex: `<b>연타 ${p.dex}</b><br>민첩 × ${d.dexPerAgi}에 종족 공격 보너스를 곱한 값. 민첩 기반 스킬 피해 = 연타 × 위력% × 타수(타수마다 회피·치명타를 따로 굴리고, 독·출혈·기절은 한 번만 걸려요).`,
-    matk: `<b>마공 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 마공 × 스킬 위력%.`,
+    atk: `<b>강타 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 힘 기반 스킬 피해 = 강타 × 스킬 위력%.`,
+    dex: `<b>연타 ${p.dex}</b><br>민첩 × ${d.dexPerAgi}에 종족 강타 보너스를 곱한 값. 민첩 기반 스킬 피해 = 연타 × 위력% × 타수(타수마다 회피·치명타를 따로 굴리고, 독·출혈·기절은 한 번만 걸려요).`,
+    matk: `<b>주문력 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 주문력 × 스킬 위력%.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
     eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 비대화로 내려가요. 최대 ${d.evaCap}%.`,
