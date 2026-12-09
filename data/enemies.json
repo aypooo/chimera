@@ -255,7 +255,7 @@
     },
     "cyclops": {
       "name": "사이클롭스",
-      "rank": "C",
+      "rank": "B",
       "normal": [
         "cyclops"
       ],
@@ -271,7 +271,7 @@
     },
     "minotaur": {
       "name": "미노타우로스",
-      "rank": "B",
+      "rank": "C",
       "normal": [
         "minotaur"
       ],
