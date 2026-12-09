@@ -603,8 +603,8 @@ export function createRaceBody(D, race, opts = {}) {
   const leg = idsOf(race, 'leg')[0], tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
   if (leg) { place(leg, [tcx - 0.6, T.y + th + 1.5], 'L'); place(leg, [tcx + 0.6, T.y + th + 1.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 1.5]); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
-  else if (wing) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
-  else { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5], 'L'); place(hl, [tcx + 0.6, T.y + th + 1.5], 'R'); } }
+  if (wing) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
+  if (!leg && !tail && !wing) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5], 'L'); place(hl, [tcx + 0.6, T.y + th + 1.5], 'R'); } }
   // 장기: 종족 장기 → 없으면 인간 장기
   const fill = (host, type) => {
     const def = D.parts[host.id], n = def.sockets?.count || 0;

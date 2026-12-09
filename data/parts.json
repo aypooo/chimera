@@ -1661,7 +1661,7 @@
       "up"
     ],
     "shape": [
-      "X.",
+      "XX",
       "XX",
       ".X"
     ],
@@ -1917,7 +1917,7 @@
     "slot": "torso",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "vit": 1,
@@ -3291,5 +3291,37 @@
     },
     "grade": "normal",
     "rank": "D"
+  },
+  "imp_leg": {
+    "traits": [],
+    "name": "임프 짧은 다리",
+    "race": "imp",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "gargoyle_leg": {
+    "traits": [
+      "hardened"
+    ],
+    "name": "가고일 짧은 다리",
+    "race": "gargoyle",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "dur": 1
+    },
+    "grade": "normal",
+    "rank": "C"
   }
 }
