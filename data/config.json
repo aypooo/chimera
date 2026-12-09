@@ -58,7 +58,7 @@
   "overgrowth": {
     "cellsPerStack": 3,
     "baseCells": 30,
-    "agiPerStack": 1,
+    "agiPerStack": 3,
     "takenPerStack": 0.08,
     "evaZeroAt": 99,
     "slowAt": 99,

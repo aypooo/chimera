@@ -305,7 +305,7 @@
     "grade": "elite",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "orc_leg": {
@@ -1094,7 +1094,10 @@
       "base": "str"
     },
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "golem_torso": {
     "name": "골렘 몸통",
@@ -1119,7 +1122,10 @@
       "count": 3
     },
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "golem_leg": {
     "name": "골렘 다리",
@@ -1138,7 +1144,10 @@
     },
     "traits": [],
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "golem_core": {
     "name": "골렘 핵",
@@ -1834,7 +1843,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "harpy_torso": {
@@ -1949,7 +1958,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "naga_torso": {
@@ -2147,7 +2156,10 @@
       "base": "str"
     },
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "troll_leg": {
     "traits": [
@@ -2166,7 +2178,10 @@
       "dur": -1
     },
     "grade": "normal",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "troll_head": {
     "traits": [],
@@ -2212,7 +2227,10 @@
       "count": 3
     },
     "grade": "chief",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "troll_heart": {
     "traits": [
@@ -2514,7 +2532,7 @@
     "grade": "elite",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "mycoid_heart": {
@@ -2577,7 +2595,10 @@
       "base": "str"
     },
     "grade": "chief",
-    "rank": "B"
+    "rank": "B",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "cyclops_leg": {
     "traits": [],
@@ -2594,7 +2615,10 @@
       "dur": -1
     },
     "grade": "normal",
-    "rank": "B"
+    "rank": "B",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "cyclops_head": {
     "traits": [],
@@ -2654,7 +2678,10 @@
       "count": 3
     },
     "grade": "normal",
-    "rank": "B"
+    "rank": "B",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "cyclops_heart": {
     "traits": [],
@@ -2900,7 +2927,10 @@
       "base": "str"
     },
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "ogre_leg": {
     "traits": [],
@@ -2917,7 +2947,10 @@
       "dur": -1
     },
     "grade": "normal",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "ogre_heart": {
     "traits": [],
@@ -2991,7 +3024,10 @@
       "count": 4
     },
     "grade": "chief",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "ogre_gut": {
     "traits": [
