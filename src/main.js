@@ -1616,7 +1616,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠(4칸 이상): 칸당 능력치 보너스가 더 붙는 대신 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
+  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠(4칸+): 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
