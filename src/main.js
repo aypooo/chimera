@@ -843,6 +843,7 @@ let tut = null; // { id, step, flesh0 }
 let tutRaf = 0;
 const title = { armed: 0 };
 let unlockedRace = 'human'; // 해금한 종족 중 고른 시작 종족
+let titleTab = 'normal'; // 시작 화면 탭: 'normal' | 'test'
 let startRace = 'human'; // 테스트용: 시작 화면에서 고르는 시작 종족
 function tutState() {
   try { return JSON.parse(localStorage.getItem(TUT_KEY)) || { seen: {}, skip: false }; } catch { return { seen: {}, skip: false }; }
@@ -1214,18 +1215,22 @@ function showTitle() {
   const st = tutState(), sv = readSave();
   const el = document.createElement('div');
   el.id = 'title';
+  titleTab = 'normal';
+  const testSel = `<label class="small racepick">테스트용 시작 종족(해금·업적 무관) <select id="start-race">${[['human', '사용 안 함'], ...Object.entries(RACE_NAMES).filter(([k]) => k !== 'human' && Object.values(D.parts).some((p) => p.race === k))].map(([k, n]) => `<option value="${k}" ${startRace === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
   el.innerHTML = `<div class="title-box">
-    <h1>키메라</h1>
-    <p class="dim">몸에 파츠를 이어 붙여 괴물이 되어 가는 로그라이트</p>
-    ${meta.races.length > 1 ? `<div class="title-btns"><label class="small racepick">시작 종족 <select id="start-unlocked">${meta.races.map((r) => `<option value="${r}" ${unlockedRace === r ? 'selected' : ''}>${RACE_NAMES[r] || r}</option>`).join('')}</select></label></div>` : ''}
+    <h1>Chimera</h1>
+    <div class="title-tabs"><button data-act="title-tab" data-tab="normal" class="on">일반</button><button data-act="title-tab" data-tab="test">테스트</button></div>
+    <div class="tab-normal">
+      ${meta.races.length > 1 ? `<div class="title-btns"><label class="small racepick">시작 종족 <select id="start-unlocked">${meta.races.map((r) => `<option value="${r}" ${unlockedRace === r ? 'selected' : ''}>${RACE_NAMES[r] || r}</option>`).join('')}</select></label></div>` : ''}
+    </div>
+    <div class="tab-test" hidden><div class="title-btns">${testSel}</div><p class="dim">종족을 고르면 그 런은 업적·포인트가 쌓이지 않아요.</p></div>
     <div class="title-btns">
       ${sv ? `<button class="big" data-act="title-continue">이어하기<small>${saveSummary(sv)}</small></button>` : ''}
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
     <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button>
-      <button class="small" data-act="meta-open">🔓 해금 (${meta.points}P)</button>
-      <label class="small racepick">테스트용 시작 종족(해금 무관) <select id="start-race">${[['human', '사용 안 함'], ...Object.entries(RACE_NAMES).filter(([k]) => k !== 'human' && Object.values(D.parts).some((p) => p.race === k))].map(([k, n]) => `<option value="${k}" ${startRace === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <span class="tab-normal"><button class="small" data-act="meta-open">🔓 해금 (${meta.points}P)</button></span></div>
     <p class="dim savestat">${saveModeText()}</p>
   </div>`;
   document.body.appendChild(el);
@@ -2029,13 +2034,19 @@ function bindEvents() {
         'title-start': () => {
           if (readSave() && !(title.armed && Date.now() - title.armed < 5000)) { title.armed = Date.now(); const b = document.querySelector('[data-act=title-start]'); if (b) b.textContent = '저장이 지워져요. 한 번 더'; return; }
           clearSave(); lastSaved = ''; saveOn = true;
-          startRace = document.getElementById('start-race')?.value || 'human';
+          startRace = titleTab === 'test' ? (document.getElementById('start-race')?.value || 'human') : 'human';
           document.getElementById('title')?.remove();
-          unlockedRace = document.getElementById('start-unlocked')?.value || unlockedRace;
+          if (titleTab === 'normal') unlockedRace = document.getElementById('start-unlocked')?.value || unlockedRace; else unlockedRace = 'human';
           if (!raceUnlocked(unlockedRace)) unlockedRace = 'human';
           if (startRace !== 'human') { newRun(); S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); }
           else if (unlockedRace !== 'human') { newRun(); S.body = createRaceBody(D, unlockedRace, { organs: D.config.meta.unlockedStartOrgans }); S.race = unlockedRace; render(); }
           else if (tutState().skip) newRun(); else startGuide();
+        },
+        'title-tab': () => {
+          titleTab = actEl.dataset.tab === 'test' ? 'test' : 'normal';
+          document.querySelectorAll('#title .title-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === titleTab));
+          document.querySelectorAll('#title .tab-normal').forEach((e) => { e.hidden = titleTab !== 'normal'; });
+          document.querySelectorAll('#title .tab-test').forEach((e) => { e.hidden = titleTab !== 'test'; });
         },
         'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
         'code-import': () => showCodeBox('import'),

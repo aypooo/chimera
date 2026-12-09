@@ -548,3 +548,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .cmp b { font-size: 14px; letter-spacing: .2px; }
 #heldbar .cmprow { gap: 5px 12px; font-size: 12.5px; }
 #heldbar .cmp.up b { color: #6df09a; } #heldbar .cmp.dn b { color: #ff7a8c; }
+
+.title-box h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 60px; letter-spacing: 4px; }
+.title-tabs { display: flex; justify-content: center; gap: 6px; margin: 4px 0 14px; }
+.title-tabs button { padding: 6px 22px; border-radius: 16px; opacity: .6; }
+.title-tabs button.on { opacity: 1; background: #3a2540; border-color: #a35a8a; }
+.title-box [hidden] { display: none !important; }
