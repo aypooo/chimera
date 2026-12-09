@@ -626,7 +626,7 @@ export function createRaceBody(D, race, opts = {}) {
     const def = D.parts[host.id], n = def.sockets?.count || 0;
     const organs = Object.keys(D.parts).filter((k) => !k.startsWith('_') && D.parts[k].slot === 'organ' && D.parts[k].socket === type);
     const mine = organs.filter((k) => D.parts[k].race === race), pool = D.config.startOrgans?.[race]?.[type] || (mine.length ? mine : organs.filter((k) => D.parts[k].race === 'human'));
-    const cnt = opts.organs == null ? n : Math.min(n, opts.organs);
+    const cnt = opts.organs == null || D.config.startOrgans?.[race]?.[type] ? n : Math.min(n, opts.organs); // 시작 장기가 따로 정해진 종족(슬라임)은 제한 없이 모두 채움
     for (let i = 0; i < cnt && pool.length; i++) { const o = makePart(pool[i % pool.length]); if (socketFree(D, body, host) >= organSlots(D, o)) host.organs.push(o); }
   };
   fill(T, 'torso');
