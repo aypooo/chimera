@@ -182,13 +182,18 @@
       2
     ],
     "stats": {
-      "agi": 1
+      "agi": 2,
+      "dur": -1
     },
     "traits": [
       "agile"
     ],
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "goblin_heart": {
     "name": "고블린 심장",
@@ -423,12 +428,16 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "dur": 1
+      "agi": 2,
+      "dur": -1
     },
     "traits": [],
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "bone_marrow": {
     "name": "검은 골수",
@@ -488,12 +497,16 @@
       ".X"
     ],
     "stats": {
-      "agi": 1,
-      "dur": 1
+      "agi": 2,
+      "dur": -1
     },
     "traits": [],
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "spider_head": {
     "name": "거미 머리",
@@ -543,11 +556,9 @@
     ],
     "stats": {
       "vit": 1,
-      "spi": 1
+      "spi": 2
     },
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D"
   },
@@ -570,14 +581,18 @@
       "..X"
     ],
     "stats": {
-      "agi": 1,
-      "dur": 1
+      "agi": 2,
+      "dur": -1
     },
     "traits": [
       "agile"
     ],
     "grade": "transcend",
-    "rank": "B"
+    "rank": "B",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "spider_torso": {
     "name": "거미 몸통",
@@ -589,11 +604,9 @@
     ],
     "stats": {
       "agi": 1,
-      "vit": 1
+      "vit": 2
     },
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "sockets": {
       "type": "torso",
       "count": 2
@@ -778,15 +791,16 @@
       3
     ],
     "stats": {
-      "str": 2
+      "str": 2,
+      "agi": 1
     },
     "traits": [],
     "skill": {
       "name": "발톱",
       "type": "phys",
       "cd": 2.4,
-      "power": 0.425,
-      "base": "agi",
+      "power": 0.55,
+      "base": "hybrid",
       "hits": 2
     },
     "grade": "normal",
@@ -955,11 +969,16 @@
       ".X"
     ],
     "stats": {
-      "agi": 2
+      "agi": 3,
+      "dur": -1
     },
     "traits": [],
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "wolf_head": {
     "name": "늑대인간 머리",
@@ -974,7 +993,8 @@
       "str": 1
     },
     "traits": [
-      "frenzy"
+      "frenzy",
+      "lifesteal"
     ],
     "skill": {
       "name": "물어뜯기",
@@ -1008,12 +1028,10 @@
       1
     ],
     "stats": {
-      "vit": 1,
+      "vit": 2,
       "agi": 1
     },
-    "traits": [
-      "lifesteal"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D"
   },
@@ -1943,14 +1961,21 @@
       3
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 2,
+      "vit": 1,
+      "dur": -1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 2,
+      "speedMult": 1.03
+    }
   },
   "ghoul_head": {
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "name": "구울 머리",
     "race": "ghoul",
     "slot": "head",
@@ -2007,9 +2032,7 @@
     "rank": "D"
   },
   "ghoul_heart": {
-    "traits": [
-      "lifesteal"
-    ],
+    "traits": [],
     "name": "구울 심장",
     "race": "ghoul",
     "slot": "organ",
@@ -2020,7 +2043,7 @@
     ],
     "stats": {
       "vit": 1,
-      "str": 1
+      "str": 2
     },
     "grade": "normal",
     "rank": "D"
@@ -2314,7 +2337,9 @@
     "rank": "C"
   },
   "mycoid_arm": {
-    "traits": [],
+    "traits": [
+      "venom"
+    ],
     "name": "마이코니드 팔",
     "race": "mycoid",
     "slot": "arm",
@@ -2434,9 +2459,7 @@
     "rank": "D"
   },
   "mycoid_spore": {
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "name": "포자낭",
     "race": "mycoid",
     "slot": "organ",
@@ -2446,7 +2469,7 @@
       1
     ],
     "stats": {
-      "spi": 2
+      "spi": 3
     },
     "grade": "elite",
     "rank": "D"

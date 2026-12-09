@@ -81,7 +81,7 @@
   "lifestealMin": 0,
   "rewardLevelBonus": { "_comment": "잡은 적 최고 등급별 보상 파츠(정예 이상 등급) 추가 레벨", "normal": 0, "elite": 0, "chief": 1, "transcend": 2 },
   "rewardGradeWeight": { "normal": 1, "elite": 3, "chief": 6, "transcend": 10 },
-  "skillBase": { "_comment": "플레이어 스킬 피해 배수(바탕 능력치별). 힘은 한 방이 세고 민첩은 낮은 대신 다단 히트", "str": { "mult": 1.3 }, "agi": { "mult": 0.9 }, "int": { "mult": 1 } },
+  "skillBase": { "_comment": "플레이어 스킬 피해 배수(바탕 능력치별). 힘은 한 방이 세고 민첩은 낮은 대신 다단 히트", "str": { "mult": 1.3 }, "agi": { "mult": 0.9 }, "hybrid": { "mult": 1.1 }, "int": { "mult": 1 } },
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "rerollCost": 1,
@@ -416,8 +416,9 @@
     "_comment": "파츠 칸 수에 따른 보너스·페널티(몸통·장기 제외). 주 스탯 +floor((칸-1)×statPerCell). heavyFrom칸 이상이면 넘친 칸마다 속도 -heavySpeedPerCell, 회피 -heavyEvaPerCell",
     "statPerCell": 0.5,
     "heavyFrom": 4,
-    "heavySpeedPerCell": 0.04,
-    "heavyEvaPerCell": 2
+    "heavySpeedPerCell": 0,
+    "heavyEvaPerCell": 0,
+    "heavyDmgPerCell": 0.03
   },
   "floor": {
     "steps": [

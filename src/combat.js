@@ -65,6 +65,7 @@ export class Battle {
   dmgMultOf(u) {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;
     for (const b of u.buffs) m += b.dmgMult;
+    m += u.dmgBonus || 0; // 큰 파츠 보너스
     return m * this.cfg.globalDamageMult;
   }
   takenMultOf(u) {
@@ -136,7 +137,7 @@ export class Battle {
     }
     const magic = s.type === 'magic';
     const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘(공격)·민첩(연타)·지능(마공)
-    const stat = base === 'int' ? a.matk : base === 'agi' ? (a.dex ?? a.atk) : a.atk;
+    const stat = base === 'int' ? a.matk : base === 'agi' ? (a.dex ?? a.atk) : base === 'hybrid' ? (a.atk + (a.dex ?? a.atk)) / 2 : a.atk;
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a);
     const crit = rnd() < this.cfg.critChance;
     if (crit) dmg *= this.cfg.critMult;
@@ -147,14 +148,15 @@ export class Battle {
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
-    if (a.traits.lifesteal) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(a.traits.lifesteal, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
+    const lsN = s.bound ? (s.bound.lifesteal || 0) : (a.traits.lifesteal || 0), venomN = s.bound ? (s.bound.venom || 0) : (a.traits.venom || 0); // 플레이어는 스킬을 낸 파츠의 특성만
+    if (lsN) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
     if (!magic && t.traits.spiked && !a.dead) {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
     }
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
-      if (a.traits.venom) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
+      if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
       for (const e of s.effects || []) {
         if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
         else this.addDot(t, e.type, e.dps, e.dur);

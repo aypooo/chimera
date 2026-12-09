@@ -31,7 +31,7 @@ function store(value) {
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
 const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '거미', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', minotaur: '미노타우로스' };
-const SK_BASE = { str: '힘', agi: '민첩', int: '지능' };
+const SK_BASE = { str: '힘', agi: '민첩', hybrid: '힘·민첩', int: '지능' };
 const skBase = (s) => SK_BASE[s.base || (s.type === 'magic' ? 'int' : 'str')];
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', spi: '정신', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
@@ -1045,7 +1045,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
     <div class="boards">
@@ -1113,7 +1113,7 @@ function balanceHtml(p) {
     next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
   }
   const hv = p.balance.heavy;
-  const heavy = hv && hv.evaSub ? `<div class="warnc">큰 파츠 무게: 속도 -${Math.round((1 - hv.speedMult) * 100)}%, 회피 -${hv.evaSub}</div>` : '';
+  const heavy = hv && hv.dmg ? `<div class="up">큰 파츠 보너스: 주는 피해 +${Math.round(hv.dmg * 100)}%</div>` : '';
   return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
     <div class="dim">팔이 많으면 공격 횟수↑ 대신 속도·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 속도·방어↑. 다리가 많으면 속도·회피↑ 대신 스킬 위력↓, 적으면 회피·속도↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
@@ -1161,7 +1161,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy) t.push(`<span class="warnc">무거움: 속도 -${Math.round((1 - b.speedMult) * 100)}%, 회피 -${b.evaSub}</span>`);
+  if (b.heavy && D.config.sizeBonus.heavyDmgPerCell) t.push(`<span class="up">큰 파츠: 주는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyDmgPerCell * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
@@ -1449,7 +1449,7 @@ function statDesc(k) {
     matk: `<b>마공 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 마공 × 스킬 위력%.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
-    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 무거운 파츠·비대화로 내려가요. 최대 ${d.evaCap}%.`,
+    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 비대화로 내려가요. 최대 ${d.evaCap}%.`,
     speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리로 오르고 팔 추가·무게·비대화로 내려가요.`,
   })[k] || '';
 }
