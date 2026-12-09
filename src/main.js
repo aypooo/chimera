@@ -1613,7 +1613,7 @@ function renderDoors() {
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout) intel = `<div class="enemy ${d.tier}">👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
-    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">${gradeName(d.grade)}의 기운</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
+    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
     return `<button class="door" data-door="${i}" ${busy() ? 'disabled' : ''}>
       <div class="env">${env.name}</div>
       <div class="dim flavor">"${env.text}"</div>
