@@ -2,16 +2,20 @@
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
-export function generateDoors(D, kind, fightIndex, floor = 1) {
+// allowed: 해금된 종족 집합(없으면 전부). 해금 안 된 종족은 적으로도 전리품으로도 나오지 않는다.
+export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
   const cfg = D.config;
   const envIds = shuffle(Object.keys(D.environments));
-  const races = Object.keys(D.enemies.races);
+  const ok = (r) => !allowed || allowed.has(r);
+  const races = Object.keys(D.enemies.races).filter(ok);
   if (kind === 'boss') {
     // 보스: 그 층에 나올 수 있는 랭크(bossRankByFloor)의 초월 유닛 중 둘
     const ranks = (D.enemies.bossRankByFloor || [])[Math.min((D.enemies.bossRankByFloor || []).length - 1, floor - 1)];
     const rk = (id) => D.enemies.units[id].rank || D.enemies.races[D.enemies.units[id].race].rank || 'D';
-    const pool = ranks ? D.enemies.bosses.filter((id) => ranks.includes(rk(id))) : D.enemies.bosses;
-    return shuffle(pool.length >= 2 ? pool : D.enemies.bosses).slice(0, 2).map((bossId, i) => {
+    const open = D.enemies.bosses.filter((id) => ok(D.enemies.units[id].race));
+    const base = open.length >= 2 ? open : D.enemies.bosses;
+    const pool = ranks ? base.filter((id) => ranks.includes(rk(id))) : base;
+    return shuffle(pool.length >= 2 ? pool : base).slice(0, 2).map((bossId, i) => {
       const unit = D.enemies.units[bossId];
       return { envId: envIds[i], tier: 'boss', race: unit.race, enemyIds: [bossId] };
     });
@@ -45,9 +49,9 @@ export function generateDoors(D, kind, fightIndex, floor = 1) {
     const env = D.environments[envId];
     // 종족 고르기: 기본 랭크(D)보다 높은 종족은 층별 확률(rankChance)을 넘어야 나온다. 환경 편향도 마찬가지
     const rankOk = (rc) => { const rk = D.enemies.races[rc].rank || 'D'; return rk === 'D' || Math.random() < fl(G?.rankChance?.[rk] ?? [0]); };
-    let race = env.raceBias && Math.random() < env.bias && rankOk(env.raceBias) ? env.raceBias : null;
+    let race = env.raceBias && ok(env.raceBias) && Math.random() < env.bias && rankOk(env.raceBias) ? env.raceBias : null;
     for (let k = 0; !race && k < 20; k++) { const rc = pick(races); if (rankOk(rc)) race = rc; }
-    race ||= pick(races.filter((rc) => (D.enemies.races[rc].rank || 'D') === 'D'));
+    if (!race) { const dr = races.filter((rc) => (D.enemies.races[rc].rank || 'D') === 'D'); race = pick(dr.length ? dr : races); }
     const main = unitOf(race, rollGrade());
     const enemyIds = [main.id];
     // 일반 조우는 갈수록 둘이 나올 확률이 오르고, 높은 등급은 가끔 일반 부하를 데려온다
@@ -74,9 +78,11 @@ function weightedOrder(ids, w) {
 
 // 전리품: 잡은 적의 최고 등급에 맞춰 보장 1개(그 등급 파츠, 종족에 없으면 가장 높은 등급) + 높은 등급이 더 자주 나오게 가중.
 // 등급 파츠가 부족한 종족은 chief·초월을 잡으면 파츠가 더 높은 레벨(rewardLevelBonus)로 나온다.
-export function generateRewards(D, enemyIds, extra) {
+export function generateRewards(D, enemyIds, extra, allowed = null) {
   const cfg = D.config;
-  const pool = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
+  const all = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
+  const open = allowed ? all.filter((id) => allowed.has(D.parts[id].race)) : all;
+  const pool = open.length ? open : all;
   const n = cfg.rewardChoices + extra;
   const out = [];
   const units = enemyIds.map((id) => D.enemies.units[id]);
