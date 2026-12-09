@@ -313,6 +313,10 @@ export function overgrowthStacks(D, body) {
 export function socketCount(D, body, p) {
   return D.parts[p.id].sockets?.count || 0;
 }
+// 장기가 차지하는 소켓 칸 수(기본 1, 큰 장기는 parts.json의 slots)
+export const organSlots = (D, o) => D.parts[o.id]?.slots || 1;
+export const socketUsed = (D, host) => host.organs.reduce((n, o) => n + organSlots(D, o), 0);
+export const socketFree = (D, body, host) => socketCount(D, body, host) - socketUsed(D, host);
 
 // 작동하는 파츠: 몸통 파츠와, 연결점(어깨·엉덩이·목 등)이 몸통 파츠에 닿은 파츠.
 export function connectedSet(D, body) {
@@ -539,7 +543,7 @@ export function computePlayer(D, body) {
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
 // 종족에 없는 부위는 인간 파츠로 대신한다. 필요한 칸은 공짜로 연다(살점 소모 없음).
-export function createRaceBody(D, race) {
+export function createRaceBody(D, race, opts = {}) {
   if (race === 'human') return createBody(D);
   const body = createBody(D);
   const GR = { normal: 0, elite: 1, chief: 2, transcend: 3 };
@@ -596,7 +600,8 @@ export function createRaceBody(D, race) {
     const def = D.parts[host.id], n = def.sockets?.count || 0;
     const organs = Object.keys(D.parts).filter((k) => !k.startsWith('_') && D.parts[k].slot === 'organ' && D.parts[k].socket === type);
     const mine = organs.filter((k) => D.parts[k].race === race), pool = mine.length ? mine : organs.filter((k) => D.parts[k].race === 'human');
-    for (let i = 0; i < n && pool.length; i++) host.organs.push(makePart(pool[i % pool.length]));
+    const cnt = opts.organs == null ? n : Math.min(n, opts.organs);
+    for (let i = 0; i < cnt && pool.length; i++) { const o = makePart(pool[i % pool.length]); if (socketFree(D, body, host) >= organSlots(D, o)) host.organs.push(o); }
   };
   fill(T, 'torso');
   if (placed.head) fill(placed.head, 'head');

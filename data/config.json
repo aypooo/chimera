@@ -531,5 +531,80 @@
       "chief": 1.6,
       "transcend": 2
     }
+  },
+  "meta": {
+    "_comment": "로그라이트 메타 해금. 업적·도달 층수·전투 승리로 포인트를 모으고, 포인트로 (1) 시작 종족 (2) 보관 소켓 크기를 해금한다. 보관 소켓은 파츠 하나만 넣을 수 있고 런이 끝나도 남지만, 다음 런에서 꺼내면 그 층이 끝날 때 썩어 사라진다.",
+    "achievements": [
+      {
+        "id": "f1",
+        "name": "첫 돌파",
+        "desc": "1층 보스를 쓰러뜨린다",
+        "points": 5
+      },
+      {
+        "id": "f2",
+        "name": "두 번째 문",
+        "desc": "2층을 돌파한다",
+        "points": 8
+      },
+      {
+        "id": "f4",
+        "name": "탑의 정상",
+        "desc": "4층까지 돌파해 런을 완주한다",
+        "points": 20
+      },
+      {
+        "id": "lv5",
+        "name": "완성된 부위",
+        "desc": "파츠나 장기 하나를 최대 레벨로 키운다",
+        "points": 6
+      },
+      {
+        "id": "race4",
+        "name": "순혈",
+        "desc": "인간이 아닌 같은 종족 파츠 4개의 보너스를 켠다",
+        "points": 6
+      },
+      {
+        "id": "transcend",
+        "name": "초월을 베다",
+        "desc": "초월 등급 적을 쓰러뜨린다",
+        "points": 10
+      }
+    ],
+    "capacitySteps": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      16
+    ],
+    "rotAfterFloors": 1,
+    "points": {
+      "perFloorCleared": 3,
+      "fightsPerPoint": 5
+    },
+    "startRaces": [
+      "human",
+      "goblin",
+      "orc",
+      "skeleton"
+    ],
+    "raceCost": {
+      "D": 10,
+      "C": 20,
+      "B": 40
+    },
+    "capacityCosts": [
+      8,
+      12,
+      16,
+      24,
+      36,
+      60
+    ],
+    "unlockedStartOrgans": 1
   }
 }

@@ -3076,7 +3076,7 @@
     },
     "sockets": {
       "type": "head",
-      "count": 1
+      "count": 2
     },
     "skill": {
       "name": "분해 광선",
@@ -3161,7 +3161,8 @@
     },
     "socket": "head",
     "grade": "elite",
-    "rank": "C"
+    "rank": "C",
+    "slots": 2
   },
   "beholder_brain": {
     "traits": [],

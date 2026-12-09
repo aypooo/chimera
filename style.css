@@ -428,3 +428,46 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 .racepick { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); }
 .racepick select { background: #1b1418; color: #ddd; border: 1px solid #4a3340; border-radius: 6px; padding: 3px 6px; font-size: 12px; }
+
+.vault { margin: 8px 0; padding: 8px; border: 1px solid #3a2a33; border-radius: 10px; background: #150f13; }
+.vhead { font-size: 12px; margin-bottom: 6px; }
+.vslots { display: flex; flex-wrap: wrap; gap: 6px; }
+.vslot { min-width: 78px; font-size: 12px; padding: 6px 8px; border-radius: 8px; border: 1px dashed #5a3a48; background: #1b1418; color: #cfc; }
+.vslot.locked { opacity: .45; border-style: solid; color: #aaa; }
+.vslot.armed { border-color: #f2668e; box-shadow: 0 0 0 2px rgba(242,102,142,.35); }
+.vslot.full { border-style: solid; color: #fff; }
+.vslot span { opacity: .8; }
+.achrow { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.achrow > div { flex: 1; }
+.achrow.done b { color: #8bd7a0; }
+
+.rottag { position: absolute; left: 2px; bottom: 2px; font-size: 10px; background: rgba(60,40,20,.85); color: #d8c08a; border-radius: 4px; padding: 1px 4px; z-index: 3; }
+.sock.rotting { filter: sepia(.8) saturate(.6); outline: 1px dashed #b89a58; }
+.part .rottag ~ * {}
+
+.codebox-in.unlock { width: min(520px, 100%); max-height: 88vh; overflow-y: auto; }
+.unlock-sec { margin: 10px 0; padding-top: 6px; border-top: 1px solid #2c2128; }
+.pts { float: right; color: #f2c66e; font-weight: 700; }
+.achrow button { font-size: 12px; padding: 4px 8px; }
+
+.viewbar { text-align: right; margin-bottom: 6px; }
+.viewbar button { font-size: 12px; padding: 5px 10px; }
+.viewbar button.on { border-color: #f2668e; color: #f2668e; }
+/* 몸만 보기: 테두리·칸 선·소켓·표시를 모두 숨기고 완성된 괴물의 그림만 */
+#body.bodyonly .gridwrap { pointer-events: none; }
+#body.bodyonly .cell, #body.bodyonly .cell.can, #body.bodyonly .cell.cand { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: none !important; animation: none !important; }
+#body.bodyonly .part { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: none !important; filter: none !important; opacity: 1 !important; }
+#body.bodyonly .part.detached, #body.bodyonly .part.loose { display: none !important; }
+#body.bodyonly .part .pname, #body.bodyonly .part .lv, #body.bodyonly .part .sk, #body.bodyonly .part .adj, #body.bodyonly .part .sockets,
+#body.bodyonly .uptag, #body.bodyonly .badtag, #body.bodyonly .rottag, #body.bodyonly .vault, #body.bodyonly .boardbar, #body.bodyonly .hint-sock,
+#body.bodyonly .held, #body.bodyonly .balance, #body.bodyonly .flesh-bar { display: none !important; }
+
+#body.bodyonly .joint, #body.bodyonly .cell, #body.bodyonly .cell.void { display: none !important; }
+#body.bodyonly .gridwrap { background: none !important; box-shadow: none !important; border: none !important; }
+
+#body.bodyonly .part.shaped .pc { background: transparent !important; border-color: transparent !important; outline: none !important; box-shadow: none !important; }
+
+
+.sock.wide { width: 67px !important; border-radius: 12px; }
+.part.tiny .sock.wide { width: 47px !important; }
+@media (max-width: 700px) { .sock.wide { width: 59px !important; } .part.tiny .sock.wide { width: 43px !important; } }

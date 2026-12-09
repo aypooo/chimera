@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import {
   createBody, computePlayer, makePart, canPlace, placePart, removePart, partSize,
-  connectedSet, expansionZone, expand, socketCount, zoneFor, rotations, replaceTorso,
+  connectedSet, expansionZone, expand, socketCount, socketFree, organSlots, zoneFor, rotations, replaceTorso,
 } from '../src/body.js';
 import { Battle, playerUnit, enemyUnit } from '../src/combat.js';
 import { generateDoors, buildPlan, generateRewards } from '../src/map.js';
@@ -21,7 +21,7 @@ function equipRandomly(body, p) {
   const same = all.find((q) => absorbable(p, q));
   if (same) { same.level++; return 'absorb'; }
   if (D.parts[p.id].slot === 'organ') {
-    const host = body.parts.find((q) => D.parts[q.id].sockets?.type === D.parts[p.id].socket && q.organs.length < socketCount(D, body, q));
+    const host = body.parts.find((q) => D.parts[q.id].sockets?.type === D.parts[p.id].socket && socketFree(D, body, q) >= organSlots(D, p));
     if (host) { host.organs.push(p); return 'socket'; }
     const full = body.parts.filter((q) => D.parts[q.id].sockets?.type === D.parts[p.id].socket && q.organs.length);
     if (full.length && Math.random() < 0.5) { const h = pick(full); h.organs[Math.floor(Math.random() * h.organs.length)] = p; return 'swap'; }

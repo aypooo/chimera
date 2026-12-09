@@ -2,7 +2,7 @@ import { loadData, CONFIG_KEY, configDiff } from './data.js';
 import {
   makePart, createBody, createRaceBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, bounds, expansionZone, expand,
-  socketCount, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
+  socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso,
 } from './body.js';
@@ -102,6 +102,7 @@ function prepareStep() {
 function nextStep() {
   S.step++;
   if (S.step >= S.plan.length) {
+    rotParts(S.floor);
     S.phase = S.floor < (D.config.floorCount ?? 1) ? 'floorclear' : 'victory';
     render(); return;
   }
@@ -150,6 +151,7 @@ function endBattle() {
   S.lastBattle = { hpEnd, healed: p.maxHp - S.wounds - hpEnd };
   S.fightIndex++;
   S.fightsWon++;
+  if (meta && !S.tutRun && !S.startRace && S.door.enemyIds.some((id) => D.enemies.units[id].grade === 'transcend')) { meta.flags.transcend = true; saveMeta(); }
   // 선택지는 항상 rewardChoices개. 약탈 특성·정예 처치는 선택지 대신 무료 다시 뽑기를 준다
   const plunder = Math.min(2, p.traits.plunder || 0);
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0);
@@ -301,7 +303,7 @@ function cellClick(g, x, y) {
       // 같은 종류 소켓이면 떼어낸 파츠 안의 장기를 새 파츠로 옮긴다(자리만큼)
       let moved = 0;
       if (socketType(D, q2) && socketType(D, q2) === socketType(D, p2)) {
-        while (q2.organs.length && p2.organs.length < socketCount(D, gridOf(g), p2)) { p2.organs.push(q2.organs.shift()); moved++; }
+        while (q2.organs.length && socketFree(D, gridOf(g), p2) >= organSlots(D, q2.organs[0])) { p2.organs.push(q2.organs.shift()); moved++; }
       }
       if (moved) toast(`장기 ${moved}개를 새 ${D.parts[p2.id].name}(으)로 옮겼어요`);
       // 떼어낸 파츠는 장기째로 몸 밖 바닥에 내려놓는다. 자리가 없으면 손에 든다.
@@ -322,7 +324,7 @@ function cellClick(g, x, y) {
 function swapTorso(nt, old) {
   S.held = null;
   if (old && socketType(D, old) === socketType(D, nt)) {
-    while (old.organs.length && nt.organs.length < socketCount(D, S.body, nt)) nt.organs.push(old.organs.shift());
+    while (old.organs.length && socketFree(D, S.body, nt) >= organSlots(D, old.organs[0])) nt.organs.push(old.organs.shift());
   }
   // 손에서 내려놓기 전에 혹시 바닥에 있던 새 몸통이면 판에서 뺀다
   if (S.body.parts.includes(nt)) removePart(S.body, nt);
@@ -393,16 +395,18 @@ function socketInsert(host, i) {
   if (!type || n === 0) { toast('이 파츠에는 소켓이 없어요'); return; }
   if (D.parts[S.held.id].socket !== type) { toast(`${D.parts[S.held.id].name}은(는) ${D.body.socketNames[D.parts[S.held.id].socket]}에 넣어요`); return; }
   const cur = host.organs[i];
+  const need = organSlots(D, S.held);
   if (!cur) {
-    if (host.organs.length >= n) {
+    if (socketFree(D, S.body, host) < need) {
       const same = host.organs.find((o) => canAbsorb(S.held, o));
       if (same) { absorbInto(S.held, same); return; }
-      toast('소켓이 가득 찼어요. 장기를 눌러 바꾸세요'); return;
+      toast(need > 1 && socketFree(D, S.body, host) > 0 ? `이 장기는 소켓 ${need}칸이 필요해요. 장기를 눌러 비우세요` : '소켓이 가득 찼어요. 장기를 눌러 바꾸세요'); return;
     }
     host.organs.push(S.held); S.held = null; render(); return;
   }
   if (canAbsorb(S.held, cur)) { absorbInto(S.held, cur); return; }
   if (sameKind(S.held, cur)) { toast(`${D.parts[cur.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
+  if (socketFree(D, S.body, host) + organSlots(D, cur) < need) { toast(`이 장기는 소켓 ${need}칸이 필요해서 이 자리에 들어가지 않아요`); return; }
   host.organs[i] = S.held;
   if (stashPart(cur)) { S.held = null; toast(`${D.parts[cur.id].name}을(를) 몸 밖에 내려놓았어요`); }
   else S.held = cur;
@@ -512,7 +516,7 @@ function rescueOrgans(loose) {
   const organs = loose.flatMap((p) => (isOrgan(D, p) ? [p] : p.organs));
   let saved = 0;
   for (const o of organs) {
-    const h = hosts.find((x) => socketType(D, x) === D.parts[o.id].socket && x.organs.length < socketCount(D, S.body, x));
+    const h = hosts.find((x) => socketType(D, x) === D.parts[o.id].socket && socketFree(D, S.body, x) >= organSlots(D, o));
     if (h) { h.organs.push(o); saved++; }
   }
   return saved;
@@ -642,6 +646,7 @@ function render() {
   renderStage();
   renderHeldBar();
   checkTutorial();
+  checkAchievements();
   autoSave();
 }
 
@@ -663,7 +668,7 @@ function compareHtml() {
       // 몸통 교체: 실제 교체와 같은 계산을 복제 몸에서 돌려 능력치·살점·밀려나는 파츠를 본다
       const c = structuredClone({ B: S.body, nt: S.held });
       const old = plan.q ? c.B.parts.find((x) => x.uid === plan.q.uid) : null;
-      if (old && socketType(D, old) === socketType(D, c.nt)) while (old.organs.length && c.nt.organs.length < socketCount(D, c.B, c.nt)) c.nt.organs.push(old.organs.shift());
+      if (old && socketType(D, old) === socketType(D, c.nt)) while (old.organs.length && socketFree(D, c.B, c.nt) >= organSlots(D, old.organs[0])) c.nt.organs.push(old.organs.shift());
       if (c.B.parts.some((x) => x.uid === c.nt.uid)) c.B.parts = c.B.parts.filter((x) => x.uid !== c.nt.uid);
       const r = resizeTorso(D, c.B, c.nt, old);
       if (old) c.B.parts = c.B.parts.filter((x) => x.uid !== old.uid);
@@ -677,8 +682,8 @@ function compareHtml() {
       held.rot = plan.fit.rot; held.x = plan.fit.x; held.y = plan.fit.y; held.organs = held.organs || [];
       B.parts.push(held);
       if (plan.type === 'swap' && socketType(D, plan.q) && socketType(D, plan.q) === socketType(D, held)) {
-        const cap = socketCount(D, B, held), src = JSON.parse(JSON.stringify(plan.q.organs));
-        while (src.length && held.organs.length < cap) held.organs.push(src.shift());
+        const src = JSON.parse(JSON.stringify(plan.q.organs));
+        while (src.length && socketFree(D, B, held) >= organSlots(D, src[0])) held.organs.push(src.shift());
       }
     }
   } catch (e) { return ''; }
@@ -724,15 +729,16 @@ const MIRROR_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" 
 function compareSocketHtml() {
   const host = S.body.parts.find((x) => x.uid === hoverSock.uid);
   if (!host || !isOrgan(D, S.held) || D.parts[S.held.id].socket !== socketType(D, host)) return '';
-  const n = socketCount(D, S.body, host), cur = host.organs[hoverSock.i];
+  const need = organSlots(D, S.held), cur = host.organs[hoverSock.i];
   const B = JSON.parse(JSON.stringify(S.body));
   const bh = B.parts.find((x) => x.uid === host.uid), held = JSON.parse(JSON.stringify(S.held));
   let label, pushed = null;
   if (cur) {
     if (canAbsorb(S.held, cur)) { bh.organs[hoverSock.i].level++; label = `${D.parts[cur.id].name} Lv${cur.level}→${cur.level + 1} 강화`; }
     else if (sameKind(S.held, cur)) return '';
+    else if (socketFree(D, S.body, host) + organSlots(D, cur) < need) return '';
     else { bh.organs[hoverSock.i] = held; pushed = cur; label = `장기 교체: ${D.parts[cur.id].name} 대신`; }
-  } else if (host.organs.length >= n) {
+  } else if (socketFree(D, S.body, host) < need) {
     const same = host.organs.find((o) => canAbsorb(S.held, o));
     if (!same) return '';
     bh.organs.find((o) => o.uid === same.uid).level++; label = `${D.parts[same.id].name} 강화`;
@@ -792,6 +798,7 @@ const TUTORIALS = {
 let tut = null; // { id, step, flesh0 }
 let tutRaf = 0;
 const title = { armed: 0 };
+let unlockedRace = 'human'; // 해금한 종족 중 고른 시작 종족
 let startRace = 'human'; // 테스트용: 시작 화면에서 고르는 시작 종족
 function tutState() {
   try { return JSON.parse(localStorage.getItem(TUT_KEY)) || { seen: {}, skip: false }; } catch { return { seen: {}, skip: false }; }
@@ -836,7 +843,7 @@ const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
-  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun') o[k] = S[k];
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view') o[k] = S[k];
   o.manual = [...S.manual];
   return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
 }
@@ -889,6 +896,12 @@ async function initStore() {
         const snap = await withTimeout(dbDoc.get(), 8000);
         const txt = snap && snap.exists ? snap.data().text : null;
         saveCache = newer(saveCache, txt ? parseSave(txt) : null);
+        metaDoc = db.collection(`data/users/${id}`).doc('chimera-meta');
+        try {
+          const ms = await withTimeout(metaDoc.get(), 8000);
+          const remote = ms && ms.exists ? normalizeMeta(JSON.parse(ms.data().text)) : null;
+          if (remote && remote.t > (meta?.t || 0)) { meta = remote; try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* 저장 불가 */ } if (S) render(); }
+        } catch { /* 메타 읽기 실패: 이 기기 기록 사용 */ }
         dbState = 'ok';
       } else dbState = 'none';
     } else dbState = 'none';
@@ -962,6 +975,141 @@ function showCodeBox(mode) { // mode: 'export' | 'import'
   const ta = el.querySelector('#codetext');
   if (ex) { const text = (S && !S.tutRun && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory') ? snapshotRun() : (saveCache ? JSON.stringify({ v: SAVE_VER, t: saveCache.t, run: saveCache.run }) : ''); ta.value = text ? toCode(text) : '저장할 안정된 시점이 아직 없어요'; ta.select(); }
 }
+// ---------- 로그라이트 메타: 업적 → 보관 소켓 ----------
+// 보관 소켓은 하나뿐이고 파츠(또는 장기) 하나만 넣을 수 있다. 처음엔 1칸 크기 이하만, 업적을 달성할 때마다 담을 수 있는 크기가 커진다.
+// 넣어 둔 파츠는 런이 끝나도 남는다. 다음 런에서 꺼내면 '썩는 중' 표시가 붙어, 꺼낸 층이 끝날 때 몸에서 썩어 사라진다.
+// 저장은 런 저장과 별개이며 바로 기록한다.
+const META_KEY = 'chimera.meta';
+const META_VER = 2;
+let meta = null;
+let metaDoc = null, metaTimer = 0;
+function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], vaultLv: 0 }; }
+function normalizeMeta(o) {
+  try {
+    if (!o || o.v !== META_VER) return null;
+    const m = emptyMeta();
+    m.t = o.t || 0; m.ach = o.ach || {}; m.flags = o.flags || {};
+    m.points = Math.max(0, Number(o.points) || 0); m.earned = Math.max(0, Number(o.earned) || 0);
+    m.races = [...new Set([...D.config.meta.startRaces, ...(o.races || [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
+    m.vaultLv = Math.max(0, Math.min(D.config.meta.capacitySteps.length - 1, Number(o.vaultLv) || 0));
+    const p = o.vault;
+    if (p && D.parts[p.id] && (p.organs || []).every((x) => D.parts[x.id])) m.vault = p; // 없어진 파츠는 조용히 버림
+    return m;
+  } catch { return null; }
+}
+function loadMetaLocal() { try { return normalizeMeta(JSON.parse(localStorage.getItem(META_KEY))); } catch { return null; } }
+function saveMeta() {
+  meta.t = Date.now();
+  try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* 저장 불가 */ }
+  if (metaDoc && !metaTimer) metaTimer = setTimeout(async () => { metaTimer = 0; try { await metaDoc.set({ text: JSON.stringify(meta), t: meta.t }); } catch { /* 저장 불가 */ } }, 1200);
+}
+const vaultCap = () => D.config.meta.capacitySteps[meta.vaultLv];
+const vaultCells = (p) => (isOrgan(D, p) ? organSlots(D, p) : partSize(D, p)[0] * partSize(D, p)[1]);
+const achDone = (id) => !!meta.ach[id];
+function addPoints(n) { meta.points += n; meta.earned += n; }
+function grant(id) {
+  if (achDone(id)) return;
+  meta.ach[id] = Date.now();
+  const a = D.config.meta.achievements.find((x) => x.id === id);
+  addPoints(a.points); saveMeta();
+  toast(`업적 달성: ${a.name} +${a.points}포인트`);
+}
+const racePrice = (r) => D.config.meta.raceCost[D.enemies.races[r]?.rank || 'D'] ?? 10;
+const raceUnlocked = (r) => meta.races.includes(r);
+function unlockRace(r) {
+  if (raceUnlocked(r)) return;
+  const c = racePrice(r);
+  if (meta.points < c) { toast(`포인트가 모자라요(${meta.points}/${c})`); return; }
+  meta.points -= c; meta.races.push(r); saveMeta(); toast(`${RACE_NAMES[r] || r} 해금!`); refreshUnlockBox();
+}
+function unlockVault() {
+  const lv = meta.vaultLv + 1, c = D.config.meta.capacityCosts[meta.vaultLv];
+  if (lv >= D.config.meta.capacitySteps.length) return;
+  if (meta.points < c) { toast(`포인트가 모자라요(${meta.points}/${c})`); return; }
+  meta.points -= c; meta.vaultLv = lv; saveMeta(); toast(`보관 소켓 ${vaultCap()}칸 크기로 확장!`); refreshUnlockBox();
+}
+function checkAchievements() {
+  if (!meta || !S || S.tutRun || S.startRace || S.phase === 'battle') return;
+  const cleared = S.floor - 1 + (S.phase === 'floorclear' || S.phase === 'victory' ? 1 : 0);
+  if (cleared >= 1) grant('f1');
+  if (cleared >= 2) grant('f2');
+  if (cleared >= 4 || S.phase === 'victory') grant('f4');
+  const maxL = D.config.maxPartLevel;
+  if (S.body.parts.some((q) => q.level >= maxL || q.organs.some((o) => o.level >= maxL))) grant('lv5');
+  if (S.fightsWon >= 1 && profile().raceBonus.some((b) => b.on && b.at >= 4 && b.race !== 'human')) grant('race4');
+  if (meta.flags.transcend) grant('transcend');
+  // 런이 끝나면 도달한 층과 이긴 전투 수만큼 포인트
+  if ((S.phase === 'gameover' || S.phase === 'victory') && !S.pointsGiven) {
+    S.pointsGiven = true;
+    const P = D.config.meta.points;
+    S.pointsEarned = cleared * P.perFloorCleared + Math.floor(S.fightsWon / P.fightsPerPoint);
+    addPoints(S.pointsEarned); saveMeta(); renderStage();
+  }
+}
+// 층이 끝나면 그 층에서 꺼낸 파츠는 썩어 사라진다
+function rotParts(floor) {
+  const gone = [];
+  const rotted = (q) => q.rotFloor != null && q.rotFloor <= floor;
+  for (const h of [...S.body.parts]) {
+    for (let i = h.organs.length - 1; i >= 0; i--) if (rotted(h.organs[i])) { gone.push(h.organs[i]); h.organs.splice(i, 1); }
+    if (rotted(h)) { gone.push(h); removePart(S.body, h); spillOrgans(h); }
+  }
+  if (S.held && rotted(S.held)) { gone.push(S.held); S.held = null; }
+  if (gone.length) toast(`썩어서 사라졌어요: ${gone.map((q) => D.parts[q.id].name).join(', ')}`);
+}
+function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && !S.rewardOut && !S.unlockMode && !S.levelPick; }
+function vaultTap() {
+  if (!vaultUsable()) { toast(S.rewardOut ? '전리품을 확정하기 전에는 보관함을 쓸 수 없어요' : '지금은 보관함을 쓸 수 없어요'); return; }
+  const cur = meta.vault;
+  if (S.held) {
+    if (cur) { toast('보관함에는 파츠 하나만 넣을 수 있어요. 먼저 꺼내세요'); return; }
+    if (S.held.rotFloor != null) { toast('썩는 중인 파츠는 다시 보관할 수 없어요'); return; }
+    const n = vaultCells(S.held), cap = vaultCap();
+    if (n > cap) { toast(`이 파츠는 ${n}칸이라 들어가지 않아요(보관 크기 ${cap}칸). 시작 화면의 해금 창에서 포인트로 늘려요`); return; }
+    meta.vault = structuredClone(S.held);
+    toast(`${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남아요`);
+    S.held = null; saveMeta(); render(); return;
+  }
+  if (!cur) { toast('보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
+  const p = structuredClone(cur);
+  p.rotFloor = S.floor + (D.config.meta.rotAfterFloors ?? 1) - 1; // 꺼낸 층이 끝나면 썩는다
+  meta.vault = null; S.held = p; saveMeta();
+  toast(`${D.parts[p.id].name}을(를) 꺼냈어요. 이 층이 끝나면 썩어서 사라져요`);
+  render();
+}
+function vaultHtml() {
+  if (!meta) return '';
+  const cap = vaultCap(), p = meta.vault, steps = D.config.meta.capacitySteps;
+  const next = meta.vaultLv < steps.length - 1 ? `확장: 시작 화면 해금 창(${D.config.meta.capacityCosts[meta.vaultLv]}포인트)` : '최대 크기';
+  let slot;
+  if (p) { const d = D.parts[p.id]; slot = `<button class="vslot full race-${d.race}" data-vault="0" title="누르면 꺼내요. 꺼낸 층이 끝나면 썩어요"><b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸</span></button>`; }
+  else slot = `<button class="vslot empty ${S.held ? 'armed' : ''}" data-vault="0">빈 소켓 · ${cap}칸까지</button>`;
+  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 런이 끝나도 남아요 · 꺼내면 그 층이 끝날 때 썩어요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
+}
+function unlockBoxHtml() {
+  const M = D.config.meta;
+  const ach = M.achievements.map((a) => `<div class="achrow ${achDone(a.id) ? 'done' : ''}"><span>${achDone(a.id) ? '✔' : '○'}</span><div><b>${a.name}</b><div class="dim">${a.desc}</div></div><span class="dim">+${a.points}P</span></div>`).join('');
+  const races = Object.keys(RACE_NAMES).filter((r) => r !== 'human' && Object.values(D.parts).some((p) => p.race === r)).map((r) => {
+    const rk = D.enemies.races[r]?.rank || 'D', open = raceUnlocked(r), c = racePrice(r);
+    return `<div class="achrow ${open ? 'done' : ''}"><span>${open ? '✔' : '🔒'}</span><div><b>${RACE_NAMES[r]}</b> <span class="dim">${rk}랭크</span></div>${open ? '<span class="dim">해금됨</span>' : `<button data-act="unlock-race" data-race="${r}" ${meta.points < c ? 'disabled' : ''}>${c}P 해금</button>`}</div>`;
+  }).join('');
+  const last = meta.vaultLv >= M.capacitySteps.length - 1;
+  const vault = `<div class="achrow"><span>📦</span><div><b>보관 소켓 확장</b><div class="dim">지금 ${vaultCap()}칸 크기까지 · 하나만 보관 · 꺼내면 그 층이 끝날 때 썩어요</div></div>${last ? '<span class="dim">최대</span>' : `<button data-act="unlock-vault" ${meta.points < M.capacityCosts[meta.vaultLv] ? 'disabled' : ''}>${M.capacityCosts[meta.vaultLv]}P → ${M.capacitySteps[meta.vaultLv + 1]}칸</button>`}</div>`;
+  const p = meta.vault;
+  return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
+    <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
+    <div class="unlock-sec"><b>종족</b>${races}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
+    <div class="unlock-sec"><b>업적</b>${ach}</div>
+    <div class="row"><button data-act="unlock-close">닫기</button></div>`;
+}
+function showMetaBox() {
+  document.getElementById('codebox')?.remove();
+  const el = document.createElement('div'); el.id = 'codebox';
+  el.innerHTML = `<div class="codebox-in unlock">${unlockBoxHtml()}</div>`;
+  document.body.appendChild(el);
+}
+function refreshUnlockBox() { const b = document.querySelector('#codebox .unlock'); if (b) b.innerHTML = unlockBoxHtml(); }
+
 function showTitle() {
   if (document.getElementById('title')) return;
   const st = tutState(), sv = readSave();
@@ -970,13 +1118,15 @@ function showTitle() {
   el.innerHTML = `<div class="title-box">
     <h1>키메라</h1>
     <p class="dim">몸에 파츠를 이어 붙여 괴물이 되어 가는 로그라이트</p>
+    ${meta.races.length > 1 ? `<div class="title-btns"><label class="small racepick">시작 종족 <select id="start-unlocked">${meta.races.map((r) => `<option value="${r}" ${unlockedRace === r ? 'selected' : ''}>${RACE_NAMES[r] || r}</option>`).join('')}</select></label></div>` : ''}
     <div class="title-btns">
       ${sv ? `<button class="big" data-act="title-continue">이어하기<small>${saveSummary(sv)}</small></button>` : ''}
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
     <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button>
-      <label class="small racepick">테스트용 시작 종족 <select id="start-race">${[['human', '인간'], ...Object.entries(RACE_NAMES).filter(([k]) => k !== 'human' && Object.values(D.parts).some((p) => p.race === k))].map(([k, n]) => `<option value="${k}" ${startRace === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <button class="small" data-act="meta-open">🔓 해금 (${meta.points}P)</button>
+      <label class="small racepick">테스트용 시작 종족(해금 무관) <select id="start-race">${[['human', '사용 안 함'], ...Object.entries(RACE_NAMES).filter(([k]) => k !== 'human' && Object.values(D.parts).some((p) => p.race === k))].map(([k, n]) => `<option value="${k}" ${startRace === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <p class="dim savestat">${saveModeText()}</p>
   </div>`;
   document.body.appendChild(el);
@@ -1151,11 +1301,12 @@ function gridHtml(g) {
     else if (S.held && !holdingOrgan && g === 'body') hl = canAbsorb(S.held, q) ? ' can-absorb' : sameKind(S.held, q) ? ' maxed' : zoneFor(D, q) === zoneFor(D, S.held) && findFit(g, S.held, q.x, q.y, q) ? ' can-swap' : '';
     if (S.levelPick && g === 'body' && live.has(q)) hl += ' pickable';
     let socks = '';
-    for (let i = 0; i < n; i++) {
-      const o = q.organs[i];
-      socks += o
-        ? `<span class="sock race-${D.parts[o.id].race}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`
-        : `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${i}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
+    q.organs.forEach((o, i) => {
+      const wide = organSlots(D, o) > 1;
+      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${o.rotFloor != null ? ' rotting' : ''}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+    });
+    for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
+      socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
     }
     const reward = S.rewardOut?.uid === q.uid ? ' reward-part' : '';
     const shp = partShape(D, q.id, rotOf(q));
@@ -1173,6 +1324,7 @@ function gridHtml(g) {
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
+      ${q.rotFloor != null ? '<span class="rottag" title="보관함에서 꺼낸 파츠예요. 이 층이 끝나면 썩어서 사라져요">🕸 썩는 중</span>' : ''}
       ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
@@ -1221,13 +1373,16 @@ function renderBody() {
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
   const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
+  panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
+    <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '👁 편집으로 돌아가기' : '👁 몸만 보기'}</button></div>
     <div class="boards">
       <div class="board">${gridHtml('body')}</div>
     </div>
+    ${editable && !S.tutRun ? vaultHtml() : ''}
     ${editable ? `<div class="boardbar"><span class="dim">몸 둘레의 어두운 바닥에 파츠를 임시로 둘 수 있어요. 몸에 붙지 않은 파츠는 다음으로 넘어가면 사라져요.</span>
       <button class="trash ${S.held ? 'armed' : ''}" data-act="trash">${fromReward ? '✕ 선택 취소' : `🗑 ${S.held ? '버리기' : '쓰레기통'}`}</button></div>` : ''}
-    ${!S.held && B.parts.some((q) => q.organs.length < socketCount(D, B, q)) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
+    ${!S.held && B.parts.some((q) => socketFree(D, B, q) > 0) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
     ${held}${unlock}${digest}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}
     <div class="stats">
@@ -1482,7 +1637,7 @@ function compareText(id) {
   if (d.slot === 'organ') {
     const hosts = B.parts.filter((q) => D.parts[q.id].sockets?.type === d.socket);
     const organs = hosts.flatMap((q) => q.organs);
-    const free = hosts.reduce((n, q) => n + socketCount(D, B, q) - q.organs.length, 0);
+    const free = hosts.reduce((n, q) => n + socketFree(D, B, q), 0);
     const absorb = organs.find((o) => D.parts[o.id].race === d.race);
     return `<div class="cmp dim">${D.body.socketNames[d.socket]}: ${organs.map((o) => D.parts[o.id].name).join(', ') || '비어 있음'} · 빈 소켓 ${free}${absorb ? ' · <b>흡수 가능</b>' : ''}</div>`;
   }
@@ -1603,6 +1758,7 @@ function renderEnd() {
     <h2>${won ? `${S.floor}층 돌파! 프로토타입 끝` : `${S.floor}층에서 사망`}</h2>
     <p>${won ? '탑의 꼭대기로 향하는 문이 열렸다. (프로토타입은 여기까지)' : `${S.fightsWon}번째 전투 이후 쓰러졌다.`}</p>
     <p class="dim">플레이 시간 ${mins}분 · 승리한 전투 ${S.fightsWon}회</p>
+    ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
@@ -1741,10 +1897,19 @@ function bindEvents() {
           clearSave(); lastSaved = ''; saveOn = true;
           startRace = document.getElementById('start-race')?.value || 'human';
           document.getElementById('title')?.remove();
-          if (startRace !== 'human' || tutState().skip) { newRun(); if (startRace !== 'human') { S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); } } else startGuide();
+          unlockedRace = document.getElementById('start-unlocked')?.value || unlockedRace;
+          if (!raceUnlocked(unlockedRace)) unlockedRace = 'human';
+          if (startRace !== 'human') { newRun(); S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); }
+          else if (unlockedRace !== 'human') { newRun(); S.body = createRaceBody(D, unlockedRace, { organs: D.config.meta.unlockedStartOrgans }); S.race = unlockedRace; render(); }
+          else if (tutState().skip) newRun(); else startGuide();
         },
         'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
         'code-import': () => showCodeBox('import'),
+        'view-toggle': () => { if (S.held && !S.view) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.view = !S.view; renderBody(); },
+        'meta-open': showMetaBox,
+        'unlock-race': () => unlockRace(actEl.dataset.race),
+        'unlock-vault': unlockVault,
+        'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },
         savecode: () => showCodeBox('export'),
         savenow: manualSave,
         'code-close': () => document.getElementById('codebox')?.remove(),
@@ -1762,6 +1927,8 @@ function bindEvents() {
     }
     const wrap = t.closest('.gridwrap');
     if (wrap) { gridTap(e, wrap); return; }
+    const vs = t.closest('[data-vault]');
+    if (vs) { vaultTap(); return; }
     const door = t.closest('[data-door]');
     if (door && !door.disabled) { startBattle(S.doors[Number(door.dataset.door)]); return; }
     const reward = t.closest('[data-reward]');
@@ -1776,7 +1943,7 @@ function bindEvents() {
     }
   });
 
-  document.addEventListener('change', (e) => { if (e.target.id === 'start-race') startRace = e.target.value; });
+  document.addEventListener('change', (e) => { if (e.target.id === 'start-race') startRace = e.target.value; if (e.target.id === 'start-unlocked') unlockedRace = e.target.value; });
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.manual) {
@@ -1954,6 +2121,8 @@ function confirmRestart() {
   }
   fitCell();
   bindEvents();
+  meta = loadMetaLocal() || emptyMeta();
+  globalThis.__chimeraMeta = { get meta() { return meta; }, rotParts, grant };
   newRun();
   if (!location.search.includes('notitle')) { showTitle(); initStore(); }
 })();
