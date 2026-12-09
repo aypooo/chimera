@@ -425,3 +425,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 :root { --beholder: #9a5ad0; }
 .race-beholder { background: var(--beholder); --rc: var(--beholder); }
 .pcard.race-beholder { border-color: var(--beholder); }
+
+.racepick { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); }
+.racepick select { background: #1b1418; color: #ddd; border: 1px solid #4a3340; border-radius: 6px; padding: 3px 6px; font-size: 12px; }

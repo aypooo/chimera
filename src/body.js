@@ -536,3 +536,72 @@ export function computePlayer(D, body) {
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
+
+// 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
+// 종족에 없는 부위는 인간 파츠로 대신한다. 필요한 칸은 공짜로 연다(살점 소모 없음).
+export function createRaceBody(D, race) {
+  if (race === 'human') return createBody(D);
+  const body = createBody(D);
+  const GR = { normal: 0, elite: 1, chief: 2, transcend: 3 };
+  const idsOf = (rc, slot) => Object.keys(D.parts).filter((k) => !k.startsWith('_') && D.parts[k].race === rc && D.parts[k].slot === slot)
+    .sort((a, c) => (GR[D.parts[a].grade || 'normal'] - GR[D.parts[c].grade || 'normal']) || a.localeCompare(c));
+  const pickId = (slot) => idsOf(race, slot)[0] || idsOf('human', slot)[0];
+  const oldT = mainTorso(D, body);
+  const tId = pickId('torso');
+  let torso = oldT;
+  if (tId && tId !== oldT.id) { torso = makePart(tId); replaceTorso(D, body, torso, oldT); }
+  body.parts = body.parts.filter((q) => q === torso);
+  torso.organs = [];
+  const T = body.parts.find((q) => q === torso) || torso;
+  const [tw, th] = partSize(D, T);
+  const open = () => {
+    for (let pass = 0; pass < 8; pass++) for (let y = T.y - 6; y <= T.y + th + 6; y++) for (let x = T.x - 6; x <= T.x + tw + 6; x++)
+      if (x >= 0 && y >= 0 && x < body.w && y < body.h && expansionZone(body, x, y)) expand(body, x, y);
+  };
+  open();
+  const tcx = T.x + tw / 2;
+  const place = (id, anchor) => {
+    const p = makePart(id);
+    let best = null;
+    for (const rot of rotations(D, p)) {
+      p.rot = rot;
+      const [w, h] = partSize(D, p);
+      for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) {
+        if (!canPlace(D, body, p, x, y)) continue;
+        placePart(D, body, p, x, y);
+        const ok = connectedSet(D, body).has(p);
+        removePart(body, p);
+        if (!ok) continue;
+        const sc = Math.hypot(x + w / 2 - anchor[0], y + h / 2 - anchor[1]);
+        if (!best || sc < best.sc) best = { sc, rot, x, y };
+      }
+    }
+    if (!best) return null;
+    p.rot = best.rot; placePart(D, body, p, best.x, best.y);
+    return p;
+  };
+  const head = pickId('head');
+  const [hw, hh] = head ? partSize(D, makePart(head)) : [2, 2];
+  const placed = {};
+  if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
+  const arm = pickId('arm');
+  if (arm) { place(arm, [T.x - 1, T.y + th * 0.3]); place(arm, [T.x + tw + 1, T.y + th * 0.3]); }
+  const leg = idsOf(race, 'leg')[0], tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
+  if (leg) { place(leg, [tcx - 0.6, T.y + th + 1.5]); place(leg, [tcx + 0.6, T.y + th + 1.5]); }
+  else if (tail) place(tail, [tcx, T.y + th + 1.5]);
+  else if (wing) { place(wing, [T.x - 1, T.y + th * 0.5]); place(wing, [T.x + tw + 1, T.y + th * 0.5]); }
+  else { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5]); place(hl, [tcx + 0.6, T.y + th + 1.5]); } }
+  // 장기: 종족 장기 → 없으면 인간 장기
+  const fill = (host, type) => {
+    const def = D.parts[host.id], n = def.sockets?.count || 0;
+    const organs = Object.keys(D.parts).filter((k) => !k.startsWith('_') && D.parts[k].slot === 'organ' && D.parts[k].socket === type);
+    const mine = organs.filter((k) => D.parts[k].race === race), pool = mine.length ? mine : organs.filter((k) => D.parts[k].race === 'human');
+    for (let i = 0; i < n && pool.length; i++) host.organs.push(makePart(pool[i % pool.length]));
+  };
+  fill(T, 'torso');
+  if (placed.head) fill(placed.head, 'head');
+  // 쓰지 않은 채로 열어 둔 칸은 닫는다(시작 몸은 파츠가 차지한 칸만 열려 있다)
+  const occ = occupancy(D, body);
+  for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && c.extra && !occ[y][x]) body.cells[y][x] = null; }
+  return body;
+}

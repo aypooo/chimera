@@ -1,6 +1,6 @@
 import { loadData, CONFIG_KEY, configDiff } from './data.js';
 import {
-  makePart, createBody, partSize, occupancy, canPlace, placePart, removePart,
+  makePart, createBody, createRaceBody, partSize, occupancy, canPlace, placePart, removePart,
   computePlayer, partTraits, bounds, expansionZone, expand,
   socketCount, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
@@ -792,6 +792,7 @@ const TUTORIALS = {
 let tut = null; // { id, step, flesh0 }
 let tutRaf = 0;
 const title = { armed: 0 };
+let startRace = 'human'; // 테스트용: 시작 화면에서 고르는 시작 종족
 function tutState() {
   try { return JSON.parse(localStorage.getItem(TUT_KEY)) || { seen: {}, skip: false }; } catch { return { seen: {}, skip: false }; }
 }
@@ -974,7 +975,8 @@ function showTitle() {
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
-    <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button></div>
+    <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button>
+      <label class="small racepick">테스트용 시작 종족 <select id="start-race">${[['human', '인간'], ...Object.entries(RACE_NAMES).filter(([k]) => k !== 'human' && Object.values(D.parts).some((p) => p.race === k))].map(([k, n]) => `<option value="${k}" ${startRace === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <p class="dim savestat">${saveModeText()}</p>
   </div>`;
   document.body.appendChild(el);
@@ -1736,7 +1738,10 @@ function bindEvents() {
         'tut-next': nextTutStep,
         'title-start': () => {
           if (readSave() && !(title.armed && Date.now() - title.armed < 5000)) { title.armed = Date.now(); const b = document.querySelector('[data-act=title-start]'); if (b) b.textContent = '저장이 지워져요. 한 번 더'; return; }
-          clearSave(); lastSaved = ''; saveOn = true; document.getElementById('title')?.remove(); if (tutState().skip) newRun(); else startGuide();
+          clearSave(); lastSaved = ''; saveOn = true;
+          startRace = document.getElementById('start-race')?.value || 'human';
+          document.getElementById('title')?.remove();
+          if (startRace !== 'human' || tutState().skip) { newRun(); if (startRace !== 'human') { S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); } } else startGuide();
         },
         'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
         'code-import': () => showCodeBox('import'),
@@ -1771,6 +1776,7 @@ function bindEvents() {
     }
   });
 
+  document.addEventListener('change', (e) => { if (e.target.id === 'start-race') startRace = e.target.value; });
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.manual) {
