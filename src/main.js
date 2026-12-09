@@ -662,6 +662,7 @@ function compareHtml() {
   return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
+const MIRROR_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v17H2z"/><path d="M15 3v17h7z"/><path d="M12 1v22" stroke="#e8707e" stroke-width="1.4" stroke-dasharray="3 2"/></svg>';
 function renderHeldBar() {
   let el = document.getElementById('heldbar');
   const on = S.held && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory';
@@ -671,7 +672,7 @@ function renderHeldBar() {
   const fromReward = S.rewardOut?.uid === S.held.uid, organ = isOrgan(D, S.held);
   const b = (act, icon, label, cls = '') => `<button class="hb ${cls}" data-act="${act}"><span class="ic">${icon}</span><span class="lb">${label}</span></button>`;
   el.innerHTML = compareHtml() + `<span class="hname">${D.parts[S.held.id].name}</span>`
-    + (organ ? '' : b('rotate', '↻', '회전') + b('flip', '🪞', '좌우반전'))
+    + (organ ? '' : b('rotate', '↻', '회전') + b('flip', MIRROR_SVG, '좌우반전'))
     + b('stash', '⤓', '내려놓기')
     + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : b('trash', '🗑', '버리기', 'danger'));
 }
