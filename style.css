@@ -335,11 +335,30 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 
 .reward.other { opacity: .75; }
 .tut-skip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--dim); cursor: pointer; white-space: nowrap; }
-.tut { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(520px, calc(100vw - 16px)); z-index: 60;
+.tut-hole { position: fixed; z-index: 59; border-radius: 10px; pointer-events: none; box-shadow: 0 0 0 3px #f2668e, 0 0 24px 6px rgba(242,102,142,.5); animation: tutpulse 1.4s ease-in-out infinite; }
+.tut-block { position: fixed; z-index: 59; background: rgba(6,4,8,.72); }
+@keyframes tutpulse { 50% { box-shadow: 0 0 0 3px #f2668e, 0 0 34px 12px rgba(242,102,142,.35); } }
+.tut-card { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(520px, calc(100vw - 16px)); z-index: 61;
   background: #231c28; border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.tut-follow { margin-top: 6px; font-size: 12px; text-align: right; }
 .tut-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .tut-title { font-weight: 700; color: #f2668e; flex: 1; }
 .tut-x { font-size: 12px; padding: 3px 8px; }
 .tut-body { line-height: 1.55; }
 .tut-nav { display: flex; justify-content: space-between; margin-top: 8px; }
-body.has-tut { padding-bottom: 200px; }
+body.has-tut { padding-bottom: 220px; }
+
+#heldbar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 6px;
+  background: rgba(35,28,40,.96); border: 1px solid var(--accent); border-radius: 12px; padding: 6px 8px; box-shadow: 0 6px 24px rgba(0,0,0,.6); max-width: calc(100vw - 12px); }
+#heldbar .hname { font-size: 12px; color: var(--dim); max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 2px; }
+#heldbar .hb { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; padding: 4px 6px; line-height: 1.1; white-space: nowrap; }
+@media (max-width: 480px) { #heldbar .hname { display: none; } }
+#heldbar .hb .ic { font-size: 20px; }
+#heldbar .hb .lb { font-size: 11px; margin-top: 2px; }
+#heldbar .hb.danger { border-color: #8a2a3a; color: #ff9aa8; }
+body.has-held { padding-bottom: 84px; }
+body.has-tut.has-held { padding-bottom: 240px; }
+.part.preview { opacity: .62; pointer-events: none; z-index: 6; outline: 2px dashed #7fe0a0; background: rgba(60,160,110,.12) !important; }
+.pv-tools { position: absolute; z-index: 7; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; background: rgba(20,14,24,.92); border: 1px solid #7fe0a0; border-radius: 16px; padding: 2px 5px; white-space: nowrap; }
+.pv-tools button { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 17px; line-height: 1; }
+.pv-tools .pv-hint { font-size: 11px; color: #9fe8bd; padding: 0 3px; }
