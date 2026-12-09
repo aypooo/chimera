@@ -572,7 +572,8 @@
         "points": 10
       }
     ],
-    "vaultMax": 6,
+    "vaultBox": 4,
+    "fleshCarryCosts": [10, 20, 30],
     "rotAfterFloors": 1,
     "points": {
       "perFloorCleared": 3,
@@ -585,7 +586,7 @@
       "C": 20,
       "B": 40
     },
-    "capacityCosts": [8, 12, 16, 24, 36],
+    "capacityCosts": [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36],
     "unlockedStartOrgans": 1
   }
 }

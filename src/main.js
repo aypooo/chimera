@@ -73,8 +73,18 @@ function newRun() {
 }
 
 // 층 클리어 → 다음 층: 체력 회복과 살점을 받고 1번 칸부터 다시
+// 살점은 얻으면 그 자리에서 써야 한다. 해금한 보관 칸 수(meta.fleshCarry)까지만 다음으로 들고 갈 수 있다.
+const fleshCarry = () => meta?.fleshCarry || 0;
+function fleshGate() {
+  if (S.tutRun) return true;
+  const cap = fleshCarry();
+  if (S.flesh <= cap) return true;
+  toast(`살점 ${S.flesh - cap}개를 먼저 써야 넘어갈 수 있어요${cap ? ` (보관 가능 ${cap}개)` : ''}. 몸 바깥 점선 칸을 눌러 이어 붙이세요`);
+  if (!S.unlockMode && !S.held && !S.levelPick) { S.unlockMode = 'multi'; render(); }
+  return false;
+}
 function nextFloor() {
-  if (S.phase !== 'floorclear' || busy() || !looseGuard()) return;
+  if (S.phase !== 'floorclear' || busy() || !looseGuard() || !fleshGate()) return;
   commitLoose();
   S.floor++;
   S.step = 0;
@@ -112,7 +122,7 @@ function nextStep() {
 
 // ---------- 전투 ----------
 function startBattle(door) {
-  if (busy() || !looseGuard()) return;
+  if (busy() || !looseGuard() || !fleshGate()) return;
   commitLoose();
   const p = profile();
   S.door = door;
@@ -562,7 +572,7 @@ function commitLoose() {
 
 // ---------- 제단 ----------
 function doSuture() {
-  if (busy() || !looseGuard()) return;
+  if (busy() || !looseGuard() || !fleshGate()) return;
   const p = profile();
   S.wounds = Math.max(0, S.wounds - Math.round(p.maxHp * D.config.sutureHealPct));
   toast('봉합: 상처를 꿰맸다');
@@ -1015,7 +1025,7 @@ const META_KEY = 'chimera.meta';
 const META_VER = 2;
 let meta = null;
 let metaDoc = null, metaTimer = 0;
-function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], vaultCells: [[0, 0]] }; }
+function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], vaultCells: [[0, 0]], fleshCarry: 0 }; }
 function normalizeMeta(o) {
   try {
     if (!o || o.v !== META_VER) return null;
@@ -1023,6 +1033,7 @@ function normalizeMeta(o) {
     m.t = o.t || 0; m.ach = o.ach || {}; m.flags = o.flags || {};
     m.points = Math.max(0, Number(o.points) || 0); m.earned = Math.max(0, Number(o.earned) || 0);
     m.races = [...new Set([...D.config.meta.startRaces, ...(o.races || [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
+    m.fleshCarry = Math.max(0, Math.min(D.config.meta.fleshCarryCosts.length, Number(o.fleshCarry) || 0));
     m.vaultCells = validVaultCells(o.vaultCells) || VAULT_PRESETS[Math.max(0, Math.min(VAULT_PRESETS.length - 1, Number(o.vaultLv) || 0))];
     const p = o.vault;
     if (p && D.parts[p.id] && (p.organs || []).every((x) => D.parts[x.id])) m.vault = p; // 없어진 파츠는 조용히 버림
@@ -1039,14 +1050,16 @@ function saveMeta() {
 const VAULT_PRESETS = [[[0, 0]], [[0, 0], [1, 0]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [1, 0], [0, 1], [1, 1]], [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]], [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]]]; // 옛 저장(단계식) 변환용
 // 칸 목록 검증: 서로 이어져 있고 최대 vaultMax칸. 맞으면 (0,0)부터 오게 옮겨 돌려준다
 function validVaultCells(c) {
-  if (!Array.isArray(c) || !c.length || c.length > D.config.meta.vaultMax || !c.every((p) => Array.isArray(p) && Number.isInteger(p[0]) && Number.isInteger(p[1]))) return null;
+  if (!Array.isArray(c) || !c.length || c.length > D.config.meta.vaultBox * D.config.meta.vaultBox || !c.every((p) => Array.isArray(p) && Number.isInteger(p[0]) && Number.isInteger(p[1]))) return null;
   const key = (p) => p.join(','), set = new Set(c.map(key));
   if (set.size !== c.length) return null;
   const seen = new Set([key(c[0])]), st = [c[0]];
   while (st.length) { const [x, y] = st.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [x + dx, y + dy]; if (set.has(key(n)) && !seen.has(key(n))) { seen.add(key(n)); st.push(n); } } }
   if (seen.size !== c.length) return null;
   const mx = Math.min(...c.map((p) => p[0])), my = Math.min(...c.map((p) => p[1]));
-  return c.map(([x, y]) => [x - mx, y - my]);
+  const out = c.map(([x, y]) => [x - mx, y - my]), B = D.config.meta.vaultBox;
+  if (out.some(([x, y]) => x >= B || y >= B)) return null;
+  return out;
 }
 const vaultShape = () => meta.vaultCells;
 const vaultCells = (p) => (isOrgan(D, p) ? organSlots(D, p) : partShape(D, p.id, 0).cells.length);
@@ -1062,7 +1075,7 @@ const vaultIcon = (cells = meta.vaultCells) => {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) s += `<i class="${on.has(`${x},${y}`) ? 'on' : ''}"></i>`;
   return `<span class="vshape" style="grid-template-columns:repeat(${w},11px)">${s}</span>`;
 };
-const vaultNextCost = () => (meta.vaultCells.length >= D.config.meta.vaultMax ? null : D.config.meta.capacityCosts[meta.vaultCells.length - 1]);
+const vaultNextCost = () => (meta.vaultCells.length >= D.config.meta.vaultBox ** 2 ? null : D.config.meta.capacityCosts[meta.vaultCells.length - 1]);
 const achDone = (id) => !!meta.ach[id];
 function addPoints(n) { meta.points += n; meta.earned += n; }
 function grant(id) {
@@ -1083,6 +1096,12 @@ function unlockRace(r) {
   meta.points -= c; meta.races.push(r); saveMeta(); toast(`${RACE_NAMES[r] || r} 해금!`); refreshUnlockBox();
 }
 // 해금 창에서 보관 소켓 칸을 하나씩 골라 붙인다(살점으로 몸을 넓히는 것과 같은 방식). 칸은 이어져야 하고, 한 번 정하면 되돌릴 수 없다.
+function unlockFleshCarry() {
+  const c = D.config.meta.fleshCarryCosts[fleshCarry()];
+  if (c == null) return;
+  if (meta.points < c) { toast(`포인트가 모자라요(${meta.points}/${c})`); return; }
+  meta.points -= c; meta.fleshCarry++; saveMeta(); toast(`살점을 ${meta.fleshCarry}개까지 들고 갈 수 있어요`); refreshUnlockBox();
+}
 function addVaultCell(x, y) {
   const c = vaultNextCost();
   if (c == null) { toast('이미 최대 크기예요'); return; }
@@ -1100,7 +1119,8 @@ function vaultEditorHtml() {
     const k = `${x},${y}`;
     if (on.has(k)) { g += '<i class="vc on"></i>'; continue; }
     const adj = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => on.has(`${x + dx},${y + dy}`));
-    g += adj && cost != null ? `<button class="vc add" data-act="vault-add" data-x="${x}" data-y="${y}" ${meta.points < cost ? 'disabled' : ''}>+</button>` : '<i class="vc"></i>';
+    const okAdd = adj && cost != null && validVaultCells([...cells, [x, y]]);
+    g += okAdd ? `<button class="vc add" data-act="vault-add" data-x="${x}" data-y="${y}" ${meta.points < cost ? 'disabled' : ''}>+</button>` : '<i class="vc"></i>';
   }
   return `<div class="vedit" style="grid-template-columns:repeat(${w + 2},28px)">${g}</div>`;
 }
@@ -1167,9 +1187,11 @@ function unlockBoxHtml() {
     const rk = D.enemies.races[r]?.rank || 'D', open = raceUnlocked(r), c = racePrice(r);
     return `<div class="achrow ${open ? 'done' : ''}"><span>${open ? '✔' : '🔒'}</span><div><b>${RACE_NAMES[r]}</b> <span class="dim">${rk}랭크</span></div>${open ? '<span class="dim">해금됨</span>' : `<button data-act="unlock-race" data-race="${r}" ${meta.points < c ? 'disabled' : ''}>${c}P 해금</button>`}</div>`;
   }).join('');
+  const fc = fleshCarry(), fcCost = D.config.meta.fleshCarryCosts[fc];
+  const flesh = `<div class="achrow"><span>🥩</span><div><b>살점 보관</b><div class="dim">살점은 얻으면 그 자리에서 써야 해요. 해금하면 다음 방으로 들고 갈 수 있어요 · 지금 ${fc}개까지</div></div>${fcCost == null ? '<span class="dim">최대</span>' : `<button data-act="unlock-flesh" ${meta.points < fcCost ? 'disabled' : ''}>${fcCost}P → ${fc + 1}개</button>`}</div>`;
   const nc = vaultNextCost();
-  const vault = `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 하나만 보관 · 파츠는 회전·반전해서 이 모양 안에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
-    <div class="vedit-wrap">${vaultEditorHtml()}<div class="dim">${nc == null ? '최대 크기(6칸)예요.' : `+ 칸을 눌러 이어 붙여요 · 다음 칸 ${nc}P · 최대 ${D.config.meta.vaultMax}칸 · 한 번 붙이면 되돌릴 수 없어요`}</div></div>`;
+  const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 하나만 보관 · 파츠는 회전·반전해서 이 모양 안에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
+    <div class="vedit-wrap">${vaultEditorHtml()}<div class="dim">${nc == null ? `최대 크기(${D.config.meta.vaultBox}×${D.config.meta.vaultBox})예요.` : `+ 칸을 눌러 이어 붙여요 · 다음 칸 ${nc}P(칸마다 비싸져요) · 가로·세로 최대 ${D.config.meta.vaultBox}칸 · 한 번 붙이면 되돌릴 수 없어요`}</div></div>`;
   const p = meta.vault;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
@@ -1440,7 +1462,7 @@ function renderBody() {
   const unlock = S.unlockMode
     ? `<div class="held"><div class="label">살점 ${S.flesh}개: 몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. (비대화는 늘린 칸이 아니라 장착한 파츠가 차지한 칸 수로 정해져요.) <button data-act="flesh-done">그만 붙이기</button></div></div>`
     : editable && S.flesh > 0 && !S.levelPick
-      ? `<div class="flesh-bar">🥩 살점 <b>${S.flesh}</b>개 · 아무 때나 몸을 넓힐 수 있어요 <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
+      ? `<div class="flesh-bar">🥩 살점 <b>${S.flesh}</b>개 · ${S.flesh > fleshCarry() ? `넘어가기 전에 ${S.flesh - fleshCarry()}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
       : '';
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
@@ -1677,7 +1699,7 @@ function doSacrifice(uid, mode) {
   render();
 }
 function leaveEvent() {
-  if (busy() || !looseGuard()) return;
+  if (busy() || !looseGuard() || !fleshGate()) return;
   commitLoose();
   nextStep();
 }
@@ -1963,7 +1985,7 @@ function bindEvents() {
         'level-cancel': () => { S.levelPick = false; render(); },
         flesh: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh > 0) { S.unlockMode = 'multi'; render(); } },
         'flesh-done': () => { S.unlockMode = false; render(); },
-        'altar-flesh': () => { if (busy() || !looseGuard()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
+        'altar-flesh': () => { if (busy() || !looseGuard() || !fleshGate()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
         pause: () => { S.paused = !S.paused; renderStageControls(); },
         'tut-next': nextTutStep,
         'title-start': () => {
@@ -1983,6 +2005,7 @@ function bindEvents() {
         'meta-open': showMetaBox,
         'unlock-race': () => unlockRace(actEl.dataset.race),
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
+        'unlock-flesh': unlockFleshCarry,
         'vault-add': () => addVaultCell(Number(actEl.dataset.x), Number(actEl.dataset.y)),
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },
         savecode: () => showCodeBox('export'),
