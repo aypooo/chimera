@@ -495,8 +495,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 @media (max-width: 899px) {
   body.reward-pick #body { display: none; }
-  .holdcmp { display: flex; gap: 6px; margin: 0 0 8px; scroll-margin-top: 175px; }
-  .hcbox { flex: 1 1 0; min-width: 0; background: #1d1a26; border: 1px solid #3a2f44; border-radius: 8px; padding: 4px 6px; }
+  .boards { position: relative; }
+  .holdcmp { position: absolute; top: 4px; left: 4px; right: 4px; z-index: 6; display: flex; gap: 6px; pointer-events: none; }
+  .hcbox { background: rgba(20,17,28,.86); }
+  .pcard.mini > div:not(.pc-title):not(.pc-stats):not(.pc-sk) { display: none; }
+  .pcard.mini .pc-sk { display: block; max-height: 2.7em; overflow: hidden; }
+  .hcbox { flex: 1 1 0; min-width: 0; border: 1px solid #3a2f44; border-radius: 8px; padding: 4px 6px; }
   .hcbox.hchint { display: flex; align-items: center; font-size: 11.5px; }
   .hclabel { font-size: 11px; color: var(--dim); margin-bottom: 2px; }
   .pcard.mini { font-size: 11.5px; line-height: 1.3; }
@@ -504,3 +508,11 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   .pcard.mini .pc-title { font-size: 12px; }
   body.focus-body #body .held .pcard, body.focus-body #body .held > .dim { display: none; }
 }
+@media (max-width: 899px) {
+  .hcbox { background: rgba(20,17,28,.78); padding: 3px 5px; }
+  .hclabel { font-size: 10px; }
+  .pcard.mini .pc-title .dim, .pcard.mini .pc-sk { display: none; }
+  .pcard.mini .thumb { width: 30px; height: 30px; }
+  .pcard.mini { font-size: 11px; }
+}
+@media (max-width: 899px) { body.focus-body #body .boards { padding-top: 84px; } }

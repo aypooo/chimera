@@ -660,7 +660,7 @@ function applyFocus() {
   if (S.focus && !on) S.focus = null;
   document.body.classList.toggle('focus-body', on);
   document.body.classList.toggle('reward-pick', !!(isNarrow() && S.phase === 'reward' && !S.focus && !S.tutRun));
-  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .holdcmp') || document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
   else if (focusJump === 'top') setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
   focusJump = null;
 }
@@ -1471,11 +1471,11 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
-    ${holdCompareHtml()}
     ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}
-    <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '👁 편집으로 돌아가기' : '👁 몸만 보기'}</button></div>
+    <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
     <div class="boards">
       <div class="board">${gridHtml('body')}</div>
+      ${holdCompareHtml()}
     </div>
     ${editable && !S.tutRun ? vaultHtml() : ''}
     ${editable ? `<div class="boardbar"><span class="dim">몸 둘레의 어두운 바닥에 파츠를 임시로 둘 수 있어요. 몸에 붙지 않은 파츠는 다음으로 넘어가면 사라져요.</span>
@@ -1566,11 +1566,11 @@ function partCard(q, extraCls = '') {
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
-  const sk = d.skill ? `<div>스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
+  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${d.grade && d.grade !== 'normal' || (d.rank && d.rank !== 'D') ? ` <span class="grade g-${d.grade}">${d.rank && d.rank !== 'D' ? `${d.rank}급 ` : ''}${gradeName(d.grade)}</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div>${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
+    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
