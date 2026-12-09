@@ -572,15 +572,7 @@
         "points": 10
       }
     ],
-    "capacitySteps": [
-      1,
-      2,
-      3,
-      4,
-      6,
-      9,
-      16
-    ],
+    "vaultMax": 6,
     "rotAfterFloors": 1,
     "points": {
       "perFloorCleared": 3,
@@ -593,14 +585,7 @@
       "C": 20,
       "B": 40
     },
-    "capacityCosts": [
-      8,
-      12,
-      16,
-      24,
-      36,
-      60
-    ],
+    "capacityCosts": [8, 12, 16, 24, 36],
     "unlockedStartOrgans": 1
   }
 }
