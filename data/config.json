@@ -633,6 +633,10 @@
     "unlockedStartOrgans": 1
   },
   "noStartArms": [
-    "harpy"
+    "harpy",
+    "slime"
+  ],
+  "noStartLegs": [
+    "slime"
   ]
 }

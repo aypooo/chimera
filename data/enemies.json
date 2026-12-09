@@ -3644,10 +3644,9 @@
         }
       ],
       "drops": [
-        "slime_arm",
-        "slime_leg",
         "slime_nucleus",
-        "slime_torso"
+        "slime_torso",
+        "slime_sac"
       ],
       "grade": "normal"
     },
@@ -3691,12 +3690,11 @@
         }
       ],
       "drops": [
-        "slime_arm",
-        "slime_leg",
         "slime_nucleus",
         "slime_torso",
         "slime_head",
-        "slime_core"
+        "slime_core",
+        "slime_sac"
       ],
       "grade": "elite"
     },
@@ -3740,12 +3738,11 @@
         }
       ],
       "drops": [
-        "slime_arm",
-        "slime_leg",
         "slime_nucleus",
         "slime_torso",
         "slime_head",
-        "slime_core"
+        "slime_core",
+        "slime_sac"
       ],
       "grade": "chief"
     },
@@ -3797,12 +3794,11 @@
         }
       ],
       "drops": [
-        "slime_arm",
-        "slime_leg",
         "slime_nucleus",
         "slime_torso",
         "slime_head",
-        "slime_core"
+        "slime_core",
+        "slime_sac"
       ],
       "grade": "transcend"
     },

@@ -2933,53 +2933,6 @@
     "grade": "elite",
     "rank": "C"
   },
-  "slime_arm": {
-    "traits": [],
-    "name": "슬라임 팔",
-    "race": "slime",
-    "slot": "arm",
-    "size": [
-      1,
-      2
-    ],
-    "stats": {
-      "int": 1,
-      "vit": 1
-    },
-    "skill": {
-      "name": "산성 액",
-      "type": "magic",
-      "cd": 3.2,
-      "power": 0.8,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
-      "base": "int"
-    },
-    "grade": "normal",
-    "rank": "D"
-  },
-  "slime_leg": {
-    "traits": [
-      "regen"
-    ],
-    "name": "슬라임 다리",
-    "race": "slime",
-    "slot": "leg",
-    "size": [
-      1,
-      2
-    ],
-    "stats": {
-      "vit": 1
-    },
-    "grade": "normal",
-    "rank": "D"
-  },
   "slime_nucleus": {
     "traits": [],
     "name": "슬라임 핵",
@@ -3011,14 +2964,21 @@
     },
     "sockets": {
       "type": "head",
-      "count": 1
+      "count": 2
     },
     "skill": {
-      "name": "몸통 박치기",
-      "type": "phys",
-      "cd": 4.0,
+      "name": "산성 뱉기",
+      "type": "magic",
+      "cd": 3.2,
       "power": 0.9,
-      "base": "str"
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 2,
+          "dur": 3
+        }
+      ],
+      "base": "int"
     },
     "grade": "elite",
     "rank": "D"
@@ -3041,10 +3001,23 @@
     },
     "sockets": {
       "type": "torso",
-      "count": 5
+      "count": 8
     },
     "grade": "elite",
-    "rank": "D"
+    "rank": "D",
+    "skill": {
+      "name": "덮치기",
+      "type": "phys",
+      "cd": 4.5,
+      "power": 1.1,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 0.5
+        }
+      ],
+      "base": "str"
+    }
   },
   "slime_core": {
     "traits": [],
@@ -3329,6 +3302,23 @@
     ],
     "stats": {
       "agi": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_sac": {
+    "traits": [],
+    "name": "슬라임 소화낭",
+    "race": "slime",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "D"

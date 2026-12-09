@@ -1755,15 +1755,17 @@ function renderRewards() {
     const state = taken ? `<div class="rstate">꺼냄 · 다시 누르면 되돌리기</div>` : '';
     return `<button class="reward${taken ? ' taken' : ''}${ro && !taken ? ' other' : ''}" data-reward="${i}">${inner}${state}</button>`;
   }).join('');
+  const skipTxt = D.config.skipRewardFlesh ? `${Math.round(skipFleshChance() * 100)}% 확률로 살점 +${D.config.skipRewardFlesh}` : '';
+  const skipTile = `<button class="reward skip${ro ? ' other' : ''}" data-act="confirm" ${S.held || ro ? 'disabled' : ''}><div class="pcard"><div class="pc-title">선택 안 함</div><div class="dim">아무것도 고르지 않고 넘어가요${skipTxt ? `<br>${skipTxt}` : ''}</div></div></button>`;
   const loose = looseParts().length;
   return `<h2>승리 · 전리품</h2>${hpStrip(true)}
 
     <p class="dim">전투에서 승리하여 전리품을 얻었다. 전리품은 적의 살점이다.</p>
-    <div class="rewards">${cards}</div>
+    <div class="rewards">${cards}${skipTile}</div>
     <div class="reroll-row"><button data-act="reroll" ${(S.held && S.held.uid !== ro?.uid) || (!S.freeRerolls && S.flesh < (D.config.rerollCost ?? 1)) ? 'disabled' : ''}>🎲 다시 뽑기 ${S.freeRerolls ? `(무료 ${S.freeRerolls}회)` : `(살점 ${D.config.rerollCost ?? 1} · 보유 ${S.flesh})`}</button>
       <span class="dim">${ro ? '꺼낸 보상은 되돌린 뒤 다시 뽑아요. ' : ''}약탈 특성과 정예 처치는 무료 다시 뽑기를 줘요.</span></div>
     <div class="confirm-row">
-      <button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : D.config.skipRewardFlesh ? `안 고르고 넘어가기 (${Math.round(skipFleshChance() * 100)}% 확률로 살점 +${D.config.skipRewardFlesh})` : '아무것도 안 고르고 다음으로'}</button>
+      ${ro ? `<button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${S.held ? '손에 든 파츠를 먼저 놓으세요' : ro ? '확정하고 다음으로' : D.config.skipRewardFlesh ? `안 고르고 넘어가기 (${Math.round(skipFleshChance() * 100)}% 확률로 살점 +${D.config.skipRewardFlesh})` : '아무것도 안 고르고 다음으로'}</button>` : ''}
       ${loose ? `<span class="warn">몸에 붙지 않은 파츠 ${loose}개는 사라져요</span>` : ''}
     </div>`;
 }
