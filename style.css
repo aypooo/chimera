@@ -405,3 +405,10 @@ body.has-tut.has-held { padding-bottom: 240px; }
 .title-btns { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
 .title-btns .big { font-size: 22px; padding: 12px 44px; }
 .title-btns .small { font-size: 12px; padding: 5px 10px; opacity: .8; }
+
+.title-btns .big small { display: block; font-size: 11px; opacity: .8; }
+.title-btns { flex-wrap: wrap; }
+#codebox { position: fixed; inset: 0; z-index: 95; background: rgba(6,4,8,.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.codebox-in { background: var(--panel, #1b1418); border: 1px solid #5a3a48; border-radius: 12px; padding: 14px; width: min(460px, 100%); }
+.codebox-in textarea { width: 100%; box-sizing: border-box; background: #0f0a0d; color: #ddd; border: 1px solid #4a3340; border-radius: 8px; font-size: 11px; word-break: break-all; }
+.codebox-in .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }

@@ -638,6 +638,7 @@ function render() {
   renderStage();
   renderHeldBar();
   checkTutorial();
+  autoSave();
 }
 
 // 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
@@ -786,6 +787,7 @@ const TUTORIALS = {
 };
 let tut = null; // { id, step, flesh0 }
 let tutRaf = 0;
+const title = { armed: 0 };
 function tutState() {
   try { return JSON.parse(localStorage.getItem(TUT_KEY)) || { seen: {}, skip: false }; } catch { return { seen: {}, skip: false }; }
 }
@@ -820,18 +822,93 @@ function nextTutStep() {
   enterTutStep();
   renderTutorial();
 }
+
+// ---------- 저장 ----------
+// 안정된 시점(문 고르기·전리품·제단·층 정리)마다 자동 저장한다. 전투 중에는 저장하지 않으므로 새로고침하면 그 전투를 고르기 직전으로 돌아간다.
+// 저장 데이터에는 버전을 넣어, 데이터 구조가 바뀌면 깨진 저장은 안전하게 버린다. 브라우저 저장소가 막힌 환경에선 '저장 코드'(복사·붙여넣기)로 옮길 수 있다.
+const SAVE_KEY = 'chimera.save';
+const SAVE_VER = 1;
+function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
+function snapshotRun() {
+  const o = {};
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun') o[k] = S[k];
+  o.manual = [...S.manual];
+  return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
+}
+function validRun(run) {
+  try {
+    if (!run || !run.body || !Array.isArray(run.body.parts) || !['map', 'reward', 'altar', 'floorclear'].includes(run.phase)) return false;
+    const okPart = (p) => D.parts[p.id] && (p.organs || []).every((o) => D.parts[o.id]);
+    if (!run.body.parts.every(okPart)) return false;
+    if (run.held && !D.parts[run.held.id]) return false;
+    if (run.doors && !run.doors.every((d) => d.envId in D.environments && d.enemyIds.every((id) => D.enemies.units[id]))) return false;
+    if (run.rewards && !run.rewards.every((r) => r.kind !== 'part' || D.parts[r.id])) return false;
+    return true;
+  } catch { return false; }
+}
+function parseSave(text) {
+  try {
+    const d = JSON.parse(text);
+    if (!d || d.v !== SAVE_VER || !validRun(d.run)) return null;
+    return d;
+  } catch { return null; }
+}
+function readSave() { try { const t = localStorage.getItem(SAVE_KEY); return t ? parseSave(t) : null; } catch { return null; } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch { /* 저장 불가 */ } }
+let lastSaved = '';
+let saveOn = false; // 시작 화면에서 고르기 전에는 저장하지 않는다(기존 저장을 덮어쓰지 않도록)
+function autoSave() {
+  if (!saveOn || !S || S.tutRun || document.getElementById('title')) return;
+  if (S.phase === 'gameover' || S.phase === 'victory') { if (lastSaved !== 'x') { clearSave(); lastSaved = 'x'; } return; }
+  if (S.phase === 'battle') return;
+  const t = snapshotRun();
+  if (t === lastSaved) return;
+  lastSaved = t;
+  try { localStorage.setItem(SAVE_KEY, t); } catch { /* 저장 불가: 저장 코드를 쓰세요 */ }
+}
+function applySave(d) {
+  newRun();
+  const r = structuredClone(d.run);
+  Object.assign(S, r, { manual: new Set(r.manual || []), battle: null, paused: false });
+  S.looseArmed = 0;
+  hover = null; hoverSock = null;
+  lastSaved = '';
+  saveOn = true;
+  globalThis.__chimera = S;
+  render();
+}
+const toCode = (t) => btoa(unescape(encodeURIComponent(t)));
+const fromCode = (c) => { try { return decodeURIComponent(escape(atob(c.trim()))); } catch { return ''; } };
+function saveSummary(d) { const r = d.run; return `${r.floor}층 · 전투 ${r.fightsWon}승`; }
+function showCodeBox(mode) { // mode: 'export' | 'import'
+  document.getElementById('codebox')?.remove();
+  const el = document.createElement('div');
+  el.id = 'codebox';
+  const ex = mode === 'export';
+  el.innerHTML = `<div class="codebox-in"><b>${ex ? '저장 코드' : '저장 코드 불러오기'}</b>
+    <p class="dim">${ex ? '아래 코드를 복사해 두면 다른 기기나 브라우저에서 불러올 수 있어요. (전투 중이면 마지막 안정 시점의 저장이 담겨요)' : '복사해 둔 저장 코드를 붙여 넣으세요.'}</p>
+    <textarea id="codetext" rows="6" ${ex ? 'readonly' : ''}></textarea>
+    <div class="row"><button data-act="code-ok" class="big">${ex ? '복사' : '불러오기'}</button><button data-act="code-close">닫기</button></div></div>`;
+  document.body.appendChild(el);
+  const ta = el.querySelector('#codetext');
+  if (ex) { const text = (S && !S.tutRun && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory') ? snapshotRun() : (readSave() ? localStorage.getItem(SAVE_KEY) : ''); ta.value = text ? toCode(text) : '저장할 안정된 시점이 아직 없어요'; ta.select(); }
+}
 function showTitle() {
   if (document.getElementById('title')) return;
-  const st = tutState();
+  const st = tutState(), sv = readSave();
   const el = document.createElement('div');
   el.id = 'title';
   el.innerHTML = `<div class="title-box">
     <h1>키메라</h1>
     <p class="dim">몸에 파츠를 이어 붙여 괴물이 되어 가는 로그라이트</p>
     <div class="title-btns">
-      <button class="big" data-act="title-start">시작</button>
+      ${sv ? `<button class="big" data-act="title-continue">이어하기<small>${saveSummary(sv)}</small></button>` : ''}
+      <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
-    </div></div>`;
+    </div>
+    <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button></div>
+    ${storageOk() ? '' : '<p class="dim">이 환경에서는 자동 저장을 쓸 수 없어요. 저장 코드를 복사해 두세요.</p>'}
+  </div>`;
   document.body.appendChild(el);
 }
 function renderTutorial() {
@@ -917,6 +994,7 @@ function renderHeader() {
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
+      <button data-act="savecode">저장 코드</button>
     </div>`;
 }
 
@@ -1528,7 +1606,21 @@ function bindEvents() {
         'altar-flesh': () => { if (busy() || !looseGuard()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
         pause: () => { S.paused = !S.paused; renderStageControls(); },
         'tut-next': nextTutStep,
-        'title-start': () => { document.getElementById('title')?.remove(); if (tutState().skip) newRun(); else startGuide(); },
+        'title-start': () => {
+          if (readSave() && !(title.armed && Date.now() - title.armed < 5000)) { title.armed = Date.now(); const b = document.querySelector('[data-act=title-start]'); if (b) b.textContent = '저장이 지워져요. 한 번 더'; return; }
+          clearSave(); lastSaved = ''; saveOn = true; document.getElementById('title')?.remove(); if (tutState().skip) newRun(); else startGuide();
+        },
+        'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
+        'code-import': () => showCodeBox('import'),
+        savecode: () => showCodeBox('export'),
+        'code-close': () => document.getElementById('codebox')?.remove(),
+        'code-ok': () => {
+          const ta = document.getElementById('codetext');
+          if (ta.readOnly) { ta.select(); try { navigator.clipboard?.writeText(ta.value); } catch { /* 수동 복사 */ } document.execCommand?.('copy'); toast('복사했어요'); return; }
+          const d = parseSave(fromCode(ta.value));
+          if (!d) { toast('저장 코드가 올바르지 않거나 이 버전과 맞지 않아요'); return; }
+          document.getElementById('codebox')?.remove(); document.getElementById('title')?.remove(); applySave(d);
+        },
         'title-skip': () => { const st = tutState(); st.skip = !st.skip; saveTut(st); const b = document.querySelector('[data-act=title-skip]'); if (b) b.textContent = `${st.skip ? '☑' : '☐'} 튜토리얼 생략`; },
         'tut-close': endTutorial,
       })[act]?.();
