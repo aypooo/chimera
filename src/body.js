@@ -426,6 +426,19 @@ export function sizeBonus(D, id) {
 // 팔이 많으면 스킬(공격 횟수)이 늘지만 굼뜨고 방어가 얇아지고, 다리가 많으면 빠르고 잘 피하지만 한 방이 약해진다.
 // 페널티는 그대로 쌓이고, 이득(1보다 큰 배수, 회피 가산)은 같은 부위를 더 붙일수록 diminish만큼씩 줄어든다.
 // mobile = 다리+날개+꼬리 수. 하나라도 있으면 '다리 부족' 페널티는 없다(다리가 기준보다 많을 때의 이득만 다리 수로 센다).
+// 체형 기준: 몸통 종족의 시작 몸이 가진 팔·다리 수(몸통에 balanceBase가 있으면 그쪽이 우선)
+const baseMemo = new WeakMap();
+export function raceBase(D, race) {
+  if (!race) return null;
+  let m = baseMemo.get(D);
+  if (!m) baseMemo.set(D, (m = {}));
+  if (!m[race]) {
+    const b = createRaceBody(D, race);
+    const n = (slot) => b.parts.filter((p) => D.parts[p.id].slot === slot).length;
+    m[race] = { arms: n('arm'), legs: n('leg') };
+  }
+  return m[race];
+}
 export function bodyBalance(D, arms, legs, base = null, relief = 0, mobile = legs) {
   const B = D.config.bodyBalance;
   const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
@@ -498,7 +511,7 @@ export function computePlayer(D, body) {
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
   const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
   const relief = Math.max(0, ...mods.map((m) => m.penaltyRelief || 0));
-  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase, relief, mobile);
+  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase || raceBase(D, torsoDef?.race), relief, mobile);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
