@@ -103,7 +103,7 @@ function prepareStep() {
 function nextStep() {
   S.step++;
   if (S.step >= S.plan.length) {
-    rotParts(S.floor);
+    rotVault();
     S.phase = S.floor < (D.config.floorCount ?? 1) ? 'floorclear' : 'victory';
     render(); return;
   }
@@ -594,6 +594,7 @@ function takeReward(i) {
 function revertReward(quiet = false) {
   const ro = S.rewardOut;
   if (!ro) return;
+  if (ro.vaulted && meta?.vault?.uid === ro.uid) { meta.vault = null; saveMeta(); }
   const snap = structuredClone(ro.snap);
   S.body = snap.body; S.held = snap.held; S.wounds = snap.wounds; S.flesh = snap.flesh;
   S.unlockMode = false;
@@ -986,7 +987,7 @@ function showCodeBox(mode) { // mode: 'export' | 'import'
 }
 // ---------- 로그라이트 메타: 업적 → 보관 소켓 ----------
 // 보관 소켓은 하나뿐이고 파츠(또는 장기) 하나만 넣을 수 있다. 처음엔 1칸 크기 이하만, 업적을 달성할 때마다 담을 수 있는 크기가 커진다.
-// 넣어 둔 파츠는 런이 끝나도 남는다. 다음 런에서 꺼내면 '썩는 중' 표시가 붙어, 꺼낸 층이 끝날 때 몸에서 썩어 사라진다.
+// 넣어 둔 파츠는 런이 끝나도 남는다. 넣어 둔 채 층이 끝나면 썩어서 사라진다(꺼내서 몸에 붙인 파츠는 그대로).
 // 저장은 런 저장과 별개이며 바로 기록한다.
 const META_KEY = 'chimera.meta';
 const META_VER = 2;
@@ -1057,35 +1058,31 @@ function checkAchievements() {
     addPoints(S.pointsEarned); saveMeta(); renderStage();
   }
 }
-// 층이 끝나면 그 층에서 꺼낸 파츠는 썩어 사라진다
-function rotParts(floor) {
-  const gone = [];
-  const rotted = (q) => q.rotFloor != null && q.rotFloor <= floor;
-  for (const h of [...S.body.parts]) {
-    for (let i = h.organs.length - 1; i >= 0; i--) if (rotted(h.organs[i])) { gone.push(h.organs[i]); h.organs.splice(i, 1); }
-    if (rotted(h)) { gone.push(h); removePart(S.body, h); spillOrgans(h); }
-  }
-  if (S.held && rotted(S.held)) { gone.push(S.held); S.held = null; }
-  if (gone.length) toast(`썩어서 사라졌어요: ${gone.map((q) => D.parts[q.id].name).join(', ')}`);
+// 보관함에 넣어 둔 채로 층이 끝나면 그 파츠는 썩어서 사라진다(런이 끝나고 다음 런으로 넘어오는 건 괜찮고, 그 런의 첫 층이 끝날 때까지가 기한)
+function rotVault() {
+  if (!meta?.vault) return;
+  const p = meta.vault;
+  meta.vault = null; saveMeta();
+  toast(`보관함의 ${D.parts[p.id].name}이(가) 층이 끝나 썩어서 사라졌어요`);
 }
-function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && !S.rewardOut && !S.unlockMode && !S.levelPick; }
+function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && (!S.rewardOut || S.rewardOut.vaulted || (S.held && S.rewardOut.uid === S.held.uid)) && !S.unlockMode && !S.levelPick; }
 function vaultTap() {
-  if (!vaultUsable()) { toast(S.rewardOut ? '전리품을 확정하기 전에는 보관함을 쓸 수 없어요' : '지금은 보관함을 쓸 수 없어요'); return; }
+  if (!vaultUsable()) { toast(S.rewardOut ? '다른 보상을 꺼낸 상태에서는 보관함을 쓸 수 없어요. 먼저 놓거나 취소하세요' : '지금은 보관함을 쓸 수 없어요'); return; }
   const cur = meta.vault;
   if (S.held) {
     if (cur) { toast('보관함에는 파츠 하나만 넣을 수 있어요. 먼저 꺼내세요'); return; }
-    if (S.held.rotFloor != null) { toast('썩는 중인 파츠는 다시 보관할 수 없어요'); return; }
     const n = vaultCells(S.held), cap = vaultCap();
     if (n > cap) { toast(`이 파츠는 ${n}칸이라 들어가지 않아요(보관 크기 ${cap}칸). 시작 화면의 해금 창에서 포인트로 늘려요`); return; }
     meta.vault = structuredClone(S.held);
-    toast(`${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남아요`);
+    if (S.rewardOut && S.rewardOut.uid === S.held.uid) S.rewardOut = { ...S.rewardOut, vaulted: true }; // 보상을 보관함으로: 카드를 다시 누르면 되돌린다
+    toast(`${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
     S.held = null; saveMeta(); render(); return;
   }
   if (!cur) { toast('보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
   const p = structuredClone(cur);
-  p.rotFloor = S.floor + (D.config.meta.rotAfterFloors ?? 1) - 1; // 꺼낸 층이 끝나면 썩는다
   meta.vault = null; S.held = p; saveMeta();
-  toast(`${D.parts[p.id].name}을(를) 꺼냈어요. 이 층이 끝나면 썩어서 사라져요`);
+  if (S.rewardOut?.vaulted && S.rewardOut.uid === p.uid) S.rewardOut = { ...S.rewardOut, vaulted: false };
+  toast(`${D.parts[p.id].name}을(를) 꺼냈어요`);
   render();
 }
 function vaultHtml() {
@@ -1093,9 +1090,12 @@ function vaultHtml() {
   const cap = vaultCap(), p = meta.vault, steps = D.config.meta.capacitySteps;
   const next = meta.vaultLv < steps.length - 1 ? `확장: 시작 화면 해금 창(${D.config.meta.capacityCosts[meta.vaultLv]}포인트)` : '최대 크기';
   let slot;
-  if (p) { const d = D.parts[p.id]; slot = `<button class="vslot full race-${d.race}" data-vault="0" title="누르면 꺼내요. 꺼낸 층이 끝나면 썩어요"><b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸</span></button>`; }
-  else slot = `<button class="vslot empty ${S.held ? 'armed' : ''}" data-vault="0">빈 소켓 · ${cap}칸까지</button>`;
-  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 런이 끝나도 남아요 · 꺼내면 그 층이 끝날 때 썩어요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
+  if (p) { const d = D.parts[p.id]; slot = `<button class="vslot full race-${d.race}" data-vault="0" title="누르면 꺼내요"><b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸</span></button>`; }
+  else {
+    const big = S.held && vaultCells(S.held) > cap;
+    slot = `<button class="vslot empty ${S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0">${big ? `✕ 이 파츠는 ${vaultCells(S.held)}칸 · 보관 크기 ${cap}칸까지` : `빈 소켓 · ${cap}칸까지`}</button>`;
+  }
+  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
 }
 function unlockBoxHtml() {
   const M = D.config.meta;
@@ -1105,7 +1105,7 @@ function unlockBoxHtml() {
     return `<div class="achrow ${open ? 'done' : ''}"><span>${open ? '✔' : '🔒'}</span><div><b>${RACE_NAMES[r]}</b> <span class="dim">${rk}랭크</span></div>${open ? '<span class="dim">해금됨</span>' : `<button data-act="unlock-race" data-race="${r}" ${meta.points < c ? 'disabled' : ''}>${c}P 해금</button>`}</div>`;
   }).join('');
   const last = meta.vaultLv >= M.capacitySteps.length - 1;
-  const vault = `<div class="achrow"><span>📦</span><div><b>보관 소켓 확장</b><div class="dim">지금 ${vaultCap()}칸 크기까지 · 하나만 보관 · 꺼내면 그 층이 끝날 때 썩어요</div></div>${last ? '<span class="dim">최대</span>' : `<button data-act="unlock-vault" ${meta.points < M.capacityCosts[meta.vaultLv] ? 'disabled' : ''}>${M.capacityCosts[meta.vaultLv]}P → ${M.capacitySteps[meta.vaultLv + 1]}칸</button>`}</div>`;
+  const vault = `<div class="achrow"><span>📦</span><div><b>보관 소켓 확장</b><div class="dim">지금 ${vaultCap()}칸 크기까지 · 하나만 보관 · 넣어 둔 채 층이 끝나면 사라져요</div></div>${last ? '<span class="dim">최대</span>' : `<button data-act="unlock-vault" ${meta.points < M.capacityCosts[meta.vaultLv] ? 'disabled' : ''}>${M.capacityCosts[meta.vaultLv]}P → ${M.capacitySteps[meta.vaultLv + 1]}칸</button>`}</div>`;
   const p = meta.vault;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
@@ -1314,7 +1314,7 @@ function gridHtml(g) {
     let socks = '';
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
-      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${o.rotFloor != null ? ' rotting' : ''}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
     });
     for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
       socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
@@ -1335,7 +1335,6 @@ function gridHtml(g) {
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
-      ${q.rotFloor != null ? '<span class="rottag" title="보관함에서 꺼낸 파츠예요. 이 층이 끝나면 썩어서 사라져요">🕸 썩는 중</span>' : ''}
       ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
@@ -2046,6 +2045,7 @@ function bindEvents() {
     if (!cancel) {
       const t = document.elementFromPoint(e.clientX, e.clientY);
       if (t?.closest('[data-act=trash]')) { trashOrCancel(); return; }
+      if (t?.closest('[data-vault]')) { vaultTap(); if (!S.held) return; }
       const wrap = t?.closest('.gridwrap');
       if (wrap) {
         const held = S.held;
@@ -2157,7 +2157,7 @@ function confirmRestart() {
   fitCell();
   bindEvents();
   meta = loadMetaLocal() || emptyMeta();
-  globalThis.__chimeraMeta = { get meta() { return meta; }, rotParts, grant };
+  globalThis.__chimeraMeta = { get meta() { return meta; }, rotVault, grant };
   newRun();
   if (!location.search.includes('notitle')) { showTitle(); initStore(); }
 })();

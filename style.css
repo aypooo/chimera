@@ -498,3 +498,4 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   body.has-held #body .viewbar { display: none; }
   #body .held .dim { display: none; }
 }
+.vslot.toobig { border-color: #8a2a3a; color: #ff9aa8; }
