@@ -853,8 +853,64 @@ function parseSave(text) {
     return d;
   } catch { return null; }
 }
-function readSave() { try { const t = localStorage.getItem(SAVE_KEY); return t ? parseSave(t) : null; } catch { return null; } }
-function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch { /* 저장 불가 */ } }
+// 저장 위치: 1) 아티팩트 계정 저장소(db, 나만 읽는 개인 문서) 2) 브라우저 localStorage 3) 저장 코드. 가능한 곳에 모두 쓰고, 읽을 땐 가장 최근 것을 쓴다.
+let saveCache = null; // 지금 이어할 수 있는 저장(파싱된 것)
+let dbDoc = null; // 계정 저장소 문서(없으면 null)
+let dbState = 'checking'; // checking | ok | none
+let dbTimer = 0, dbPending = null, dbLastErr = '';
+function localRead() { try { const t = localStorage.getItem(SAVE_KEY); return t ? parseSave(t) : null; } catch { return null; } }
+function readSave() { return saveCache; }
+function newer(a, b) { return !a ? b : !b ? a : (b.t > a.t ? b : a); }
+function saveModeText() {
+  const ls = storageOk();
+  const parts = [];
+  if (dbState === 'ok') parts.push('계정 저장소');
+  if (ls) parts.push('이 브라우저');
+  const head = dbState === 'checking' ? '저장소 확인 중…' : parts.length ? `저장: ${parts.join(' + ')} (자동)` : '저장: 이 환경에서는 저장 코드만 가능';
+  return head;
+}
+function refreshSaveStatus() {
+  document.querySelectorAll('.savestat').forEach((el) => { el.textContent = saveModeText(); });
+}
+async function initStore() {
+  saveCache = localRead();
+  try {
+    if (typeof claude !== 'undefined') {
+      const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), ms))]);
+      const [db, user] = await Promise.all([withTimeout(claude.use('db'), 8000), withTimeout(claude.use('user'), 8000)]);
+      const id = db && user ? await withTimeout(user.id(), 8000) : null;
+      if (db && id) {
+        dbDoc = db.collection(`data/users/${id}`).doc('chimera-save');
+        const snap = await withTimeout(dbDoc.get(), 8000);
+        const txt = snap && snap.exists ? snap.data().text : null;
+        saveCache = newer(saveCache, txt ? parseSave(txt) : null);
+        dbState = 'ok';
+      } else dbState = 'none';
+    } else dbState = 'none';
+  } catch (e) { dbState = 'none'; dbLastErr = String(e?.message || e); }
+  refreshSaveStatus();
+  if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); }
+}
+function dbWrite(text) { // 문서당 한 번에 하나씩, 마지막 값만
+  if (!dbDoc) return;
+  dbPending = text;
+  if (dbTimer) return;
+  dbTimer = setTimeout(async () => {
+    dbTimer = 0;
+    const t = dbPending; dbPending = null;
+    try { await dbDoc.set(t === null ? { text: '', t: 0 } : { text: t, t: Date.now() }); } catch (e) { dbLastErr = String(e?.message || e); dbState = 'none'; refreshSaveStatus(); }
+  }, 1500);
+}
+function clearSave() {
+  saveCache = null;
+  try { localStorage.removeItem(SAVE_KEY); } catch { /* 저장 불가 */ }
+  dbWrite(null);
+}
+function persist(text) {
+  try { localStorage.setItem(SAVE_KEY, text); } catch { /* 저장 불가 */ }
+  dbWrite(text);
+  saveCache = parseSave(text);
+}
 let lastSaved = '';
 let saveOn = false; // 시작 화면에서 고르기 전에는 저장하지 않는다(기존 저장을 덮어쓰지 않도록)
 function autoSave() {
@@ -864,7 +920,15 @@ function autoSave() {
   const t = snapshotRun();
   if (t === lastSaved) return;
   lastSaved = t;
-  try { localStorage.setItem(SAVE_KEY, t); } catch { /* 저장 불가: 저장 코드를 쓰세요 */ }
+  persist(t);
+}
+function manualSave() {
+  if (S.tutRun) { toast('튜토리얼 중에는 저장하지 않아요'); return; }
+  if (S.phase === 'gameover' || S.phase === 'victory') { toast('끝난 런은 저장할 수 없어요'); return; }
+  if (S.phase === 'battle') { toast('전투 중이라 전투 직전 상태가 저장돼 있어요'); return; }
+  saveOn = true; lastSaved = '';
+  autoSave();
+  toast(`저장했어요 · ${saveModeText().replace('저장: ', '').replace(' (자동)', '')}`);
 }
 function applySave(d) {
   newRun();
@@ -891,7 +955,7 @@ function showCodeBox(mode) { // mode: 'export' | 'import'
     <div class="row"><button data-act="code-ok" class="big">${ex ? '복사' : '불러오기'}</button><button data-act="code-close">닫기</button></div></div>`;
   document.body.appendChild(el);
   const ta = el.querySelector('#codetext');
-  if (ex) { const text = (S && !S.tutRun && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory') ? snapshotRun() : (readSave() ? localStorage.getItem(SAVE_KEY) : ''); ta.value = text ? toCode(text) : '저장할 안정된 시점이 아직 없어요'; ta.select(); }
+  if (ex) { const text = (S && !S.tutRun && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory') ? snapshotRun() : (saveCache ? JSON.stringify({ v: SAVE_VER, t: saveCache.t, run: saveCache.run }) : ''); ta.value = text ? toCode(text) : '저장할 안정된 시점이 아직 없어요'; ta.select(); }
 }
 function showTitle() {
   if (document.getElementById('title')) return;
@@ -907,7 +971,7 @@ function showTitle() {
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
     <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button></div>
-    ${storageOk() ? '' : '<p class="dim">이 환경에서는 자동 저장을 쓸 수 없어요. 저장 코드를 복사해 두세요.</p>'}
+    <p class="dim savestat">${saveModeText()}</p>
   </div>`;
   document.body.appendChild(el);
 }
@@ -994,8 +1058,10 @@ function renderHeader() {
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
+      <button data-act="savenow">저장</button>
       <button data-act="savecode">저장 코드</button>
-    </div>`;
+    </div>
+    <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>`;
 }
 
 function partShort(p) {
@@ -1613,6 +1679,7 @@ function bindEvents() {
         'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
         'code-import': () => showCodeBox('import'),
         savecode: () => showCodeBox('export'),
+        savenow: manualSave,
         'code-close': () => document.getElementById('codebox')?.remove(),
         'code-ok': () => {
           const ta = document.getElementById('codetext');
@@ -1752,5 +1819,5 @@ function confirmRestart() {
   fitCell();
   bindEvents();
   newRun();
-  if (!location.search.includes('notitle')) showTitle();
+  if (!location.search.includes('notitle')) { showTitle(); initStore(); }
 })();
