@@ -2025,7 +2025,7 @@
       "name": "후려치기",
       "type": "phys",
       "cd": 3.6,
-      "power": 1.5
+      "power": 1.35
     },
     "grade": "normal",
     "rank": "C"
@@ -2424,7 +2424,7 @@
       "name": "바위 던지기",
       "type": "phys",
       "cd": 4.2,
-      "power": 1.8
+      "power": 1.62
     },
     "grade": "normal",
     "rank": "C"
@@ -2466,7 +2466,7 @@
       "name": "외눈 노려보기",
       "type": "magic",
       "cd": 6.0,
-      "power": 0.6,
+      "power": 0.54,
       "effects": [
         {
           "type": "stun",

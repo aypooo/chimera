@@ -13,7 +13,7 @@ const load = (f) => { const j = JSON.parse(readFileSync(new URL(`../data/${f}.js
 const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
 if (process.env.OVR) Object.assign(D.config, JSON.parse(process.env.OVR));
 const N = Number(process.argv[2] || 300);
-const POLICY = process.argv[3] || 'random'; // random | int | str
+const POLICY = process.argv[3] || 'random'; // random | int | str | steal(흡혈 우선)
 import { partStats } from '../src/body.js';
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const absorbable = (p, q) => { const a = D.parts[p.id], b = D.parts[q.id]; return a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel; };
@@ -23,6 +23,8 @@ const score = (id) => {
   const d = D.parts[id], st = partStats(D, { id, level: 1 });
   const sk = d.skill?.type;
   if (POLICY === 'int') return (st.int || 0) + (sk === 'magic' ? 3 : 0);
+  if (POLICY === 'vit') return (st.vit || 0) * 2 + (d.traits || []).filter((t) => t === 'lifesteal').length * 4 + (st.dur || 0) * 0.5;
+  if (POLICY === 'steal') return (d.traits || []).filter((t) => t === 'lifesteal').length * 4 + (st.str || 0);
   return (st.str || 0) + (sk === 'phys' ? 3 : 0);
 };
 function equipPolicy(body, p) {

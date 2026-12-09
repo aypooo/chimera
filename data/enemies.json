@@ -2108,9 +2108,9 @@
       "race": "troll",
       "tier": "normal",
       "stats": {
-        "str": 7,
+        "str": 6,
         "agi": 2,
-        "vit": 9,
+        "vit": 8,
         "int": 1,
         "dur": 4,
         "spi": 2
@@ -2124,7 +2124,7 @@
           "name": "후려치기",
           "type": "phys",
           "cd": 3.6,
-          "power": 1.4
+          "power": 1.26
         }
       ],
       "drops": [
@@ -2140,9 +2140,9 @@
       "race": "troll",
       "tier": "elite",
       "stats": {
-        "str": 7,
+        "str": 6,
         "agi": 2,
-        "vit": 9,
+        "vit": 8,
         "int": 1,
         "dur": 4,
         "spi": 2
@@ -2157,7 +2157,7 @@
           "name": "후려치기",
           "type": "phys",
           "cd": 3.4,
-          "power": 1.4
+          "power": 1.26
         }
       ],
       "drops": [
@@ -2175,9 +2175,9 @@
       "race": "troll",
       "tier": "elite",
       "stats": {
-        "str": 7,
+        "str": 6,
         "agi": 2,
-        "vit": 9,
+        "vit": 8,
         "int": 1,
         "dur": 4,
         "spi": 2
@@ -2192,13 +2192,13 @@
           "name": "후려치기",
           "type": "phys",
           "cd": 3.2,
-          "power": 1.5
+          "power": 1.35
         },
         {
           "name": "짓밟기",
           "type": "phys",
           "cd": 5.0,
-          "power": 0.8,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",
@@ -2222,9 +2222,9 @@
       "race": "troll",
       "tier": "elite",
       "stats": {
-        "str": 7,
+        "str": 6,
         "agi": 2,
-        "vit": 9,
+        "vit": 8,
         "int": 1,
         "dur": 4,
         "spi": 2
@@ -2240,13 +2240,13 @@
           "name": "후려치기",
           "type": "phys",
           "cd": 3.0,
-          "power": 1.6
+          "power": 1.44
         },
         {
           "name": "짓밟기",
           "type": "phys",
           "cd": 4.6,
-          "power": 0.9,
+          "power": 0.81,
           "effects": [
             {
               "type": "stun",
@@ -2780,9 +2780,9 @@
       "race": "cyclops",
       "tier": "normal",
       "stats": {
-        "str": 9,
+        "str": 8,
         "agi": 2,
-        "vit": 8,
+        "vit": 7,
         "int": 2,
         "dur": 4,
         "spi": 1
@@ -2795,7 +2795,7 @@
           "name": "바위 던지기",
           "type": "phys",
           "cd": 4.2,
-          "power": 1.6
+          "power": 1.44
         }
       ],
       "drops": [
@@ -2811,9 +2811,9 @@
       "race": "cyclops",
       "tier": "elite",
       "stats": {
-        "str": 9,
+        "str": 8,
         "agi": 2,
-        "vit": 8,
+        "vit": 7,
         "int": 2,
         "dur": 4,
         "spi": 1
@@ -2827,13 +2827,13 @@
           "name": "바위 던지기",
           "type": "phys",
           "cd": 3.8,
-          "power": 1.7
+          "power": 1.53
         },
         {
           "name": "외눈 노려보기",
           "type": "magic",
           "cd": 6.0,
-          "power": 0.6,
+          "power": 0.54,
           "effects": [
             {
               "type": "stun",
@@ -2857,9 +2857,9 @@
       "race": "cyclops",
       "tier": "elite",
       "stats": {
-        "str": 9,
+        "str": 8,
         "agi": 2,
-        "vit": 8,
+        "vit": 7,
         "int": 2,
         "dur": 4,
         "spi": 1
@@ -2873,13 +2873,13 @@
           "name": "바위 던지기",
           "type": "phys",
           "cd": 3.6,
-          "power": 1.8
+          "power": 1.62
         },
         {
           "name": "외눈 노려보기",
           "type": "magic",
           "cd": 5.5,
-          "power": 0.7,
+          "power": 0.63,
           "effects": [
             {
               "type": "stun",
@@ -2903,9 +2903,9 @@
       "race": "cyclops",
       "tier": "elite",
       "stats": {
-        "str": 9,
+        "str": 8,
         "agi": 2,
-        "vit": 8,
+        "vit": 7,
         "int": 2,
         "dur": 4,
         "spi": 1
@@ -2920,13 +2920,13 @@
           "name": "대지 가르기",
           "type": "phys",
           "cd": 3.4,
-          "power": 2.0
+          "power": 1.8
         },
         {
           "name": "외눈 노려보기",
           "type": "magic",
           "cd": 5.0,
-          "power": 0.8,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",

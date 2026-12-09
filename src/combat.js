@@ -144,7 +144,7 @@ export class Battle {
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
-    if (a.traits.lifesteal) this.heal(a, (dmg * a.traits.lifesteal * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1));
+    if (a.traits.lifesteal) this.heal(a, Math.max(1, (dmg * Math.min(a.traits.lifesteal, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)));
     if (!magic && t.traits.spiked && !a.dead) {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
