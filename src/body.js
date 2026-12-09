@@ -513,7 +513,7 @@ export function computePlayer(D, body) {
   }
   const og = overgrowthStacks(D, body);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
-  stats.agi += Math.floor(smallDef * (SB.agiPerCell || 0) + 1e-9) - og * (OG.agiPerStack || 0); // 소형화 +민첩, 비대화 -민첩
+  stats.agi += Math.floor(smallDef * (SB.agiPerCell || 0) + 1e-9) + (SB.stepCells ? Math.floor(smallDef / SB.stepCells) * (SB.agiPerStep || 0) : 0) - og * (OG.agiPerStack || 0); // 소형화 +민첩, 비대화 -민첩
   const c = deriveCombat(D, stats);
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smallDef * (SB.evaPerCell || 0));
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');

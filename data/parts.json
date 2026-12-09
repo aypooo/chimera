@@ -141,7 +141,10 @@
       "hits": 2
     },
     "grade": "chief",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "goblin_head": {
     "name": "고블린 머리",
@@ -200,7 +203,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 2,
+      "evaAdd": 5,
       "speedMult": 1.03
     }
   },
@@ -300,7 +303,10 @@
       "count": 3
     },
     "grade": "elite",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "orc_leg": {
     "name": "오크 다리",
@@ -1454,7 +1460,10 @@
       "base": "int"
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "imp_head": {
     "traits": [],
@@ -1823,7 +1832,10 @@
       "count": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "harpy_torso": {
     "traits": [],
@@ -1935,7 +1947,10 @@
       "count": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "naga_torso": {
     "traits": [],
@@ -2418,7 +2433,10 @@
       "base": "int"
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "mycoid_leg": {
     "traits": [
@@ -2435,7 +2453,10 @@
       "vit": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "mycoid_head": {
     "traits": [],
@@ -2491,7 +2512,10 @@
       "count": 1
     },
     "grade": "elite",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "mycoid_heart": {
     "traits": [
@@ -3242,7 +3266,10 @@
       "vit": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "gargoyle_leg": {
     "traits": [
@@ -3260,7 +3287,10 @@
       "vit": -1
     },
     "grade": "normal",
-    "rank": "C"
+    "rank": "C",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "spider_shortleg": {
     "traits": [],
@@ -3276,7 +3306,10 @@
       "agi": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "lizard_leg": {
     "traits": [],
@@ -3291,7 +3324,10 @@
       "vit": 1
     },
     "grade": "normal",
-    "rank": "D"
+    "rank": "D",
+    "mods": {
+      "evaAdd": 5
+    }
   },
   "slime_acid": {
     "traits": [],
