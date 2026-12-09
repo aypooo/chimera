@@ -195,7 +195,7 @@
       2
     ],
     "stats": {
-      "agi": 1
+      "dur": 1
     },
     "traits": [
       "agile"
@@ -511,9 +511,10 @@
       ".X"
     ],
     "stats": {
-      "agi": 4,
+      "agi": 2,
       "vit": 3,
-      "str": -1
+      "str": -1,
+      "dur": 2
     },
     "traits": [],
     "grade": "chief",
@@ -654,9 +655,10 @@
       "XX."
     ],
     "stats": {
-      "agi": 6,
+      "agi": 4,
       "vit": 2,
-      "str": -1
+      "str": -1,
+      "dur": 2
     },
     "traits": [],
     "mods": {
@@ -999,9 +1001,10 @@
       ".X"
     ],
     "stats": {
-      "agi": 4,
+      "agi": 2,
       "vit": 3,
-      "dur": -1
+      "dur": -1,
+      "str": 2
     },
     "traits": [],
     "grade": "chief",
@@ -1531,9 +1534,10 @@
       "X."
     ],
     "stats": {
-      "agi": 4,
+      "agi": 2,
       "vit": 2,
-      "dur": -1
+      "dur": -1,
+      "str": 2
     },
     "mods": {
       "evaAdd": 4,
@@ -2030,7 +2034,7 @@
       3
     ],
     "stats": {
-      "agi": 1
+      "dur": 1
     },
     "grade": "normal",
     "rank": "D",
@@ -3333,22 +3337,22 @@
   },
   "spider_shortleg": {
     "traits": [],
-    "name": "거미 짧은 다리",
+    "name": "거미 뒷다리",
     "race": "insect",
     "slot": "leg",
     "size": [
       1,
-      2
+      4
     ],
     "startPair": true,
     "stats": {
-      "agi": 1
+      "agi": 2,
+      "dur": 3,
+      "vit": 1,
+      "int": -2
     },
     "grade": "normal",
-    "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    }
+    "rank": "D"
   },
   "lizard_leg": {
     "traits": [],
