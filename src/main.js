@@ -281,32 +281,6 @@ function planDrop(g, x, y) {
   return null;
 }
 
-// 들고 있는 파츠를 알아서 놓는다: 같은 파츠에 흡수 > 장기는 빈 소켓 > 몸통에 가장 가까운 빈자리. 못 놓으면 false(손에 그대로)
-function autoPlaceHeld() {
-  const h = S.held;
-  if (!h || S.phase === 'battle' || D.parts[h.id].slot === 'torso') return false;
-  const same = S.body.parts.flatMap((p) => [p, ...p.organs]).find((q) => canAbsorb(h, q));
-  if (same) { absorbInto(h, same); return !S.held; }
-  if (isOrgan(D, h)) {
-    const host = S.body.parts.find((p) => socketType(D, p) === D.parts[h.id].socket && socketFree(D, S.body, p) >= organSlots(D, h));
-    if (!host) return false;
-    host.organs.push(h); S.held = null; return true;
-  }
-  const t = curTorso(), tc = t ? [t.x + partSize(D, t)[0] / 2, t.y + partSize(D, t)[1] / 2] : [S.body.w / 2, S.body.h / 2];
-  let best = null;
-  const occ = occupancy(D, S.body);
-  for (let y = 0; y < S.body.h; y++) for (let x = 0; x < S.body.w; x++) {
-    if (occ[y]?.[x]) continue;
-    const plan = planDrop('body', x, y);
-    if (plan?.type !== 'place') continue;
-    const d = Math.abs(plan.fit.x - tc[0]) + Math.abs(plan.fit.y - tc[1]);
-    if (!best || d < best.d) best = { d, fit: plan.fit };
-  }
-  if (!best) return false;
-  placeAt('body', h, best.fit); S.held = null; hover = null;
-  return true;
-}
-
 function cellClick(g, x, y) {
   if (S.phase === 'battle') return;
   const G = gridOf(g);
@@ -617,11 +591,8 @@ function takeReward(i) {
     S.held = makePart(r.id, r.level || 1);
     S.rewardOut = { i, kind: 'part', uid: S.held.uid, snap };
     hover = null;
-    // 터치: 스크롤 없이 바로 자동 배치(흡수 > 소켓 > 몸통에 가까운 빈자리). 마음에 안 들면 카드를 다시 눌러 되돌린다
-    if (lastPointer !== 'mouse' && !S.tutRun) {
-      const name = D.parts[S.held.id].name;
-      if (autoPlaceHeld()) { S.rewardOut.autoPlaced = true; toast(`${name}을(를) 자동으로 붙였어요. 카드를 다시 누르면 되돌려요`); render(); return; }
-    }
+    // 폰: 파츠를 쥔 채 장비창 화면으로 전환(취소하면 다시 선택 화면). 튜토리얼은 기존 흐름(스크롤)을 쓴다
+    if (isNarrow() && !S.tutRun) { S.focus = 'body'; focusJump = true; }
   } else {
     const heal = Math.round(profile().maxHp * D.config.potionHealPct);
     S.rewardOut = { i, kind: 'potion', snap };
@@ -629,7 +600,7 @@ function takeReward(i) {
     toast('물약을 마셨어요');
   }
   render();
-  if (isNarrow() && S.held && !S.rewardOut?.autoPlaced) document.getElementById('body')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (isNarrow() && S.held && S.tutRun) document.getElementById('body')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function revertReward(quiet = false) {
@@ -641,6 +612,7 @@ function revertReward(quiet = false) {
   S.unlockMode = false;
   S.rewardOut = null;
   hover = null;
+  S.focus = null; focusJump = 'top';
   if (quiet) return;
   toast('보상을 꺼내기 전 상태로 되돌렸어요');
   render();
@@ -677,16 +649,27 @@ function confirmReward() {
   commitLoose();
   S.rewards = null;
   S.rewardOut = null;
+  S.focus = null; focusJump = 'top';
   nextStep();
 }
 
 // ---------- 렌더링 ----------
+let focusJump = null; // 'body': 장비창을 화면 중앙으로, 'top': 선택 화면 맨 위로
+function applyFocus() {
+  const on = !!(S.focus === 'body' && S.phase === 'reward' && isNarrow() && !S.tutRun);
+  if (S.focus && !on) S.focus = null;
+  document.body.classList.toggle('focus-body', on);
+  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+  else if (focusJump === 'top') setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
+  focusJump = null;
+}
 function render() {
   hideTip();
   renderHeader();
   renderBody();
   renderStage();
   renderHeldBar();
+  applyFocus();
   checkTutorial();
   checkAchievements();
   autoSave();
@@ -829,7 +812,7 @@ const TUTORIALS = {
       done: () => !!S.rewardOut && !S.held },
     { target: () => q$('[data-reward="1"]'), text: '이번엔 <b>두 번째 카드</b>를 눌러 보세요. 방금 배치는 자동으로 되돌려지고 그 파츠를 들어요. 몸에 이미 있는 것과 <b>같은 파츠</b>예요.', done: () => S.rewardOut?.i === 1 && !!S.held },
     { target: () => q$('[data-grid=body] .part.can-absorb, [data-grid=body] .part.absorb'), text: '노란 테두리 파츠가 같은 파츠예요. 그 위에 놓으면 교체하지 않고 <b>흡수해서 강화</b>돼요(레벨당 능력치 +0.5, 스킬 +15%, 최대 Lv5). 눌러서 흡수해 보세요.', done: () => !S.held },
-    { target: () => q$('[data-act=confirm]'), text: '마음에 들면 <b>확정하고 다음으로</b>를 누르세요. 몸에 붙지 않은 파츠(빨간 점선)는 이때 사라져요.', done: () => S.phase !== 'reward' },
+    { target: () => q$('#stage [data-act=confirm]'), text: '마음에 들면 <b>확정하고 다음으로</b>를 누르세요. 몸에 붙지 않은 파츠(빨간 점선)는 이때 사라져요.', done: () => S.phase !== 'reward' },
     { target: () => q$('.flesh-bar'), enter: () => { S.flesh += 2; tut.flesh0 = S.flesh; render(); }, info: true, text: '연습용으로 <b>살점 2개</b>를 드렸어요. 살점은 보상을 고르지 않거나 제단·층 돌파 때 얻고, 몸 바깥으로 칸을 한 칸씩 늘리는 데 써요.' },
     { target: () => q$('.flesh-bar'), text: '<b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
     { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < tut.flesh0 || !S.unlockMode },
@@ -885,7 +868,7 @@ const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
-  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet') o[k] = S[k];
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus') o[k] = S[k];
   o.manual = [...S.manual];
   return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
 }
@@ -1444,6 +1427,12 @@ function gridHtml(g) {
     </div>`;
 }
 
+// 장비창 옆 확정 줄: 파츠를 붙이거나 강화한 뒤 스크롤 없이 바로 확정하거나 되돌린다
+function bodyConfirmHtml() {
+  const ro = S.rewardOut;
+  const label = S.held ? '파츠를 먼저 놓으세요' : ro ? '✔ 확정하고 다음으로' : '선택 없이 다음으로';
+  return `<div class="bodyconfirm">${ro && !S.held ? '<button data-act="reward-back">↩ 선택 취소</button>' : ''}<button class="big" data-act="confirm" ${S.held ? 'disabled' : ''}>${label}</button></div>`;
+}
 function renderBody() {
   const panel = $('#body');
   panel.classList.toggle('closed', !S.bodyOpen);
@@ -1471,6 +1460,7 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
+    ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '👁 편집으로 돌아가기' : '👁 몸만 보기'}</button></div>
     <div class="boards">
       <div class="board">${gridHtml('body')}</div>
@@ -1481,7 +1471,8 @@ function renderBody() {
     ${!S.held && B.parts.some((q) => socketFree(D, B, q) > 0) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
     ${held}${unlock}${digest}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}
-    <div class="stats">
+    <button class="statstoggle" data-act="stats-toggle">📊 능력치·특성·스킬 ${S.statsOpen ? '숨기기 ▴' : '보기 ▾'}</button>
+    ${S.statsOpen ? `<div class="stats">
       <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
       <div class="statrow">
         <span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
@@ -1494,7 +1485,7 @@ function renderBody() {
       ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
       <div class="traits">특성: ${traits}</div>
       <ul class="skills">${skills}</ul>
-    </div>
+    </div>` : ''}
     <div class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 능력치가 떠요.' : '파츠를 탭하면 손에 들리고 능력치가 보여요.'}</div>`;
 }
 
@@ -2005,6 +1996,8 @@ function bindEvents() {
         'meta-open': showMetaBox,
         'unlock-race': () => unlockRace(actEl.dataset.race),
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
+        'reward-back': () => { if (S.rewardOut) revertReward(); },
+        'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'unlock-flesh': unlockFleshCarry,
         'vault-add': () => addVaultCell(Number(actEl.dataset.x), Number(actEl.dataset.y)),
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },

@@ -486,3 +486,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .vedit .vc.on { background: #6f7ab0; border-color: #aab4e8; }
 .vedit .vc.add { background: #1f2a22; border: 1px dashed #6fd39a; color: #6fd39a; font-weight: 800; cursor: pointer; }
 .vedit .vc.add:disabled { opacity: .35; cursor: default; }
+
+.bodyconfirm { display: flex; gap: 8px; margin: 0 0 8px; }
+.bodyconfirm button { flex: 1; padding: 10px; }
+.bodyconfirm .big { flex: 2; }
+.statstoggle { width: 100%; margin: 8px 0; padding: 8px; }
+@media (max-width: 899px) { body.focus-body #stage { display: none; } }
