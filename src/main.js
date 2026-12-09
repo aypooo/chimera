@@ -199,7 +199,9 @@ function findFit(g, p, x, y, swapWith = null) {
     if (g === 'body' && wouldConnect(p, ax, ay)) score += 20;
     if (!best || score > best.score) best = { rot, x: ax, y: ay, score };
   };
-  const rots = rotations(D, p);
+  // 손으로 회전·반전한 파츠는 그 방향을 그대로 쓴다(자동 맞춤이 방향을 바꿔 버리면 반전이 회전처럼 보임). 그 방향으로 못 놓을 때만 자동.
+  const locked = S.rotLock && S.rotLock.uid === p.uid && S.rotLock.rot === rot0;
+  const rots = locked ? [rot0] : rotations(D, p);
   if (swapWith) {
     const qKey = shapeKey(partCells(D, swapWith));
     for (const rot of rots) {
@@ -217,12 +219,14 @@ function findFit(g, p, x, y, swapWith = null) {
   }
   p.rot = rot0;
   if (i >= 0) G.parts.splice(i, 0, swapWith);
+  if (!best && locked) { const sv = S.rotLock; S.rotLock = null; const r = findFit(g, p, x, y, swapWith); S.rotLock = sv; return r; }
   return best;
 }
 
 const shapeKey = (cells) => cells.map((c) => c.join(',')).sort().join(';');
 
 function placeAt(g, p, fit) {
+  S.rotLock = null;
   p.rot = fit.rot;
   return placePart(D, gridOf(g), p, fit.x, fit.y);
 }
@@ -437,13 +441,18 @@ function rotateHeld() {
   if (!S.held) return;
   const cur = rotOf(S.held), fl = cur & 4;
   S.held.rot = fl | ((cur + 1) & 3); // 반전 상태는 유지하고 90° 돌림
+  S.rotLock = { uid: S.held.uid, rot: S.held.rot };
   render();
 }
 function flipHeld() {
   if (!S.held) return;
   const before = partShape(D, S.held.id, rotOf(S.held));
-  S.held.rot = rotOf(S.held) ^ 4;
-  if (before.bent === false) toast('좌우가 같은 모양이라 반전해도 똑같아요');
+  // 화면에서 보이는 좌우를 뒤집는다(90° 돌아가 있어도): 거울 → 회전 순서라서 회전 방향도 반대로
+  const cur = rotOf(S.held);
+  S.held.rot = ((4 - (cur & 3)) & 3) | ((cur & 4) ^ 4);
+  S.rotLock = { uid: S.held.uid, rot: S.held.rot };
+  const after = partShape(D, S.held.id, S.held.rot);
+  if (before.bent === false && before.w === after.w && before.h === after.h && (cur & 3) === 0) toast('좌우가 같은 모양이라 반전해도 똑같아요');
   render();
 }
 function stashHeld() {
