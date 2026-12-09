@@ -659,7 +659,7 @@ function compareHtml() {
   for (const n of lost) rows.push(`<span class="cmp dn">스킬 − ${n}</span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
   const label = plan.type === 'absorb' ? `${D.parts[plan.q.id].name} Lv${plan.q.level}→${plan.q.level + 1} 강화` : plan.type === 'swap' ? `교체: ${D.parts[plan.q.id].name} 대신` : plan.type === 'socket' ? '소켓에 장착' : '장착';
-  return `<div class="cmprow"><span class="cmphead">${label}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
+  return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
 function renderHeldBar() {
@@ -671,7 +671,7 @@ function renderHeldBar() {
   const fromReward = S.rewardOut?.uid === S.held.uid, organ = isOrgan(D, S.held);
   const b = (act, icon, label, cls = '') => `<button class="hb ${cls}" data-act="${act}"><span class="ic">${icon}</span><span class="lb">${label}</span></button>`;
   el.innerHTML = compareHtml() + `<span class="hname">${D.parts[S.held.id].name}</span>`
-    + (organ ? '' : b('rotate', '↻', '회전') + b('flip', '⇋', '반전'))
+    + (organ ? '' : b('rotate', '↻', '회전') + b('flip', '🪞', '좌우반전'))
     + b('stash', '⤓', '내려놓기')
     + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : b('trash', '🗑', '버리기', 'danger'));
 }
@@ -685,12 +685,12 @@ const q$ = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.offset
 const TUTORIALS = {
   pick: { title: '파츠 고르기', steps: [
     { target: () => q$('.rewards'), text: '이기면 전리품 3개 중 하나를 가져가요. <b>카드 하나를 눌러</b> 파츠를 손에 드세요. 다른 카드를 누르면 바로 바꿔 들 수 있어요.', done: () => !!S.rewardOut },
-    { target: () => (S.held && isOrgan(D, S.held) ? q$('[data-grid=body] [data-sock]') : q$('[data-grid=body] .cell.can').length ? q$('[data-grid=body]') : q$('[data-grid=body] .part.can-swap, [data-grid=body] .part.swap-now, [data-grid=body] .pv-tools')),
+    { target: () => (S.held && isOrgan(D, S.held) ? q$('[data-grid=body] [data-sock]') : q$('[data-grid=body] .cell.can').length ? q$('[data-grid=body]') : q$('[data-grid=body] .part.can-swap, [data-grid=body] .part.swap-now, [data-grid=body] .part.preview')),
       text: () => (S.held && isOrgan(D, S.held)
         ? '손에 든 건 <b>장기</b>예요. 몸통·머리 파츠 안의 <b>빈 소켓(+ 동그라미)</b>을 눌러 넣으세요. 장기는 칸을 차지하지 않고 능력치만 올려 줘요.'
         : q$('[data-grid=body] .cell.can').length
-          ? '장비창에서 <b>초록으로 빛나는 칸</b>을 눌러 몸에 붙이세요. 폰에서는 한 번 누르면 반투명하게 미리 보이고(↻ 회전·⇋ 반전 버튼도 떠요), 같은 칸을 한 번 더 누르면 놓아요. 팔·다리는 초록 점이 몸통에 닿아야 작동해요.'
-          : '지금 몸에는 빈 자리가 없어요. <b>밝게 표시된 파츠</b> 위에 놓으면 그 파츠와 <b>맞바꿔요</b>. 한 번 누르면 반투명하게 미리 보이고(↻ 회전·⇋ 반전 버튼도 떠요), 같은 곳을 한 번 더 누르면 바꿔요. 떼어낸 파츠는 몸 둘레 바닥에 남고 확정하면 사라져요.'),
+          ? '장비창에서 <b>초록으로 빛나는 칸</b>을 눌러 몸에 붙이세요. 폰에서는 한 번 누르면 반투명하게 미리 보이고(회전·좌우 반전은 화면 아래 바에서 해요), 같은 칸을 한 번 더 누르면 놓아요. 팔·다리는 초록 점이 몸통에 닿아야 작동해요.'
+          : '지금 몸에는 빈 자리가 없어요. <b>밝게 표시된 파츠</b> 위에 놓으면 그 파츠와 <b>맞바꿔요</b>. 한 번 누르면 반투명하게 미리 보이고(회전·좌우 반전은 화면 아래 바에서 해요), 같은 곳을 한 번 더 누르면 바꿔요. 떼어낸 파츠는 몸 둘레 바닥에 남고 확정하면 사라져요.'),
       done: () => !!S.rewardOut && !S.held },
     { target: () => q$('[data-act=confirm]'), text: '다 붙였으면 <b>확정하고 다음으로</b>를 누르세요. 몸에 붙지 않은 파츠(빨간 점선)는 이때 사라져요. 아무것도 고르지 않으면 일정 확률로 살점을 받아요.', done: () => S.phase !== 'reward' },
   ] },
@@ -892,9 +892,9 @@ function gridHtml(g) {
     }
   const live = connectedSet(D, G);
   const kept = attachedSet(D, G);
-  // 남아 있는 파츠끼리 합쳐 강화할 수 있는 것(같은 종족·부위, 최대 레벨 아님): 손에 든 게 없을 때 표시
+  // 남아 있는 파츠끼리 합쳐 강화할 수 있는 것(같은 종족·부위, 최대 레벨 아님): 몸에 안 붙은 잉여 파츠에만, 손에 든 게 없을 때 표시
   const upg = new Set();
-  if (!S.held && S.phase !== 'battle') for (const a of G.parts) for (const b of G.parts) if (a !== b && canAbsorb(a, b)) { upg.add(a.uid); upg.add(b.uid); }
+  if (!S.held && S.phase !== 'battle') for (const a of G.parts) if (!kept.has(a)) for (const b of G.parts) if (a !== b && canAbsorb(a, b)) { upg.add(a.uid); break; }
   const parts = [...G.parts].map((q) => { // 복사본: 미리보기 계산이 판을 잠시 건드림
     const d = D.parts[q.id];
     const [w, h] = partSize(D, q);
@@ -944,8 +944,7 @@ function gridHtml(g) {
   const pv = plan?.fit && g === 'body' && S.held && !holdingOrgan ? (() => {
     const sh = partShape(D, S.held.id, plan.fit.rot), left = (plan.fit.x - V.x0) * CELL + 2, top = (plan.fit.y - V.y0) * CELL + 2;
     const w = sh.w * CELL - 4, h = sh.h * CELL - 4, onTop = top + h + 38 > V.h * CELL; // 아래 공간이 없으면 위에
-    return `<div class="part preview race-${D.parts[S.held.id].race}" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px">${artSvg(D, S.held.id, plan.fit.rot)}</div>
-      <div class="pv-tools" style="left:${left + w / 2}px;top:${onTop ? top - 36 : top + h + 4}px"><button data-act="rotate" title="회전 (R)">↻</button><button data-act="flip" title="좌우 반전 (F)">⇋</button><span class="pv-hint">${lastPointer === 'mouse' ? '클릭하면 놓기' : '한 번 더 탭하면 놓기'}</span></div>`;
+    return `<div class="part preview race-${D.parts[S.held.id].race}" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px">${artSvg(D, S.held.id, plan.fit.rot)}</div>`;
   })() : '';
   return `<div class="gridwrap" data-grid="${g}" style="width:${V.w * CELL}px;height:${V.h * CELL}px">
       <div class="grid" style="grid-template-columns:repeat(${V.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
