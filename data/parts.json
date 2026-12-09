@@ -601,8 +601,8 @@
     "race": "insect",
     "slot": "torso",
     "size": [
-      3,
-      2
+      4,
+      3
     ],
     "stats": {
       "agi": 1,
@@ -1077,7 +1077,7 @@
     "race": "golem",
     "slot": "torso",
     "size": [
-      3,
+      4,
       3
     ],
     "stats": {
@@ -1852,7 +1852,7 @@
     "race": "wolf",
     "slot": "torso",
     "size": [
-      2,
+      4,
       3
     ],
     "stats": {
@@ -2150,7 +2150,7 @@
     "race": "troll",
     "slot": "torso",
     "size": [
-      3,
+      4,
       3
     ],
     "stats": {
@@ -2567,7 +2567,7 @@
     "race": "cyclops",
     "slot": "torso",
     "size": [
-      3,
+      4,
       3
     ],
     "stats": {
@@ -2896,8 +2896,8 @@
     "race": "ogre",
     "slot": "torso",
     "size": [
-      3,
-      4
+      4,
+      3
     ],
     "stats": {
       "str": 3,

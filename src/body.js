@@ -564,6 +564,7 @@ export function createRaceBody(D, race, opts = {}) {
   };
   open();
   const tcx = T.x + tw / 2;
+  const legDx = tw >= 4 ? tw / 4 : 0.6;
   const place = (id, anchor, side) => {
     const p = makePart(id);
     const base = D.parts[id];
@@ -601,10 +602,10 @@ export function createRaceBody(D, race, opts = {}) {
   const arm = pickId('arm');
   if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
   const leg = idsOf(race, 'leg')[0], tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
-  if (leg) { place(leg, [tcx - 0.6, T.y + th + 1.5], 'L'); place(leg, [tcx + 0.6, T.y + th + 1.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 1.5]); }
+  if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 1.5]); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
   if (wing) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
-  if (!leg && !tail && !wing) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5], 'L'); place(hl, [tcx + 0.6, T.y + th + 1.5], 'R'); } }
+  if (!leg && !tail && !wing) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - legDx, T.y + th + 1.5], 'L'); place(hl, [tcx + legDx, T.y + th + 1.5], 'R'); } }
   // 장기: 종족 장기 → 없으면 인간 장기
   const fill = (host, type) => {
     const def = D.parts[host.id], n = def.sockets?.count || 0;
