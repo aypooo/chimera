@@ -428,7 +428,7 @@ function gridTap(e, wrap) {
   // 터치: 첫 탭은 미리보기, 같은 칸을 한 번 더 탭하면 놓기
   const same = hover && hover.g === pos.g && hover.x === pos.x && hover.y === pos.y;
   if (S.held && lastPointer !== 'mouse' && !same && !(isOrgan(D, S.held) && pos.g === 'body')) {
-    hover = pos; renderBody(); return;
+    hover = pos; renderBody(); renderHeldBar(); return;
   }
   cellClick(pos.g, pos.x, pos.y);
 }
@@ -622,6 +622,46 @@ function render() {
 }
 
 // 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
+
+// 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
+const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '충전', 2, '', '×']];
+function compareHtml() {
+  if (!S.held || !hover || S.phase === 'battle') return '';
+  const plan = planDrop(hover.g, hover.x, hover.y);
+  if (!plan || !['place', 'swap', 'absorb', 'socket'].includes(plan.type)) return '';
+  const B = JSON.parse(JSON.stringify(S.body));
+  const held = JSON.parse(JSON.stringify(S.held));
+  try {
+    if (plan.type === 'absorb') { const q = B.parts.find((x) => x.uid === plan.q.uid); if (!q) return ''; q.level++; }
+    else if (plan.type === 'socket') { const q = B.parts.find((x) => x.uid === plan.q.uid); if (!q) return ''; q.organs.push(held); }
+    else {
+      if (plan.type === 'swap') B.parts = B.parts.filter((x) => x.uid !== plan.q.uid);
+      held.rot = plan.fit.rot; held.x = plan.fit.x; held.y = plan.fit.y; held.organs = held.organs || [];
+      B.parts.push(held);
+      if (plan.type === 'swap' && socketType(D, plan.q) && socketType(D, plan.q) === socketType(D, held)) {
+        const cap = socketCount(D, B, held), src = JSON.parse(JSON.stringify(plan.q.organs));
+        while (src.length && held.organs.length < cap) held.organs.push(src.shift());
+      }
+    }
+  } catch (e) { return ''; }
+  const a = profile(), b = computePlayer(D, B);
+  const rows = [];
+  for (const [k, name, , unit = '', pre = ''] of CMP_ROWS) {
+    const d = b[k] - a[k]; const dd = k === 'speed' ? Math.round(d * 100) / 100 : Math.round(d);
+    if (!dd) continue;
+    const show = (v) => pre + (k === 'speed' ? v.toFixed(2) : Math.round(v)) + unit;
+    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}">${name} ${show(a[k])}→${show(b[k])} <b>${dd > 0 ? '+' : ''}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
+  }
+  const names = (pl) => pl.skills.map((x) => x.name);
+  const sa = names(a), sb = names(b);
+  const added = sb.filter((n) => !sa.includes(n)), lost = sa.filter((n) => !sb.includes(n));
+  for (const n of added) rows.push(`<span class="cmp up">스킬 + ${n}</span>`);
+  for (const n of lost) rows.push(`<span class="cmp dn">스킬 − ${n}</span>`);
+  if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
+  const label = plan.type === 'absorb' ? `${D.parts[plan.q.id].name} Lv${plan.q.level}→${plan.q.level + 1} 강화` : plan.type === 'swap' ? `교체: ${D.parts[plan.q.id].name} 대신` : plan.type === 'socket' ? '소켓에 장착' : '장착';
+  return `<div class="cmprow"><span class="cmphead">${label}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
+}
+
 function renderHeldBar() {
   let el = document.getElementById('heldbar');
   const on = S.held && S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory';
@@ -630,7 +670,7 @@ function renderHeldBar() {
   if (!el) { el = document.createElement('div'); el.id = 'heldbar'; document.body.appendChild(el); }
   const fromReward = S.rewardOut?.uid === S.held.uid, organ = isOrgan(D, S.held);
   const b = (act, icon, label, cls = '') => `<button class="hb ${cls}" data-act="${act}"><span class="ic">${icon}</span><span class="lb">${label}</span></button>`;
-  el.innerHTML = `<span class="hname">${D.parts[S.held.id].name}</span>`
+  el.innerHTML = compareHtml() + `<span class="hname">${D.parts[S.held.id].name}</span>`
     + (organ ? '' : b('rotate', '↻', '회전') + b('flip', '⇋', '반전'))
     + b('stash', '⤓', '내려놓기')
     + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : b('trash', '🗑', '버리기', 'danger'));
@@ -1459,7 +1499,7 @@ function bindEvents() {
     if (!S.held) return;
     const wrap = e.target.closest('.gridwrap');
     const pos = wrap ? gridPos(e, wrap) : null;
-    if (pos && (!hover || hover.g !== pos.g || hover.x !== pos.x || hover.y !== pos.y)) { hover = pos; renderBody(); }
+    if (pos && (!hover || hover.g !== pos.g || hover.x !== pos.x || hover.y !== pos.y)) { hover = pos; renderBody(); renderHeldBar(); }
   });
 
   document.addEventListener('keydown', (e) => {
