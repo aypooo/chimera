@@ -1235,7 +1235,7 @@ function renderBody() {
         <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
       <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
-      ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 속도 감소</div>` : ''}
+      ${!p.hasLegs ? `<div class="warn">이동 부위 없음(다리·날개·꼬리): 회피 0, 속도 감소</div>` : ''}
       ${balanceHtml(p)}
       ${raceHtml(p)}
       ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
@@ -1281,13 +1281,13 @@ function balanceHtml(p) {
   let next = '';
   const slot = S.held && D.parts[S.held.id].slot;
   if (slot === 'arm' || slot === 'leg') {
-    const b = bodyBalance(D, p.arms + (slot === 'arm'), p.legs + (slot === 'leg'));
+    const b = bodyBalance(D, p.arms + (slot === 'arm'), p.legs + (slot === 'leg'), null, 0, p.mobile + (slot === 'leg'));
     next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
   }
   const hv = p.balance.heavy;
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
   return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
-    <div class="dim">팔이 많으면 공격 횟수↑ 대신 속도·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 속도·방어↑. 다리가 많으면 속도·회피↑ 대신 스킬 위력↓, 적으면 회피·속도↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
+    <div class="dim">팔이 많으면 공격 횟수↑ 대신 속도·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 속도·방어↑. 다리가 기준(2개)보다 많으면 회피·속도↑ 대신 스킬 위력↓. 다리·날개·꼬리 중 하나만 있어도 다리 부족 페널티는 없고, 하나도 없으면 회피·속도↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
 
 function overgrowthText(n) {

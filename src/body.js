@@ -421,7 +421,8 @@ export function sizeBonus(D, id) {
 // 체형: 팔·다리 개수가 기준과 다르면 한 개당 효과를 쌓는다.
 // 팔이 많으면 스킬(공격 횟수)이 늘지만 굼뜨고 방어가 얇아지고, 다리가 많으면 빠르고 잘 피하지만 한 방이 약해진다.
 // 페널티는 그대로 쌓이고, 이득(1보다 큰 배수, 회피 가산)은 같은 부위를 더 붙일수록 diminish만큼씩 줄어든다.
-export function bodyBalance(D, arms, legs, base = null, relief = 0) {
+// mobile = 다리+날개+꼬리 수. 하나라도 있으면 '다리 부족' 페널티는 없다(다리가 기준보다 많을 때의 이득만 다리 수로 센다).
+export function bodyBalance(D, arms, legs, base = null, relief = 0, mobile = legs) {
   const B = D.config.bodyBalance;
   const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
   if (!B) return r;
@@ -440,7 +441,8 @@ export function bodyBalance(D, arms, legs, base = null, relief = 0) {
   const da = arms - (base?.arms ?? B.baseArms), dl = legs - (base?.legs ?? B.baseLegs);
   r.baseArms = base?.arms ?? B.baseArms; r.baseLegs = base?.legs ?? B.baseLegs; r.relief = relief;
   apply(da < 0 ? B.missingArm : B.extraArm, Math.abs(da));
-  apply(dl < 0 ? B.missingLeg : B.extraLeg, Math.abs(dl));
+  if (dl > 0) apply(B.extraLeg, dl);
+  else if (dl < 0 && mobile < 1) apply(B.missingLeg, 1); // 이동 부위가 하나도 없을 때만
   return r;
 }
 
@@ -465,12 +467,13 @@ export function computePlayer(D, body) {
   const stats = { ...cfg.statBase };
   const traits = {};
   const skills = [];
-  let hasLegs = false, scout = false, arms = 0, legs = 0;
+  let hasLegs = false, scout = false, arms = 0, legs = 0, mobile = 0;
   for (const p of equippedAll(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
     for (const t of partTraits(D, p)) if (t !== 'lifesteal' && t !== 'venom') traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
     if (def.slot === 'leg') { hasLegs = true; legs++; }
+    if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
     if (def.scout) scout = true;
     if (def.skill) {
@@ -491,7 +494,7 @@ export function computePlayer(D, body) {
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
   const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
   const relief = Math.max(0, ...mods.map((m) => m.penaltyRelief || 0));
-  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase, relief);
+  const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase, relief, mobile);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
@@ -531,5 +534,5 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, equippedCells: equippedCells(D, body), detached, arms, legs, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
