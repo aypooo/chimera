@@ -178,6 +178,27 @@ function blob(W, H, o = {}) {
   if (o.eyes) s += [-0.32, 0.3].map((a) => `<ellipse cx="${cx + a * rx}" cy="${cy - ry * 0.12}" rx="9" ry="13" fill="#0b0608"/><circle cx="${cx + a * rx - 3}" cy="${cy - ry * 0.12 - 5}" r="3.5" fill="#fff" stroke="none"/>`).join('') + `<path d="M${cx - rx * 0.22} ${cy + ry * 0.28} Q ${cx} ${cy + ry * 0.45} ${cx + rx * 0.22} ${cy + ry * 0.28}" fill="none" stroke="#0b0608" stroke-width="5"/>`;
   return g(s, 'stroke-width="5"');
 }
+// 구불거리는 촉수: 위(붙는 쪽)에서 아래로 갈수록 가늘어지고 끝이 말린다. 아래쪽에 빨판.
+function tentacle(W, H, o = {}) {
+  const cx = W / 2, amp = W * (o.amp ?? 0.26), waves = o.waves ?? 1.6, w0 = W * (o.thick ?? 0.34), top = 14, bot = H - 14, N = 28;
+  const pt = (t) => [cx + amp * Math.sin(t * Math.PI * 2 * waves + (o.phase ?? 0)) * (0.55 + 0.45 * t), top + (bot - top) * t];
+  let s = `<ellipse cx="${cx}" cy="${top - 2}" rx="${w0 * 0.62}" ry="8" fill="${WOUND}"/>`;
+  for (let i = 0; i < N; i++) {
+    const [x1, y1] = pt(i / N), [x2, y2] = pt((i + 1) / N), w = w0 * (1 - 0.82 * (i / N));
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round"/>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const [x1, y1] = pt(i / N), [x2, y2] = pt((i + 1) / N), w = w0 * (1 - 0.82 * (i / N));
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${BODY}" stroke-width="${w}" stroke-linecap="round"/>`;
+  }
+  for (let i = 0; i < N; i += 2) {
+    const [x1, y1] = pt(i / N), [x2, y2] = pt((i + 1) / N), w = w0 * (1 - 0.82 * (i / N));
+    s += `<line x1="${x1 - w * 0.12}" y1="${y1 - w * 0.12}" x2="${x2 - w * 0.12}" y2="${y2 - w * 0.12}" stroke="${LIGHT}" stroke-width="${Math.max(2, w * 0.18)}" stroke-linecap="round"/>`;
+  }
+  for (let i = 6; i < N - 2; i += 3) { const [x, y] = pt(i / N), w = w0 * (1 - 0.82 * (i / N)); s += `<circle cx="${x + w * 0.2}" cy="${y}" r="${Math.max(2.5, w * 0.14)}" fill="${BONE}" stroke="none"/>`; }
+  return `<g stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
+}
+
 // 비홀더 머리: 하나의 큰 눈과 이빨 난 입, 위로 뻗은 작은 눈 촉수
 function beholderHead(W, H) {
   const cx = W / 2, cy = H * 0.56, rx = W * 0.4, ry = H * 0.36, DARKC = '#0b0608';
@@ -505,8 +526,8 @@ export const ART = {
   slime_torso: (W, H) => blob(W, H, { rx: 0.44, ry: 0.4, cy: 0.52, seed: 3, nucleus: true, drips: [[-0.5, 30], [0.35, 38], [0.7, 18]] }),
   beholder_head: (W, H) => beholderHead(W, H),
   beholder_torso: (W, H) => torso(W, H, {}),
-  beholder_arm: (W, H) => arm(W, H, { thick: 0.3, handR: 14 }),
-  beholder_leg: (W, H) => leg(W, H, { thick: 0.3, footLen: 10 }),
+  beholder_arm: (W, H) => tentacle(W, H, { phase: 0 }),
+  beholder_leg: (W, H) => tentacle(W, H, { phase: Math.PI, waves: 1.3 }),
   beholder_eye: (W, H) => eye(W, H),
   beholder_brain: (W, H) => gland(W, H),
   slime_nucleus: (W, H) => blob(W, H, { rx: 0.3, ry: 0.28, cy: 0.5, seed: 5, nucleus: true }),
