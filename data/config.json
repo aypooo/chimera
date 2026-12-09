@@ -1,12 +1,12 @@
 {
   "_comment": "밸런스 수치. 게임 안의 '수치 조절' 패널에서도 바꿀 수 있고, 바꾼 값은 브라우저에 저장된다.",
   "statBase": {
-    "str": 5,
-    "agi": 5,
-    "vit": 5,
-    "int": 5,
-    "spi": 5,
-    "dur": 5
+    "str": 4,
+    "agi": 4,
+    "vit": 4,
+    "int": 4,
+    "spi": 4,
+    "dur": 4
   },
   "derive": {
     "atkPerStr": 2,
@@ -79,9 +79,6 @@
   "postBattleHealPct": 0,
   "healPerVit": 0.005,
   "lifestealMin": 0,
-  "noLifestealRaces": [
-    "skeleton"
-  ],
   "rewardLevelBonus": {
     "_comment": "잡은 적 최고 등급별 보상 파츠(정예 이상 등급) 추가 레벨",
     "normal": 0,
@@ -498,5 +495,8 @@
     ],
     "doorsPerStep": 3
   },
-  "torsoRewardChance": 0.15
+  "torsoRewardChance": 0.15,
+  "noLifestealTargetRaces": [
+    "skeleton"
+  ]
 }

@@ -539,7 +539,7 @@ function vectorInner(D, id, W, H) {
   const inner = ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H);
   const slot = D.parts[id].slot;
   return slot === 'head' ? `<g transform="translate(${W * 0.03} ${H * 0.04}) scale(0.94)">${inner}</g>`
-    : slot === 'torso' ? `<g transform="translate(${-W * 0.07} ${-H * 0.06}) scale(1.14 1.12)">${inner}</g>` : inner;
+    : inner;
 }
 export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
   const jobs = Object.keys(D.parts).filter((id) => !id.startsWith('_') && !ART_IMAGES[id]).map(async (id) => {

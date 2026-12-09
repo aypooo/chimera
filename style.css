@@ -83,7 +83,7 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .door.sel { border-color: var(--cd); }
 .reward { padding: 4px; min-height: 0; }
 .door .env { font-size: 17px; font-weight: 700; }
-.door .effect { color: #f0b860; font-size: 13px; }
+.door .effect { font-size: 13px; }
 .enemy { margin-top: auto; padding-top: 6px; }
 .enemy.elite, .enemy.boss { color: #f19aa6; }
 .tier { font-size: 11px; background: var(--accent); color: #fff; border-radius: 4px; padding: 0 4px; }
@@ -398,3 +398,4 @@ body.has-tut.has-held { padding-bottom: 240px; }
 :root { --ogre: #8a7a4a; --slime: #4fcf9a; }
 .race-ogre { background: var(--ogre); --rc: var(--ogre); } .race-slime { background: var(--slime); --rc: var(--slime); }
 .pcard.race-ogre { border-color: var(--ogre); } .pcard.race-slime { border-color: var(--slime); }
+.skinfo { cursor: pointer; }

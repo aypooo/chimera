@@ -472,7 +472,9 @@
       "int": 2,
       "spi": 1
     },
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "grade": "elite",
     "rank": "D"
   },

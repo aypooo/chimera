@@ -482,7 +482,7 @@ export function computePlayer(D, body) {
   for (const host of body.parts.filter((h) => connectedSet(D, body).has(h))) {
     const sk = skills.find((x) => x.partUid === host.uid); if (!sk) continue;
     const bound = {};
-    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if ((t === 'lifesteal' && !(D.config.noLifestealRaces || []).includes(D.parts[host.id].race)) || t === 'venom') bound[t] = (bound[t] || 0) + 1;
+    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (t === 'lifesteal' || t === 'venom') bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
   const og = overgrowthStacks(D, body);

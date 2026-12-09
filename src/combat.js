@@ -150,7 +150,7 @@ export class Battle {
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
     const lsN = s.bound ? (s.bound.lifesteal || 0) : (a.traits.lifesteal || 0), venomN = s.bound ? (s.bound.venom || 0) : (a.traits.venom || 0); // 플레이어는 스킬을 낸 파츠의 특성만
-    if (lsN) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
+    if (lsN && !(this.cfg.noLifestealTargetRaces || []).includes(t.race)) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
     if (!magic && t.traits.spiked && !a.dead) {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');

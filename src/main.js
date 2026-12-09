@@ -1047,7 +1047,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s) => `<li>${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.innerHTML = `
     <div class="boards">
@@ -1061,7 +1061,7 @@ function renderBody() {
     <div class="stats">
       <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
       <div class="statrow">
-        <span class="stat" data-stat="atk">공격 <b>${p.atk}</b></span><span class="stat" data-stat="dex">연타 <b>${p.dex}</b></span><span class="stat" data-stat="matk">마공 <b>${p.matk}</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
+        <span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
         <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
       <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
@@ -1187,7 +1187,6 @@ function renderDoors() {
   const kind = stepKind();
   const doors = S.doors.map((d, i) => {
     const env = D.environments[d.envId];
-    const bias = env.raceBias ? `<div class="dim">주로 ${RACE_NAMES[env.raceBias]} 출몰</div>` : '';
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout) intel = `<div class="enemy ${d.tier}">👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
@@ -1196,7 +1195,7 @@ function renderDoors() {
       <div class="env">${env.name}</div>
       <div class="dim flavor">"${env.text}"</div>
       <div class="effect">${env.effectText}</div>
-      ${bias}${intel}
+      ${intel}
     </button>`;
   }).join('');
   return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${D.config.floor.steps.filter((k) => k !== 'altar').length}`}</h2>${hpStrip()}
@@ -1437,6 +1436,15 @@ function showTip(uid, e) {
   tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
 }
 // 능력치를 누르면 보이는 설명(수치는 config.derive에서)
+function skillDesc(s) {
+  const d = D.config.derive, p = profile(), g = D.config.globalDamageMult;
+  const base = s.base || (s.type === 'magic' ? 'int' : 'str');
+  const mult = D.config.skillBase?.[base]?.mult ?? 1;
+  const stat = { str: ['공격', p.atk], agi: ['연타', p.dex], hybrid: ['(공격+연타)/2', Math.round((p.atk + p.dex) / 2)], int: ['마공', p.matk] }[base] || ['공격', p.atk];
+  const per = Math.round(stat[1] * s.power * mult * g * 10) / 10;
+  const src = { str: `힘 × ${d.atkPerStr}`, agi: `민첩 × ${d.dexPerAgi}`, hybrid: `힘·민첩 환산의 평균`, int: `지능 × ${d.matkPerInt}` }[base];
+  return `<b>${s.name}</b><br>${stat[0]}(${src}${base === 'int' ? '' : ', 종족 보너스 포함'}) <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}만큼 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+}
 function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
   const red = (v) => Math.round((1 - C / (C + v)) * 100);
@@ -1479,6 +1487,8 @@ function bindEvents() {
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
+    const ski = t.closest('[data-skill]');
+    if (ski) { e.stopPropagation(); e.preventDefault(); const sk = profile().skills[+ski.dataset.skill]; if (sk) showTextTip(skillDesc(sk), e); return; }
     const tr = t.closest('[data-trait]');
     if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
