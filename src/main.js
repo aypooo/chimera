@@ -1723,6 +1723,74 @@ function bindEvents() {
 
   document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
 
+  // PC 드래그 앤 드롭(마우스 전용): 몸의 파츠·소켓의 장기·전리품 카드를 끌어서 칸·소켓·쓰레기통에 놓는다.
+  // 끌기 시작 = 기존의 '집기'와 같고, 이후 칸 위 미리보기(비교창·초록 칸)는 마우스 이동 처리가 그대로 갱신한다.
+  // 놓는 순간 = 그 자리를 클릭한 것과 같다. 놓을 수 없는 곳이면 원래 자리(전리품은 카드)로 돌아간다. R·F 회전·반전, Esc 취소.
+  let drag = null; // { e, kind, x, y, active, origin }
+  let dragEndAt = 0;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || S.held || S.unlockMode || S.levelPick || S.phase === 'battle' || e.target.closest('#tut, #tip, button:not([data-reward])')) return;
+    let kind = null, origin = null;
+    const sock = e.target.closest('[data-sock]');
+    const rw = e.target.closest('[data-reward]');
+    const part = e.target.closest('.gridwrap .part[data-uid]');
+    if (sock) {
+      const [u, i] = sock.dataset.sock.split(':').map(Number);
+      const host = S.body.parts.find((p) => p.uid === u);
+      if (host?.organs[i]) { kind = 'sock'; origin = { u, i }; }
+    } else if (rw && !rw.disabled) kind = 'reward';
+    else if (part) kind = 'part';
+    if (kind) drag = { e, kind, x: e.clientX, y: e.clientY, active: false, origin };
+  }, true);
+  document.addEventListener('pointermove', (e) => {
+    if (!drag || drag.active || e.pointerType !== 'mouse') return;
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    const d = drag, de = d.e;
+    d.active = true;
+    hideTip();
+    if (d.kind === 'reward') takeReward(Number(de.target.closest('[data-reward]').dataset.reward));
+    else gridTap(de, de.target.closest('.gridwrap'));
+    if (!S.held) { drag = null; return; } // 집지 못했다
+    document.body.classList.add('dragging');
+    lastPointer = 'mouse';
+    hover = null; renderBody(); renderHeldBar();
+  }, true);
+  const returnHeld = (d) => {
+    const h = S.held; if (!h) return;
+    if (S.rewardOut?.uid === h.uid) { revertReward(); return; }
+    if (d?.kind === 'sock' && d.origin) { const host = S.body.parts.find((p) => p.uid === d.origin.u); if (host) { socketInsert(host, d.origin.i); if (!S.held) return; } }
+    const hf = S.heldFrom;
+    if (hf && hf.uid === h.uid) {
+      h.rot = hf.rot; S.rotLock = null;
+      const plan = planDrop('body', hf.x, hf.y);
+      if (plan?.type === 'place') { placeAt('body', h, plan.fit); S.held = null; hover = null; render(); return; }
+    }
+    stashHeld();
+  };
+  const endDrag = (e, cancel) => {
+    const d = drag; drag = null;
+    if (!d || !d.active) return;
+    document.body.classList.remove('dragging');
+    dragEndAt = Date.now();
+    if (!S.held) return;
+    if (!cancel) {
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      if (t?.closest('[data-act=trash]')) { trashOrCancel(); return; }
+      const wrap = t?.closest('.gridwrap');
+      if (wrap) {
+        const held = S.held;
+        gridTap({ target: t, clientX: e.clientX, clientY: e.clientY }, wrap);
+        if (!S.held || S.held !== held) return; // 놓였다
+        toast('놓을 수 없는 곳이라 원래 자리로 돌아가요');
+      }
+    }
+    returnHeld(d);
+  };
+  document.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') endDrag(e, false); }, true);
+  document.addEventListener('pointercancel', (e) => endDrag(e, true), true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.active) endDrag(e, true); });
+  document.addEventListener('click', (e) => { if (Date.now() - dragEndAt < 400) { e.stopPropagation(); e.preventDefault(); dragEndAt = 0; } }, true);
+
   // 길게 누르기(터치·펜): 파츠·장기·보상 카드의 능력치 카드를 띄운다. 길게 누른 뒤의 탭은 집기로 처리하지 않는다.
   let lp = null, lpFired = 0;
   const lpTarget = (t) => t.closest('[data-sock]') || t.closest('.part[data-uid]');
