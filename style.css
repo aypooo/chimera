@@ -394,3 +394,7 @@ body.has-tut.has-held { padding-bottom: 240px; }
 
 .float.heal { top: 52%; color: #6fe39a; font-size: 16px; left: auto; }
 .float.heal.regen { font-size: 12px; opacity: .85; }
+
+:root { --ogre: #8a7a4a; --slime: #4fcf9a; }
+.race-ogre { background: var(--ogre); --rc: var(--ogre); } .race-slime { background: var(--slime); --rc: var(--slime); }
+.pcard.race-ogre { border-color: var(--ogre); } .pcard.race-slime { border-color: var(--slime); }

@@ -203,5 +203,26 @@
       "evaAdd": -3
     },
     "effectText": "길이 좁아 모두의 몸놀림이 약간 둔해집니다."
+  },
+  "ogrecamp": {
+    "name": "오우거의 야영지",
+    "text": "뼈다귀와 부서진 통나무가 어질러져 있습니다.",
+    "raceBias": "ogre",
+    "bias": 0.7,
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "좁은 야영지라 모두의 몸놀림이 약간 둔해집니다."
+  },
+  "slimepit": {
+    "name": "슬라임 웅덩이",
+    "text": "끈적한 점액이 바닥을 덮고 있습니다.",
+    "raceBias": "slime",
+    "bias": 0.7,
+    "mods": {
+      "healMult": 1.15,
+      "speedMult": 0.95
+    },
+    "effectText": "점액에 발이 붙어 행동이 조금 느려지지만, 상처는 조금 더 잘 아뭅니다."
   }
 }

@@ -454,6 +454,18 @@ export const ART = {
   cyclops_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   cyclops_heart: (W, H) => heart(W, H),
   cyclops_eye: (W, H) => eye(W, H),
+  ogre_arm: (W, H) => arm(W, H, { thick: 0.62, handR: 38 }),
+  ogre_leg: (W, H) => leg(W, H, { thick: 0.66, footLen: 30 }),
+  ogre_head: (W, H) => head(W, H, { brow: true, maw: true, tusks: true }),
+  ogre_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
+  ogre_heart: (W, H) => heart(W, H),
+  ogre_gut: (W, H) => gland(W, H),
+  slime_arm: (W, H) => arm(W, H, { thick: 0.5, handR: 22 }),
+  slime_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 20 }),
+  slime_head: (W, H) => head(W, H, { eyes: 'many', grin: true }),
+  slime_torso: (W, H) => torso(W, H, { bulk: true }),
+  slime_nucleus: (W, H) => gland(W, H),
+  slime_core: (W, H) => eye(W, H),
   minotaur_axe_arm: (W, H) => arm(W, H, { thick: 0.52, handR: 32, bracer: true, axe: true }),
   minotaur_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 6 }),
   minotaur_head: (W, H) => head(W, H, { horns: true, snout: true, ears: true, brow: true }),
@@ -505,7 +517,7 @@ export const OUTLINE = '#120b17';
 export const RACE_RAMP = {
   human: 'flesh', goblin: 'moss', orc: 'rust', skeleton: 'bone', insect: 'violet', harpy: 'crimson', lizard: 'teal',
   wolf: 'slate', golem: 'slate', manticore: 'crimson', imp: 'crimson', dryad: 'moss', naga: 'teal', ghoul: 'bone',
-  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust',
+  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust', ogre: 'moss', slime: 'teal',
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function oklab([r, g, b]) {

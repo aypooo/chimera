@@ -284,6 +284,38 @@
       "transcend": [
         "labyrinth_king"
       ]
+    },
+    "ogre": {
+      "name": "오우거",
+      "rank": "C",
+      "normal": [
+        "ogre"
+      ],
+      "elite": [
+        "man_eater_ogre"
+      ],
+      "chief": [
+        "ogre_chieftain"
+      ],
+      "transcend": [
+        "ogre_tyrant"
+      ]
+    },
+    "slime": {
+      "name": "슬라임",
+      "rank": "D",
+      "normal": [
+        "slime"
+      ],
+      "elite": [
+        "acid_slime"
+      ],
+      "chief": [
+        "slime_swarm"
+      ],
+      "transcend": [
+        "slime_king"
+      ]
     }
   },
   "bosses": [
@@ -304,7 +336,9 @@
     "skeleton_lord",
     "mycelium_sovereign",
     "earthsplitter",
-    "labyrinth_king"
+    "labyrinth_king",
+    "ogre_tyrant",
+    "slime_king"
   ],
   "units": {
     "goblin_slave": {
@@ -3355,6 +3389,374 @@
         "web_gland"
       ],
       "grade": "chief"
+    },
+    "ogre": {
+      "name": "오우거",
+      "race": "ogre",
+      "tier": "normal",
+      "stats": {
+        "str": 8,
+        "agi": 2,
+        "vit": 8,
+        "int": 1,
+        "dur": 4,
+        "spi": 2
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "몽둥이 내려치기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.27,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "ogre_arm",
+        "ogre_leg",
+        "ogre_heart",
+        "ogre_torso"
+      ],
+      "grade": "normal"
+    },
+    "man_eater_ogre": {
+      "name": "식인 오우거",
+      "race": "ogre",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 2,
+        "vit": 8,
+        "int": 1,
+        "dur": 4,
+        "spi": 2
+      },
+      "traits": [
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "몽둥이 내려치기",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.36,
+          "base": "str"
+        },
+        {
+          "name": "박치기",
+          "type": "phys",
+          "cd": 5.5,
+          "power": 0.68,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ogre_arm",
+        "ogre_leg",
+        "ogre_heart",
+        "ogre_torso",
+        "ogre_head",
+        "ogre_gut"
+      ],
+      "grade": "elite"
+    },
+    "ogre_chieftain": {
+      "name": "오우거 족장",
+      "race": "ogre",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 2,
+        "vit": 8,
+        "int": 1,
+        "dur": 4,
+        "spi": 2
+      },
+      "traits": [
+        "hardened",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "몽둥이 내려치기",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 1.44,
+          "base": "str"
+        },
+        {
+          "name": "짓밟기",
+          "type": "phys",
+          "cd": 5.0,
+          "power": 0.77,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ogre_arm",
+        "ogre_leg",
+        "ogre_heart",
+        "ogre_torso",
+        "ogre_head",
+        "ogre_gut"
+      ],
+      "grade": "chief"
+    },
+    "ogre_tyrant": {
+      "name": "오우거 폭군",
+      "race": "ogre",
+      "tier": "elite",
+      "stats": {
+        "str": 8,
+        "agi": 2,
+        "vit": 8,
+        "int": 1,
+        "dur": 4,
+        "spi": 2
+      },
+      "traits": [
+        "hardened",
+        "frenzy",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "몽둥이 내려치기",
+          "type": "phys",
+          "cd": 3.4,
+          "power": 1.61,
+          "base": "str"
+        },
+        {
+          "name": "짓밟기",
+          "type": "phys",
+          "cd": 4.6,
+          "power": 0.85,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ogre_arm",
+        "ogre_leg",
+        "ogre_heart",
+        "ogre_torso",
+        "ogre_head",
+        "ogre_gut"
+      ],
+      "grade": "transcend"
+    },
+    "slime": {
+      "name": "슬라임",
+      "race": "slime",
+      "tier": "normal",
+      "stats": {
+        "str": 2,
+        "agi": 2,
+        "vit": 8,
+        "int": 3,
+        "dur": 2,
+        "spi": 4
+      },
+      "traits": [
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "산성 액",
+          "type": "magic",
+          "cd": 3.4,
+          "power": 0.72,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "slime_arm",
+        "slime_leg",
+        "slime_nucleus",
+        "slime_torso"
+      ],
+      "grade": "normal"
+    },
+    "acid_slime": {
+      "name": "산성 슬라임",
+      "race": "slime",
+      "tier": "elite",
+      "stats": {
+        "str": 2,
+        "agi": 2,
+        "vit": 8,
+        "int": 3,
+        "dur": 2,
+        "spi": 4
+      },
+      "traits": [
+        "regen",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "산성 액",
+          "type": "magic",
+          "cd": 3.0,
+          "power": 0.81,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "몸통 박치기",
+          "type": "phys",
+          "cd": 4.5,
+          "power": 0.72,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "slime_arm",
+        "slime_leg",
+        "slime_nucleus",
+        "slime_torso",
+        "slime_head",
+        "slime_core"
+      ],
+      "grade": "elite"
+    },
+    "slime_swarm": {
+      "name": "슬라임 군체",
+      "race": "slime",
+      "tier": "elite",
+      "stats": {
+        "str": 2,
+        "agi": 2,
+        "vit": 8,
+        "int": 3,
+        "dur": 2,
+        "spi": 4
+      },
+      "traits": [
+        "regen",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "산성 액",
+          "type": "magic",
+          "cd": 2.8,
+          "power": 0.9,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "몸통 박치기",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 0.81,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "slime_arm",
+        "slime_leg",
+        "slime_nucleus",
+        "slime_torso",
+        "slime_head",
+        "slime_core"
+      ],
+      "grade": "chief"
+    },
+    "slime_king": {
+      "name": "왕 슬라임",
+      "race": "slime",
+      "tier": "elite",
+      "stats": {
+        "str": 2,
+        "agi": 2,
+        "vit": 8,
+        "int": 3,
+        "dur": 2,
+        "spi": 4
+      },
+      "traits": [
+        "regen",
+        "regen",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "산성 폭발",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 1.08,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 3,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "몸통 박치기",
+          "type": "phys",
+          "cd": 4.0,
+          "power": 0.9,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "slime_arm",
+        "slime_leg",
+        "slime_nucleus",
+        "slime_torso",
+        "slime_head",
+        "slime_core"
+      ],
+      "grade": "transcend"
     }
   },
   "bossRankByFloor": [

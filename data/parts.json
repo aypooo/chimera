@@ -47,7 +47,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "vit": 1,
@@ -1806,7 +1806,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "agi": 1,
@@ -2027,7 +2027,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "vit": 1,
@@ -2297,7 +2297,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "dur": 1,
@@ -2438,7 +2438,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "vit": 2,
@@ -2794,6 +2794,267 @@
       "agile"
     ],
     "grade": "chief",
+    "rank": "D"
+  },
+  "ogre_arm": {
+    "traits": [],
+    "name": "오우거 팔",
+    "race": "ogre",
+    "slot": "arm",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 3
+    },
+    "skill": {
+      "name": "몽둥이 내려치기",
+      "type": "phys",
+      "cd": 4.0,
+      "power": 1.7,
+      "base": "str"
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "ogre_leg": {
+    "traits": [],
+    "name": "오우거 다리",
+    "race": "ogre",
+    "slot": "leg",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 1,
+      "str": 1
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "ogre_heart": {
+    "traits": [],
+    "name": "오우거 심장",
+    "race": "ogre",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2,
+      "str": 1
+    },
+    "socket": "torso",
+    "grade": "normal",
+    "rank": "C"
+  },
+  "ogre_head": {
+    "traits": [],
+    "name": "오우거 머리",
+    "race": "ogre",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "박치기",
+      "type": "phys",
+      "cd": 5.0,
+      "power": 0.9,
+      "effects": [
+        {
+          "type": "stun",
+          "dur": 1.0
+        }
+      ],
+      "base": "str"
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "ogre_torso": {
+    "traits": [
+      "hardened"
+    ],
+    "name": "오우거 몸통",
+    "race": "ogre",
+    "slot": "torso",
+    "size": [
+      3,
+      4
+    ],
+    "stats": {
+      "str": 3,
+      "vit": 3,
+      "dur": 2,
+      "agi": -1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 4
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "ogre_gut": {
+    "traits": [
+      "regen"
+    ],
+    "name": "오우거 위장",
+    "race": "ogre",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2,
+      "dur": 1
+    },
+    "socket": "torso",
+    "grade": "elite",
+    "rank": "C"
+  },
+  "slime_arm": {
+    "traits": [],
+    "name": "슬라임 팔",
+    "race": "slime",
+    "slot": "arm",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "skill": {
+      "name": "산성 액",
+      "type": "magic",
+      "cd": 3.2,
+      "power": 0.8,
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 2,
+          "dur": 3
+        }
+      ],
+      "base": "int"
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_leg": {
+    "traits": [
+      "regen"
+    ],
+    "name": "슬라임 다리",
+    "race": "slime",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_nucleus": {
+    "traits": [],
+    "name": "슬라임 핵",
+    "race": "slime",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "socket": "torso",
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_head": {
+    "traits": [],
+    "name": "슬라임 머리",
+    "race": "slime",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 1,
+      "vit": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "몸통 박치기",
+      "type": "phys",
+      "cd": 4.0,
+      "power": 0.9,
+      "base": "str"
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "slime_torso": {
+    "traits": [
+      "regen"
+    ],
+    "name": "슬라임 몸통",
+    "race": "slime",
+    "slot": "torso",
+    "size": [
+      4,
+      4
+    ],
+    "stats": {
+      "vit": 3,
+      "spi": 2,
+      "agi": -1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 5
+    },
+    "grade": "elite",
+    "rank": "D"
+  },
+  "slime_core": {
+    "traits": [],
+    "name": "슬라임 코어",
+    "race": "slime",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 2,
+      "int": 1
+    },
+    "socket": "head",
+    "grade": "elite",
     "rank": "D"
   }
 }
