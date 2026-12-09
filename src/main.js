@@ -1492,7 +1492,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
@@ -1591,7 +1591,7 @@ function partCard(q, extraCls = '') {
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
   const traits = [...d.traits, ...(q.extraTraits || [])].map((t) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}</span>`).join('');
-  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}</span></div>` : '';
+  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${d.grade && d.grade !== 'normal' || (d.rank && d.rank !== 'D') ? ` <span class="grade g-${d.grade}">${d.rank && d.rank !== 'D' ? `${d.rank}급 ` : ''}${gradeName(d.grade)}</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
@@ -1967,7 +1967,7 @@ function skillDesc(s) {
   }[base] || [p.atk, `힘 ${Math.round(sa.str)} × ${d.atkPerStr}`];
   const stat = [expr[1], expr[0]];
   const per = Math.round(stat[1] * s.power * mult * g * 10) / 10;
-  return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}만큼 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+  return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
 }
 function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();

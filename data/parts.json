@@ -2968,17 +2968,11 @@
     },
     "skill": {
       "name": "산성 뱉기",
-      "type": "magic",
+      "type": "phys",
       "cd": 3.2,
       "power": 0.9,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
-      "base": "int"
+      "pierce": 0.4,
+      "base": "str"
     },
     "grade": "elite",
     "rank": "D"

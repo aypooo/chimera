@@ -143,7 +143,7 @@ export class Battle {
     const crit = rnd() < this.cfg.critChance;
     if (crit) dmg *= this.cfg.critMult;
     const C = this.cfg.defConstant;
-    dmg *= C / (C + (magic ? t.mdef : t.def));
+    dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - (s.pierce || 0))); // pierce: 스킬이 무시하는 방어 비율(산성 등)
     dmg *= this.takenMultOf(t);
     dmg = Math.max(1, Math.round(dmg));
     this.damage(t, dmg, a, crit ? 'crit' : '');
