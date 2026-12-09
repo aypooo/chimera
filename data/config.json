@@ -638,5 +638,22 @@
   ],
   "noStartLegs": [
     "slime"
-  ]
+  ],
+  "noStartHeads": [
+    "slime"
+  ],
+  "startOrgans": {
+    "slime": {
+      "torso": [
+        "slime_acid",
+        "slime_acid",
+        "slime_tooth",
+        "slime_tooth",
+        "slime_tooth",
+        "slime_mucus",
+        "slime_mucus",
+        "slime_mucus"
+      ]
+    }
+  }
 }

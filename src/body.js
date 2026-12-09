@@ -609,7 +609,7 @@ export function createRaceBody(D, race, opts = {}) {
     p.rot = best.rot; placePart(D, body, p, best.x, best.y);
     return p;
   };
-  const head = pickId('head');
+  const head = (D.config.noStartHeads || []).includes(race) ? null : pickId('head');
   const [hw, hh] = head ? partSize(D, makePart(head)) : [2, 2];
   const placed = {};
   if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
@@ -625,7 +625,7 @@ export function createRaceBody(D, race, opts = {}) {
   const fill = (host, type) => {
     const def = D.parts[host.id], n = def.sockets?.count || 0;
     const organs = Object.keys(D.parts).filter((k) => !k.startsWith('_') && D.parts[k].slot === 'organ' && D.parts[k].socket === type);
-    const mine = organs.filter((k) => D.parts[k].race === race), pool = mine.length ? mine : organs.filter((k) => D.parts[k].race === 'human');
+    const mine = organs.filter((k) => D.parts[k].race === race), pool = D.config.startOrgans?.[race]?.[type] || (mine.length ? mine : organs.filter((k) => D.parts[k].race === 'human'));
     const cnt = opts.organs == null ? n : Math.min(n, opts.organs);
     for (let i = 0; i < cnt && pool.length; i++) { const o = makePart(pool[i % pool.length]); if (socketFree(D, body, host) >= organSlots(D, o)) host.organs.push(o); }
   };

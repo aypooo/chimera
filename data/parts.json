@@ -2933,50 +2933,6 @@
     "grade": "elite",
     "rank": "C"
   },
-  "slime_nucleus": {
-    "traits": [],
-    "name": "슬라임 핵",
-    "race": "slime",
-    "slot": "organ",
-    "size": [
-      1,
-      1
-    ],
-    "stats": {
-      "vit": 2
-    },
-    "socket": "torso",
-    "grade": "normal",
-    "rank": "D"
-  },
-  "slime_head": {
-    "traits": [],
-    "name": "슬라임 머리",
-    "race": "slime",
-    "slot": "head",
-    "size": [
-      2,
-      2
-    ],
-    "stats": {
-      "int": 1,
-      "vit": 1
-    },
-    "sockets": {
-      "type": "head",
-      "count": 2
-    },
-    "skill": {
-      "name": "산성 뱉기",
-      "type": "phys",
-      "cd": 3.2,
-      "power": 0.9,
-      "pierce": 0.4,
-      "base": "str"
-    },
-    "grade": "elite",
-    "rank": "D"
-  },
   "slime_torso": {
     "traits": [
       "regen"
@@ -2997,36 +2953,6 @@
       "type": "torso",
       "count": 8
     },
-    "grade": "elite",
-    "rank": "D",
-    "skill": {
-      "name": "덮치기",
-      "type": "phys",
-      "cd": 4.5,
-      "power": 1.1,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.5
-        }
-      ],
-      "base": "str"
-    }
-  },
-  "slime_core": {
-    "traits": [],
-    "name": "슬라임 코어",
-    "race": "slime",
-    "slot": "organ",
-    "size": [
-      1,
-      1
-    ],
-    "stats": {
-      "spi": 2,
-      "int": 1
-    },
-    "socket": "head",
     "grade": "elite",
     "rank": "D"
   },
@@ -3300,9 +3226,9 @@
     "grade": "normal",
     "rank": "D"
   },
-  "slime_sac": {
+  "slime_acid": {
     "traits": [],
-    "name": "슬라임 소화낭",
+    "name": "슬라임 산성낭",
     "race": "slime",
     "slot": "organ",
     "socket": "torso",
@@ -3311,8 +3237,56 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "spi": 1
+      "str": 1
+    },
+    "skill": {
+      "name": "산성 뱉기",
+      "type": "phys",
+      "cd": 3.2,
+      "power": 0.9,
+      "pierce": 0.4,
+      "base": "str"
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_tooth": {
+    "traits": [],
+    "name": "슬라임 이빨",
+    "race": "slime",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 1
+    },
+    "skill": {
+      "name": "물어뜯기",
+      "type": "phys",
+      "cd": 2.4,
+      "power": 0.8,
+      "base": "str"
+    },
+    "grade": "normal",
+    "rank": "D"
+  },
+  "slime_mucus": {
+    "traits": [
+      "regen"
+    ],
+    "name": "슬라임 점액",
+    "race": "slime",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
