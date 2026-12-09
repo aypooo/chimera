@@ -586,6 +586,7 @@ export function createRaceBody(D, race, opts = {}) {
     const pen = (rot) => {
       const r = rot & 3, fl = rot & 4 ? 0.6 : 0;
       if (thin && side) return (r === (side === 'L' ? 1 : 3) ? 0 : 4) + fl;
+      if (base.slot === 'tail' && side === 'R') return rot === 7 ? 0 : 3; // 옆으로 뻗는 모양(몸통 옆에서 가로로 나가 한 칸 내려가기)
       if (base.slot === 'wing' && !base.shape) return (r ? 8 : 0) + fl;
       if (base.shape && side) return [0, 1, 3, 1][r] + ((rot & 4) === (side === 'L' ? 4 : 0) ? 0 : 0.8);
       return [0, 1, 3, 1][r] + fl;
@@ -615,7 +616,7 @@ export function createRaceBody(D, race, opts = {}) {
   const arm = (D.config.noStartArms || []).includes(race) ? null : pickId('arm');
   if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
   const noLegs = (D.config.noStartLegs || []).includes(race), legIds = noLegs ? [] : idsOf(race, 'leg'), leg = legIds.find((k) => !D.parts[k].startPair), extraLeg = legIds.find((k) => D.parts[k].startPair), tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
-  if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th + 0.5], 'R'); }
+  if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th], 'R'); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
   if (extraLeg) { place(extraLeg, [T.x - 1, T.y + th - 0.5], 'L'); place(extraLeg, [T.x + tw + 1, T.y + th - 0.5], 'R'); }
   if (wing && !tail) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
