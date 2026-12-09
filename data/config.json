@@ -586,12 +586,8 @@
       "perFloorCleared": 3,
       "fightsPerPoint": 5
     },
-    "startRaces": [
-      "human",
-      "goblin",
-      "orc",
-      "skeleton"
-    ],
+    "_startRacesNote": "여기에 적힌 종족만 처음부터 해금. 새 종족을 추가하면 이 목록에 넣기 전까지는 미해금(포인트로 해금)이다.",
+    "startRaces": ["human", "goblin", "orc", "skeleton", "insect", "harpy", "lizard", "wolf", "golem", "manticore", "imp", "dryad", "naga", "ghoul", "troll", "gargoyle", "mycoid", "cyclops", "minotaur", "ogre", "slime", "beholder"],
     "raceCost": {
       "D": 10,
       "C": 20,
