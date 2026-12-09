@@ -336,7 +336,7 @@
     "slot": "arm",
     "size": [
       1,
-      2
+      3
     ],
     "stats": {
       "str": 1,
@@ -1852,7 +1852,7 @@
     "race": "wolf",
     "slot": "torso",
     "size": [
-      4,
+      2,
       3
     ],
     "stats": {
