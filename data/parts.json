@@ -3067,8 +3067,8 @@
     "race": "beholder",
     "slot": "head",
     "size": [
-      4,
-      4
+      3,
+      3
     ],
     "stats": {
       "int": 3,
@@ -3076,7 +3076,7 @@
     },
     "sockets": {
       "type": "head",
-      "count": 3
+      "count": 1
     },
     "skill": {
       "name": "분해 광선",
@@ -3110,7 +3110,7 @@
   },
   "beholder_arm": {
     "traits": [],
-    "name": "눈 촉수",
+    "name": "팔 촉수",
     "race": "beholder",
     "slot": "arm",
     "size": [
