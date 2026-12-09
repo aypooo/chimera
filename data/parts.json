@@ -3060,5 +3060,124 @@
     "socket": "head",
     "grade": "elite",
     "rank": "D"
+  },
+  "beholder_head": {
+    "traits": [],
+    "name": "비홀더 머리",
+    "race": "beholder",
+    "slot": "head",
+    "size": [
+      4,
+      4
+    ],
+    "stats": {
+      "int": 3,
+      "spi": 2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 3
+    },
+    "skill": {
+      "name": "분해 광선",
+      "type": "magic",
+      "cd": 4.5,
+      "power": 1.5,
+      "base": "int"
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "beholder_torso": {
+    "traits": [],
+    "name": "비홀더 몸통",
+    "race": "beholder",
+    "slot": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2,
+      "spi": 1
+    },
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "grade": "elite",
+    "rank": "C"
+  },
+  "beholder_arm": {
+    "traits": [],
+    "name": "눈 촉수",
+    "race": "beholder",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 2
+    },
+    "skill": {
+      "name": "정신 채찍",
+      "type": "magic",
+      "cd": 2.8,
+      "power": 0.95,
+      "base": "int"
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "beholder_leg": {
+    "traits": [],
+    "name": "다리 촉수",
+    "race": "beholder",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 1,
+      "spi": 1
+    },
+    "grade": "normal",
+    "rank": "C"
+  },
+  "beholder_eye": {
+    "traits": [],
+    "name": "비홀더의 눈",
+    "race": "beholder",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2,
+      "spi": 1
+    },
+    "socket": "head",
+    "grade": "elite",
+    "rank": "C"
+  },
+  "beholder_brain": {
+    "traits": [],
+    "name": "비홀더 뇌",
+    "race": "beholder",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2,
+      "vit": 1
+    },
+    "socket": "torso",
+    "grade": "normal",
+    "rank": "C"
   }
 }

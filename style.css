@@ -421,3 +421,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .sacrow { display: flex; align-items: center; gap: 6px; background: #1b1418; border: 1px solid #3a2a33; border-radius: 8px; padding: 6px 8px; }
 .sacname { flex: 1; min-width: 0; }
 .sacrow button { font-size: 12px; padding: 5px 8px; }
+
+:root { --beholder: #9a5ad0; }
+.race-beholder { background: var(--beholder); --rc: var(--beholder); }
+.pcard.race-beholder { border-color: var(--beholder); }

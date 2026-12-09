@@ -316,6 +316,22 @@
       "transcend": [
         "slime_king"
       ]
+    },
+    "beholder": {
+      "name": "비홀더",
+      "rank": "C",
+      "normal": [
+        "gazer"
+      ],
+      "elite": [
+        "beholder"
+      ],
+      "chief": [
+        "death_tyrant"
+      ],
+      "transcend": [
+        "eye_overlord"
+      ]
     }
   },
   "bosses": [
@@ -338,7 +354,8 @@
     "earthsplitter",
     "labyrinth_king",
     "ogre_tyrant",
-    "slime_king"
+    "slime_king",
+    "eye_overlord"
   ],
   "units": {
     "goblin_slave": {
@@ -3755,6 +3772,176 @@
         "slime_torso",
         "slime_head",
         "slime_core"
+      ],
+      "grade": "transcend"
+    },
+    "gazer": {
+      "name": "감시안",
+      "race": "beholder",
+      "tier": "normal",
+      "stats": {
+        "str": 1,
+        "agi": 3,
+        "vit": 5,
+        "int": 10,
+        "dur": 3,
+        "spi": 6
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "분해 광선",
+          "type": "magic",
+          "cd": 3.4,
+          "power": 0.9,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "beholder_arm",
+        "beholder_leg",
+        "beholder_brain",
+        "beholder_torso"
+      ],
+      "grade": "normal"
+    },
+    "beholder": {
+      "name": "비홀더",
+      "race": "beholder",
+      "tier": "elite",
+      "stats": {
+        "str": 1,
+        "agi": 3,
+        "vit": 5,
+        "int": 10,
+        "dur": 3,
+        "spi": 6
+      },
+      "traits": [],
+      "skills": [
+        {
+          "name": "분해 광선",
+          "type": "magic",
+          "cd": 3.2,
+          "power": 1.0,
+          "base": "int"
+        },
+        {
+          "name": "정신 채찍",
+          "type": "magic",
+          "cd": 4.0,
+          "power": 0.6,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "beholder_arm",
+        "beholder_leg",
+        "beholder_brain",
+        "beholder_torso",
+        "beholder_head",
+        "beholder_eye"
+      ],
+      "grade": "elite"
+    },
+    "death_tyrant": {
+      "name": "죽음의 폭군",
+      "race": "beholder",
+      "tier": "elite",
+      "stats": {
+        "str": 1,
+        "agi": 3,
+        "vit": 5,
+        "int": 10,
+        "dur": 3,
+        "spi": 6
+      },
+      "traits": [
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "분해 광선",
+          "type": "magic",
+          "cd": 3.0,
+          "power": 1.1,
+          "base": "int"
+        },
+        {
+          "name": "정신 채찍",
+          "type": "magic",
+          "cd": 3.8,
+          "power": 0.7,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "beholder_arm",
+        "beholder_leg",
+        "beholder_brain",
+        "beholder_torso",
+        "beholder_head",
+        "beholder_eye"
+      ],
+      "grade": "chief"
+    },
+    "eye_overlord": {
+      "name": "눈의 대군주",
+      "race": "beholder",
+      "tier": "elite",
+      "stats": {
+        "str": 1,
+        "agi": 3,
+        "vit": 5,
+        "int": 10,
+        "dur": 3,
+        "spi": 6
+      },
+      "traits": [
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "분해 광선",
+          "type": "magic",
+          "cd": 2.8,
+          "power": 1.3,
+          "base": "int"
+        },
+        {
+          "name": "정신 채찍",
+          "type": "magic",
+          "cd": 3.5,
+          "power": 0.8,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "beholder_arm",
+        "beholder_leg",
+        "beholder_brain",
+        "beholder_torso",
+        "beholder_head",
+        "beholder_eye"
       ],
       "grade": "transcend"
     }

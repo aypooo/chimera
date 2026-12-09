@@ -155,6 +155,45 @@ function head(W, H, o = {}) {
   return g(s, 'stroke-width="6"');
 }
 
+// ---------- 부정형(슬라임) ----------
+// 윤곽이 일정하지 않은 반투명 덩어리. 안쪽에 핵과 거품, 아래로 흘러내리는 방울.
+function blob(W, H, o = {}) {
+  const cx = W / 2, cy = H * (o.cy ?? 0.55), rx = W * (o.rx ?? 0.42), ry = H * (o.ry ?? 0.38), n = 11, seed = o.seed ?? 1;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, w = 1 + 0.16 * Math.sin(a * 3 + seed) + 0.1 * Math.cos(a * 5 + seed * 2);
+    pts.push([cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w * (Math.sin(a) > 0 ? 1.05 : 0.95)]);
+  }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = `M${mid(pts[n - 1], pts[0]).join(' ')}`;
+  for (let i = 0; i < n; i++) d += ` Q ${pts[i].join(' ')} ${mid(pts[i], pts[(i + 1) % n]).join(' ')}`;
+  d += ' Z';
+  let s = '';
+  if (o.drips) for (const [fx, len] of o.drips) s += `<path d="M${cx + rx * fx - 10} ${cy + ry * 0.7} Q ${cx + rx * fx} ${cy + ry * 0.7 + len * 1.3} ${cx + rx * fx + 10} ${cy + ry * 0.7} Z" fill="${BODY}"/><circle cx="${cx + rx * fx}" cy="${cy + ry * 0.7 + len * 1.05}" r="8" fill="${BODY}"/>`;
+  s += `<path d="${d}" fill="${BODY}"/>`;
+  s += `<path d="M${cx - rx * 0.62} ${cy - ry * 0.3} Q ${cx - rx * 0.4} ${cy - ry * 0.75} ${cx + rx * 0.05} ${cy - ry * 0.72}" fill="none" stroke="${LIGHT}" stroke-width="9"/>`; // 윗면 빛
+  s += `<path d="M${cx + rx * 0.2} ${cy + ry * 0.62} Q ${cx + rx * 0.7} ${cy + ry * 0.5} ${cx + rx * 0.86} ${cy + ry * 0.05}" fill="none" stroke="${SHADE}" stroke-width="10"/>`;
+  if (o.bubbles !== false) s += [[-0.3, 0.22, 9], [0.32, 0.38, 6], [0.05, -0.1, 5], [0.45, -0.15, 7]].map(([a, b, r]) => `<circle cx="${cx + a * rx}" cy="${cy + b * ry}" r="${r}" fill="${LIGHT}" stroke="none"/>`).join('');
+  if (o.nucleus) s += `<ellipse cx="${cx + rx * 0.05}" cy="${cy + ry * 0.12}" rx="${Math.min(rx, ry) * 0.3}" ry="${Math.min(rx, ry) * 0.26}" fill="${SHADE}"/><circle cx="${cx + rx * 0.0}" cy="${cy + ry * 0.05}" r="${Math.min(rx, ry) * 0.11}" fill="${LIGHT}" stroke="none"/>`;
+  if (o.eyes) s += [-0.32, 0.3].map((a) => `<ellipse cx="${cx + a * rx}" cy="${cy - ry * 0.12}" rx="9" ry="13" fill="#0b0608"/><circle cx="${cx + a * rx - 3}" cy="${cy - ry * 0.12 - 5}" r="3.5" fill="#fff" stroke="none"/>`).join('') + `<path d="M${cx - rx * 0.22} ${cy + ry * 0.28} Q ${cx} ${cy + ry * 0.45} ${cx + rx * 0.22} ${cy + ry * 0.28}" fill="none" stroke="#0b0608" stroke-width="5"/>`;
+  return g(s, 'stroke-width="5"');
+}
+// 비홀더 머리: 하나의 큰 눈과 이빨 난 입, 위로 뻗은 작은 눈 촉수
+function beholderHead(W, H) {
+  const cx = W / 2, cy = H * 0.56, rx = W * 0.4, ry = H * 0.36, DARKC = '#0b0608';
+  let s = '';
+  s += [[-0.62, -1.0, -0.78, -1.34], [-0.28, -1.0, -0.32, -1.46], [0.12, -1.0, 0.16, -1.5], [0.46, -1.0, 0.52, -1.38], [0.74, -0.78, 0.9, -1.1]].map(([x1, y1, x2, y2]) => `<path d="M${cx + rx * x1} ${cy + ry * y1 * 0.8} Q ${cx + rx * (x1 + x2) / 2 + 12} ${cy + ry * (y1 + y2) / 2} ${cx + rx * x2} ${cy + ry * y2}" fill="none" stroke="${BODY}" stroke-width="12"/><circle cx="${cx + rx * x2}" cy="${cy + ry * y2}" r="13" fill="#d8ccb0"/><circle cx="${cx + rx * x2}" cy="${cy + ry * y2}" r="6" fill="${DARKC}" stroke="none"/>`).join('');
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${BODY}"/>`;
+  s += `<path d="M${cx - rx * 0.7} ${cy - ry * 0.45} Q ${cx - rx * 0.4} ${cy - ry * 0.85} ${cx} ${cy - ry * 0.88}" fill="none" stroke="${LIGHT}" stroke-width="10"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy - ry * 0.18}" rx="${rx * 0.5}" ry="${ry * 0.46}" fill="${DARKC}"/><ellipse cx="${cx}" cy="${cy - ry * 0.18}" rx="${rx * 0.42}" ry="${ry * 0.38}" fill="#e8dcb8" stroke="none"/>`;
+  s += `<circle cx="${cx}" cy="${cy - ry * 0.18}" r="${ry * 0.24}" fill="#c0306a" stroke="none"/><circle cx="${cx}" cy="${cy - ry * 0.18}" r="${ry * 0.12}" fill="${DARKC}" stroke="none"/><circle cx="${cx - ry * 0.08}" cy="${cy - ry * 0.28}" r="${ry * 0.05}" fill="#fff" stroke="none"/>`;
+  s += `<path d="M${cx - rx * 0.36} ${cy - ry * 0.18} l-14 -6 M${cx + rx * 0.36} ${cy - ry * 0.18} l14 -6 M${cx - rx * 0.2} ${cy + ry * 0.12} l-8 8 M${cx + rx * 0.2} ${cy + ry * 0.12} l8 8" fill="none" stroke="#a02020" stroke-width="2.5"/>`;
+  const my = cy + ry * 0.52, mw = rx * 0.7;
+  s += `<path d="M${cx - mw} ${my} Q ${cx} ${my - 10} ${cx + mw} ${my} Q ${cx + mw * 0.75} ${my + ry * 0.4} ${cx} ${my + ry * 0.42} Q ${cx - mw * 0.75} ${my + ry * 0.4} ${cx - mw} ${my} Z" fill="${DARKC}"/>`;
+  for (let i = 0; i < 7; i++) { const x = cx - mw * 0.82 + (mw * 1.64 * i) / 6; s += `<path d="M${x - 6} ${my - 2} L${x + 6} ${my - 2} L${x} ${my + 16}Z" fill="${BONE}" stroke="none"/>`; }
+  return g(s, 'stroke-width="6"');
+}
+
 // ---------- 몸통 ----------
 // 어깨 단면과 Y자 부검 봉합, 피부 아래 비치는 갈비뼈
 function torso(W, H, o = {}) {
@@ -460,12 +499,18 @@ export const ART = {
   ogre_torso: (W, H) => torso(W, H, { bulk: true, scars: true }),
   ogre_heart: (W, H) => heart(W, H),
   ogre_gut: (W, H) => gland(W, H),
-  slime_arm: (W, H) => arm(W, H, { thick: 0.5, handR: 22 }),
-  slime_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 20 }),
-  slime_head: (W, H) => head(W, H, { eyes: 'many', grin: true }),
-  slime_torso: (W, H) => torso(W, H, { bulk: true }),
-  slime_nucleus: (W, H) => gland(W, H),
-  slime_core: (W, H) => eye(W, H),
+  slime_arm: (W, H) => blob(W, H, { rx: 0.3, ry: 0.34, cy: 0.5, seed: 2, drips: [[0.1, 26]], bubbles: false }),
+  slime_leg: (W, H) => blob(W, H, { rx: 0.34, ry: 0.3, cy: 0.62, seed: 4, drips: [[-0.2, 16], [0.3, 22]], bubbles: false }),
+  slime_head: (W, H) => blob(W, H, { rx: 0.4, ry: 0.36, cy: 0.56, seed: 1, eyes: true }),
+  slime_torso: (W, H) => blob(W, H, { rx: 0.44, ry: 0.4, cy: 0.52, seed: 3, nucleus: true, drips: [[-0.5, 30], [0.35, 38], [0.7, 18]] }),
+  beholder_head: (W, H) => beholderHead(W, H),
+  beholder_torso: (W, H) => torso(W, H, {}),
+  beholder_arm: (W, H) => arm(W, H, { thick: 0.3, handR: 14 }),
+  beholder_leg: (W, H) => leg(W, H, { thick: 0.3, footLen: 10 }),
+  beholder_eye: (W, H) => eye(W, H),
+  beholder_brain: (W, H) => gland(W, H),
+  slime_nucleus: (W, H) => blob(W, H, { rx: 0.3, ry: 0.28, cy: 0.5, seed: 5, nucleus: true }),
+  slime_core: (W, H) => blob(W, H, { rx: 0.3, ry: 0.28, cy: 0.5, seed: 6, eyes: true }),
   minotaur_axe_arm: (W, H) => arm(W, H, { thick: 0.52, handR: 32, bracer: true, axe: true }),
   minotaur_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 6 }),
   minotaur_head: (W, H) => head(W, H, { horns: true, snout: true, ears: true, brow: true }),
@@ -517,7 +562,7 @@ export const OUTLINE = '#120b17';
 export const RACE_RAMP = {
   human: 'flesh', goblin: 'moss', orc: 'rust', skeleton: 'bone', insect: 'violet', harpy: 'crimson', lizard: 'teal',
   wolf: 'slate', golem: 'slate', manticore: 'crimson', imp: 'crimson', dryad: 'moss', naga: 'teal', ghoul: 'bone',
-  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust', ogre: 'moss', slime: 'teal',
+  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust', ogre: 'moss', slime: 'teal', beholder: 'violet',
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function oklab([r, g, b]) {
