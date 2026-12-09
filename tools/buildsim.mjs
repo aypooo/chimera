@@ -148,7 +148,7 @@ function run() {
       const ch = Math.max(D.config.skipFleshChanceMin ?? 0, (D.config.skipFleshChance ?? 1) - (D.config.skipFleshChanceDropPerFloor ?? 0) * (floor - 1));
       if (Math.random() < ch) { growFlesh(body, D.config.skipRewardFlesh ?? 0); fleshTotal += D.config.skipRewardFlesh ?? 0; }
     }
-    else if (r.kind === 'part') (POLICY === 'random' ? equipRandomly : equipPolicy)(body, makePart(r.id));
+    else if (r.kind === 'part') (POLICY === 'random' ? equipRandomly : equipPolicy)(body, makePart(r.id, r.level || 1));
     else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
   }
   }

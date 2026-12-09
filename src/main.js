@@ -569,7 +569,7 @@ function takeReward(i) {
   const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh });
   if (r.kind === 'part') {
     if (S.held && !stashPart(S.held)) { toast('손에 든 파츠를 먼저 내려놓으세요'); return; }
-    S.held = makePart(r.id);
+    S.held = makePart(r.id, r.level || 1);
     S.rewardOut = { i, kind: 'part', uid: S.held.uid, snap };
     hover = null;
   } else {
@@ -1231,7 +1231,7 @@ function renderRewards() {
   const ro = S.rewardOut;
   const cards = S.rewards.map((r, i) => {
     let inner;
-    if (r.kind === 'part') inner = partCard(makePart(r.id)) + compareText(r.id);
+    if (r.kind === 'part') inner = partCard(makePart(r.id, r.level || 1)) + compareText(r.id);
     else inner = `<div class="pcard"><div class="pc-title">회복 물약</div><div>최대 체력의 ${Math.round(D.config.potionHealPct * 100)}% 회복</div></div>`;
     const taken = ro && ro.i === i;
     const state = taken ? `<div class="rstate">꺼냄 · 다시 누르면 되돌리기</div>` : '';
@@ -1343,7 +1343,7 @@ function spawnFloat(u, text, cls) {
   const el = document.createElement('div');
   el.className = `float ${cls}`;
   el.textContent = text;
-  el.style.left = `${20 + Math.random() * 60}%`;
+  el.style.left = cls.startsWith('heal') ? `${6 + Math.random() * 24}%` : `${20 + Math.random() * 60}%`; // 회복 숫자는 왼쪽·아래에 띄워 피해 숫자와 안 겹치게
   host.appendChild(el);
   setTimeout(() => el.remove(), 900);
   if (side === 'player' && typeof text === 'number') {

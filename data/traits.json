@@ -1,7 +1,7 @@
 {
   "_comment": "특성. 같은 특성을 가진 파츠 수만큼 중첩(stack)된다. 효과 처리는 src/combat.js",
   "maxDotStacks": 5,
-  "lifesteal": { "name": "흡혈", "desc": "준 피해의 {pct}%만큼 회복 (중첩당, 최대 {max}중첩). 회복량이 1 미만이면 1", "pct": 10, "max": 3 },
+  "lifesteal": { "name": "흡혈", "desc": "준 피해의 {pct}%만큼 회복 (중첩당, 최대 {max}중첩)", "pct": 10, "max": 3 },
   "venom": { "name": "맹독", "desc": "타격 시 독 부여 (초당 {dps}, {dur}초, 중첩돼도 수치는 같음)", "dps": 2, "dur": 4 },
   "hardened": { "name": "경질화", "desc": "받는 피해 -{pct}% (중첩당), 출혈 면역", "pct": 3 },
   "frenzy": { "name": "광란", "desc": "주는 피해 +{pct}% (중첩당), 회피 -{evaLoss}", "pct": 20, "evaLoss": 10 },

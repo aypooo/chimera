@@ -59,24 +59,53 @@ export function generateDoors(D, kind, fightIndex, floor = 1) {
 }
 
 // 보상 후보: 처치한 적들의 드랍 + 물약 (살점은 보상과 별개로 지급)
+const GI = { normal: 0, elite: 1, chief: 2, transcend: 3 };
+// 가중 추첨(비복원): weights[i]가 클수록 먼저 뽑힌다
+function weightedOrder(ids, w) {
+  const left = [...ids], out = [];
+  while (left.length) {
+    const tot = left.reduce((a, id) => a + w(id), 0);
+    let r = Math.random() * tot, k = 0;
+    for (; k < left.length - 1; k++) { r -= w(left[k]); if (r <= 0) break; }
+    out.push(left.splice(k, 1)[0]);
+  }
+  return out;
+}
+
+// 전리품: 잡은 적의 최고 등급에 맞춰 보장 1개(그 등급 파츠, 종족에 없으면 가장 높은 등급) + 높은 등급이 더 자주 나오게 가중.
+// 등급 파츠가 부족한 종족은 chief·초월을 잡으면 파츠가 더 높은 레벨(rewardLevelBonus)로 나온다.
 export function generateRewards(D, enemyIds, extra) {
   const cfg = D.config;
   const pool = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
   const n = cfg.rewardChoices + extra;
   const out = [];
-  const isBoss = enemyIds.some((id) => D.enemies.units[id].tier === 'boss');
-  // 몸통은 따로 굴린다: torsoRewardChance 확률로 선택지 하나가 몸통(보스는 항상)
+  const units = enemyIds.map((id) => D.enemies.units[id]);
+  const isBoss = units.some((u) => u.tier === 'boss');
+  const topIdx = isBoss ? 3 : Math.max(...units.map((u) => GI[u.grade || 'normal']));
+  const topGrade = Object.keys(GI)[topIdx];
+  const gi = (id) => GI[D.parts[id].grade || 'normal'];
+  const bonus = cfg.rewardLevelBonus?.[topGrade] || 0;
+  const mk = (id) => ({ kind: 'part', id, level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
   const isTorso = (id) => D.parts[id]?.slot === 'torso';
   const torsos = pool.filter(isTorso);
-  if (torsos.length && (isBoss || Math.random() < (cfg.torsoRewardChance ?? 0.3))) out.push({ kind: 'part', id: pick(torsos) });
+  if (torsos.length && (isBoss || Math.random() < (cfg.torsoRewardChance ?? 0.3))) out.push(mk(pick(torsos)));
   const others = pool.filter((id) => !isTorso(id));
-  if (isBoss) out.push(...shuffle(others).slice(0, n - out.length).map((id) => ({ kind: 'part', id })));
-  if (out.length < n && Math.random() < cfg.potionChance) out.push({ kind: 'potion' });
-  const parts = shuffle(others.length ? others : pool);
-  let i = 0;
-  while (out.length < n) {
-    out.push({ kind: 'part', id: parts[i % parts.length] });
-    i++;
+  const base = others.length ? others : pool;
+  const used = new Set(out.map((r) => r.id));
+  // 보장: 적 등급에 걸맞은 파츠 하나
+  if (topIdx >= 1 && base.length) {
+    const maxG = Math.max(...base.map(gi)), want = Math.min(topIdx, maxG);
+    const cand = base.filter((id) => gi(id) === want && !used.has(id));
+    if (cand.length) { const id = pick(cand); out.push(mk(id)); used.add(id); }
   }
-  return shuffle(out).slice(0, n); // 보스도 선택지 수는 같다
+  const potion = out.length < n && Math.random() < cfg.potionChance;
+  const wts = cfg.rewardGradeWeight || { normal: 1, elite: 3, chief: 6, transcend: 10 };
+  for (const id of weightedOrder(base.filter((id) => !used.has(id)), (id) => wts[D.parts[id].grade || 'normal'] ?? 1)) {
+    if (out.length >= n - (potion ? 1 : 0)) break;
+    out.push(mk(id));
+  }
+  if (potion) out.push({ kind: 'potion' });
+  let k = 0;
+  while (out.length < n) out.push(mk(base[k++ % base.length])); // 후보가 모자라면 반복
+  return shuffle(out).slice(0, n);
 }

@@ -147,7 +147,7 @@ export class Battle {
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
-    if (a.traits.lifesteal) this.heal(a, Math.max(this.cfg.lifestealMin ?? 1, (dmg * Math.min(a.traits.lifesteal, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)));
+    if (a.traits.lifesteal) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(a.traits.lifesteal, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
     if (!magic && t.traits.spiked && !a.dead) {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
@@ -175,10 +175,19 @@ export class Battle {
     u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur });
   }
 
-  heal(u, amt) {
+  // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
+  heal(u, amt, kind = 'regen') {
     if (u.dead || amt <= 0) return;
     amt *= this.mods.healMult || 1;
-    u.hp = Math.min(u.maxHp, u.hp + amt);
+    const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
+    u.hp += gain;
+    if (gain <= 0) return;
+    if (kind === 'steal') {
+      this.emit('float', { u, text: `+${gain < 1 ? gain.toFixed(1) : Math.round(gain)}`, cls: 'heal' });
+    } else {
+      u.healAcc = (u.healAcc || 0) + gain;
+      if (u.healAcc >= 1) { const n = Math.floor(u.healAcc); u.healAcc -= n; this.emit('float', { u, text: `+${n}`, cls: 'heal regen' }); }
+    }
   }
 
   damage(u, amt, src, cls = '', noFloat = false) {
