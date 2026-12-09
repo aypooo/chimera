@@ -1122,7 +1122,7 @@
       3
     ],
     "stats": {
-      "str": 5,
+      "str": 6,
       "vit": 2,
       "dur": 2,
       "agi": -1,
@@ -1160,7 +1160,7 @@
       3
     ],
     "stats": {
-      "dur": 7,
+      "dur": 8,
       "vit": 6,
       "str": 4,
       "agi": -2,
@@ -1189,7 +1189,7 @@
       3
     ],
     "stats": {
-      "dur": 3,
+      "dur": 4,
       "vit": 4,
       "str": 2,
       "agi": -1,
@@ -1213,7 +1213,7 @@
       1
     ],
     "stats": {
-      "dur": 1
+      "dur": 2
     },
     "traits": [
       "spiked"
@@ -1242,8 +1242,8 @@
     ],
     "stats": {
       "str": 2,
-      "agi": 2,
-      "vit": 2,
+      "agi": 3,
+      "vit": 3,
       "dur": -1
     },
     "traits": [
@@ -1291,7 +1291,7 @@
       "XX."
     ],
     "stats": {
-      "agi": 3,
+      "agi": 5,
       "vit": 2,
       "dur": 1
     },
@@ -1314,8 +1314,8 @@
       2
     ],
     "stats": {
-      "int": 4,
-      "str": 1,
+      "int": 5,
+      "str": 2,
       "vit": -1
     },
     "traits": [],
@@ -1350,7 +1350,7 @@
       1
     ],
     "stats": {
-      "vit": 2,
+      "vit": 4,
       "dur": -1
     },
     "traits": [
@@ -1463,7 +1463,7 @@
       1
     ],
     "stats": {
-      "dur": 1
+      "dur": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -1482,7 +1482,7 @@
       1
     ],
     "stats": {
-      "int": 2,
+      "int": 4,
       "vit": -1
     },
     "grade": "normal",
@@ -1780,7 +1780,7 @@
       ".X"
     ],
     "stats": {
-      "str": 4,
+      "str": 5,
       "vit": 2,
       "agi": -1
     },
@@ -1816,7 +1816,7 @@
       3
     ],
     "stats": {
-      "int": 3,
+      "int": 4,
       "vit": 1,
       "dur": -1
     },
@@ -1841,7 +1841,7 @@
       2
     ],
     "stats": {
-      "spi": 3,
+      "spi": 4,
       "int": 3,
       "vit": -1
     },
@@ -1877,7 +1877,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -1896,7 +1896,7 @@
       1
     ],
     "stats": {
-      "spi": 2,
+      "spi": 3,
       "agi": -1
     },
     "grade": "normal",
@@ -2010,8 +2010,8 @@
       2
     ],
     "stats": {
-      "vit": 2,
-      "str": 2,
+      "vit": 3,
+      "str": 3,
       "dur": 2
     },
     "sockets": {
@@ -2060,7 +2060,7 @@
       4
     ],
     "stats": {
-      "vit": 3,
+      "vit": 4,
       "int": 3,
       "dur": 3,
       "agi": -1
@@ -2238,7 +2238,7 @@
       3
     ],
     "stats": {
-      "str": 5,
+      "str": 6,
       "vit": 2,
       "dur": 2,
       "agi": -1,
@@ -2271,7 +2271,7 @@
     ],
     "stats": {
       "vit": 4,
-      "str": 3,
+      "str": 4,
       "dur": -1
     },
     "grade": "normal",
@@ -2291,7 +2291,7 @@
       2
     ],
     "stats": {
-      "vit": 5,
+      "vit": 6,
       "agi": -1
     },
     "sockets": {
@@ -2315,7 +2315,7 @@
       3
     ],
     "stats": {
-      "vit": 10,
+      "vit": 11,
       "dur": 4,
       "str": 3,
       "int": -2,
@@ -2345,7 +2345,7 @@
       1
     ],
     "stats": {
-      "vit": 3,
+      "vit": 4,
       "dur": -1
     },
     "grade": "elite",
@@ -2365,7 +2365,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -2390,7 +2390,7 @@
       "XX."
     ],
     "stats": {
-      "dur": 3,
+      "dur": 4,
       "vit": 2,
       "agi": 2,
       "str": -1
@@ -2418,7 +2418,7 @@
       3
     ],
     "stats": {
-      "int": 4,
+      "int": 5,
       "agi": -1
     },
     "skill": {
@@ -2442,7 +2442,7 @@
       2
     ],
     "stats": {
-      "int": 3,
+      "int": 4,
       "spi": 2,
       "vit": -1
     },
@@ -2479,7 +2479,7 @@
       3
     ],
     "stats": {
-      "dur": 5,
+      "dur": 6,
       "vit": 4,
       "int": 2,
       "agi": -2,
@@ -2506,7 +2506,7 @@
       1
     ],
     "stats": {
-      "dur": 1
+      "dur": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -2523,7 +2523,7 @@
       1
     ],
     "stats": {
-      "int": 1
+      "int": 2
     },
     "scout": true,
     "grade": "normal",
@@ -2696,7 +2696,7 @@
       3
     ],
     "stats": {
-      "str": 4,
+      "str": 6,
       "vit": 3,
       "dur": 2,
       "agi": -2
@@ -2725,8 +2725,8 @@
       3
     ],
     "stats": {
-      "vit": 4,
-      "str": 3,
+      "vit": 5,
+      "str": 4,
       "dur": -1
     },
     "grade": "normal",
@@ -2746,7 +2746,7 @@
       2
     ],
     "stats": {
-      "int": 3,
+      "int": 5,
       "vit": 2,
       "str": 2,
       "dur": -1,
@@ -2785,9 +2785,9 @@
       3
     ],
     "stats": {
-      "vit": 6,
+      "vit": 7,
       "str": 5,
-      "dur": 3,
+      "dur": 4,
       "agi": -2
     },
     "sockets": {
@@ -2812,7 +2812,7 @@
       1
     ],
     "stats": {
-      "vit": 2,
+      "vit": 4,
       "dur": -1
     },
     "grade": "normal",
@@ -2830,7 +2830,7 @@
       1
     ],
     "stats": {
-      "vit": 2,
+      "vit": 4,
       "dur": 1,
       "agi": -1
     },
@@ -2851,7 +2851,7 @@
       3
     ],
     "stats": {
-      "str": 3,
+      "str": 4,
       "vit": 2,
       "int": -1
     },
@@ -2876,7 +2876,7 @@
       3
     ],
     "stats": {
-      "agi": 4,
+      "agi": 5,
       "dur": -1
     },
     "mods": {
@@ -2897,7 +2897,7 @@
       2
     ],
     "stats": {
-      "str": 4,
+      "str": 5,
       "vit": 2,
       "int": -1
     },
@@ -2935,7 +2935,7 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 5,
       "str": 3,
       "dur": -1
     },
@@ -2960,7 +2960,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -2977,7 +2977,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "scout": true,
     "grade": "normal",
@@ -3041,7 +3041,7 @@
       3
     ],
     "stats": {
-      "str": 5,
+      "str": 6,
       "vit": 2,
       "dur": 2,
       "agi": -1,
@@ -3072,7 +3072,7 @@
     ],
     "stats": {
       "vit": 4,
-      "str": 3,
+      "str": 4,
       "dur": -1
     },
     "grade": "normal",
@@ -3092,7 +3092,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "socket": "torso",
     "grade": "normal",
@@ -3109,7 +3109,7 @@
       2
     ],
     "stats": {
-      "str": 5,
+      "str": 6,
       "vit": -1
     },
     "sockets": {
@@ -3145,7 +3145,7 @@
       3
     ],
     "stats": {
-      "vit": 8,
+      "vit": 9,
       "dur": 5,
       "str": 4,
       "agi": -2,
@@ -3174,7 +3174,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
+      "vit": 2,
       "dur": 2,
       "agi": -1
     },
@@ -3219,7 +3219,7 @@
       3
     ],
     "stats": {
-      "spi": 6,
+      "spi": 7,
       "int": 5,
       "vit": 2,
       "dur": 1,
@@ -3251,7 +3251,7 @@
       1
     ],
     "stats": {
-      "int": 1
+      "int": 2
     },
     "sockets": {
       "type": "torso",
@@ -3271,7 +3271,7 @@
       3
     ],
     "stats": {
-      "int": 4,
+      "int": 5,
       "dur": -1
     },
     "skill": {
@@ -3295,7 +3295,7 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 5,
       "str": -1
     },
     "grade": "normal",
@@ -3312,7 +3312,7 @@
       1
     ],
     "stats": {
-      "spi": 1,
+      "spi": 2,
       "int": 2,
       "vit": -1
     },
@@ -3332,7 +3332,7 @@
       1
     ],
     "stats": {
-      "int": 1
+      "int": 2
     },
     "socket": "torso",
     "grade": "normal",
@@ -3352,7 +3352,7 @@
     ],
     "stats": {
       "dur": 4,
-      "vit": 1,
+      "vit": 2,
       "agi": -1
     },
     "sockets": {
@@ -3373,7 +3373,7 @@
       3
     ],
     "stats": {
-      "str": 3,
+      "str": 5,
       "vit": 2,
       "dur": -1
     },
@@ -3406,7 +3406,7 @@
       3
     ],
     "stats": {
-      "agi": 3,
+      "agi": 5,
       "vit": 1,
       "dur": -1
     },
@@ -3465,7 +3465,7 @@
       2
     ],
     "stats": {
-      "dur": 3,
+      "dur": 4,
       "vit": -1
     },
     "grade": "normal",
