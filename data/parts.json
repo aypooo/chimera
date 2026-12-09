@@ -28,15 +28,17 @@
       3
     ],
     "stats": {
-      "str": 1
+      "str": 1,
+      "agi": 1
     },
     "traits": [],
     "skill": {
       "name": "주먹",
       "type": "phys",
       "cd": 2.5,
-      "power": 1.0,
-      "base": "str"
+      "power": 0.7,
+      "base": "hybrid",
+      "hits": 2
     },
     "grade": "normal",
     "rank": "D"
@@ -667,8 +669,7 @@
       "XX"
     ],
     "stats": {
-      "agi": 1,
-      "str": 1
+      "agi": 2
     },
     "traits": [],
     "skill": {
@@ -683,7 +684,7 @@
           "dur": 3
         }
       ],
-      "base": "hybrid",
+      "base": "agi",
       "hits": 2
     },
     "grade": "normal",
@@ -758,9 +759,9 @@
       ".X"
     ],
     "stats": {
-      "vit": 1,
       "str": 1,
-      "dur": 1
+      "agi": 1,
+      "vit": 1
     },
     "traits": [],
     "mods": {
@@ -771,14 +772,15 @@
       "name": "꼬리치기",
       "type": "phys",
       "cd": 4.0,
-      "power": 0.8,
+      "power": 0.56,
       "effects": [
         {
           "type": "stun",
           "dur": 0.6
         }
       ],
-      "base": "str"
+      "base": "hybrid",
+      "hits": 2
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "normal",
@@ -930,8 +932,7 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "agi": 2
     },
     "traits": [
       "lifesteal"
@@ -948,7 +949,7 @@
           "dur": 3
         }
       ],
-      "base": "hybrid",
+      "base": "agi",
       "hits": 2
     },
     "grade": "normal",
@@ -2671,7 +2672,8 @@
       2
     ],
     "stats": {
-      "str": 2
+      "str": 1,
+      "agi": 1
     },
     "sockets": {
       "type": "head",
@@ -2681,14 +2683,15 @@
       "name": "들이받기",
       "type": "phys",
       "cd": 4.5,
-      "power": 1.4,
+      "power": 1.05,
       "effects": [
         {
           "type": "stun",
           "dur": 0.6
         }
       ],
-      "base": "str"
+      "base": "hybrid",
+      "hits": 2
     },
     "grade": "chief",
     "rank": "B"
@@ -2762,8 +2765,7 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "agi": 2
     },
     "traits": [
       "venom"
@@ -2773,7 +2775,7 @@
       "type": "phys",
       "cd": 2.2,
       "power": 0.45,
-      "base": "hybrid",
+      "base": "agi",
       "hits": 2
     },
     "grade": "elite",
