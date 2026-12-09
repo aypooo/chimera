@@ -707,7 +707,8 @@
         "harpy_wing",
         "harpy_talon",
         "harpy_heart",
-        "harpy_torso"
+        "harpy_torso",
+        "harpy_arm"
       ],
       "grade": "normal"
     },
@@ -755,7 +756,8 @@
         "harpy_head",
         "harpy_heart",
         "harpy_eye",
-        "harpy_torso"
+        "harpy_torso",
+        "harpy_arm"
       ],
       "grade": "chief"
     },
@@ -1280,7 +1282,8 @@
         "golem_arm",
         "golem_leg",
         "golem_core",
-        "golem_torso"
+        "golem_torso",
+        "golem_head"
       ],
       "grade": "normal"
     },
@@ -1314,7 +1317,8 @@
         "golem_leg",
         "golem_torso",
         "golem_core",
-        "golem_rune"
+        "golem_rune",
+        "golem_head"
       ],
       "grade": "elite"
     },
@@ -1349,7 +1353,8 @@
         "golem_leg",
         "golem_torso",
         "golem_core",
-        "golem_rune"
+        "golem_rune",
+        "golem_head"
       ],
       "grade": "chief"
     },
@@ -1384,7 +1389,8 @@
         "golem_leg",
         "golem_torso",
         "golem_core",
-        "golem_rune"
+        "golem_rune",
+        "golem_head"
       ],
       "grade": "transcend"
     },
@@ -1416,7 +1422,9 @@
       "drops": [
         "manticore_tail",
         "manticore_heart",
-        "manticore_torso"
+        "manticore_torso",
+        "manticore_arm",
+        "manticore_leg"
       ],
       "grade": "normal"
     },
@@ -1459,7 +1467,9 @@
         "manticore_wing",
         "manticore_heart",
         "manticore_brain",
-        "manticore_torso"
+        "manticore_torso",
+        "manticore_arm",
+        "manticore_leg"
       ],
       "grade": "elite"
     },
@@ -1502,7 +1512,9 @@
         "manticore_head",
         "manticore_heart",
         "manticore_brain",
-        "manticore_torso"
+        "manticore_torso",
+        "manticore_arm",
+        "manticore_leg"
       ],
       "grade": "chief"
     },
@@ -1546,7 +1558,9 @@
         "manticore_head",
         "manticore_heart",
         "manticore_brain",
-        "manticore_torso"
+        "manticore_torso",
+        "manticore_arm",
+        "manticore_leg"
       ],
       "grade": "transcend"
     },
@@ -1756,7 +1770,8 @@
         "dryad_arm",
         "dryad_leg",
         "dryad_seed",
-        "dryad_torso"
+        "dryad_torso",
+        "dryad_sap"
       ],
       "grade": "normal"
     },
@@ -1797,7 +1812,8 @@
         "dryad_leg",
         "dryad_head",
         "dryad_torso",
-        "dryad_seed"
+        "dryad_seed",
+        "dryad_sap"
       ],
       "grade": "elite"
     },
@@ -1839,7 +1855,8 @@
         "dryad_leg",
         "dryad_head",
         "dryad_torso",
-        "dryad_seed"
+        "dryad_seed",
+        "dryad_sap"
       ],
       "grade": "chief"
     },
@@ -1881,7 +1898,8 @@
         "dryad_leg",
         "dryad_head",
         "dryad_torso",
-        "dryad_seed"
+        "dryad_seed",
+        "dryad_sap"
       ],
       "grade": "transcend"
     },
@@ -2650,7 +2668,8 @@
         "harpy_head",
         "harpy_heart",
         "harpy_torso",
-        "harpy_eye"
+        "harpy_eye",
+        "harpy_arm"
       ],
       "grade": "transcend"
     },

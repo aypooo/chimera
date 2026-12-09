@@ -564,8 +564,18 @@ export function createRaceBody(D, race, opts = {}) {
   };
   open();
   const tcx = T.x + tw / 2;
-  const place = (id, anchor) => {
+  const place = (id, anchor, side) => {
     const p = makePart(id);
+    const base = D.parts[id];
+    const sz0 = partSize(D, p);
+    const thin = (base.slot === 'arm' || base.slot === 'wing') && !base.shape && Math.min(sz0[0], sz0[1]) === 1;
+    const pen = (rot) => {
+      const r = rot & 3, fl = rot & 4 ? 0.6 : 0;
+      if (thin && side) return (r === (side === 'L' ? 1 : 3) ? 0 : 4) + fl;
+      if (base.slot === 'wing' && !base.shape) return (r ? 8 : 0) + fl;
+      if (base.shape && side) return [0, 1, 3, 1][r] + ((rot & 4) === (side === 'L' ? 4 : 0) ? 0 : 0.8);
+      return [0, 1, 3, 1][r] + fl;
+    };
     let best = null;
     for (const rot of rotations(D, p)) {
       p.rot = rot;
@@ -576,7 +586,7 @@ export function createRaceBody(D, race, opts = {}) {
         const ok = connectedSet(D, body).has(p);
         removePart(body, p);
         if (!ok) continue;
-        const sc = Math.hypot(x + w / 2 - anchor[0], y + h / 2 - anchor[1]);
+        const sc = Math.hypot(x + w / 2 - anchor[0], y + h / 2 - anchor[1]) + pen(rot);
         if (!best || sc < best.sc) best = { sc, rot, x, y };
       }
     }
@@ -589,12 +599,12 @@ export function createRaceBody(D, race, opts = {}) {
   const placed = {};
   if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
   const arm = pickId('arm');
-  if (arm) { place(arm, [T.x - 1, T.y + th * 0.3]); place(arm, [T.x + tw + 1, T.y + th * 0.3]); }
+  if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
   const leg = idsOf(race, 'leg')[0], tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
-  if (leg) { place(leg, [tcx - 0.6, T.y + th + 1.5]); place(leg, [tcx + 0.6, T.y + th + 1.5]); }
+  if (leg) { place(leg, [tcx - 0.6, T.y + th + 1.5], 'L'); place(leg, [tcx + 0.6, T.y + th + 1.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 1.5]); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
-  else if (wing) { place(wing, [T.x - 1, T.y + th * 0.5]); place(wing, [T.x + tw + 1, T.y + th * 0.5]); }
-  else { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5]); place(hl, [tcx + 0.6, T.y + th + 1.5]); } }
+  else if (wing) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
+  else { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - 0.6, T.y + th + 1.5], 'L'); place(hl, [tcx + 0.6, T.y + th + 1.5], 'R'); } }
   // 장기: 종족 장기 → 없으면 인간 장기
   const fill = (host, type) => {
     const def = D.parts[host.id], n = def.sockets?.count || 0;
