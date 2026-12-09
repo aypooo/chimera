@@ -1235,6 +1235,7 @@ function simPanelHtml() {
       <label>적 수<select id="sim-cnt">${opt([['1', '1'], ['2', '2'], ['3', '3']], '1')}</select></label>
       <label>층<select id="sim-fl">${opt([['1', '1층'], ['2', '2층'], ['3', '3층'], ['4', '4층']], '1')}</select></label>
       <label>전투 번호(0부터)<input id="sim-fi" type="number" min="0" max="80" value="0"></label>
+      <label>난이도 배율(체력·공격)<input id="sim-df" type="number" min="0.1" max="5" step="0.05" value="1"></label>
       <label>판 수<select id="sim-n">${opt([['50', '50'], ['100', '100'], ['300', '300']], '100')}</select></label>
     </div>
     <button class="small" data-act="sim-run">시뮬레이션 실행</button>
@@ -1244,17 +1245,17 @@ function simPanelHtml() {
 function simRun() {
   const out = document.getElementById('sim-out');
   const v = (id) => document.getElementById(id)?.value;
-  const plRace = v('sim-pl'), enRace = v('sim-en'), gr = v('sim-gr'), cnt = Number(v('sim-cnt')), fl = Number(v('sim-fl')), fi = Number(v('sim-fi')), N = Number(v('sim-n'));
+  const plRace = v('sim-pl'), enRace = v('sim-en'), gr = v('sim-gr'), cnt = Number(v('sim-cnt')), fl = Number(v('sim-fl')), fi = Number(v('sim-fi')), N = Number(v('sim-n')), df = Number(v('sim-df')) || 1;
   const R = D.enemies.races[enRace];
   let grade = gr, ids = R[grade] || [];
   if (!ids.length) { grade = 'normal'; ids = R.normal || []; }
   if (!ids.length) { out.textContent = '그 종족에는 쓸 수 있는 유닛이 없어요.'; return; }
-  const ectx = { fight: fi, floor: fl };
+  const ectx = { fight: fi, floor: fl, diff: df };
   const st = stageMult(D, ectx);
   const pBody = createRaceBody(D, plRace), P = computePlayer(D, pBody);
   const eu = enemyUnit(D, ids[0], ectx);
   const fmt = (u, hp) => `체력 ${Math.round(hp)} · 공격 ${u.atk.toFixed(1)} · 마공 ${u.matk.toFixed(1)} · 방어 ${u.def.toFixed(1)} · 회피 ${u.eva.toFixed(1)}% · 속도 ${u.speed.toFixed(2)}`;
-  const head = `<div><b>${RACE_NAMES[plRace]}</b> (플레이어): ${fmt(P, P.maxHp)}</div><div><b>${D.enemies.units[ids[0]].name}</b> ×${cnt} (${SIM_GRADES.find((x) => x[0] === grade)[1]}, 단계 배수 체력 ×${st.hp.toFixed(2)}·공격 ×${st.atk.toFixed(2)}·방어 ×${st.def.toFixed(2)}): ${fmt(eu, eu.maxHp)}</div>`;
+  const head = `<div><b>${RACE_NAMES[plRace]}</b> (플레이어): ${fmt(P, P.maxHp)}</div><div><b>${D.enemies.units[ids[0]].name}</b> ×${cnt} (${SIM_GRADES.find((x) => x[0] === grade)[1]}, 난이도 ×${df} · 단계 배수 체력 ×${st.hp.toFixed(2)}·공격 ×${st.atk.toFixed(2)}·방어 ×${st.def.toFixed(2)}): ${fmt(eu, eu.maxHp)}</div>`;
   let w = 0, lose = 0, draw = 0, hpSum = 0, hpWin = 0, tSum = 0, i = 0;
   const step = () => {
     const end = Math.min(N, i + 10);
