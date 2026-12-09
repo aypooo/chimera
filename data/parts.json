@@ -113,7 +113,7 @@
     "slot": "arm",
     "size": [
       1,
-      1
+      2
     ],
     "stats": {
       "agi": 1
@@ -455,72 +455,6 @@
     ],
     "grade": "elite",
     "rank": "D"
-  },
-  "mantis_scythe": {
-    "name": "사마귀 낫팔",
-    "race": "insect",
-    "slot": "arm",
-    "size": [
-      2,
-      3
-    ],
-    "attach": [
-      0,
-      2,
-      "down"
-    ],
-    "shape": [
-      "XX",
-      "X.",
-      "X."
-    ],
-    "stats": {
-      "str": 1,
-      "agi": 1
-    },
-    "traits": [],
-    "skill": {
-      "name": "낫질",
-      "type": "phys",
-      "cd": 2.6,
-      "power": 1.2,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ]
-    },
-    "grade": "normal",
-    "rank": "B"
-  },
-  "mantis_leg": {
-    "name": "사마귀 뒷다리",
-    "race": "insect",
-    "slot": "leg",
-    "size": [
-      2,
-      3
-    ],
-    "attach": [
-      0,
-      0,
-      "up"
-    ],
-    "shape": [
-      "X.",
-      "XX",
-      ".X"
-    ],
-    "stats": {
-      "agi": 1
-    },
-    "traits": [
-      "agile"
-    ],
-    "grade": "normal",
-    "rank": "B"
   },
   "spider_leg": {
     "name": "거미 다리",

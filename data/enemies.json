@@ -50,10 +50,9 @@
       ]
     },
     "insect": {
-      "name": "곤충",
+      "name": "거미",
       "normal": [
-        "cave_spider",
-        "blade_mantis"
+        "cave_spider"
       ],
       "elite": [],
       "rank": "D",
@@ -549,40 +548,6 @@
       ],
       "grade": "normal"
     },
-    "blade_mantis": {
-      "name": "킬러 맨티스",
-      "race": "insect",
-      "tier": "normal",
-      "stats": {
-        "str": 5,
-        "agi": 5,
-        "vit": 4,
-        "int": 1,
-        "dur": 2
-      },
-      "traits": [],
-      "skills": [
-        {
-          "name": "낫질",
-          "type": "phys",
-          "cd": 2.8,
-          "power": 1.1,
-          "effects": [
-            {
-              "type": "bleed",
-              "dps": 2,
-              "dur": 3
-            }
-          ]
-        }
-      ],
-      "drops": [
-        "mantis_scythe",
-        "mantis_leg"
-      ],
-      "grade": "normal",
-      "rank": "B"
-    },
     "spider_matriarch": {
       "name": "거미 여왕",
       "race": "insect",
@@ -622,7 +587,6 @@
         "spider_leg",
         "spider_head",
         "spider_gland",
-        "mantis_scythe",
         "matriarch_leg",
         "spider_torso",
         "spider_eyes"
