@@ -742,14 +742,13 @@ function compareHtml() {
   return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
-const CMP_ICON = { maxHp: '❤', atk: '⚔', dex: '⚡', matk: '✨', def: '🛡', mdef: '🔮', eva: '💨', speed: '⏩' };
 function cmpRows(a, b) {
   const rows = [];
   for (const [k, name, , unit = '', pre = ''] of CMP_ROWS) {
     const d = b[k] - a[k]; const dd = k === 'speed' ? Math.round(d * 100) / 100 : Math.round(d);
     if (!dd) continue;
     const show = (v) => pre + (k === 'speed' ? v.toFixed(2) : Math.round(v)) + unit;
-    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}"><i class="stn st-${k}">${CMP_ICON[k] || ''} ${name}</i> <span class="cv">${show(a[k])}→${show(b[k])}</span> <b>${dd > 0 ? '▲ +' : '▼ '}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
+    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}"><i class="stn st-${k}">${name}</i> <span class="cv">${show(a[k])}→${show(b[k])}</span> <b>${dd > 0 ? '+' : ''}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
   }
   const names = (pl) => pl.skills.map((x) => x.name);
   const sa = names(a), sb = names(b);
@@ -759,7 +758,7 @@ function cmpRows(a, b) {
   for (const t of tb.filter((t) => !ta.includes(t))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t}</span>`);
   for (const t of ta.filter((t) => !tb.includes(t))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t}</span>`);
   const td = Math.round((b.takenBonus - a.takenBonus) * 100);
-  if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}"><i class="stn st-taken">☠ 받는 피해</i> ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '▲ +' : '▼ '}${td}%</b></span>`);
+  if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}"><i class="stn st-taken">받는 피해</i> ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '+' : ''}${td}%</b></span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
   return rows;
 }
