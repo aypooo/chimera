@@ -569,7 +569,7 @@ export function createRaceBody(D, race, opts = {}) {
     const p = makePart(id);
     const base = D.parts[id];
     const sz0 = partSize(D, p);
-    const thin = (base.slot === 'arm' || base.slot === 'wing') && !base.shape && Math.min(sz0[0], sz0[1]) === 1;
+    const thin = (base.slot === 'arm' || base.slot === 'wing' || base.startPair) && !base.shape && Math.min(sz0[0], sz0[1]) === 1;
     const pen = (rot) => {
       const r = rot & 3, fl = rot & 4 ? 0.6 : 0;
       if (thin && side) return (r === (side === 'L' ? 1 : 3) ? 0 : 4) + fl;
@@ -601,11 +601,12 @@ export function createRaceBody(D, race, opts = {}) {
   if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
   const arm = pickId('arm');
   if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
-  const leg = idsOf(race, 'leg')[0], tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
+  const legIds = idsOf(race, 'leg'), leg = legIds.find((k) => !D.parts[k].startPair), extraLeg = legIds.find((k) => D.parts[k].startPair), tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
   if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 1.5]); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
+  if (extraLeg) { place(extraLeg, [T.x - 1, T.y + th - 0.5], 'L'); place(extraLeg, [T.x + tw + 1, T.y + th - 0.5], 'R'); }
   if (wing) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
-  if (!leg && !tail && !wing) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - legDx, T.y + th + 1.5], 'L'); place(hl, [tcx + legDx, T.y + th + 1.5], 'R'); } }
+  if (!leg && !tail && !wing && !extraLeg) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - legDx, T.y + th + 1.5], 'L'); place(hl, [tcx + legDx, T.y + th + 1.5], 'R'); } }
   // 장기: 종족 장기 → 없으면 인간 장기
   const fill = (host, type) => {
     const def = D.parts[host.id], n = def.sockets?.count || 0;

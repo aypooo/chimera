@@ -622,7 +622,8 @@
       "drops": [
         "spider_leg",
         "spider_head",
-        "spider_gland"
+        "spider_gland",
+        "spider_shortleg"
       ],
       "grade": "normal"
     },
@@ -673,7 +674,8 @@
         "spider_torso",
         "spider_eyes",
         "spider_foreleg",
-        "web_gland"
+        "web_gland",
+        "spider_shortleg"
       ],
       "grade": "transcend",
       "rank": "B"
@@ -3382,7 +3384,8 @@
         "spider_leg",
         "spider_head",
         "spider_gland",
-        "spider_foreleg"
+        "spider_foreleg",
+        "spider_shortleg"
       ],
       "grade": "elite"
     },
@@ -3430,7 +3433,8 @@
         "spider_head",
         "spider_gland",
         "spider_foreleg",
-        "web_gland"
+        "web_gland",
+        "spider_shortleg"
       ],
       "grade": "chief"
     },

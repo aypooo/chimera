@@ -601,7 +601,7 @@
     "race": "insect",
     "slot": "torso",
     "size": [
-      4,
+      2,
       3
     ],
     "stats": {
@@ -3323,5 +3323,21 @@
     },
     "grade": "normal",
     "rank": "C"
+  },
+  "spider_shortleg": {
+    "traits": [],
+    "name": "거미 짧은 다리",
+    "race": "insect",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "startPair": true,
+    "stats": {
+      "agi": 1
+    },
+    "grade": "normal",
+    "rank": "D"
   }
 }
