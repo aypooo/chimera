@@ -1751,7 +1751,7 @@ function renderRewards() {
   const loose = looseParts().length;
   return `<h2>승리 · 전리품</h2>${hpStrip(true)}
 
-    <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다른 카드를 누르면 바로 바꿔 들고, 같은 카드를 다시 누르면 되돌려요.</p>
+    <p class="dim">전투에서 승리하여 전리품을 얻었다. 전리품은 적의 살점이다.</p>
     <div class="rewards">${cards}</div>
     <div class="reroll-row"><button data-act="reroll" ${(S.held && S.held.uid !== ro?.uid) || (!S.freeRerolls && S.flesh < (D.config.rerollCost ?? 1)) ? 'disabled' : ''}>🎲 다시 뽑기 ${S.freeRerolls ? `(무료 ${S.freeRerolls}회)` : `(살점 ${D.config.rerollCost ?? 1} · 보유 ${S.flesh})`}</button>
       <span class="dim">${ro ? '꺼낸 보상은 되돌린 뒤 다시 뽑아요. ' : ''}약탈 특성과 정예 처치는 무료 다시 뽑기를 줘요.</span></div>
