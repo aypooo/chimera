@@ -31,7 +31,7 @@ function store(value) {
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
 const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '거미', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', minotaur: '미노타우로스' };
-const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구' };
+const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', spi: '정신', dur: '내구' };
 const TIER_NAMES = { normal: '일반', elite: '정예', boss: '보스' };
 const gradeName = (g) => D.config.grades?.names?.[g] || '';
 
@@ -624,7 +624,7 @@ function render() {
 // 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
 
 // 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
-const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '충전', 2, '', '×']];
+const CMP_ROWS = [['maxHp', '체력', 0], ['atk', '공격', 1], ['matk', '마공', 1], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
 function compareHtml() {
   if (!S.held || !hover || S.phase === 'battle') return '';
   const plan = planDrop(hover.g, hover.x, hover.y);
@@ -701,7 +701,7 @@ const TUTORIALS = {
     { target: () => q$('.flesh-bar'), text: '살점이 생겼어요. 살점 1개로 몸에 칸을 하나 늘릴 수 있어요. <b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
     { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < (tut?.flesh0 ?? 0) || !S.unlockMode },
     { target: () => q$('[data-act=flesh-done]'), text: '다 늘렸으면 <b>완료</b>를 눌러요.', done: () => !S.unlockMode },
-    { target: () => [], text: '살점은 더 큰 몸통으로 바꿀 때(늘어나는 칸 수만큼)와 전리품 다시 뽑기(1개)에도 써요. 몸에 단 파츠가 18칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 충전이 느려지고 받는 피해가 늘어요.', info: true },
+    { target: () => [], text: '살점은 더 큰 몸통으로 바꿀 때(늘어나는 칸 수만큼)와 전리품 다시 뽑기(1개)에도 써요. 몸에 단 파츠가 18칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 속도이 느려지고 받는 피해가 늘어요.', info: true },
   ] },
 };
 let tut = null; // { id, step, flesh0 }
@@ -986,10 +986,10 @@ function renderBody() {
       <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
       <div class="statrow">
         <span class="stat" data-stat="atk">공격 <b>${p.atk}</b></span><span class="stat" data-stat="matk">마공 <b>${p.matk}</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
-        <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">충전 <b>×${p.speed.toFixed(2)}</b></span>
+        <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>
       </div>
       <div class="${p.overgrowth ? 'warn' : 'dim'}">장착 칸 ${p.equippedCells}/${D.config.overgrowth.baseCells ?? 16}${p.overgrowth ? ` · 비대화 ${p.overgrowth}단계: ${overgrowthText(p.overgrowth)}` : ` · ${D.config.overgrowth.cellsPerStack}칸 넘을 때마다 비대화 1단계`}</div>
-      ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 충전 속도 감소</div>` : ''}
+      ${!p.hasLegs ? `<div class="warn">다리 없음: 회피 0, 속도 감소</div>` : ''}
       ${balanceHtml(p)}
       ${raceHtml(p)}
       ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
@@ -1017,7 +1017,7 @@ function balanceHtml(p) {
   const fx = (b) => {
     const t = [];
     const pct = (m) => `${m >= 1 ? '+' : ''}${Math.round((m - 1) * 100)}%`;
-    if (Math.abs(b.speedMult - 1) > 0.001) t.push(`충전 ${pct(b.speedMult)}`);
+    if (Math.abs(b.speedMult - 1) > 0.001) t.push(`속도 ${pct(b.speedMult)}`);
     if (Math.abs(b.evaMult - 1) > 0.001) t.push(`회피 ${pct(b.evaMult)}`);
     if (b.evaAdd) t.push(`회피 +${b.evaAdd}`);
     if (Math.abs(b.powerMult - 1) > 0.001) t.push(`스킬 위력 ${pct(b.powerMult)}`);
@@ -1029,7 +1029,7 @@ function balanceHtml(p) {
   const nums = [
     Math.abs(dl.def || 0) >= 1 ? `방어 ${sg(dl.def)}` : '',
     Math.abs(dl.eva || 0) >= 0.1 ? `회피 ${sg(dl.eva, 1)}%p` : '',
-    Math.abs(dl.speed || 0) >= 0.005 ? `충전 ${sg(dl.speed, 2)}` : '',
+    Math.abs(dl.speed || 0) >= 0.005 ? `속도 ${sg(dl.speed, 2)}` : '',
   ].filter(Boolean).join(', ');
   const now = fx(p.balance) + (nums ? ` <span class="dim">→ ${nums}</span>` : '');
   let next = '';
@@ -1039,15 +1039,15 @@ function balanceHtml(p) {
     next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
   }
   const hv = p.balance.heavy;
-  const heavy = hv && hv.evaSub ? `<div class="warnc">큰 파츠 무게: 충전 -${Math.round((1 - hv.speedMult) * 100)}%, 회피 -${hv.evaSub}</div>` : '';
+  const heavy = hv && hv.evaSub ? `<div class="warnc">큰 파츠 무게: 속도 -${Math.round((1 - hv.speedMult) * 100)}%, 회피 -${hv.evaSub}</div>` : '';
   return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}
-    <div class="dim">팔이 많으면 공격 횟수↑ 대신 충전·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 충전·방어↑. 다리가 많으면 충전·회피↑ 대신 스킬 위력↓, 적으면 회피·충전↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
+    <div class="dim">팔이 많으면 공격 횟수↑ 대신 속도·회피·방어↓(추가 팔 스킬은 ×${D.config.bodyBalance.extraArmSkillDiminish}씩 약해짐). 적으면 남은 스킬 속도·방어↑. 다리가 많으면 속도·회피↑ 대신 스킬 위력↓, 적으면 회피·속도↓. 같은 부위를 더 붙일수록 이득은 ×${D.config.bodyBalance.diminish}씩 줄어요.</div>${next}</div>`;
 }
 
 function overgrowthText(n) {
   const o = D.config.overgrowth, t = [];
   if (n >= o.evaZeroAt) t.push('회피 0');
-  if (n >= o.slowAt) t.push(`충전 속도 ×${o.slowMult}`);
+  if (n >= o.slowAt) t.push(`속도 ×${o.slowMult}`);
   if (n >= o.bigTargetAt) t.push(`받는 피해 +${o.dmgTakenAdd * 100}%`);
   return t.join(', ');
 }
@@ -1077,7 +1077,7 @@ function modsText(m) {
   if (!m) return '';
   const t = [];
   if (m.evaAdd) t.push(`회피 ${m.evaAdd > 0 ? '+' : ''}${m.evaAdd}`);
-  if (m.speedMult) t.push(`충전 ${m.speedMult > 1 ? '+' : ''}${Math.round((m.speedMult - 1) * 100)}%`);
+  if (m.speedMult) t.push(`속도 ${m.speedMult > 1 ? '+' : ''}${Math.round((m.speedMult - 1) * 100)}%`);
   if (m.defMult) t.push(`방어 ${m.defMult > 1 ? '+' : ''}${Math.round((m.defMult - 1) * 100)}%`);
   if (m.penaltyRelief) t.push(`균형: 체형 페널티 ${Math.round(m.penaltyRelief * 100)}% 감소`);
   return `<div class="modsline">특수: ${t.join(', ')}</div>`;
@@ -1087,7 +1087,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy) t.push(`<span class="warnc">무거움: 충전 -${Math.round((1 - b.speedMult) * 100)}%, 회피 -${b.evaSub}</span>`);
+  if (b.heavy) t.push(`<span class="warnc">무거움: 속도 -${Math.round((1 - b.speedMult) * 100)}%, 회피 -${b.evaSub}</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
@@ -1365,16 +1365,17 @@ function statDesc(k) {
   const red = (v) => Math.round((1 - C / (C + v)) * 100);
   return ({
     str: `<b>힘</b><br>1당 공격 +${d.atkPerStr}. 공격은 물리 스킬 피해의 바탕이에요(피해 = 공격 × 스킬 위력%).`,
-    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 충전 속도 +${Math.round(d.speedPerAgi * 100)}%.`,
+    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%.`,
     vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}, 전투 후 회복 +${(D.config.healPerVit * 100).toFixed(1)}%p(최대 체력 대비).`,
-    int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}, 마방 +${d.mdefPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
+    int: `<b>지능</b><br>1당 마공 +${d.matkPerInt}. 마공은 마법 스킬 피해의 바탕이에요.`,
+    spi: `<b>정신</b><br>1당 마방 +${d.mdefPerSpi}. 마법 피해를 줄여 줘요.`,
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
     atk: `<b>공격 ${p.atk}</b><br>힘 × ${d.atkPerStr}에 종족 보너스를 곱한 값. 물리 스킬 피해 = 공격 × 스킬 위력%.`,
     matk: `<b>마공 ${p.matk}</b><br>지능 × ${d.matkPerInt}. 마법 스킬 피해 = 마공 × 스킬 위력%.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
-    mdef: `<b>마방 ${p.mdef}</b><br>받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
+    mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
     eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 무거운 파츠·비대화로 내려가요. 최대 ${d.evaCap}%.`,
-    speed: `<b>충전 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리로 오르고 팔 추가·무게·비대화로 내려가요.`,
+    speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리로 오르고 팔 추가·무게·비대화로 내려가요.`,
   })[k] || '';
 }
 

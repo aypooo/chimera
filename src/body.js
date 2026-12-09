@@ -370,7 +370,7 @@ export function deriveCombat(D, stats) {
     atk: Math.max(1, stats.str * d.atkPerStr),
     matk: Math.max(1, stats.int * d.matkPerInt),
     def: Math.max(0, stats.dur * d.defPerDur),
-    mdef: Math.max(0, stats.int * d.mdefPerInt),
+    mdef: Math.max(0, stats.spi * d.mdefPerSpi),
     eva: Math.min(d.evaCap, Math.max(0, stats.agi * d.evaPerAgi)),
     speed: Math.max(0.2, 1 + stats.agi * d.speedPerAgi),
   };
@@ -402,7 +402,7 @@ export function partStats(D, p) {
 }
 
 // 크기: 칸을 많이 차지하는 파츠일수록 주 스탯(가장 높은 양수 스탯)이 오르고,
-// heavyFrom칸 이상이면 무거워서 칸마다 충전 속도·회피가 깎인다. 몸통·장기는 제외.
+// heavyFrom칸 이상이면 무거워서 칸마다 속도·회피가 깎인다. 몸통·장기는 제외.
 export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
   const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0 };

@@ -85,7 +85,8 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1,
+      "spi": 1
     },
     "traits": [],
     "grade": "normal",
@@ -357,7 +358,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "traits": [
       "undead"
@@ -391,7 +393,8 @@
       3
     ],
     "stats": {
-      "dur": 2
+      "dur": 1,
+      "spi": 1
     },
     "traits": [
       "spiked"
@@ -429,7 +432,8 @@
       1
     ],
     "stats": {
-      "dur": 2
+      "dur": 1,
+      "spi": 1
     },
     "traits": [
       "hardened",
@@ -448,7 +452,8 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "traits": [
       "lifesteal"
@@ -527,8 +532,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "traits": [
       "venom"
@@ -617,7 +622,7 @@
       "speedMult": 1.05,
       "defMult": 0.9
     },
-    "_note": "날개: 회피 +6, 충전 +5%, 대신 방어 -10%",
+    "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "normal",
     "rank": "D"
   },
@@ -1070,7 +1075,8 @@
       1
     ],
     "stats": {
-      "dur": 2
+      "dur": 1,
+      "spi": 1
     },
     "traits": [
       "spiked"
@@ -1304,8 +1310,8 @@
       1
     ],
     "stats": {
-      "int": 2,
-      "dur": 1
+      "dur": 1,
+      "spi": 2
     },
     "grade": "elite",
     "rank": "C"
@@ -1341,8 +1347,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "dur": 1
+      "dur": 1,
+      "spi": 1
     },
     "grade": "elite",
     "rank": "D"
@@ -1386,7 +1392,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -1427,13 +1434,13 @@
       "X."
     ],
     "stats": {
-      "int": 1
+      "spi": 1
     },
     "mods": {
       "evaAdd": 3,
       "speedMult": 1.03
     },
-    "_note": "작은 날개: 회피 +3, 충전 +3%",
+    "_note": "작은 날개: 회피 +3, 속도 +3%",
     "grade": "normal",
     "rank": "D"
   },
@@ -1448,8 +1455,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1465,7 +1472,7 @@
       1
     ],
     "stats": {
-      "int": 2
+      "spi": 2
     },
     "grade": "elite",
     "rank": "D"
@@ -1533,9 +1540,9 @@
       3
     ],
     "stats": {
-      "int": 1,
       "vit": 1,
-      "dur": 1
+      "dur": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -1555,8 +1562,8 @@
     ],
     "stats": {
       "vit": 1,
-      "int": 1,
-      "agi": -1
+      "agi": -1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1574,8 +1581,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1600,8 +1607,8 @@
       ".X"
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "mods": {
       "penaltyRelief": 0.4
@@ -1653,7 +1660,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -1685,8 +1693,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -1704,7 +1712,7 @@
       1
     ],
     "stats": {
-      "int": 2
+      "spi": 2
     },
     "grade": "elite",
     "rank": "C"
@@ -1828,8 +1836,8 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "agi": 1
+      "agi": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -1848,8 +1856,8 @@
       3
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "vit": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -2217,7 +2225,8 @@
       2
     ],
     "stats": {
-      "dur": 2
+      "dur": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -2239,7 +2248,8 @@
       1
     ],
     "stats": {
-      "dur": 2
+      "dur": 1,
+      "spi": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -2255,7 +2265,8 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "scout": true,
     "grade": "elite",
@@ -2317,7 +2328,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -2351,7 +2363,7 @@
     ],
     "stats": {
       "vit": 2,
-      "int": 1
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -2391,7 +2403,7 @@
       1
     ],
     "stats": {
-      "int": 2
+      "spi": 2
     },
     "grade": "elite",
     "rank": "D"
@@ -2563,7 +2575,7 @@
     "mods": {
       "speedMult": 1.04
     },
-    "_note": "발굽: 충전 +4%",
+    "_note": "발굽: 속도 +4%",
     "grade": "normal",
     "rank": "B"
   },

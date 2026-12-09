@@ -312,7 +312,8 @@
         "agi": 8,
         "vit": 4,
         "int": 2,
-        "dur": 2
+        "dur": 2,
+        "spi": 1
       },
       "traits": [],
       "skills": [
@@ -340,7 +341,8 @@
         "agi": 8,
         "vit": 4,
         "int": 2,
-        "dur": 2
+        "dur": 2,
+        "spi": 1
       },
       "traits": [
         "agile",
@@ -379,7 +381,8 @@
         "agi": 3,
         "vit": 8,
         "int": 1,
-        "dur": 5
+        "dur": 5,
+        "spi": 2
       },
       "traits": [],
       "skills": [
@@ -407,7 +410,8 @@
         "agi": 3,
         "vit": 8,
         "int": 1,
-        "dur": 5
+        "dur": 5,
+        "spi": 2
       },
       "traits": [
         "frenzy"
@@ -450,8 +454,9 @@
         "str": 5,
         "agi": 5,
         "vit": 5,
-        "int": 3,
-        "dur": 4
+        "int": 2,
+        "dur": 4,
+        "spi": 4
       },
       "traits": [
         "undead"
@@ -480,8 +485,9 @@
         "str": 5,
         "agi": 5,
         "vit": 5,
-        "int": 3,
-        "dur": 4
+        "int": 2,
+        "dur": 4,
+        "spi": 4
       },
       "traits": [
         "undead",
@@ -528,7 +534,8 @@
         "agi": 9,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom"
@@ -557,7 +564,8 @@
         "agi": 9,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom",
@@ -603,7 +611,8 @@
         "agi": 10,
         "vit": 5,
         "int": 3,
-        "dur": 2
+        "dur": 2,
+        "spi": 2
       },
       "traits": [
         "agile"
@@ -633,7 +642,8 @@
         "agi": 10,
         "vit": 5,
         "int": 3,
-        "dur": 2
+        "dur": 2,
+        "spi": 2
       },
       "traits": [
         "agile"
@@ -677,7 +687,8 @@
         "agi": 5,
         "vit": 8,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "regen"
@@ -707,7 +718,8 @@
         "agi": 5,
         "vit": 8,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "regen",
@@ -752,7 +764,8 @@
         "agi": 3,
         "vit": 8,
         "int": 1,
-        "dur": 5
+        "dur": 5,
+        "spi": 2
       },
       "traits": [
         "frenzy",
@@ -803,7 +816,8 @@
         "agi": 8,
         "vit": 4,
         "int": 2,
-        "dur": 2
+        "dur": 2,
+        "spi": 1
       },
       "traits": [
         "agile",
@@ -847,7 +861,8 @@
         "agi": 8,
         "vit": 4,
         "int": 2,
-        "dur": 2
+        "dur": 2,
+        "spi": 1
       },
       "traits": [
         "agile",
@@ -886,7 +901,8 @@
         "agi": 3,
         "vit": 8,
         "int": 1,
-        "dur": 5
+        "dur": 5,
+        "spi": 2
       },
       "traits": [
         "frenzy"
@@ -929,8 +945,9 @@
         "str": 5,
         "agi": 5,
         "vit": 5,
-        "int": 3,
-        "dur": 4
+        "int": 2,
+        "dur": 4,
+        "spi": 4
       },
       "traits": [
         "undead",
@@ -977,7 +994,8 @@
         "agi": 8,
         "vit": 5,
         "int": 2,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "frenzy"
@@ -1007,7 +1025,8 @@
         "agi": 8,
         "vit": 5,
         "int": 2,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "frenzy",
@@ -1046,7 +1065,8 @@
         "agi": 8,
         "vit": 5,
         "int": 2,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "frenzy",
@@ -1086,7 +1106,8 @@
         "agi": 8,
         "vit": 5,
         "int": 2,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "frenzy",
@@ -1126,7 +1147,8 @@
         "agi": 2,
         "vit": 7,
         "int": 1,
-        "dur": 6
+        "dur": 6,
+        "spi": 3
       },
       "traits": [
         "hardened"
@@ -1156,7 +1178,8 @@
         "agi": 2,
         "vit": 7,
         "int": 1,
-        "dur": 6
+        "dur": 6,
+        "spi": 3
       },
       "traits": [
         "hardened",
@@ -1188,7 +1211,8 @@
         "agi": 2,
         "vit": 7,
         "int": 1,
-        "dur": 6
+        "dur": 6,
+        "spi": 3
       },
       "traits": [
         "hardened",
@@ -1221,7 +1245,8 @@
         "agi": 2,
         "vit": 7,
         "int": 1,
-        "dur": 6
+        "dur": 6,
+        "spi": 3
       },
       "traits": [
         "hardened",
@@ -1254,7 +1279,8 @@
         "agi": 6,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom"
@@ -1283,7 +1309,8 @@
         "agi": 6,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom",
@@ -1321,7 +1348,8 @@
         "agi": 6,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom",
@@ -1360,7 +1388,8 @@
         "agi": 6,
         "vit": 5,
         "int": 3,
-        "dur": 3
+        "dur": 3,
+        "spi": 2
       },
       "traits": [
         "venom",
@@ -1400,7 +1429,8 @@
         "agi": 7,
         "vit": 4,
         "int": 8,
-        "dur": 2
+        "dur": 2,
+        "spi": 5
       },
       "traits": [
         "agile"
@@ -1430,7 +1460,8 @@
         "agi": 7,
         "vit": 4,
         "int": 8,
-        "dur": 2
+        "dur": 2,
+        "spi": 5
       },
       "traits": [
         "agile"
@@ -1475,7 +1506,8 @@
         "agi": 7,
         "vit": 4,
         "int": 8,
-        "dur": 2
+        "dur": 2,
+        "spi": 5
       },
       "traits": [
         "agile",
@@ -1521,7 +1553,8 @@
         "agi": 7,
         "vit": 4,
         "int": 8,
-        "dur": 2
+        "dur": 2,
+        "spi": 5
       },
       "traits": [
         "agile",
@@ -1566,8 +1599,9 @@
         "str": 2,
         "agi": 3,
         "vit": 7,
-        "int": 7,
-        "dur": 4
+        "int": 5,
+        "dur": 4,
+        "spi": 7
       },
       "traits": [
         "regen"
@@ -1596,8 +1630,9 @@
         "str": 2,
         "agi": 3,
         "vit": 7,
-        "int": 7,
-        "dur": 4
+        "int": 5,
+        "dur": 4,
+        "spi": 7
       },
       "traits": [
         "regen",
@@ -1635,8 +1670,9 @@
         "str": 2,
         "agi": 3,
         "vit": 7,
-        "int": 7,
-        "dur": 4
+        "int": 5,
+        "dur": 4,
+        "spi": 7
       },
       "traits": [
         "regen",
@@ -1675,8 +1711,9 @@
         "str": 2,
         "agi": 3,
         "vit": 7,
-        "int": 7,
-        "dur": 4
+        "int": 5,
+        "dur": 4,
+        "spi": 7
       },
       "traits": [
         "regen",
@@ -1716,7 +1753,8 @@
         "agi": 5,
         "vit": 5,
         "int": 8,
-        "dur": 3
+        "dur": 3,
+        "spi": 6
       },
       "traits": [],
       "skills": [
@@ -1756,7 +1794,8 @@
         "agi": 5,
         "vit": 5,
         "int": 8,
-        "dur": 3
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "agile"
@@ -1800,7 +1839,8 @@
         "agi": 5,
         "vit": 5,
         "int": 8,
-        "dur": 3
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "agile",
@@ -1845,7 +1885,8 @@
         "agi": 5,
         "vit": 5,
         "int": 8,
-        "dur": 3
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "agile",
@@ -1890,8 +1931,9 @@
         "str": 6,
         "agi": 6,
         "vit": 5,
-        "int": 2,
-        "dur": 2
+        "int": 1,
+        "dur": 2,
+        "spi": 3
       },
       "traits": [
         "lifesteal"
@@ -1920,8 +1962,9 @@
         "str": 6,
         "agi": 6,
         "vit": 5,
-        "int": 2,
-        "dur": 2
+        "int": 1,
+        "dur": 2,
+        "spi": 3
       },
       "traits": [
         "lifesteal",
@@ -1966,8 +2009,9 @@
         "str": 6,
         "agi": 6,
         "vit": 5,
-        "int": 2,
-        "dur": 2
+        "int": 1,
+        "dur": 2,
+        "spi": 3
       },
       "traits": [
         "lifesteal",
@@ -2013,8 +2057,9 @@
         "str": 6,
         "agi": 6,
         "vit": 5,
-        "int": 2,
-        "dur": 2
+        "int": 1,
+        "dur": 2,
+        "spi": 3
       },
       "traits": [
         "lifesteal",
@@ -2061,7 +2106,8 @@
         "agi": 2,
         "vit": 9,
         "int": 1,
-        "dur": 4
+        "dur": 4,
+        "spi": 2
       },
       "traits": [
         "regen",
@@ -2092,7 +2138,8 @@
         "agi": 2,
         "vit": 9,
         "int": 1,
-        "dur": 4
+        "dur": 4,
+        "spi": 2
       },
       "traits": [
         "regen",
@@ -2126,7 +2173,8 @@
         "agi": 2,
         "vit": 9,
         "int": 1,
-        "dur": 4
+        "dur": 4,
+        "spi": 2
       },
       "traits": [
         "regen",
@@ -2172,7 +2220,8 @@
         "agi": 2,
         "vit": 9,
         "int": 1,
-        "dur": 4
+        "dur": 4,
+        "spi": 2
       },
       "traits": [
         "regen",
@@ -2218,8 +2267,9 @@
         "str": 4,
         "agi": 4,
         "vit": 5,
-        "int": 4,
-        "dur": 8
+        "int": 3,
+        "dur": 8,
+        "spi": 5
       },
       "traits": [
         "hardened"
@@ -2248,8 +2298,9 @@
         "str": 4,
         "agi": 4,
         "vit": 5,
-        "int": 4,
-        "dur": 8
+        "int": 3,
+        "dur": 8,
+        "spi": 5
       },
       "traits": [
         "hardened",
@@ -2293,8 +2344,9 @@
         "str": 4,
         "agi": 4,
         "vit": 5,
-        "int": 4,
-        "dur": 8
+        "int": 3,
+        "dur": 8,
+        "spi": 5
       },
       "traits": [
         "hardened",
@@ -2338,8 +2390,9 @@
         "str": 4,
         "agi": 4,
         "vit": 5,
-        "int": 4,
-        "dur": 8
+        "int": 3,
+        "dur": 8,
+        "spi": 5
       },
       "traits": [
         "hardened",
@@ -2385,7 +2438,8 @@
         "agi": 10,
         "vit": 5,
         "int": 3,
-        "dur": 2
+        "dur": 2,
+        "spi": 2
       },
       "traits": [
         "agile",
@@ -2430,7 +2484,8 @@
         "agi": 5,
         "vit": 8,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "regen",
@@ -2475,8 +2530,9 @@
         "str": 5,
         "agi": 5,
         "vit": 5,
-        "int": 3,
-        "dur": 4
+        "int": 2,
+        "dur": 4,
+        "spi": 4
       },
       "traits": [
         "undead",
@@ -2522,8 +2578,9 @@
         "str": 3,
         "agi": 3,
         "vit": 7,
-        "int": 6,
-        "dur": 3
+        "int": 5,
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "regen"
@@ -2559,8 +2616,9 @@
         "str": 3,
         "agi": 3,
         "vit": 7,
-        "int": 6,
-        "dur": 3
+        "int": 5,
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "regen",
@@ -2611,8 +2669,9 @@
         "str": 3,
         "agi": 3,
         "vit": 7,
-        "int": 6,
-        "dur": 3
+        "int": 5,
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "regen",
@@ -2663,8 +2722,9 @@
         "str": 3,
         "agi": 3,
         "vit": 7,
-        "int": 6,
-        "dur": 3
+        "int": 5,
+        "dur": 3,
+        "spi": 6
       },
       "traits": [
         "regen",
@@ -2718,7 +2778,8 @@
         "agi": 2,
         "vit": 8,
         "int": 2,
-        "dur": 4
+        "dur": 4,
+        "spi": 1
       },
       "traits": [
         "frenzy"
@@ -2748,7 +2809,8 @@
         "agi": 2,
         "vit": 8,
         "int": 2,
-        "dur": 4
+        "dur": 4,
+        "spi": 1
       },
       "traits": [
         "frenzy",
@@ -2793,7 +2855,8 @@
         "agi": 2,
         "vit": 8,
         "int": 2,
-        "dur": 4
+        "dur": 4,
+        "spi": 1
       },
       "traits": [
         "frenzy",
@@ -2838,7 +2901,8 @@
         "agi": 2,
         "vit": 8,
         "int": 2,
-        "dur": 4
+        "dur": 4,
+        "spi": 1
       },
       "traits": [
         "frenzy",
@@ -2884,7 +2948,8 @@
         "agi": 4,
         "vit": 7,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "frenzy"
@@ -2914,7 +2979,8 @@
         "agi": 4,
         "vit": 7,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "frenzy",
@@ -2953,7 +3019,8 @@
         "agi": 4,
         "vit": 7,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "frenzy",
@@ -3005,7 +3072,8 @@
         "agi": 4,
         "vit": 7,
         "int": 2,
-        "dur": 5
+        "dur": 5,
+        "spi": 3
       },
       "traits": [
         "frenzy",

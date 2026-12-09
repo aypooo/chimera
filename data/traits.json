@@ -11,5 +11,5 @@
   "undead": { "name": "언데드", "desc": "독에 맞으면 오히려 회복" },
   "spiked": { "name": "가시", "desc": "물리 피해를 받으면 {pct}%를 반사 (중첩당)", "pct": 15 },
   "execution": { "name": "처형", "desc": "타격 후 체력 {pct}% 이하인 적 즉사", "pct": 3 },
-  "agile": { "name": "기민함", "desc": "스킬 충전 속도 +{pct}% (중첩당)", "pct": 10 }
+  "agile": { "name": "기민함", "desc": "스킬 속도 +{pct}% (중첩당)", "pct": 10 }
 }
