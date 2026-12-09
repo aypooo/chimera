@@ -74,7 +74,7 @@
     5
   ],
   "sutureHealPct": 0.4,
-  "postBattleHealPct": 0.5,
+  "postBattleHealPct": 0,
   "potionHealPct": 0.3,
   "rewardChoices": 3,
   "rerollCost": 1,
@@ -165,8 +165,8 @@
     "human": [
       {
         "at": 3,
-        "heal": 0.05,
-        "text": "전투 후 회복 +5%p"
+        "heal": 0.1,
+        "text": "전투 후 회복 +10%p"
       },
       {
         "at": 6,
