@@ -666,11 +666,22 @@ function applyFocus() {
 }
 function render() {
   hideTip();
+  // 다시 그려도 몸 판이 화면에서 튀지 않도록, 그리기 전후 격자의 화면 위치 차이만큼 스크롤을 보정한다
+  const anc = document.querySelector('#body .boards');
+  const y0 = anc && anc.getBoundingClientRect().height > 0 ? anc.getBoundingClientRect().top : null;
+  const jumping = focusJump != null;
   renderHeader();
   renderBody();
   renderStage();
   renderHeldBar();
   applyFocus();
+  if (y0 != null && !jumping) {
+    const a2 = document.querySelector('#body .boards');
+    if (a2 && a2.getBoundingClientRect().height > 0) {
+      const d = a2.getBoundingClientRect().top - y0;
+      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+    }
+  }
   checkTutorial();
   checkAchievements();
   autoSave();
@@ -869,7 +880,7 @@ const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
-  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus') o[k] = S[k];
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus' && k !== 'menuOpen') o[k] = S[k];
   o.manual = [...S.manual];
   return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
 }
@@ -1289,19 +1300,20 @@ function renderHeader() {
   const hp = curHp(p);
   $('#header').innerHTML = `
     <div class="title">키메라 <small>프로토타입 · ${S.floor}/${D.config.floorCount ?? 1}층</small></div>
-    <div class="track">${icons}</div>
+    <div class="trackrow"><div class="track">${icons}</div><button class="menubtn" data-act="menu-toggle">${S.menuOpen ? '✕ 닫기' : '☰ 메뉴'}</button></div>
     <div class="hpbox">
       <div class="bar"><div class="fill hp" style="width:${(hp / p.maxHp) * 100}%"></div></div>
       <span>${hp} / ${p.maxHp}</span>
     </div>
-    <div class="hbtns">
+    <div class="hbtns hmenu">
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
       <button data-act="savenow">저장</button>
       <button data-act="savecode">저장 코드</button>
-    </div>
-    <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>`;
+      <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>
+    </div>`;
+  $('#header').classList.toggle('menuopen', !!S.menuOpen);
 }
 
 function partShort(p) {
@@ -1958,6 +1970,8 @@ function hideTip() { const tip = $('#tip'); if (tip) tip.hidden = true; }
 function bindEvents() {
   document.addEventListener('click', (e) => {
     const t = e.target;
+    // 메뉴: 토글 버튼이 아닌 곳을 누르면(메뉴 안 버튼 포함) 닫는다
+    if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat')) { S.menuOpen = false; renderHeader(); }
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
@@ -2008,6 +2022,7 @@ function bindEvents() {
         'meta-open': showMetaBox,
         'unlock-race': () => unlockRace(actEl.dataset.race),
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
+        'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'unlock-flesh': unlockFleshCarry,
