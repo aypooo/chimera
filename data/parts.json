@@ -3339,5 +3339,20 @@
     },
     "grade": "normal",
     "rank": "D"
+  },
+  "lizard_leg": {
+    "traits": [],
+    "name": "리자드맨 짧은 다리",
+    "race": "lizard",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 1
+    },
+    "grade": "normal",
+    "rank": "D"
   }
 }

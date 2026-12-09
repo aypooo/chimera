@@ -476,6 +476,7 @@ export const ART = {
   imp_arm: (W, H) => arm(W, H, { thick: 0.36, claw: true, handR: 22 }),
   imp_head: (W, H) => head(W, H, { horns: true, eyes: 'cyclops', grin: true }),
   spider_shortleg: (W, H) => leg(W, H, { thick: 0.5, footLen: 24 }),
+  lizard_leg: (W, H) => leg(W, H, { thick: 0.5, footLen: 26 }),
   imp_leg: (W, H) => leg(W, H, { thick: 0.55, footLen: 26 }),
   gargoyle_leg: (W, H) => leg(W, H, { thick: 0.6, footLen: 28 }),
   imp_wing: (W, H) => wing(W, H),

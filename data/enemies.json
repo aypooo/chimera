@@ -792,7 +792,8 @@
         "lizard_arm",
         "lizard_tail",
         "lizard_heart",
-        "lizard_torso"
+        "lizard_torso",
+        "lizard_leg"
       ],
       "grade": "normal"
     },
@@ -841,7 +842,8 @@
         "lizard_head",
         "lizard_heart",
         "lizard_brain",
-        "lizard_torso"
+        "lizard_torso",
+        "lizard_leg"
       ],
       "grade": "chief"
     },
@@ -2730,7 +2732,8 @@
         "lizard_head",
         "lizard_heart",
         "lizard_torso",
-        "lizard_brain"
+        "lizard_brain",
+        "lizard_leg"
       ],
       "grade": "transcend"
     },
