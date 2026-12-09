@@ -1,5 +1,5 @@
 // 쿨타임 기반 실시간 자동 전투. 스킬마다 충전 게이지가 차면 자동 발동(수동 지정 스킬은 클릭 대기).
-import { deriveCombat } from './body.js';
+import { createRaceBody, computePlayer } from './body.js';
 
 const rnd = Math.random;
 
@@ -23,17 +23,38 @@ export function playerUnit(D, profile, hp, manualSet) {
   });
 }
 
-export function enemyUnit(D, id, scale) {
+// 적 = 그 종족의 시작 몸을 플레이어 규칙(파츠 합계·체력 100+건강×2.5·비대화·소형화·파츠 회피·속도 보정·종족 보너스)으로 계산한 값
+// × 등급 배수 × 단계 보정 배수(config.enemyStage: 층별 시작→끝, 전투 번호로 보간). 스킬·특성은 유닛 정의를 그대로 쓴다.
+const raceProfiles = new WeakMap();
+function raceProfile(D, race) {
+  let m = raceProfiles.get(D);
+  if (!m) raceProfiles.set(D, (m = {}));
+  if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race));
+  return m[race];
+}
+export function stageMult(D, ctx) {
+  const T = D.config.enemyStage, n = T.fightsPerFloor;
+  const fl = Math.max(1, Math.min(T.floors.length, ctx.floor || 1)), row = T.floors[fl - 1];
+  const t = Math.max(0, Math.min(1, ((ctx.fight || 0) - ((ctx.floor || 1) - 1) * n) / (n - 1)));
+  const lerp = (a) => a[0] + (a[1] - a[0]) * t;
+  return { hp: lerp(row.hp), atk: lerp(row.atk), def: lerp(row.def) };
+}
+// ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
+export function enemyUnit(D, id, ctx) {
   const def = D.enemies.units[id];
   const G = D.config.grades, rank = def.rank || D.enemies.races[def.race]?.rank || 'D';
-  const gm = G ? (G.rankMult[rank] ?? 1) * (G.enemyMult[def.grade] ?? 1) : 1; // 랭크 × 등급
-  const mult = scale * (D.config.enemyStatMult ?? 1) * gm;
-  const stats = Object.fromEntries(Object.entries(def.stats).map(([k, v]) => [k, v * mult]));
-  const c = deriveCombat(D, stats, true);
-  c.maxHp = Math.round(c.maxHp * (def.hpMult || 1));
+  const gm = G?.enemyMult?.[def.grade] ?? 1;
+  const P = raceProfile(D, def.race), st = stageMult(D, ctx), tut = ctx.tut ?? 1;
+  const dm = 1 + (gm - 1) * 0.5; // 방어는 등급 효과를 절반만
+  const c = {
+    maxHp: Math.max(1, Math.round(P.maxHp * gm * st.hp * tut * (def.hpMult || 1))),
+    atk: P.atk * gm * st.atk * tut, dex: P.dex * gm * st.atk * tut, matk: P.matk * gm * st.atk * tut,
+    def: P.def * dm * st.def, mdef: P.mdef * dm * st.def,
+    eva: P.eva, speed: P.speed,
+  };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, traits, skills: def.skills, overgrowth: 0 });
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0 });
 }
 
 export class Battle {
@@ -60,7 +81,7 @@ export class Battle {
   evaOf(u) {
     let e = u.eva + (this.mods.evaAdd || 0) - (u.traits.frenzy || 0) * this.T.frenzy.evaLoss;
     if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
-    return Math.max(0, Math.min(75, e));
+    return Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
   }
   dmgMultOf(u) {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;

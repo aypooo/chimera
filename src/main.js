@@ -6,7 +6,7 @@ import {
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso,
 } from './body.js';
-import { Battle, playerUnit, enemyUnit } from './combat.js';
+import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
 
@@ -127,9 +127,9 @@ function startBattle(door) {
   commitLoose();
   const p = profile();
   S.door = door;
-  const scale = (1 + D.config.enemyScalePerFight * S.fightIndex) * (D.config.enemyFloorMult ?? 1) ** (S.floor - 1) * (S.tutRun ? 0.3 : 1);
+  const ectx = { fight: S.fightIndex, floor: S.floor, tut: S.tutRun ? 0.3 : 1 };
   const player = playerUnit(D, p, curHp(p), S.manual);
-  const enemies = door.enemyIds.map((id) => enemyUnit(D, id, scale));
+  const enemies = door.enemyIds.map((id) => enemyUnit(D, id, ectx));
   S.battle = new Battle(D, player, enemies, D.environments[door.envId], onBattleEvent);
   S.phase = 'battle';
   S.paused = !!S.tutRun; // 튜토리얼은 일시정지 상태로 시작해 설명한다
@@ -1239,7 +1239,7 @@ function simPanelHtml() {
     </div>
     <button class="small" data-act="sim-run">시뮬레이션 실행</button>
     <div id="sim-out" class="dim">종족을 고르고 실행하세요. 적 등급에 유닛이 없으면 일반으로 대신해요.</div>
-    <p class="dim">플레이어는 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적은 유닛 직접값×배율(전역 ${D.config.enemyStatMult} · 전투당 +${D.config.enemyScalePerFight * 100}% · 랭크 · 등급)과 체력 건강×10을 써요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p></details>`;
+    <p class="dim">양쪽 모두 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적도 그 종족의 시작 몸을 같은 규칙으로 계산하고, 등급 배수와 층·전투 번호별 단계 배수(config.enemyStage)를 곱해요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p></details>`;
 }
 function simRun() {
   const out = document.getElementById('sim-out');
@@ -1249,16 +1249,17 @@ function simRun() {
   let grade = gr, ids = R[grade] || [];
   if (!ids.length) { grade = 'normal'; ids = R.normal || []; }
   if (!ids.length) { out.textContent = '그 종족에는 쓸 수 있는 유닛이 없어요.'; return; }
-  const scale = (1 + D.config.enemyScalePerFight * fi) * (D.config.enemyFloorMult ?? 1) ** (fl - 1);
+  const ectx = { fight: fi, floor: fl };
+  const st = stageMult(D, ectx);
   const pBody = createRaceBody(D, plRace), P = computePlayer(D, pBody);
-  const eu = enemyUnit(D, ids[0], scale);
+  const eu = enemyUnit(D, ids[0], ectx);
   const fmt = (u, hp) => `체력 ${Math.round(hp)} · 공격 ${u.atk.toFixed(1)} · 마공 ${u.matk.toFixed(1)} · 방어 ${u.def.toFixed(1)} · 회피 ${u.eva.toFixed(1)}% · 속도 ${u.speed.toFixed(2)}`;
-  const head = `<div><b>${RACE_NAMES[plRace]}</b> (플레이어): ${fmt(P, P.maxHp)}</div><div><b>${D.enemies.units[ids[0]].name}</b> ×${cnt} (${SIM_GRADES.find((x) => x[0] === grade)[1]}, 배율 ×${scale.toFixed(2)}): ${fmt(eu, eu.maxHp)}</div>`;
+  const head = `<div><b>${RACE_NAMES[plRace]}</b> (플레이어): ${fmt(P, P.maxHp)}</div><div><b>${D.enemies.units[ids[0]].name}</b> ×${cnt} (${SIM_GRADES.find((x) => x[0] === grade)[1]}, 단계 배수 체력 ×${st.hp.toFixed(2)}·공격 ×${st.atk.toFixed(2)}·방어 ×${st.def.toFixed(2)}): ${fmt(eu, eu.maxHp)}</div>`;
   let w = 0, lose = 0, draw = 0, hpSum = 0, hpWin = 0, tSum = 0, i = 0;
   const step = () => {
     const end = Math.min(N, i + 10);
     for (; i < end; i++) {
-      const en = Array.from({ length: cnt }, (_, k) => enemyUnit(D, ids[k % ids.length], scale));
+      const en = Array.from({ length: cnt }, (_, k) => enemyUnit(D, ids[k % ids.length], ectx));
       const b = new Battle(D, playerUnit(D, P, P.maxHp, new Set()), en, null);
       let t = 0;
       while (!b.result && t < 120) { b.update(0.05); t += 0.05; }

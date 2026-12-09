@@ -129,8 +129,8 @@ function run() {
       continue;
     }
     const door = pick(generateDoors(D, kind, fight, floor));
-    const scale = (1 + D.config.enemyScalePerFight * fight) * (D.config.enemyFloorMult ?? 1) ** (floor - 1);
-    const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, scale)), D.environments[door.envId]);
+    const ectx = { fight, floor };
+    const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, ectx)), D.environments[door.envId]);
     while (!b.result && b.time < 180) b.update(0.05);
     if (b.result !== 'win') return { won: false, fight, floor, by: door.enemyIds.join('+'), stats: p };
     wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));

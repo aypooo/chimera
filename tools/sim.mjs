@@ -11,8 +11,8 @@ const N = Number(process.argv[2] || 200);
 
 function run(enemyIds, fightIndex, envId = null, body = createBody(D)) {
   const p = computePlayer(D, body);
-  const scale = 1 + D.config.enemyScalePerFight * fightIndex;
-  const b = new Battle(D, playerUnit(D, p, p.maxHp, new Set()), enemyIds.map((id) => enemyUnit(D, id, scale)), envId ? D.environments[envId] : null);
+  const ectx = { fight: fightIndex, floor: 1 };
+  const b = new Battle(D, playerUnit(D, p, p.maxHp, new Set()), enemyIds.map((id) => enemyUnit(D, id, ectx)), envId ? D.environments[envId] : null);
   let t = 0;
   while (!b.result && t < 120) { b.update(0.05); t += 0.05; }
   return { win: b.result === 'win', time: b.time, hpLeft: b.player.hp / b.player.maxHp };

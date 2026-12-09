@@ -71,9 +71,6 @@
   "levelStatBonus": 0,
   "levelSkillBonus": 0.15,
   "maxPartLevel": 5,
-  "enemyScalePerFight": 0.02,
-  "enemyFloorMult": 1.0,
-  "enemyStatMult": 0.8,
   "eliteChance": 0.25,
   "stageSize": [
     4,
@@ -666,5 +663,72 @@
     "_comment": "소형화: 장기를 뺀 칸 합이 below(22) 미만이면 모자란 칸마다 민첩 +agiPerCell(내림)·회피 +evaPerCell, 거기에 stepCells칸 모자랄 때마다 민첩 +agiPerStep 추가",
     "agiPerStep": 3,
     "stepCells": 3
+  },
+  "enemyStage": {
+    "_comment": "적 단계 보정: 적 수치 = 종족 시작 몸(플레이어 규칙) × 등급 배수 × 단계 배수. 층마다 [시작, 끝] 배수를 전투 번호(층당 fightsPerFloor)로 보간한다. 기준 형태는 예전 규칙(0.8 × (1+2%×전투 번호))의 성장 곡선을 그대로 쓰고, 종족 몸 수치가 유닛 직접값보다 커진 만큼 hp/atk/def 계수(kh·ka·kd)를 봇 시뮬로 맞췄다.",
+    "fightsPerFloor": 15,
+    "k": {
+      "hp": 0.4,
+      "atk": 0.3,
+      "def": 0.5
+    },
+    "floors": [
+      {
+        "hp": [
+          0.4,
+          0.512
+        ],
+        "atk": [
+          0.3,
+          0.384
+        ],
+        "def": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "hp": [
+          0.52,
+          0.632
+        ],
+        "atk": [
+          0.39,
+          0.474
+        ],
+        "def": [
+          0.65,
+          0.79
+        ]
+      },
+      {
+        "hp": [
+          0.64,
+          0.752
+        ],
+        "atk": [
+          0.48,
+          0.564
+        ],
+        "def": [
+          0.8,
+          0.94
+        ]
+      },
+      {
+        "hp": [
+          0.76,
+          0.872
+        ],
+        "atk": [
+          0.57,
+          0.654
+        ],
+        "def": [
+          0.95,
+          1.09
+        ]
+      }
+    ]
   }
 }
