@@ -541,6 +541,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .sacbar { scroll-margin-top: 100px; }
 
 .stn { font-style: normal; font-weight: 600; font-size: 11.5px; padding: 1px 6px 1px 5px; border-radius: 3px; background: rgba(255,255,255,.06); color: #c9c3d6; border-left: 2px solid #6b6478; white-space: nowrap; }
+.st-str { border-left-color: #b08450; } .st-agi { border-left-color: #a89c5a; } .st-vit { border-left-color: #b06a78; } .st-int { border-left-color: #8a78b0; } .st-spi { border-left-color: #5a98a0; } .st-dur { border-left-color: #6a88b0; }
 .st-maxHp { border-left-color: #b06a78; } .st-atk { border-left-color: #b08450; } .st-dex { border-left-color: #a89c5a; }
 .st-matk { border-left-color: #8a78b0; } .st-def { border-left-color: #6a88b0; } .st-mdef { border-left-color: #5a98a0; }
 .st-eva { border-left-color: #7aa090; } .st-speed { border-left-color: #8e86ac; } .st-taken { border-left-color: #a08060; }
