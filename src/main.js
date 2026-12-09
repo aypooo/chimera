@@ -666,7 +666,7 @@ function applyFocus() {
   if (!sacPhase()) focusShown = false;
   document.body.classList.toggle('focus-body', on);
   document.body.classList.toggle('reward-pick', !!(isNarrow() && S.phase === 'reward' && !S.focus && !S.tutRun));
-  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (sacPhase() ? document.querySelector('#body .sacbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' })), 30);
   else if (focusJump === 'top') setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
   focusJump = null;
 }
@@ -742,13 +742,14 @@ function compareHtml() {
   return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
+const CMP_ICON = { maxHp: '❤', atk: '⚔', dex: '⚡', matk: '✨', def: '🛡', mdef: '🔮', eva: '💨', speed: '⏩' };
 function cmpRows(a, b) {
   const rows = [];
   for (const [k, name, , unit = '', pre = ''] of CMP_ROWS) {
     const d = b[k] - a[k]; const dd = k === 'speed' ? Math.round(d * 100) / 100 : Math.round(d);
     if (!dd) continue;
     const show = (v) => pre + (k === 'speed' ? v.toFixed(2) : Math.round(v)) + unit;
-    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}">${name} ${show(a[k])}→${show(b[k])} <b>${dd > 0 ? '+' : ''}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
+    rows.push(`<span class="cmp ${dd > 0 ? 'up' : 'dn'}"><i class="stn st-${k}">${CMP_ICON[k] || ''} ${name}</i> <span class="cv">${show(a[k])}→${show(b[k])}</span> <b>${dd > 0 ? '▲ +' : '▼ '}${k === 'speed' ? dd.toFixed(2) : dd}${unit}</b></span>`);
   }
   const names = (pl) => pl.skills.map((x) => x.name);
   const sa = names(a), sb = names(b);
@@ -758,7 +759,7 @@ function cmpRows(a, b) {
   for (const t of tb.filter((t) => !ta.includes(t))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t}</span>`);
   for (const t of ta.filter((t) => !tb.includes(t))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t}</span>`);
   const td = Math.round((b.takenBonus - a.takenBonus) * 100);
-  if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}">받는 피해 ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '+' : ''}${td}%</b></span>`);
+  if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}"><i class="stn st-taken">☠ 받는 피해</i> ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '▲ +' : '▼ '}${td}%</b></span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
   return rows;
 }
@@ -1711,7 +1712,8 @@ function sacBarHtml() {
   const info = q ? `<div class="sacinfo"><b>${D.parts[q.id].name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${v.cells}칸`}</span></div>
       <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 살점 +${v.flesh}</button><button data-act="sac" data-uid="${q.uid}" data-mode="heal">🩸 체력 +${Math.round(v.heal * 100)}%</button></div>`
     : '<div class="sacinfo dim">바칠 파츠를 장비창에서 눌러 고르세요(붉은 점선 = 바칠 수 있음)</div>';
-  return `<div class="sacbar">${info}<button data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
+  const intro = '<div class="sacintro"><b>🩸 제물의 제단</b><div class="dim">몸에 붙은 파츠나 장기(몸통 제외) 하나를 바치면 대가로 <b>살점</b>이나 <b>체력</b>을 돌려줘요. 크기·레벨·등급이 클수록 많이 줘요. 바친 파츠는 사라지고, 여러 번 바칠 수 있어요. 다 끝나면 떠나기를 누르세요.</div></div>';
+  return `<div class="sacbar">${intro}${info}<button data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
 }
 function renderSacrifice() {
   return `<h2>🩸 제물의 제단</h2><p class="dim flavor">"몸의 일부를 바치면 제단이 대가를 돌려준다."</p>${hpStrip()}
