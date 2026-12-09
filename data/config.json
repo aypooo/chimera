@@ -10,7 +10,7 @@
   },
   "derive": {
     "atkPerStr": 2,
-    "hpPerVit": 5,
+    "hpPerVit": 2.5,
     "defPerDur": 2,
     "matkPerInt": 2,
     "mdefPerSpi": 1,
@@ -59,7 +59,7 @@
     "cellsPerStack": 3,
     "baseCells": 30,
     "agiPerStack": 3,
-    "takenPerStack": 0.08,
+    "takenPerStack": 0.05,
     "evaZeroAt": 99,
     "slowAt": 99,
     "slowMult": 0.8,
