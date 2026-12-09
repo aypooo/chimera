@@ -399,3 +399,9 @@ body.has-tut.has-held { padding-bottom: 240px; }
 .race-ogre { background: var(--ogre); --rc: var(--ogre); } .race-slime { background: var(--slime); --rc: var(--slime); }
 .pcard.race-ogre { border-color: var(--ogre); } .pcard.race-slime { border-color: var(--slime); }
 .skinfo { cursor: pointer; }
+
+#title { position: fixed; inset: 0; z-index: 90; background: radial-gradient(ellipse at 50% 35%, #2a1424 0%, #0b0709 75%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+.title-box h1 { font-size: 56px; letter-spacing: 6px; margin: 0 0 8px; color: #f2668e; }
+.title-btns { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.title-btns .big { font-size: 22px; padding: 12px 44px; }
+.title-btns .small { font-size: 12px; padding: 5px 10px; opacity: .8; }
