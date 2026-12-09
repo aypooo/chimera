@@ -367,3 +367,12 @@ body.has-tut.has-held { padding-bottom: 240px; }
 #heldbar .cmphead { color: var(--dim); width: 100%; }
 #heldbar .cmp.up { color: #7be09a; } #heldbar .cmp.dn { color: #ff8f9d; }
 #heldbar .cmp b { margin-left: 2px; }
+
+/* 부착 안 됨 표시: 붉은 빗금 + 글자. 미장착(사라질 파츠)·비작동(몸통에 안 닿음) */
+.part.loose:not(.shaped)::before, .part.detached:not(.shaped)::before { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(45deg, rgba(224,50,70,.55) 0 4px, rgba(0,0,0,0) 4px 9px); }
+.part.shaped.loose .pc, .part.shaped.detached .pc { background-image: repeating-linear-gradient(45deg, rgba(224,50,70,.55) 0 4px, rgba(0,0,0,0) 4px 9px); }
+.part .badtag { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); z-index: 6; pointer-events: none; white-space: nowrap;
+  font: 700 10px/1 sans-serif; color: #fff; background: #c0283c; padding: 2px 5px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.part.detached:not(.loose) .badtag { background: #8a5a2a; }
+.part.detached { opacity: .6; }
