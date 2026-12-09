@@ -537,9 +537,10 @@ function removeAnywhere(p) {
 function takeReward(i) {
   const r = S.rewards[i];
   if (S.rewardOut) {
-    if (S.rewardOut.i === i) revertReward();
-    else toast('보상은 하나만 고를 수 있어요. 꺼낸 보상을 먼저 되돌리세요');
-    return;
+    if (S.rewardOut.i === i) { revertReward(); return; }
+    // 다른 카드를 누르면 꺼낸 보상을 되돌리고 바로 그 카드로 바꾼다
+    if (S.held && S.held.uid !== S.rewardOut.uid) { toast('손에 든 파츠를 먼저 놓으세요'); return; }
+    revertReward(true);
   }
   // 꺼내기 직전 상태를 통째로 저장해 두고, 다시 누르면 그대로 되돌린다
   const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh });
@@ -611,6 +612,55 @@ function render() {
   renderHeader();
   renderBody();
   renderStage();
+  checkTutorial();
+}
+
+// ---------- 튜토리얼 ----------
+// 처음 한 번만: 첫 전리품 화면에서 '파츠 붙이기·바꾸기', 처음 살점이 생겼을 때 '살점'. 화면 아래 카드로 보이고 게임은 계속 조작할 수 있다.
+// 본 것과 '튜토리얼 건너뛰기' 체크는 브라우저에 저장된다.
+const TUT_KEY = 'chimera.tutorial.v1';
+const TUTORIALS = {
+  parts: { title: '파츠 붙이기와 바꾸기', pages: [
+    '<b>전리품 고르기</b><br>이기면 파츠 3개 중 하나를 가져가요. 카드를 누르면 그 파츠를 손에 들어요. 다른 카드를 누르면 바로 바꿔 들고, 같은 카드를 다시 누르면 내려놔요.',
+    '<b>몸에 붙이기</b><br>손에 들면 장비창에서 놓을 수 있는 칸이 초록으로 빛나요. 폰에서는 한 번 눌러 미리 보고, 같은 칸을 한 번 더 누르면 놓아요. 팔·다리는 초록 점(붙는 끝)이 몸통에 닿아야 작동해요. 회전·좌우 반전 버튼으로 방향을 바꿀 수 있어요.',
+    '<b>파츠 바꾸기</b><br>이미 붙어 있는 파츠 위에 놓으면 맞바꿔요. 떼어낸 파츠는 몸 둘레의 어두운 바닥에 놓여요. 같은 종류 파츠 위에 겹치면 흡수해서 레벨이 올라요.',
+    '<b>확정</b><br>몸에 붙지 않은 파츠(빨간 점선)는 다음으로 넘어가면 사라져요. 다 붙였으면 "확정하고 다음으로"를 눌러요. 아무것도 안 고르면 확률로 살점을 받아요.',
+  ] },
+  flesh: { title: '살점으로 몸 넓히기', pages: [
+    '<b>살점이 생겼어요</b><br>장비창의 "칸 늘리기"를 누르고 몸 바깥의 점선 칸을 누르면, 살점 1개로 칸이 하나 늘어나요. 다 늘렸으면 "완료"를 눌러요.',
+    '<b>살점을 쓰는 곳</b><br>칸이 늘면 큰 파츠나 팔·다리를 더 달 수 있어요. 더 큰 몸통으로 바꿀 때는 늘어나는 칸 수만큼, 전리품 다시 뽑기에는 1개가 들어요.',
+    '<b>비대화 주의</b><br>몸에 단 파츠가 18칸을 넘으면 3칸마다 비대화가 한 단계씩 쌓여요. 충전이 느려지고 받는 피해가 늘어나요.',
+  ] },
+};
+let tut = null; // { id, page }
+function tutState() {
+  try { return JSON.parse(localStorage.getItem(TUT_KEY)) || { seen: {}, skip: false }; } catch { return { seen: {}, skip: false }; }
+}
+function saveTut(st) { try { localStorage.setItem(TUT_KEY, JSON.stringify(st)); } catch { /* 저장소 없음 */ } }
+function checkTutorial() {
+  const st = tutState();
+  if (!tut && !st.skip && S.phase !== 'battle') {
+    if (S.phase === 'reward' && !st.seen.parts) tut = { id: 'parts', page: 0 };
+    else if (S.flesh > 0 && !st.seen.flesh && S.phase !== 'gameover') tut = { id: 'flesh', page: 0 };
+  }
+  if (tut && st.skip) tut = null;
+  renderTutorial();
+}
+function endTutorial() {
+  if (!tut) return;
+  const st = tutState(); st.seen[tut.id] = true; saveTut(st);
+  tut = null; renderTutorial();
+}
+function renderTutorial() {
+  let el = document.getElementById('tut');
+  document.body.classList.toggle('has-tut', !!tut);
+  if (!tut) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'tut'; el.className = 'tut'; document.body.appendChild(el); }
+  const T = TUTORIALS[tut.id], n = T.pages.length, last = tut.page === n - 1;
+  el.innerHTML = `<div class="tut-head"><span class="tut-title">튜토리얼 · ${T.title}</span><span class="dim">${tut.page + 1} / ${n}</span>
+      <button class="tut-x" data-act="tut-close">튜토리얼 닫기</button></div>
+    <div class="tut-body">${T.pages[tut.page]}</div>
+    <div class="tut-nav">${tut.page ? '<button data-act="tut-prev">이전</button>' : '<span></span>'}<button class="big" data-act="${last ? 'tut-close' : 'tut-next'}">${last ? '알겠어요' : '다음'}</button></div>`;
 }
 
 function renderHeader() {
@@ -640,6 +690,7 @@ function renderHeader() {
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
+      <label class="tut-skip"><input type="checkbox" id="tut-skip" ${tutState().skip ? 'checked' : ''}> 튜토리얼 건너뛰기</label>
     </div>`;
 }
 
@@ -973,12 +1024,12 @@ function renderRewards() {
     else inner = `<div class="pcard"><div class="pc-title">회복 물약</div><div>최대 체력의 ${Math.round(D.config.potionHealPct * 100)}% 회복</div></div>`;
     const taken = ro && ro.i === i;
     const state = taken ? `<div class="rstate">꺼냄 · 다시 누르면 되돌리기</div>` : '';
-    return `<button class="reward${taken ? ' taken' : ''}" data-reward="${i}" ${ro && !taken ? 'disabled' : ''}>${inner}${state}</button>`;
+    return `<button class="reward${taken ? ' taken' : ''}${ro && !taken ? ' other' : ''}" data-reward="${i}">${inner}${state}</button>`;
   }).join('');
   const loose = looseParts().length;
   return `<h2>승리 · 전리품</h2>${hpStrip(true)}
 
-    <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다시 눌러 되돌리고 다른 걸 고를 수 있어요.</p>
+    <p class="dim">하나를 꺼내 몸에 붙여 보세요. 확정하기 전까지는 다른 카드를 누르면 바로 바꿔 들고, 같은 카드를 다시 누르면 되돌려요.</p>
     <div class="rewards">${cards}</div>
     <div class="reroll-row"><button data-act="reroll" ${(S.held && S.held.uid !== ro?.uid) || (!S.freeRerolls && S.flesh < (D.config.rerollCost ?? 1)) ? 'disabled' : ''}>🎲 다시 뽑기 ${S.freeRerolls ? `(무료 ${S.freeRerolls}회)` : `(살점 ${D.config.rerollCost ?? 1} · 보유 ${S.flesh})`}</button>
       <span class="dim">${ro ? '꺼낸 보상은 되돌린 뒤 다시 뽑아요. ' : ''}약탈 특성과 정예 처치는 무료 다시 뽑기를 줘요.</span></div>
@@ -1202,6 +1253,11 @@ function hideTip() { const tip = $('#tip'); if (tip) tip.hidden = true; }
 
 // ---------- 이벤트 ----------
 function bindEvents() {
+  document.addEventListener('change', (e) => {
+    if (e.target.id !== 'tut-skip') return;
+    const st = tutState(); st.skip = e.target.checked; saveTut(st);
+    if (st.skip) { tut = null; renderTutorial(); toast('튜토리얼을 건너뛰어요'); } else { st.seen = {}; saveTut(st); toast('튜토리얼을 처음부터 다시 보여 줘요'); checkTutorial(); }
+  });
   document.addEventListener('click', (e) => {
     const t = e.target;
     // 특성 이름을 누르면 설명
@@ -1231,6 +1287,9 @@ function bindEvents() {
         'flesh-done': () => { S.unlockMode = false; render(); },
         'altar-flesh': () => { if (busy() || !looseGuard()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
         pause: () => { S.paused = !S.paused; renderStageControls(); },
+        'tut-next': () => { if (tut) { tut.page++; renderTutorial(); } },
+        'tut-prev': () => { if (tut) { tut.page = Math.max(0, tut.page - 1); renderTutorial(); } },
+        'tut-close': endTutorial,
       })[act]?.();
       return;
     }

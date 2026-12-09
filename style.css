@@ -152,6 +152,8 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   .hpbox .bar { flex: 1; width: auto; }
   .hbtns { margin-left: 0; width: 100%; order: 4; }
   .hbtns button { flex: 1; padding: 4px 6px; font-size: 13px; }
+  .hbtns { flex-wrap: wrap; }
+  .hbtns .tut-skip { flex-basis: 100%; justify-content: flex-end; }
   .dual { padding: 8px; gap: 8px; }
   .panel { padding: 10px; }
   .stats, .inv, .partinfo { max-width: none; }
@@ -330,3 +332,14 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .hpstrip .fill.healed { background: #6a8a52; }
 .hpstrip .hptext { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 14px; color: #fff; text-shadow: 0 1px 2px #000; }
 .stat { cursor: pointer; text-decoration: underline dotted rgba(255,255,255,.3); text-underline-offset: 3px; }
+
+.reward.other { opacity: .75; }
+.tut-skip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--dim); cursor: pointer; white-space: nowrap; }
+.tut { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(520px, calc(100vw - 16px)); z-index: 60;
+  background: #231c28; border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.tut-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.tut-title { font-weight: 700; color: #f2668e; flex: 1; }
+.tut-x { font-size: 12px; padding: 3px 8px; }
+.tut-body { line-height: 1.55; }
+.tut-nav { display: flex; justify-content: space-between; margin-top: 8px; }
+body.has-tut { padding-bottom: 200px; }
