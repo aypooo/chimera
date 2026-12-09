@@ -1490,11 +1490,12 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
-    ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}${sacPhase() ? sacBarHtml() : ''}
+    ${sacPhase() ? sacBarHtml() : ''}
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
-    <div class="boards">
+    <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
       <div class="board">${gridHtml('body')}</div>
       ${holdCompareHtml()}
+      ${S.phase === 'reward' && editable && !S.held ? bodyConfirmHtml() : ''}
     </div>
     ${editable && !S.tutRun ? vaultHtml() : ''}
     ${editable ? `<div class="boardbar"><span class="dim">몸 둘레의 어두운 바닥에 파츠를 임시로 둘 수 있어요. 몸에 붙지 않은 파츠는 다음으로 넘어가면 사라져요.</span>
