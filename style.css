@@ -492,3 +492,15 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .bodyconfirm .big { flex: 2; }
 .statstoggle { width: 100%; margin: 8px 0; padding: 8px; }
 @media (max-width: 899px) { body.focus-body #stage { display: none; } }
+
+@media (max-width: 899px) {
+  body.reward-pick #body { display: none; }
+  .holdcmp { display: flex; gap: 6px; margin: 0 0 8px; scroll-margin-top: 175px; }
+  .hcbox { flex: 1 1 0; min-width: 0; background: #1d1a26; border: 1px solid #3a2f44; border-radius: 8px; padding: 4px 6px; }
+  .hcbox.hchint { display: flex; align-items: center; font-size: 11.5px; }
+  .hclabel { font-size: 11px; color: var(--dim); margin-bottom: 2px; }
+  .pcard.mini { font-size: 11.5px; line-height: 1.3; }
+  .pcard.mini .thumb { float: left; width: 38px; height: 38px; margin: 0 6px 2px 0; }
+  .pcard.mini .pc-title { font-size: 12px; }
+  body.focus-body #body .held .pcard, body.focus-body #body .held > .dim { display: none; }
+}

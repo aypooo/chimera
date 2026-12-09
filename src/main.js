@@ -659,7 +659,8 @@ function applyFocus() {
   const on = !!(S.focus === 'body' && S.phase === 'reward' && isNarrow() && !S.tutRun);
   if (S.focus && !on) S.focus = null;
   document.body.classList.toggle('focus-body', on);
-  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+  document.body.classList.toggle('reward-pick', !!(isNarrow() && S.phase === 'reward' && !S.focus && !S.tutRun));
+  if (focusJump === 'body' || (on && focusJump === true)) setTimeout(() => (document.querySelector('#body .holdcmp') || document.querySelector('#body .boards') || document.getElementById('body'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   else if (focusJump === 'top') setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
   focusJump = null;
 }
@@ -1428,6 +1429,16 @@ function gridHtml(g) {
 }
 
 // 장비창 옆 확정 줄: 파츠를 붙이거나 강화한 뒤 스크롤 없이 바로 확정하거나 되돌린다
+// 폰에서 파츠를 쥐고 장비창에 있을 때: 왼쪽 위에 쥔 파츠(그림·능력치), 몸의 파츠를 눌러 보면 그 파츠를 옆에 놓고 비교
+function holdCompareHtml() {
+  if (!S.held || !(S.focus === 'body' && isNarrow())) return '';
+  let tq = null;
+  if (hoverSock) tq = S.body.parts.find((p) => p.uid === hoverSock.uid)?.organs[hoverSock.i] || null;
+  else if (hover && hover.g === 'body') tq = occupancy(D, S.body)[hover.y]?.[hover.x] || null;
+  if (tq === S.held) tq = null;
+  const mini = (q, label) => `<div class="hcbox"><div class="hclabel">${label}</div>${partCard(q, 'mini')}</div>`;
+  return `<div class="holdcmp">${mini(S.held, '쥔 파츠')}${tq ? mini(tq, '바꿀 파츠(지금)') : '<div class="hcbox hchint dim">몸의 파츠나 소켓을 누르면 여기에 옆으로 놓고 비교해 줘요</div>'}</div>`;
+}
 function bodyConfirmHtml() {
   const ro = S.rewardOut;
   const label = S.held ? '파츠를 먼저 놓으세요' : ro ? '✔ 확정하고 다음으로' : '선택 없이 다음으로';
@@ -1460,6 +1471,7 @@ function renderBody() {
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
+    ${holdCompareHtml()}
     ${S.phase === 'reward' && editable ? bodyConfirmHtml() : ''}
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '👁 편집으로 돌아가기' : '👁 몸만 보기'}</button></div>
     <div class="boards">
@@ -1965,7 +1977,7 @@ function bindEvents() {
           Promise.resolve(navigator.clipboard?.writeText(JSON.stringify(D.config, null, 2)))
             .then(() => toast('config JSON을 복사했어요'), () => toast('복사가 막혀 있어요'));
         },
-        'toggle-body': () => { S.bodyOpen = !S.bodyOpen; render(); },
+        'toggle-body': () => { if (isNarrow() && S.phase === 'reward' && !S.tutRun) { S.focus = S.focus ? null : 'body'; focusJump = S.focus ? true : 'top'; render(); return; } S.bodyOpen = !S.bodyOpen; render(); },
         'next-floor': nextFloor,
         rotate: rotateHeld, flip: flipHeld, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
