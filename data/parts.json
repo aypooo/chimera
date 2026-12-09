@@ -123,7 +123,8 @@
       2
     ],
     "stats": {
-      "agi": 2
+      "agi": 2,
+      "int": 1
     },
     "traits": [
       "venom"
@@ -171,7 +172,7 @@
       1
     ],
     "stats": {
-      "agi": 2
+      "agi": 1
     },
     "traits": [],
     "scout": true,
@@ -187,7 +188,7 @@
       2
     ],
     "stats": {
-      "agi": 2,
+      "agi": 1,
       "dur": -1
     },
     "traits": [
@@ -210,8 +211,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 1
     },
     "traits": [],
     "grade": "normal",
@@ -339,7 +339,7 @@
       3
     ],
     "stats": {
-      "agi": 1,
+      "agi": 2,
       "int": 1
     },
     "traits": [
@@ -409,7 +409,7 @@
     "stats": {
       "vit": 1,
       "int": 1,
-      "dur": 2
+      "dur": 1
     },
     "traits": [
       "spiked"
@@ -431,7 +431,7 @@
     ],
     "stats": {
       "vit": 1,
-      "int": 1,
+      "int": 2,
       "dur": -1
     },
     "traits": [],
@@ -453,7 +453,8 @@
     ],
     "stats": {
       "dur": 1,
-      "spi": 1
+      "spi": 1,
+      "vit": 1
     },
     "traits": [
       "hardened",
@@ -500,7 +501,7 @@
       ".X"
     ],
     "stats": {
-      "agi": 2,
+      "agi": 3,
       "dur": -1
     },
     "traits": [],
@@ -520,7 +521,7 @@
       2
     ],
     "stats": {
-      "agi": 2
+      "agi": 1
     },
     "traits": [
       "venom"
@@ -557,8 +558,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "spi": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -583,7 +583,7 @@
       "..X"
     ],
     "stats": {
-      "agi": 2,
+      "agi": 3,
       "dur": -1
     },
     "traits": [
@@ -605,7 +605,7 @@
       3
     ],
     "stats": {
-      "agi": 2,
+      "agi": 1,
       "vit": 2
     },
     "traits": [],
@@ -639,7 +639,7 @@
       "XX."
     ],
     "stats": {
-      "agi": 1
+      "agi": 6
     },
     "traits": [],
     "mods": {
@@ -669,7 +669,7 @@
       "XX"
     ],
     "stats": {
-      "agi": 2
+      "agi": 6
     },
     "traits": [],
     "skill": {
@@ -699,7 +699,6 @@
       2
     ],
     "stats": {
-      "agi": 1,
       "int": 1
     },
     "traits": [],
@@ -733,8 +732,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 1
     },
     "traits": [],
     "grade": "normal",
@@ -760,7 +758,8 @@
     ],
     "stats": {
       "str": 1,
-      "agi": 1
+      "agi": 1,
+      "vit": 1
     },
     "traits": [],
     "mods": {
@@ -794,8 +793,7 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 1
     },
     "traits": [],
     "skill": {
@@ -818,8 +816,7 @@
       2
     ],
     "stats": {
-      "agi": 1,
-      "vit": 1
+      "agi": 1
     },
     "traits": [],
     "skill": {
@@ -854,7 +851,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "traits": [
       "regen"
@@ -899,7 +896,8 @@
     ],
     "unique": true,
     "stats": {
-      "agi": 2
+      "agi": 2,
+      "int": 1
     },
     "traits": [
       "plunder",
@@ -930,7 +928,8 @@
       3
     ],
     "stats": {
-      "agi": 2
+      "str": 1,
+      "agi": 4
     },
     "traits": [
       "lifesteal"
@@ -972,7 +971,8 @@
       ".X"
     ],
     "stats": {
-      "agi": 2,
+      "agi": 4,
+      "vit": 1,
       "dur": -1
     },
     "traits": [],
@@ -992,7 +992,6 @@
       2
     ],
     "stats": {
-      "str": 1,
       "agi": 1
     },
     "traits": [
@@ -1031,8 +1030,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "agi": 1
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -1146,8 +1144,9 @@
       ".X"
     ],
     "stats": {
-      "str": 1,
-      "agi": 1
+      "str": 2,
+      "agi": 2,
+      "dur": 1
     },
     "traits": [
       "venom"
@@ -1193,7 +1192,8 @@
       "XX."
     ],
     "stats": {
-      "agi": 1
+      "agi": 2,
+      "vit": 2
     },
     "traits": [],
     "mods": {
@@ -1213,7 +1213,6 @@
       2
     ],
     "stats": {
-      "str": 1,
       "int": 1
     },
     "traits": [],
@@ -1247,7 +1246,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "traits": [
       "frenzy"
@@ -1283,8 +1282,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "int": 1
+      "agi": 1
     },
     "scout": true,
     "grade": "transcend",
@@ -1301,8 +1299,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "int": 1
+      "agi": 1
     },
     "scout": true,
     "grade": "chief",
@@ -1321,8 +1318,7 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "vit": 1
+      "int": 1
     },
     "grade": "chief",
     "rank": "D"
@@ -1340,8 +1336,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "int": 1
+      "agi": 1
     },
     "scout": true,
     "grade": "elite",
@@ -1377,7 +1372,7 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 1
     },
     "grade": "elite",
     "rank": "B"
@@ -1411,7 +1406,7 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 1
     },
     "skill": {
       "name": "화염구",
@@ -1440,7 +1435,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 2,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -1482,7 +1478,7 @@
       "X."
     ],
     "stats": {
-      "spi": 1
+      "spi": 3
     },
     "mods": {
       "evaAdd": 4,
@@ -1504,8 +1500,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "spi": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "D"
@@ -1589,7 +1584,7 @@
       3
     ],
     "stats": {
-      "vit": 3,
+      "vit": 2,
       "spi": 1
     },
     "sockets": {
@@ -1628,7 +1623,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
+      "vit": 2,
       "spi": 1
     },
     "grade": "normal",
@@ -1654,8 +1649,9 @@
       ".X"
     ],
     "stats": {
-      "vit": 1,
-      "dur": 1
+      "vit": 2,
+      "spi": 1,
+      "dur": 3
     },
     "mods": {
       "penaltyRelief": 0.4,
@@ -1688,7 +1684,7 @@
       3
     ],
     "stats": {
-      "int": 2
+      "int": 1
     },
     "skill": {
       "name": "물의 창",
@@ -1710,7 +1706,8 @@
       2
     ],
     "stats": {
-      "int": 2
+      "int": 3,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -1743,8 +1740,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "spi": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -1762,7 +1758,7 @@
       1
     ],
     "stats": {
-      "spi": 2
+      "spi": 1
     },
     "grade": "elite",
     "rank": "C"
@@ -1780,7 +1776,7 @@
     ],
     "stats": {
       "agi": 1,
-      "vit": 2
+      "vit": 1
     },
     "sockets": {
       "type": "torso",
@@ -1799,8 +1795,8 @@
       3
     ],
     "stats": {
-      "agi": 2,
-      "vit": 2
+      "agi": 1,
+      "vit": 1
     },
     "sockets": {
       "type": "torso",
@@ -1821,7 +1817,7 @@
       3
     ],
     "stats": {
-      "vit": 3,
+      "vit": 4,
       "dur": 1
     },
     "sockets": {
@@ -1843,8 +1839,8 @@
       3
     ],
     "stats": {
-      "agi": 2,
-      "vit": 2
+      "agi": 1,
+      "vit": 1
     },
     "sockets": {
       "type": "torso",
@@ -1864,8 +1860,7 @@
     ],
     "stats": {
       "str": 1,
-      "vit": 2,
-      "dur": 1
+      "vit": 1
     },
     "sockets": {
       "type": "torso",
@@ -1888,7 +1883,6 @@
       2
     ],
     "stats": {
-      "vit": 1,
       "int": 1,
       "spi": 1
     },
@@ -1911,8 +1905,7 @@
     "stats": {
       "vit": 1,
       "int": 1,
-      "spi": 2,
-      "dur": 1
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -1934,7 +1927,8 @@
     ],
     "stats": {
       "str": 1,
-      "agi": 1
+      "agi": 1,
+      "vit": 1
     },
     "skill": {
       "name": "할퀴기",
@@ -1964,7 +1958,6 @@
       3
     ],
     "stats": {
-      "str": 1,
       "agi": 1,
       "dur": -1
     },
@@ -1987,7 +1980,6 @@
       2
     ],
     "stats": {
-      "str": 1,
       "agi": 1
     },
     "sockets": {
@@ -2024,7 +2016,7 @@
       3
     ],
     "stats": {
-      "str": 1,
+      "str": 2,
       "vit": 3
     },
     "sockets": {
@@ -2045,7 +2037,6 @@
       1
     ],
     "stats": {
-      "vit": 1,
       "str": 1
     },
     "grade": "normal",
@@ -2064,8 +2055,7 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "str": 1
+      "int": 1
     },
     "grade": "elite",
     "rank": "D"
@@ -2166,7 +2156,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -2209,7 +2199,7 @@
       "XX."
     ],
     "stats": {
-      "dur": 1
+      "dur": 3
     },
     "mods": {
       "evaAdd": 3,
@@ -2233,8 +2223,7 @@
       3
     ],
     "stats": {
-      "str": 1,
-      "dur": 1
+      "str": 1
     },
     "skill": {
       "name": "돌발톱",
@@ -2256,8 +2245,7 @@
       2
     ],
     "stats": {
-      "int": 1,
-      "dur": 1
+      "int": 1
     },
     "sockets": {
       "type": "head",
@@ -2293,7 +2281,7 @@
     "stats": {
       "vit": 1,
       "spi": 1,
-      "dur": 2
+      "dur": 4
     },
     "sockets": {
       "type": "torso",
@@ -2315,8 +2303,7 @@
       1
     ],
     "stats": {
-      "dur": 1,
-      "spi": 1
+      "dur": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -2332,8 +2319,7 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "spi": 1
+      "int": 1
     },
     "scout": true,
     "grade": "elite",
@@ -2434,7 +2420,7 @@
       2
     ],
     "stats": {
-      "vit": 2,
+      "vit": 1,
       "spi": 1
     },
     "sockets": {
@@ -2473,7 +2459,7 @@
       1
     ],
     "stats": {
-      "spi": 2
+      "spi": 3
     },
     "grade": "elite",
     "rank": "D"
@@ -2526,6 +2512,7 @@
     ],
     "stats": {
       "str": 1,
+      "vit": 1,
       "int": 1
     },
     "sockets": {
@@ -2561,7 +2548,7 @@
     ],
     "stats": {
       "str": 2,
-      "vit": 4,
+      "vit": 2,
       "agi": -1
     },
     "sockets": {
@@ -2582,8 +2569,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "C"
@@ -2599,8 +2585,8 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "str": 1
+      "int": 2,
+      "str": 2
     },
     "scout": true,
     "grade": "elite",
@@ -2618,7 +2604,8 @@
       3
     ],
     "stats": {
-      "str": 2
+      "str": 4,
+      "agi": 1
     },
     "skill": {
       "name": "참수",
@@ -2640,7 +2627,6 @@
       3
     ],
     "stats": {
-      "str": 1,
       "agi": 1
     },
     "mods": {
@@ -2660,7 +2646,7 @@
       2
     ],
     "stats": {
-      "str": 1,
+      "str": 2,
       "agi": 1
     },
     "sockets": {
@@ -2696,8 +2682,8 @@
       3
     ],
     "stats": {
-      "str": 2,
-      "vit": 2
+      "str": 1,
+      "vit": 1
     },
     "sockets": {
       "type": "torso",
@@ -2719,8 +2705,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "str": 1
+      "vit": 1
     },
     "grade": "normal",
     "rank": "B"
@@ -2736,8 +2721,7 @@
       1
     ],
     "stats": {
-      "int": 1,
-      "agi": 1
+      "int": 1
     },
     "scout": true,
     "grade": "elite",
@@ -2752,7 +2736,7 @@
       3
     ],
     "stats": {
-      "agi": 2
+      "agi": 3
     },
     "traits": [
       "venom"
@@ -2778,8 +2762,7 @@
       1
     ],
     "stats": {
-      "agi": 1,
-      "spi": 1
+      "agi": 1
     },
     "traits": [
       "agile"
@@ -2834,7 +2817,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
+      "vit": 2,
       "str": 1
     },
     "socket": "torso",
@@ -2851,7 +2834,7 @@
       2
     ],
     "stats": {
-      "str": 1,
+      "str": 2,
       "vit": 1
     },
     "sockets": {
@@ -2886,7 +2869,7 @@
       3
     ],
     "stats": {
-      "vit": 5,
+      "vit": 4,
       "dur": 1,
       "agi": -1
     },
@@ -2928,7 +2911,7 @@
       4
     ],
     "stats": {
-      "vit": 6,
+      "vit": 4,
       "spi": 1,
       "agi": -1
     },
@@ -2949,7 +2932,8 @@
       3
     ],
     "stats": {
-      "int": 2
+      "int": 2,
+      "spi": 1
     },
     "sockets": {
       "type": "head",
@@ -2975,9 +2959,7 @@
       1
     ],
     "stats": {
-      "vit": 1,
-      "int": 2,
-      "spi": 2
+      "spi": 1
     },
     "sockets": {
       "type": "torso",
@@ -3034,11 +3016,11 @@
       1
     ],
     "stats": {
-      "int": 1,
+      "int": 2,
       "spi": 1
     },
     "socket": "head",
-    "grade": "elite",
+    "grade": "chief",
     "rank": "C",
     "slots": 2
   },
@@ -3090,7 +3072,8 @@
       3
     ],
     "stats": {
-      "str": 2
+      "str": 3,
+      "agi": 1
     },
     "skill": {
       "name": "발톱 후리기",
@@ -3120,7 +3103,6 @@
       3
     ],
     "stats": {
-      "str": 1,
       "agi": 1
     },
     "grade": "normal",
@@ -3139,7 +3121,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 3
     },
     "grade": "normal",
     "rank": "D"
@@ -3218,7 +3200,7 @@
       1
     ],
     "stats": {
-      "str": 1
+      "str": 2
     },
     "skill": {
       "name": "산성 뱉기",
@@ -3242,7 +3224,7 @@
       1
     ],
     "stats": {
-      "str": 1
+      "str": 2
     },
     "skill": {
       "name": "집어삼키기",
@@ -3267,7 +3249,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "grade": "normal",
     "rank": "D"
