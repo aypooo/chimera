@@ -16,7 +16,7 @@
     "mdefPerSpi": 1,
     "dexPerAgi": 2,
     "evaPerAgi": 1,
-    "evaCap": 40,
+    "evaCap": 70,
     "speedPerAgi": 0.02,
     "hpBase": 100,
     "enemyHpPerVit": 10

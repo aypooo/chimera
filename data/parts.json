@@ -143,7 +143,7 @@
     "grade": "chief",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "goblin_head": {
@@ -203,7 +203,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5,
+      "evaAdd": 3,
       "speedMult": 1.03
     }
   },
@@ -1462,7 +1462,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "imp_head": {
@@ -2435,7 +2435,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "mycoid_leg": {
@@ -2455,7 +2455,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "mycoid_head": {
@@ -3268,7 +3268,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "gargoyle_leg": {
@@ -3289,7 +3289,7 @@
     "grade": "normal",
     "rank": "C",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "spider_shortleg": {
@@ -3308,7 +3308,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "lizard_leg": {
@@ -3326,7 +3326,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 5
+      "evaAdd": 3
     }
   },
   "slime_acid": {
