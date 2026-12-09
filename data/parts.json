@@ -558,7 +558,7 @@
     ],
     "stats": {
       "vit": 1,
-      "spi": 2
+      "spi": 1
     },
     "traits": [],
     "grade": "normal",
@@ -606,7 +606,7 @@
     ],
     "stats": {
       "agi": 1,
-      "vit": 2
+      "vit": 1
     },
     "traits": [],
     "sockets": {
@@ -618,8 +618,8 @@
       "legs": 4
     },
     "_note": "다리 기준 4개: 다리 3~4개까지는 추가 다리 페널티·이득이 없고, 2개면 다리 부족 페널티",
-    "grade": "transcend",
-    "rank": "B"
+    "grade": "elite",
+    "rank": "D"
   },
   "harpy_wing": {
     "name": "하피 날개",
@@ -2778,7 +2778,7 @@
       "base": "agi",
       "hits": 2
     },
-    "grade": "elite",
+    "grade": "normal",
     "rank": "D"
   },
   "web_gland": {
@@ -2797,7 +2797,7 @@
     "traits": [
       "agile"
     ],
-    "grade": "chief",
+    "grade": "elite",
     "rank": "D"
   },
   "ogre_arm": {
