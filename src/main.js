@@ -2035,6 +2035,8 @@ function skillDesc(s) {
     const T = D.traits[t];
     if (t === 'lifesteal') return `흡혈${n > 1 ? '×' + n : ''}: 준 피해의 ${Math.min(n, T.max || 99) * T.pct}% 회복`;
     if (t === 'venom') return `맹독: 초당 ${T.dps} · ${T.dur}초 독 부여`;
+    if (t === 'bleed') return `출혈: 초당 ${T.dps} · ${T.dur}초 출혈 부여`;
+    if (t === 'stun') return `기절: ${T.dur}초 기절`;
     return `${T.name}${n > 1 ? '×' + n : ''}`;
   });
   const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;

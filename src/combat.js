@@ -195,6 +195,8 @@ export class Battle {
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
+      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
+      if (s.bound?.stun) { t.stun = Math.max(t.stun, this.T.stun.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
       for (const e of s.effects || []) {
         if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
         else this.addDot(t, e.type, e.dps, e.dur);

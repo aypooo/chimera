@@ -269,7 +269,9 @@
       "str": 5,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "sockets": {
       "type": "head",
       "count": 1
@@ -279,12 +281,6 @@
       "type": "phys",
       "cd": 5.0,
       "power": 0.7,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.0
-        }
-      ],
       "base": "str"
     },
     "grade": "normal",
@@ -363,20 +359,14 @@
       "str": -1
     },
     "traits": [
-      "execution"
+      "execution",
+      "bleed"
     ],
     "skill": {
       "name": "뼈 찌르기",
       "type": "phys",
       "cd": 2.2,
       "power": 0.294,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "normal",
@@ -397,7 +387,8 @@
       "vit": -1
     },
     "traits": [
-      "undead"
+      "undead",
+      "venom"
     ],
     "sockets": {
       "type": "head",
@@ -408,13 +399,6 @@
       "type": "magic",
       "cd": 4.0,
       "power": 1.3,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 3,
-          "dur": 4
-        }
-      ],
       "base": "int"
     },
     "grade": "chief",
@@ -552,13 +536,6 @@
       "type": "phys",
       "cd": 2.2,
       "power": 0.177,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "normal",
@@ -703,19 +680,14 @@
       "type": "phys",
       "cd": 2.2,
       "power": 0.208,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 1,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "elite",
     "rank": "D",
     "core": true,
-    "traits": []
+    "traits": [
+      "bleed"
+    ]
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -729,18 +701,14 @@
       "int": 5,
       "vit": -1
     },
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "skill": {
       "name": "괴성",
       "type": "magic",
       "cd": 6.0,
       "power": 0.3,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.8
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -791,18 +759,14 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
       "cd": 4.0,
       "power": 0.474,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.6
-        }
-      ],
       "hits": 2
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
@@ -846,19 +810,14 @@
       "agi": 5,
       "vit": -1
     },
-    "traits": [],
+    "traits": [
+      "bleed"
+    ],
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.0,
       "power": 0.235,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "normal",
@@ -966,20 +925,14 @@
       "int": -1
     },
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "bleed"
     ],
     "skill": {
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.8,
       "power": 0.242,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 1,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "chief",
@@ -1029,20 +982,14 @@
     },
     "traits": [
       "frenzy",
-      "lifesteal"
+      "lifesteal",
+      "bleed"
     ],
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.2,
       "power": 0.381,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "sockets": {
@@ -1086,19 +1033,14 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "stun"
     ],
     "skill": {
       "name": "내려찍기",
       "type": "phys",
       "cd": 4.2,
       "power": 1.8,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.5
-        }
-      ],
       "base": "str",
       "acc": 70
     },
@@ -1203,13 +1145,6 @@
       "type": "phys",
       "cd": 3.0,
       "power": 0.338,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 4
-        }
-      ],
       "hits": 2
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
@@ -1257,18 +1192,14 @@
       "str": 2,
       "vit": -1
     },
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "skill": {
       "name": "포효",
       "type": "magic",
       "cd": 5.0,
       "power": 1.2,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.8
-        }
-      ],
       "base": "int"
     },
     "sockets": {
@@ -1449,7 +1380,9 @@
     "core": true
   },
   "imp_arm": {
-    "traits": [],
+    "traits": [
+      "bleed"
+    ],
     "name": "임프 팔",
     "race": "imp",
     "slot": "arm",
@@ -1465,13 +1398,6 @@
       "type": "magic",
       "cd": 2.6,
       "power": 1.0,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 1,
-          "dur": 2
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -1479,7 +1405,9 @@
     "core": false
   },
   "imp_head": {
-    "traits": [],
+    "traits": [
+      "venom"
+    ],
     "name": "임프 머리",
     "race": "imp",
     "slot": "head",
@@ -1501,13 +1429,6 @@
       "type": "magic",
       "cd": 4.0,
       "power": 0.8,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "base": "int"
     },
     "grade": "chief",
@@ -1580,7 +1501,8 @@
   },
   "dryad_arm": {
     "traits": [
-      "regen"
+      "regen",
+      "bleed"
     ],
     "name": "드라이어드 덩굴팔",
     "race": "dryad",
@@ -1597,13 +1519,6 @@
       "type": "magic",
       "cd": 3.0,
       "power": 0.9,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -1692,7 +1607,9 @@
     "core": true
   },
   "naga_tail": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "나가 꼬리",
     "race": "naga",
     "slot": "tail",
@@ -1721,12 +1638,6 @@
       "type": "phys",
       "cd": 4.5,
       "power": 0.6,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.8
-        }
-      ],
       "base": "str"
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
@@ -1761,7 +1672,9 @@
     "core": false
   },
   "naga_head": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "나가 머리",
     "race": "naga",
     "slot": "head",
@@ -1783,12 +1696,6 @@
       "type": "magic",
       "cd": 6.0,
       "power": 0.5,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.2
-        }
-      ],
       "base": "int"
     },
     "grade": "elite",
@@ -1998,7 +1905,8 @@
   },
   "ghoul_claw": {
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "venom"
     ],
     "name": "구울 손톱팔",
     "race": "ghoul",
@@ -2017,13 +1925,6 @@
       "type": "phys",
       "cd": 2.0,
       "power": 0.338,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 1,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "chief",
@@ -2048,7 +1949,8 @@
   },
   "ghoul_head": {
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "bleed"
     ],
     "name": "구울 머리",
     "race": "ghoul",
@@ -2070,13 +1972,6 @@
       "type": "phys",
       "cd": 3.4,
       "power": 0.265,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "hits": 2
     },
     "grade": "normal",
@@ -2338,7 +2233,9 @@
     "core": false
   },
   "gargoyle_head": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "가고일 머리",
     "race": "gargoyle",
     "slot": "head",
@@ -2360,12 +2257,6 @@
       "type": "magic",
       "cd": 6.0,
       "power": 0.4,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.5
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -2455,13 +2346,6 @@
       "type": "magic",
       "cd": 3.0,
       "power": 0.7,
-      "effects": [
-        {
-          "type": "poison",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -2487,7 +2371,9 @@
     "core": false
   },
   "mycoid_head": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "마이코니드 갓머리",
     "race": "mycoid",
     "slot": "head",
@@ -2508,12 +2394,6 @@
       "type": "magic",
       "cd": 5.0,
       "power": 0.5,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.0
-        }
-      ],
       "base": "int"
     },
     "grade": "normal",
@@ -2630,7 +2510,8 @@
   },
   "cyclops_head": {
     "traits": [
-      "sure"
+      "sure",
+      "stun"
     ],
     "name": "사이클롭스 머리",
     "race": "cyclops",
@@ -2655,12 +2536,6 @@
       "type": "magic",
       "cd": 6.0,
       "power": 0.54,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.2
-        }
-      ],
       "base": "int"
     },
     "grade": "chief",
@@ -2777,7 +2652,9 @@
     "core": false
   },
   "minotaur_head": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "미노타우로스 머리",
     "race": "minotaur",
     "slot": "head",
@@ -2799,12 +2676,6 @@
       "type": "phys",
       "cd": 4.5,
       "power": 0.888,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 0.6
-        }
-      ],
       "hits": 2,
       "acc": 70
     },
@@ -2986,7 +2857,9 @@
     "core": false
   },
   "ogre_head": {
-    "traits": [],
+    "traits": [
+      "stun"
+    ],
     "name": "오우거 머리",
     "race": "ogre",
     "slot": "head",
@@ -3008,12 +2881,6 @@
       "type": "phys",
       "cd": 5.0,
       "power": 0.9,
-      "effects": [
-        {
-          "type": "stun",
-          "dur": 1.0
-        }
-      ],
       "base": "str",
       "acc": 80
     },
@@ -3252,7 +3119,9 @@
     "core": false
   },
   "manticore_arm": {
-    "traits": [],
+    "traits": [
+      "bleed"
+    ],
     "name": "맨티코어 앞발",
     "race": "manticore",
     "slot": "arm",
@@ -3270,13 +3139,6 @@
       "type": "phys",
       "cd": 2.6,
       "power": 0.9,
-      "effects": [
-        {
-          "type": "bleed",
-          "dps": 2,
-          "dur": 3
-        }
-      ],
       "base": "str",
       "hits": 2,
       "acc": 70
