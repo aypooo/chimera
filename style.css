@@ -611,3 +611,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
   .part.tiny .sock { width: 32px !important; height: 32px !important; }
   .sock.wide { width: 90px !important; }
 }
+
+/* 살점 표시: 장비창 오른쪽 위 오버레이 */
+.flesh-ov { position: absolute; top: 6px; right: 6px; z-index: 5; display: flex; align-items: center; gap: 6px; background: #241e28ee; border: 1px solid #6a4a5a; border-radius: 8px; padding: 3px 8px; font-size: 12px; margin: 0; }
+.flesh-ov button { min-height: 0; padding: 1px 8px; font-size: 12px; }
+.flesh-ov.need { border-color: #e0a040; }
+.flesh-ov.on { border-color: var(--cd); }

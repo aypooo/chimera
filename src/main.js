@@ -1548,10 +1548,12 @@ function renderBody() {
       ${partCard(S.held)}
       <div class="dim">회전·반전·내려놓기·버리기는 화면 아래 도구 줄에서 바로 눌러요(키보드 R·F·Esc).</div>
     </div>` : '';
+  // 살점: 장비창 오른쪽 위에 겹쳐 놓는 작은 표시
+  const needUse = S.flesh > fleshCarry() ? S.flesh - fleshCarry() : 0;
   const unlock = S.unlockMode
-    ? `<div class="held"><div class="label">살점 ${S.flesh}개: 몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. (비대화는 늘린 칸이 아니라 장착한 파츠가 차지한 칸 수로 정해져요.) <button data-act="flesh-done">그만 붙이기</button></div></div>`
+    ? `<div class="flesh-ov on" title="몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. 비대화는 늘린 칸이 아니라 장착한 파츠가 차지한 칸 수로 정해져요.">🥩 <b>${S.flesh}</b> · 점선 칸을 누르세요 <button data-act="flesh-done">그만</button></div>`
     : editable && S.flesh > 0 && !S.levelPick
-      ? `<div class="flesh-bar">🥩 살점 <b>${S.flesh}</b>개 · ${S.flesh > fleshCarry() ? `넘어가기 전에 ${S.flesh - fleshCarry()}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
+      ? `<div class="flesh-bar flesh-ov${needUse ? ' need' : ''}" title="${needUse ? `넘어가기 전에 ${needUse}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`}">🥩 살점 <b>${S.flesh}</b>${needUse ? ` <span class="warnc">(${needUse}개 사용 필요)</span>` : ''} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
       : '';
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
@@ -1563,12 +1565,12 @@ function renderBody() {
     ${sacPhase() ? sacBarHtml() : ''}
     <div class="topinfo">${infoBarHtml(p)}</div>
     <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
-      <div class="board">${gridHtml('body')}${editable ? `<button class="trash boardtrash ${S.held ? 'armed' : ''}" data-act="trash">🗑 버리기</button>` : ''}</div>
+      <div class="board">${unlock}${gridHtml('body')}${editable ? `<button class="trash boardtrash ${S.held ? 'armed' : ''}" data-act="trash">🗑 버리기</button>` : ''}</div>
       ${holdCompareHtml()}
       ${S.phase === 'reward' && editable && !S.held ? bodyConfirmHtml() : ''}
     </div>
     ${editable && !S.tutRun ? vaultHtml() : ''}
-    ${held}${unlock}${digest}
+    ${held}${digest}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}`;
 }
 
