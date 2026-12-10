@@ -449,7 +449,7 @@ export function partStats(D, p) {
 // 크기: 칸을 많이 차지하는 파츠일수록 주 스탯(가장 높은 양수 스탯)이 오르고,
 // heavyFrom칸 이상이면 넘친 칸마다 주 스탯 +heavyStatPerCell, 받는 피해는 heavyBands 구간 표(heavyTaken). 장기는 제외.
 // 큰 파츠 받는 피해: 칸 수가 구간(heavyBands: [시작 칸, 피해])에 들면 그 값, 마지막 구간(12칸)을 넘으면 칸당 heavyBeyond씩 추가.
-// 몸통·머리는 기준이 늦은 만큼(bodyHeavyFrom) 칸 수를 깎아서 같은 표를 쓴다.
+// 머리(headHeavyFrom)·몸통(torsoHeavyFrom)은 그 칸 수를 표의 첫 구간(4칸)으로 보고 같은 표를 쓴다.
 function heavyTaken(S, cells) {
   const B = S.heavyBands || [];
   let t = 0;
@@ -461,14 +461,15 @@ export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
   const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0, dmg: 0, taken: 0 };
   if (!S || def.slot === 'organ') return none;
-  const bodySlot = def.slot === 'torso' || def.slot === 'head'; // 몸통·머리는 크기 보너스 없이 크기 페널티만(기준 bodyHeavyFrom)
+  const bodySlot = def.slot === 'torso' || def.slot === 'head'; // 몸통·머리는 크기 보너스 없이 크기 페널티만
+  const from = def.slot === 'torso' ? (S.torsoHeavyFrom ?? 6) : def.slot === 'head' ? (S.headHeavyFrom ?? 4) : S.heavyFrom;
   const cells = partShape(D, id, 0).cells.length;
   const pos = Object.entries(def.stats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-  const heavy = Math.max(0, cells - (bodySlot ? (S.bodyHeavyFrom ?? 8) : S.heavyFrom) + 1);
+  const heavy = Math.max(0, cells - from + 1);
   const amount = pos.length && !bodySlot ? Math.floor((cells - 1) * S.statPerCell + heavy * (S.heavyStatPerCell || 0) + 1e-9) : 0;
   return {
     cells, stat: amount ? pos[0][0] : null, amount,
-    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: heavyTaken(S, cells - (bodySlot ? (S.bodyHeavyFrom ?? 8) - S.heavyFrom : 0)),
+    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: heavyTaken(S, cells - from + S.heavyFrom),
   };
 }
 
