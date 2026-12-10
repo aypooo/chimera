@@ -806,7 +806,6 @@
       "slots": [
         "torso"
       ],
-      "minCells": 3,
       "maxCells": 4
     },
     {
