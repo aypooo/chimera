@@ -57,7 +57,7 @@
   "battleSpeed": 1.0,
   "overgrowth": {
     "cellsPerStack": 3,
-    "baseCells": 30,
+    "baseCells": 28,
     "agiPerStack": 3,
     "takenPerStack": 0.05,
     "evaZeroAt": 99,

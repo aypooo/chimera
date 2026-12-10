@@ -847,7 +847,7 @@ const TUTORIALS = {
     { target: () => q$('.flesh-bar'), text: '<b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
     { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < tut.flesh0 || !S.unlockMode },
     { target: () => q$('[data-act=flesh-done]'), text: '다 늘렸으면 <b>완료</b>를 눌러요.', done: () => !S.unlockMode },
-    { target: () => [], info: true, text: '살점은 더 큰 몸통으로 바꿀 때와 전리품 다시 뽑기에도 써요. 몸에 단 파츠(장기 제외)가 30칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 민첩·정신이 깎이고 받는 피해가 늘어요.<br><br><b>튜토리얼 끝!</b> 연습은 여기까지이고, 새 런을 시작해요.' },
+    { target: () => [], info: true, text: '살점은 더 큰 몸통으로 바꿀 때와 전리품 다시 뽑기에도 써요. 몸에 단 파츠(장기 제외)가 28칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 민첩·정신이 깎이고 받는 피해가 늘어요.<br><br><b>튜토리얼 끝!</b> 연습은 여기까지이고, 새 런을 시작해요.' },
   ] },
 };
 let tut = null; // { id, step, flesh0 }

@@ -540,11 +540,11 @@
       "agi": 2,
       "vit": 2,
       "str": -1,
-      "dur": 2
+      "dur": 3
     },
     "traits": [],
     "grade": "chief",
-    "rank": "D",
+    "rank": "C",
     "mods": {
       "evaAdd": 2,
       "speedMult": 1.03
@@ -562,7 +562,7 @@
     "stats": {
       "agi": 4,
       "dur": -1,
-      "spi": 2
+      "spi": 3
     },
     "traits": [
       "venom"
@@ -583,7 +583,7 @@
       "hits": 2
     },
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "sockets": {
       "type": "head",
       "count": 1
@@ -600,11 +600,12 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 1,
+      "str": 1
     },
     "traits": [],
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "matriarch_leg": {
@@ -627,14 +628,13 @@
     ],
     "stats": {
       "agi": 3,
-      "vit": 2,
-      "int": -1
+      "vit": 2
     },
     "traits": [
       "agile"
     ],
     "grade": "chief",
-    "rank": "D",
+    "rank": "C",
     "mods": {
       "evaAdd": 2,
       "speedMult": 1.03
@@ -653,7 +653,8 @@
       "vit": 2,
       "agi": 2,
       "int": -1,
-      "str": 2
+      "str": 4,
+      "dur": 1
     },
     "traits": [],
     "sockets": {
@@ -666,7 +667,7 @@
     },
     "_note": "다리 기준 4개: 다리 3~4개까지는 추가 다리 페널티·이득이 없고, 2개면 다리 부족 페널티",
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "harpy_wing": {
@@ -1389,11 +1390,11 @@
       1
     ],
     "stats": {
-      "int": 1
+      "int": 2
     },
     "scout": true,
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "harpy_eye": {
@@ -1768,7 +1769,7 @@
     "slot": "tail",
     "size": [
       2,
-      3
+      4
     ],
     "attach": [
       0,
@@ -1778,11 +1779,12 @@
     "shape": [
       "X.",
       "XX",
+      "XX",
       ".X"
     ],
     "stats": {
-      "str": 5,
-      "vit": 2,
+      "str": 6,
+      "vit": 3,
       "agi": -1
     },
     "mods": {
@@ -2935,13 +2937,15 @@
     "race": "minotaur",
     "slot": "torso",
     "size": [
-      2,
+      4,
       3
     ],
     "stats": {
       "vit": 5,
       "str": 3,
-      "dur": -1
+      "dur": -1,
+      "int": 3,
+      "spi": 3
     },
     "sockets": {
       "type": "torso",
@@ -2999,8 +3003,7 @@
     "stats": {
       "agi": 3,
       "vit": 1,
-      "dur": -1,
-      "str": 1
+      "str": 2
     },
     "traits": [
       "venom"
@@ -3014,7 +3017,7 @@
       "hits": 2
     },
     "grade": "elite",
-    "rank": "D",
+    "rank": "C",
     "core": true
   },
   "web_gland": {
@@ -3027,13 +3030,14 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 1,
+      "dur": 1
     },
     "traits": [
       "agile"
     ],
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "ogre_arm": {
@@ -3488,7 +3492,7 @@
     "slot": "leg",
     "size": [
       1,
-      4
+      3
     ],
     "startPair": true,
     "stats": {
@@ -3498,7 +3502,7 @@
       "int": -1
     },
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "lizard_leg": {
