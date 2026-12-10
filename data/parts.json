@@ -40,8 +40,7 @@
       "name": "주먹",
       "type": "phys",
       "cd": 2.5,
-      "power": 0.7,
-      "base": "hybrid",
+      "power": 0.592,
       "hits": 2
     },
     "grade": "normal",
@@ -146,8 +145,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.4,
-      "power": 0.234,
-      "base": "agi",
+      "power": 0.162,
       "hits": 2
     },
     "grade": "chief",
@@ -252,7 +250,8 @@
       "type": "phys",
       "cd": 3.2,
       "power": 1.5,
-      "base": "str"
+      "base": "str",
+      "acc": 90
     },
     "grade": "chief",
     "rank": "D",
@@ -286,7 +285,8 @@
           "dur": 1.0
         }
       ],
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "normal",
     "rank": "D",
@@ -370,7 +370,7 @@
       "name": "뼈 찌르기",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.425,
+      "power": 0.294,
       "effects": [
         {
           "type": "bleed",
@@ -378,7 +378,6 @@
           "dur": 3
         }
       ],
-      "base": "agi",
       "hits": 2
     },
     "grade": "normal",
@@ -553,7 +552,7 @@
       "name": "독니",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.255,
+      "power": 0.177,
       "effects": [
         {
           "type": "poison",
@@ -561,7 +560,6 @@
           "dur": 3
         }
       ],
-      "base": "agi",
       "hits": 2
     },
     "grade": "normal",
@@ -706,7 +704,7 @@
       "name": "발톱 할퀴기",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.3,
+      "power": 0.208,
       "effects": [
         {
           "type": "bleed",
@@ -714,7 +712,6 @@
           "dur": 3
         }
       ],
-      "base": "agi",
       "hits": 2
     },
     "grade": "elite",
@@ -800,15 +797,15 @@
       "name": "꼬리치기",
       "type": "phys",
       "cd": 4.0,
-      "power": 0.56,
+      "power": 0.474,
       "effects": [
         {
           "type": "stun",
           "dur": 0.6
         }
       ],
-      "base": "hybrid",
-      "hits": 2
+      "hits": 2,
+      "acc": 85
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "chief",
@@ -832,8 +829,7 @@
       "name": "발톱",
       "type": "phys",
       "cd": 2.4,
-      "power": 0.55,
-      "base": "hybrid",
+      "power": 0.465,
       "hits": 2
     },
     "grade": "normal",
@@ -857,7 +853,7 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.0,
-      "power": 0.34,
+      "power": 0.235,
       "effects": [
         {
           "type": "bleed",
@@ -865,8 +861,8 @@
           "dur": 3
         }
       ],
-      "base": "agi",
-      "hits": 2
+      "hits": 2,
+      "acc": 90
     },
     "grade": "normal",
     "rank": "D",
@@ -918,7 +914,8 @@
       "type": "phys",
       "cd": 4.5,
       "power": 2.4,
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "D",
@@ -951,9 +948,8 @@
       "name": "금화 세례",
       "type": "phys",
       "cd": 2.0,
-      "power": 0.113,
-      "hits": 3,
-      "base": "agi"
+      "power": 0.078,
+      "hits": 3
     },
     "grade": "chief",
     "rank": "D",
@@ -979,7 +975,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.8,
-      "power": 0.35,
+      "power": 0.242,
       "effects": [
         {
           "type": "bleed",
@@ -987,7 +983,6 @@
           "dur": 3
         }
       ],
-      "base": "agi",
       "hits": 2
     },
     "grade": "chief",
@@ -1043,7 +1038,7 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.2,
-      "power": 0.45,
+      "power": 0.381,
       "effects": [
         {
           "type": "bleed",
@@ -1051,8 +1046,8 @@
           "dur": 3
         }
       ],
-      "base": "hybrid",
-      "hits": 2
+      "hits": 2,
+      "acc": 90
     },
     "sockets": {
       "type": "head",
@@ -1108,7 +1103,8 @@
           "dur": 0.5
         }
       ],
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "elite",
     "rank": "C",
@@ -1210,7 +1206,7 @@
       "name": "독침",
       "type": "phys",
       "cd": 3.0,
-      "power": 0.4,
+      "power": 0.338,
       "effects": [
         {
           "type": "poison",
@@ -1218,8 +1214,8 @@
           "dur": 4
         }
       ],
-      "base": "hybrid",
-      "hits": 2
+      "hits": 2,
+      "acc": 90
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
     "grade": "chief",
@@ -1736,7 +1732,8 @@
           "dur": 0.8
         }
       ],
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
@@ -2024,7 +2021,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 2.0,
-      "power": 0.4,
+      "power": 0.338,
       "effects": [
         {
           "type": "poison",
@@ -2032,7 +2029,6 @@
           "dur": 3
         }
       ],
-      "base": "hybrid",
       "hits": 2
     },
     "grade": "chief",
@@ -2078,7 +2074,7 @@
       "name": "게걸스러운 물기",
       "type": "phys",
       "cd": 3.4,
-      "power": 0.383,
+      "power": 0.265,
       "effects": [
         {
           "type": "bleed",
@@ -2086,8 +2082,8 @@
           "dur": 3
         }
       ],
-      "base": "agi",
-      "hits": 2
+      "hits": 2,
+      "acc": 90
     },
     "grade": "normal",
     "rank": "D",
@@ -2176,7 +2172,8 @@
       "type": "phys",
       "cd": 3.6,
       "power": 1.35,
-      "base": "str"
+      "base": "str",
+      "acc": 90
     },
     "grade": "elite",
     "rank": "C",
@@ -2612,7 +2609,8 @@
       "type": "phys",
       "cd": 4.2,
       "power": 1.62,
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "B",
@@ -2757,7 +2755,8 @@
       "type": "phys",
       "cd": 5.0,
       "power": 2.0,
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "C",
@@ -2803,15 +2802,15 @@
       "name": "들이받기",
       "type": "phys",
       "cd": 4.5,
-      "power": 1.05,
+      "power": 0.888,
       "effects": [
         {
           "type": "stun",
           "dur": 0.6
         }
       ],
-      "base": "hybrid",
-      "hits": 2
+      "hits": 2,
+      "acc": 85
     },
     "grade": "elite",
     "rank": "C",
@@ -2900,8 +2899,7 @@
       "name": "독침",
       "type": "phys",
       "cd": 2.2,
-      "power": 0.45,
-      "base": "agi",
+      "power": 0.312,
       "hits": 2
     },
     "grade": "elite",
@@ -2949,7 +2947,8 @@
       "type": "phys",
       "cd": 4.0,
       "power": 1.7,
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "elite",
     "rank": "C",
@@ -3019,7 +3018,8 @@
           "dur": 1.0
         }
       ],
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "normal",
     "rank": "C",
@@ -3415,7 +3415,8 @@
       "cd": 3.2,
       "power": 0.9,
       "pierce": 0.4,
-      "base": "str"
+      "base": "str",
+      "acc": 90
     },
     "grade": "chief",
     "rank": "C",
@@ -3440,7 +3441,8 @@
       "type": "phys",
       "cd": 5.5,
       "power": 1.9,
-      "base": "str"
+      "base": "str",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "C",

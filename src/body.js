@@ -446,6 +446,7 @@ export function deriveCombat(D, stats, enemy = false) {
     mdef: Math.max(0, stats.spi * d.mdefPerSpi),
     eva: Math.min(d.evaCap, Math.max(0, stats.agi * d.evaPerAgi)),
     speed: Math.max(0.2, 1 + stats.agi * d.speedPerAgi),
+    acc: (stats.agi - (d.accRefAgi ?? 4)) * (d.accPerAgi ?? 2), // 명중 보정: 민첩 기준 위/아래
   };
 }
 
@@ -618,7 +619,7 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: Math.max(0, arms - (cfg.accuracy?.armFree ?? 2)) * (cfg.accuracy?.armPenalty ?? 0), overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

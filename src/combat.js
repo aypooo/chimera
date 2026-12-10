@@ -50,7 +50,7 @@ export function enemyUnit(D, id, ctx) {
     maxHp: Math.max(1, Math.round(P.maxHp * gm * st.hp * tut * (def.hpMult || 1))),
     atk: P.atk * gm * st.atk * tut, dex: P.dex * gm * st.atk * tut, matk: P.matk * gm * st.atk * tut,
     def: P.def * dm * st.def, mdef: P.mdef * dm * st.def,
-    eva: P.eva, speed: P.speed,
+    eva: P.eva, speed: P.speed, acc: P.acc, armAcc: 0,
   };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
@@ -152,6 +152,13 @@ export class Battle {
   }
 
   hit(a, t, s) {
+    const A = this.cfg.accuracy || { min: 0 };
+    const hitCh = Math.max(A.min ?? 0, Math.min(100, (s.acc ?? 100) + (a.acc || 0) - (s.fromArm ? (a.armAcc || 0) : 0)));
+    if (rnd() * 100 >= hitCh) {
+      this.emit('float', { u: t, text: '빗나감', cls: 'miss' });
+      this.say(`${a.name}의 ${s.name} → ${t.name} 빗나감`, 'dim');
+      return;
+    }
     if (rnd() * 100 < this.evaOf(t)) {
       this.emit('float', { u: t, text: '회피', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 회피`, 'dim');
@@ -159,7 +166,7 @@ export class Battle {
     }
     const magic = s.type === 'magic';
     const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘·민첩·지능
-    const stat = base === 'int' ? a.matk : base === 'agi' ? (a.dex ?? a.atk) : base === 'hybrid' ? (a.atk + (a.dex ?? a.atk)) / 2 : a.atk;
+    const stat = base === 'int' ? a.matk : a.atk; // 물리는 힘 기반(민첩은 회피·명중·속도)
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a);
     const crit = rnd() < this.cfg.critChance;
     if (crit) dmg *= this.cfg.critMult;
