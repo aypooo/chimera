@@ -26,7 +26,7 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .hpbox .bar { width: 140px; }
 .hbtns { margin-left: auto; display: flex; gap: 6px; }
 
-.dual { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 40vw, 520px); gap: 12px; padding: 12px; align-items: start; } /* 오른쪽 패널 폭 고정: 왼쪽 몸 칸이 커져도 패널이 줄지 않게 */
+.dual { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; padding: 12px; align-items: start; } /* 좌우 비율 3:2 고정: 몸 칸이 커져도 오른쪽 패널이 줄지 않고, 장비창도 커지지 않음 */
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 #body.closed { display: none; }
 @media (max-width: 900px) { .dual { grid-template-columns: 1fr; } #stage { order: -1; } }

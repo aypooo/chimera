@@ -207,4 +207,4 @@
 - 12/10 초반 완화: 첫 5전투 적 체력·공격 ×0.6→0.9(config.enemyStage.early).
 - 12/10 첫 5전투 동행(적 2명) 금지(config.escortFreeFights).
 - 12/10 초반 난이도: 1~3전투 적 ×0.6 고정, 4~7전투 서서히 상승(7번째에 1.0), 첫 5전투 적 1명 고정(config.enemyStage.early, escortFreeFights).
-- 12/10 PC 레이아웃: 오른쪽 패널 폭 고정(clamp 380~520px), 몸 칸이 커져도 전리품 패널이 줄지 않음.
+- 12/10 PC 레이아웃: 장비창:오른쪽 패널 = 3:2 비율 고정(.dual).
