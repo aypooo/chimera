@@ -216,8 +216,7 @@
     "grade": "normal",
     "rank": "D",
     "mods": {
-      "evaAdd": 3,
-      "speedMult": 1.03
+      "evaAdd": 3
     },
     "core": false
   },
@@ -472,10 +471,6 @@
     "traits": [],
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 2,
-      "speedMult": 1.03
-    },
     "core": false
   },
   "bone_marrow": {
@@ -545,10 +540,6 @@
     "traits": [],
     "grade": "chief",
     "rank": "C",
-    "mods": {
-      "evaAdd": 2,
-      "speedMult": 1.03
-    },
     "core": true
   },
   "spider_head": {
@@ -635,10 +626,6 @@
     ],
     "grade": "chief",
     "rank": "C",
-    "mods": {
-      "evaAdd": 2,
-      "speedMult": 1.03
-    },
     "core": true
   },
   "spider_torso": {
@@ -1053,10 +1040,6 @@
     "traits": [],
     "grade": "chief",
     "rank": "D",
-    "mods": {
-      "evaAdd": 2,
-      "speedMult": 1.03
-    },
     "core": true
   },
   "wolf_head": {
@@ -2125,10 +2108,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 2,
-      "speedMult": 1.03
-    },
     "core": false
   },
   "ghoul_head": {
@@ -2884,9 +2863,6 @@
     "stats": {
       "agi": 5,
       "dur": -1
-    },
-    "mods": {
-      "speedMult": 1.04
     },
     "_note": "발굽: 속도 +4%",
     "grade": "normal",
