@@ -208,3 +208,4 @@
 - 12/10 첫 5전투 동행(적 2명) 금지(config.escortFreeFights).
 - 12/10 초반 난이도: 1~3전투 적 ×0.6 고정, 4~7전투 서서히 상승(7번째에 1.0), 첫 5전투 적 1명 고정(config.enemyStage.early, escortFreeFights).
 - 12/10 PC 레이아웃: 장비창:오른쪽 패널 = 3:2 비율 고정(.dual).
+- 12/10 PC 전리품 선택지 세로 1열 정렬.
