@@ -365,6 +365,7 @@ function chain(D, id, o = {}) {
   // 시작점은 칸 가장자리(붙는 쪽)까지 늘린다
   const [p0, p1] = pts;
   if (p1) pts[0] = [p0[0] - (p1[0] - p0[0]) * 0.4, p0[1] - (p1[1] - p0[1]) * 0.4];
+  if (o.pts) { pts.length = 0; pts.push(...o.pts.map(([x, y]) => [x, y])); } // 칸 모양에 맞춘 직접 중심선(칸당 100)
   const wid = o.width ?? 34, n = pts.length - 1;
   // 마디별 굵기: 뿌리는 굵고 끝으로 갈수록 가늘게
   const wAt = (k) => wid * (o.tail ? 1.7 - 1.3 * (k / n) : k === 0 ? 1.3 : 0.8 - 0.25 * (k / n)); // 관절(마디 끝) 굵기
@@ -486,7 +487,7 @@ export const ART = {
   dryad_torso: (W, H) => torso(W, H, { scars: true }),
   dryad_leg: (W, H) => leg(W, H, { thick: 0.4 }),
   dryad_seed: (W, H) => gland(W, H),
-  naga_tail: (W, H, D) => chain(D, 'naga_tail', { width: 46, tail: true }),
+  naga_tail: (W, H, D) => chain(D, 'naga_tail', { width: 66, tail: true, pts: [[50, -6], [48, 100], [92, 185], [100, 265], [128, 335], [150, 385]] }), // X./XX/XX/.X 칸을 S자로 꽉 채움
   naga_arm: (W, H) => arm(W, H, { thick: 0.38 }),
   naga_head: (W, H) => snoutHead(W, H),
   naga_heart: (W, H) => heart(W, H, '#2a5fa0'),
