@@ -765,10 +765,10 @@
       }
     ],
     "early": {
-      "_comment": "런 첫 fights번의 전투는 적 체력·공격에 from→to 배수를 전투 번호로 보간해 곱한다(초반 완화). 이후는 1.",
-      "fights": 5,
-      "from": 0.6,
-      "to": 0.9
+      "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
+      "easyFights": 3,
+      "easy": 0.6,
+      "rampUntil": 7
     }
   },
   "quality": {

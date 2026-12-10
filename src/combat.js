@@ -38,7 +38,12 @@ export function stageMult(D, ctx) {
   const t = Math.max(0, Math.min(1, ((ctx.fight || 0) - ((ctx.floor || 1) - 1) * n) / (n - 1)));
   const lerp = (a) => a[0] + (a[1] - a[0]) * t;
   const E = T.early, f0 = ctx.fight || 0;
-  const em = E && f0 < E.fights ? E.from + (E.to - E.from) * (E.fights > 1 ? f0 / (E.fights - 1) : 0) : 1; // 초반 완화
+  let em = 1; // 초반 완화: 1~easyFights번째 ×easy 고정, 이후 rampUntil번째까지 easy→1
+  if (E) {
+    const n = f0 + 1;
+    if (n <= E.easyFights) em = E.easy;
+    else if (n < E.rampUntil) em = E.easy + (1 - E.easy) * ((n - E.easyFights) / (E.rampUntil - E.easyFights));
+  }
   return { hp: lerp(row.hp) * em, atk: lerp(row.atk) * em, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }

@@ -206,3 +206,4 @@
 - 12/10 PC 좁은 패널에서 보상 카드 2열 강제로 글자가 쪼개지던 문제: .rewards를 auto-fit minmax(170px)로.
 - 12/10 초반 완화: 첫 5전투 적 체력·공격 ×0.6→0.9(config.enemyStage.early).
 - 12/10 첫 5전투 동행(적 2명) 금지(config.escortFreeFights).
+- 12/10 초반 난이도: 1~3전투 적 ×0.6 고정, 4~7전투 서서히 상승(7번째에 1.0), 첫 5전투 적 1명 고정(config.enemyStage.early, escortFreeFights).
