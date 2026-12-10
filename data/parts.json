@@ -139,8 +139,7 @@
       "str": -1
     },
     "traits": [
-      "venom",
-      "sure"
+      "venom"
     ],
     "skill": {
       "name": "할퀴기",
@@ -546,8 +545,7 @@
       "spi": 3
     },
     "traits": [
-      "venom",
-      "sure"
+      "venom"
     ],
     "skill": {
       "name": "독니",
@@ -700,9 +698,6 @@
       "vit": 2,
       "dur": -1
     },
-    "traits": [
-      "sure"
-    ],
     "skill": {
       "name": "발톱 할퀴기",
       "type": "phys",
@@ -719,7 +714,8 @@
     },
     "grade": "elite",
     "rank": "D",
-    "core": true
+    "core": true,
+    "traits": []
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -938,8 +934,7 @@
     },
     "traits": [
       "plunder",
-      "agile",
-      "sure"
+      "agile"
     ],
     "scout": true,
     "sockets": {
@@ -2589,9 +2584,6 @@
     "core": true
   },
   "cyclops_arm": {
-    "traits": [
-      "sure"
-    ],
     "name": "사이클롭스 팔",
     "race": "cyclops",
     "slot": "arm",
@@ -2610,11 +2602,13 @@
       "type": "phys",
       "cd": 4.2,
       "power": 1.62,
-      "base": "str"
+      "base": "str",
+      "acc": 70
     },
     "grade": "chief",
     "rank": "B",
-    "core": true
+    "core": true,
+    "traits": []
   },
   "cyclops_leg": {
     "traits": [],
@@ -3155,9 +3149,6 @@
     "core": false
   },
   "beholder_arm": {
-    "traits": [
-      "sure"
-    ],
     "name": "팔 촉수",
     "race": "beholder",
     "slot": "arm",
@@ -3174,11 +3165,13 @@
       "type": "magic",
       "cd": 2.8,
       "power": 0.95,
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "traits": []
   },
   "beholder_leg": {
     "traits": [],

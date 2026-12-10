@@ -1556,7 +1556,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(D.config.accuracy.max ?? 100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
@@ -2013,7 +2013,7 @@ function statDesc(k) {
   const red = (v) => Math.round((1 - C / (C + v)) * 100);
   return ({
     str: `<b>힘</b><br>힘 기반 스킬(내려찍기·참수 등 큰 한 방)의 피해 바탕이에요. 피해 = 힘 × ${d.atkPerStr} × 스킬 위력%.`,
-    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%. 명중도 결정해요: 민첩이 ${d.accRefAgi}보다 1 높을 때마다 스킬 명중 +${d.accPerAgi}%p(100%까지, 낮으면 감소, 최저 ${D.config.accuracy.min}%). 명중 판정 뒤에 상대 회피 판정을 굴려요(물리·마법 모두, 필중 스킬은 둘 다 건너뜀). 팔이 ${D.config.accuracy.armFree + 1}개 이상이면 손꼬임: 팔 스킬 명중 -${D.config.accuracy.armPenalty}%p(팔 ${D.config.accuracy.armFree + 1}개부터 1개당). 타수마다 명중·회피·치명타를 따로 굴리고, 독·출혈·기절은 한 번만 걸려요.`,
+    agi: `<b>민첩</b><br>1당 회피 +${d.evaPerAgi}%(최대 ${d.evaCap}%), 스킬 속도 +${Math.round(d.speedPerAgi * 100)}%. 명중도 결정해요: 민첩이 ${d.accRefAgi}보다 1 높을 때마다 스킬 명중 +${d.accPerAgi}%p(최대 ${D.config.accuracy.max}%까지, 낮으면 감소, 최저 ${D.config.accuracy.min}%). 명중 판정 뒤에 상대 회피 판정을 굴려요(물리·마법 모두, 필중 스킬은 둘 다 건너뜀). 팔이 ${D.config.accuracy.armFree + 1}개 이상이면 손꼬임: 팔 스킬 명중 -${D.config.accuracy.armPenalty}%p(팔 ${D.config.accuracy.armFree + 1}개부터 1개당). 타수마다 명중·회피·치명타를 따로 굴리고, 독·출혈·기절은 한 번만 걸려요.`,
     vit: `<b>건강</b><br>1당 최대 체력 +${d.hpPerVit}, 전투 후 회복 +${(D.config.healPerVit * 100).toFixed(1)}%p(최대 체력 대비).`,
     int: `<b>지능</b><br>마법 스킬 피해의 바탕이에요. 피해 = 지능 × ${d.matkPerInt} × 스킬 위력%.`,
     spi: `<b>정신</b><br>1당 마방 +${d.mdefPerSpi}. 마법 피해를 줄여 줘요.`,

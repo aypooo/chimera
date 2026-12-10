@@ -3011,8 +3011,7 @@
           "type": "phys",
           "cd": 4.2,
           "power": 1.44,
-          "base": "str",
-          "sure": true
+          "base": "str"
         }
       ],
       "drops": [
@@ -3045,8 +3044,7 @@
           "type": "phys",
           "cd": 3.8,
           "power": 1.53,
-          "base": "str",
-          "sure": true
+          "base": "str"
         },
         {
           "name": "외눈 노려보기",
@@ -3095,8 +3093,7 @@
           "type": "phys",
           "cd": 3.6,
           "power": 1.62,
-          "base": "str",
-          "sure": true
+          "base": "str"
         },
         {
           "name": "외눈 노려보기",
@@ -3146,8 +3143,7 @@
           "type": "phys",
           "cd": 3.4,
           "power": 1.8,
-          "base": "str",
-          "sure": true
+          "base": "str"
         },
         {
           "name": "외눈 노려보기",
@@ -3871,8 +3867,7 @@
               "type": "stun",
               "dur": 0.8
             }
-          ],
-          "sure": true
+          ]
         }
       ],
       "drops": [
@@ -3920,8 +3915,7 @@
               "type": "stun",
               "dur": 1.0
             }
-          ],
-          "sure": true
+          ]
         }
       ],
       "drops": [
@@ -3970,8 +3964,7 @@
               "type": "stun",
               "dur": 1.2
             }
-          ],
-          "sure": true
+          ]
         }
       ],
       "drops": [
