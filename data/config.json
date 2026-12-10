@@ -63,7 +63,7 @@
     "slowMult": 0.8,
     "bigTargetAt": 99,
     "dmgTakenAdd": 0.3,
-    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계별 누적 효과는 stepTable(1·2·3단계의 민첩 감소·정신 감소·받는 피해 증가), 4단계부터는 단계마다 stepExtra를 더한다. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)",
+    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. stepTable은 각 단계에서 새로 더해지는 값(증분)이고 총 효과는 1단계부터 그 단계까지의 합. 5단계부터는 마지막 증분에 stepExtra를 단계마다 더해 간다. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)",
     "stepTable": [
       {
         "agi": 2,
@@ -76,15 +76,20 @@
         "taken": 0.1
       },
       {
+        "agi": 4,
+        "spi": 2,
+        "taken": 0.2
+      },
+      {
         "agi": 5,
         "spi": 3,
-        "taken": 0.15
+        "taken": 0.3
       }
     ],
     "stepExtra": {
-      "agi": 2,
-      "spi": 2,
-      "taken": 0.05
+      "agi": 1,
+      "spi": 1,
+      "taken": 0.1
     }
   },
   "levelFlatBonus": 0.5,

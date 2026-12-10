@@ -314,13 +314,17 @@ export function equippedCells(D, body) {
   }
   return n;
 }
-// 비대화 n단계의 누적 효과 {agi, spi, taken}: stepTable(1~3단계), 그 뒤로는 단계마다 stepExtra 추가
-export function overgrowthEffect(D, n) {
+// 비대화 n단계의 누적 효과 {agi, spi, taken}: stepTable은 단계별 증분이고 총 효과는 합. 표 밖 단계는 마지막 증분에 stepExtra를 단계마다 더해 간다.
+export function overgrowthIncrement(D, k) { // k단계(1부터)에서 새로 더해지는 값
   const o = D.config.overgrowth, T = o.stepTable || [], X = o.stepExtra || { agi: 0, spi: 0, taken: 0 };
-  if (n <= 0) return { agi: 0, spi: 0, taken: 0 };
-  if (n <= T.length) return { ...T[n - 1] };
-  const l = T[T.length - 1], m = n - T.length;
+  if (k <= T.length) return T[k - 1];
+  const l = T[T.length - 1], m = k - T.length;
   return { agi: l.agi + X.agi * m, spi: l.spi + X.spi * m, taken: l.taken + X.taken * m };
+}
+export function overgrowthEffect(D, n) {
+  const t = { agi: 0, spi: 0, taken: 0 };
+  for (let k = 1; k <= n; k++) { const d = overgrowthIncrement(D, k); t.agi += d.agi; t.spi += d.spi; t.taken += d.taken; }
+  return t;
 }
 export function overgrowthStacks(D, body) {
   const o = D.config.overgrowth;
