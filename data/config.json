@@ -507,7 +507,7 @@
   "floorClearFlesh": 2,
   "eliteChancePerFloor": 0.1,
   "sizeBonus": {
-    "_comment": "크기 보너스는 없앴다(statPerCell=0). 크기 페널티만: 칸 수가 heavyBands 구간에 들면 받는 피해 증가(4~5칸 3%, 6~8칸 6%, 9~12칸 12%, 12칸 초과 칸당 heavyBeyond). 기준 칸은 팔·다리·날개·꼬리 heavyFrom(4), 머리 headHeavyFrom(4), 몸통 torsoHeavyFrom(6) — 몸통은 6칸이 첫 구간(3%)",
+    "_comment": "크기 보너스는 없앴다(statPerCell=0). 크기 페널티만: 칸 수가 heavyBands 구간에 들면 받는 피해 증가(4~5칸 3%, 6~8칸 6%, 9~12칸 12%, 12칸 초과 칸당 heavyBeyond). 기준 칸은 팔·다리·날개·꼬리 heavyFrom(4), 머리 headHeavyFrom(5), 몸통 torsoHeavyFrom(7) — 머리 4칸·몸통 6칸은 면제, 초과(머리 5칸·몸통 7칸)부터 첫 구간(3%)",
     "statPerCell": 0,
     "heavyFrom": 4,
     "heavySpeedPerCell": 0,
@@ -529,8 +529,8 @@
       ]
     ],
     "heavyBeyond": 0.03,
-    "headHeavyFrom": 4,
-    "torsoHeavyFrom": 6
+    "headHeavyFrom": 5,
+    "torsoHeavyFrom": 7
   },
   "floor": {
     "steps": [
