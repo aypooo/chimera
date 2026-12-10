@@ -1563,17 +1563,13 @@ function renderBody() {
     ${sacPhase() ? sacBarHtml() : ''}
     <div class="topinfo">${infoBarHtml(p)}</div>
     <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
-      <div class="board">${gridHtml('body')}</div>
+      <div class="board">${gridHtml('body')}${editable ? `<button class="trash boardtrash ${S.held ? 'armed' : ''}" data-act="trash">🗑 버리기</button>` : ''}</div>
       ${holdCompareHtml()}
       ${S.phase === 'reward' && editable && !S.held ? bodyConfirmHtml() : ''}
     </div>
     ${editable && !S.tutRun ? vaultHtml() : ''}
-    ${editable ? `<div class="boardbar"><span class="dim">몸 둘레의 어두운 바닥에 파츠를 임시로 둘 수 있어요. 몸에 붙지 않은 파츠는 다음으로 넘어가면 사라져요.</span>
-      <button class="trash ${S.held ? 'armed' : ''}" data-act="trash">${fromReward ? '✕ 선택 취소' : `🗑 ${S.held ? '버리기' : '쓰레기통'}`}</button></div>` : ''}
-    ${!S.held && B.parts.some((q) => socketFree(D, B, q) > 0) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
     ${held}${unlock}${digest}
-    ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}
-    <div class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 능력치가 떠요.' : '파츠를 탭하면 손에 들리고 능력치가 보여요.'}</div>`;
+    ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}`;
 }
 
 // 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
