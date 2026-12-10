@@ -314,11 +314,28 @@ export function equippedCells(D, body) {
   }
   return n;
 }
+// 비대화 n단계의 누적 효과 {agi, spi, taken}: stepTable(1~3단계), 그 뒤로는 단계마다 stepExtra 추가
+export function overgrowthEffect(D, n) {
+  const o = D.config.overgrowth, T = o.stepTable || [], X = o.stepExtra || { agi: 0, spi: 0, taken: 0 };
+  if (n <= 0) return { agi: 0, spi: 0, taken: 0 };
+  if (n <= T.length) return { ...T[n - 1] };
+  const l = T[T.length - 1], m = n - T.length;
+  return { agi: l.agi + X.agi * m, spi: l.spi + X.spi * m, taken: l.taken + X.taken * m };
+}
 export function overgrowthStacks(D, body) {
   const o = D.config.overgrowth;
   return Math.floor(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack);
 }
 // 소형화: 장기를 뺀 칸 합이 smallBonus.below 미만이면 모자란 칸마다 민첩·회피 보너스
+// 소형화 n단계의 누적 효과 {agi, eva}
+export function smallEffect(D, n) {
+  const o = D.config.smallBonus || {}, T = o.stepTable || [], X = o.stepExtra || { agi: 0, eva: 0 };
+  if (n <= 0 || !T.length) return { agi: 0, eva: 0 };
+  if (n <= T.length) return { ...T[n - 1] };
+  const l = T[T.length - 1], m = n - T.length;
+  return { agi: l.agi + X.agi * m, eva: l.eva + X.eva * m };
+}
+export const smallStacks = (D, def) => Math.floor(def / (D.config.smallBonus?.stepCells || 3));
 export function smallDeficit(D, body) {
   const s = D.config.smallBonus;
   return s ? Math.max(0, s.below - equippedCells(D, body)) : 0;
@@ -526,11 +543,13 @@ export function computePlayer(D, body) {
     sk.bound = bound;
   }
   const og = overgrowthStacks(D, body);
+  const ogE = overgrowthEffect(D, og);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
-  stats.agi += Math.floor(smallDef * (SB.agiPerCell || 0) + 1e-9) + (SB.stepCells ? Math.floor(smallDef / SB.stepCells) * (SB.agiPerStep || 0) : 0) - og * (OG.agiPerStack || 0); // 소형화 +민첩, 비대화 -민첩
-  stats.spi -= og * (OG.spiPerStack || 0); // 비대화 단계마다 정신 감소
+  const smE = smallEffect(D, smallStacks(D, smallDef));
+  stats.agi += smE.agi - ogE.agi; // 소형화 +민첩, 비대화 -민첩
+  stats.spi -= ogE.spi; // 비대화 단계마다 정신 감소
   const c = deriveCombat(D, stats);
-  c.eva = Math.min(cfg.derive.evaCap, c.eva + smallDef * (SB.evaPerCell || 0));
+  c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
   const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
@@ -546,7 +565,7 @@ export function computePlayer(D, body) {
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgBonus = heavyDmg;
-  c.takenBonus = heavyTaken + og * (OG.takenPerStack || 0) + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
+  c.takenBonus = heavyTaken + ogE.taken + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg, taken: heavyTaken };
   for (const m of mods) {
     if (m.evaAdd) c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva + m.evaAdd));

@@ -58,15 +58,34 @@
   "overgrowth": {
     "cellsPerStack": 3,
     "baseCells": 28,
-    "agiPerStack": 3,
-    "takenPerStack": 0.05,
     "evaZeroAt": 99,
     "slowAt": 99,
     "slowMult": 0.8,
     "bigTargetAt": 99,
     "dmgTakenAdd": 0.3,
-    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계마다 민첩 -agiPerStack, 받는 피해 +takenPerStack. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)",
-    "spiPerStack": 1
+    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계별 누적 효과는 stepTable(1·2·3단계의 민첩 감소·정신 감소·받는 피해 증가), 4단계부터는 단계마다 stepExtra를 더한다. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)",
+    "stepTable": [
+      {
+        "agi": 2,
+        "spi": 0,
+        "taken": 0.05
+      },
+      {
+        "agi": 3,
+        "spi": 1,
+        "taken": 0.1
+      },
+      {
+        "agi": 5,
+        "spi": 3,
+        "taken": 0.15
+      }
+    ],
+    "stepExtra": {
+      "agi": 2,
+      "spi": 2,
+      "taken": 0.05
+    }
   },
   "levelFlatBonus": 0.5,
   "levelStatBonus": 0,
@@ -490,7 +509,7 @@
     "heavyEvaPerCell": 0,
     "heavyDmgPerCell": 0,
     "heavyStatPerCell": 0,
-    "heavyTakenPerCell": 0.07,
+    "heavyTakenPerCell": 0.05,
     "bodyHeavyFrom": 10
   },
   "floor": {
@@ -665,11 +684,26 @@
   },
   "smallBonus": {
     "below": 22,
-    "agiPerCell": 0.5,
-    "evaPerCell": 1,
-    "_comment": "소형화: 장기를 뺀 칸 합이 below(22) 미만이면 모자란 칸마다 민첩 +agiPerCell(내림)·회피 +evaPerCell, 거기에 stepCells칸 모자랄 때마다 민첩 +agiPerStep 추가",
-    "agiPerStep": 3,
-    "stepCells": 3
+    "stepCells": 3,
+    "stepTable": [
+      {
+        "agi": 3,
+        "eva": 3
+      },
+      {
+        "agi": 5,
+        "eva": 6
+      },
+      {
+        "agi": 7,
+        "eva": 9
+      }
+    ],
+    "stepExtra": {
+      "agi": 2,
+      "eva": 3
+    },
+    "_comment": "소형화: 장기를 뺀 칸 합이 below(22) 미만이면 모자란 칸 stepCells개마다 1단계(모자라는 칸이 stepCells 미만이면 0단계=효과 없음). 단계별 누적 효과는 stepTable(1·2·3단계의 민첩 증가·회피 증가), 4단계부터는 단계마다 stepExtra를 더한다."
   },
   "enemyStage": {
     "_comment": "적 단계 보정: 적 수치 = 종족 시작 몸(플레이어 규칙) × 등급 배수 × 단계 배수. 층마다 [시작, 끝] 배수를 전투 번호(층당 fightsPerFloor)로 보간한다. 기준 형태는 예전 규칙(0.8 × (1+2%×전투 번호))의 성장 곡선을 그대로 쓰고, 종족 몸 수치가 유닛 직접값보다 커진 만큼 hp/atk/def 계수(kh·ka·kd)를 봇 시뮬로 맞췄다.",
