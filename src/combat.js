@@ -44,7 +44,8 @@ export function stageMult(D, ctx) {
     if (n <= E.easyFights) em = E.easy;
     else if (n < E.rampUntil) em = E.easy + (1 - E.easy) * ((n - E.easyFights) / (E.rampUntil - E.easyFights));
   }
-  return { hp: lerp(row.hp) * em, atk: lerp(row.atk) * em, def: lerp(row.def) };
+  const sc = T.scale ?? 1; // 적 체력·공격 전체 배율(약화는 0.7 = -30%)
+  return { hp: lerp(row.hp) * em * sc, atk: lerp(row.atk) * em * sc, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
