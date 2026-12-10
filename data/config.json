@@ -813,24 +813,24 @@
     "stepTable": [
       {
         "dur": 1,
-        "spi": 0
-      },
-      {
-        "dur": 1,
-        "spi": 1
-      },
-      {
-        "dur": 2,
         "spi": 1
       },
       {
         "dur": 2,
         "spi": 2
+      },
+      {
+        "dur": 3,
+        "spi": 3
+      },
+      {
+        "dur": 4,
+        "spi": 4
       }
     ],
     "stepExtra": {
-      "dur": 0,
-      "spi": 0
+      "dur": 1,
+      "spi": 1
     }
   }
 }
