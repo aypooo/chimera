@@ -286,8 +286,7 @@
           "dur": 1.0
         }
       ],
-      "base": "str",
-      "acc": 85
+      "base": "str"
     },
     "grade": "normal",
     "rank": "D",
@@ -417,8 +416,7 @@
           "dur": 4
         }
       ],
-      "base": "int",
-      "acc": 85
+      "base": "int"
     },
     "grade": "chief",
     "rank": "D",
@@ -809,8 +807,7 @@
           "dur": 0.6
         }
       ],
-      "hits": 2,
-      "acc": 85
+      "hits": 2
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "chief",
@@ -866,8 +863,7 @@
           "dur": 3
         }
       ],
-      "hits": 2,
-      "acc": 90
+      "hits": 2
     },
     "grade": "normal",
     "rank": "D",
@@ -920,7 +916,7 @@
       "cd": 4.5,
       "power": 2.4,
       "base": "str",
-      "acc": 85
+      "acc": 70
     },
     "grade": "chief",
     "rank": "D",
@@ -1052,8 +1048,7 @@
           "dur": 3
         }
       ],
-      "hits": 2,
-      "acc": 90
+      "hits": 2
     },
     "sockets": {
       "type": "head",
@@ -1110,7 +1105,7 @@
         }
       ],
       "base": "str",
-      "acc": 85
+      "acc": 70
     },
     "grade": "elite",
     "rank": "C",
@@ -1220,8 +1215,7 @@
           "dur": 4
         }
       ],
-      "hits": 2,
-      "acc": 90
+      "hits": 2
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
     "grade": "chief",
@@ -1280,8 +1274,7 @@
           "dur": 0.8
         }
       ],
-      "base": "int",
-      "acc": 85
+      "base": "int"
     },
     "sockets": {
       "type": "head",
@@ -1484,8 +1477,7 @@
           "dur": 2
         }
       ],
-      "base": "int",
-      "acc": 90
+      "base": "int"
     },
     "grade": "normal",
     "rank": "D",
@@ -1521,8 +1513,7 @@
           "dur": 3
         }
       ],
-      "base": "int",
-      "acc": 85
+      "base": "int"
     },
     "grade": "chief",
     "rank": "D",
@@ -1618,8 +1609,7 @@
           "dur": 3
         }
       ],
-      "base": "int",
-      "acc": 90
+      "base": "int"
     },
     "grade": "normal",
     "rank": "D",
@@ -1742,8 +1732,7 @@
           "dur": 0.8
         }
       ],
-      "base": "str",
-      "acc": 85
+      "base": "str"
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
@@ -2093,8 +2082,7 @@
           "dur": 3
         }
       ],
-      "hits": 2,
-      "acc": 90
+      "hits": 2
     },
     "grade": "normal",
     "rank": "D",
@@ -2184,7 +2172,7 @@
       "cd": 3.6,
       "power": 1.35,
       "base": "str",
-      "acc": 90
+      "acc": 80
     },
     "grade": "elite",
     "rank": "C",
@@ -2348,8 +2336,7 @@
       "type": "magic",
       "cd": 3.2,
       "power": 0.9,
-      "base": "int",
-      "acc": 90
+      "base": "int"
     },
     "grade": "normal",
     "rank": "C",
@@ -2480,8 +2467,7 @@
           "dur": 3
         }
       ],
-      "base": "int",
-      "acc": 90
+      "base": "int"
     },
     "grade": "normal",
     "rank": "D",
@@ -2533,8 +2519,7 @@
           "dur": 1.0
         }
       ],
-      "base": "int",
-      "acc": 85
+      "base": "int"
     },
     "grade": "normal",
     "rank": "D",
@@ -2773,7 +2758,7 @@
       "cd": 5.0,
       "power": 2.0,
       "base": "str",
-      "acc": 85
+      "acc": 70
     },
     "grade": "chief",
     "rank": "C",
@@ -2827,7 +2812,7 @@
         }
       ],
       "hits": 2,
-      "acc": 85
+      "acc": 70
     },
     "grade": "elite",
     "rank": "C",
@@ -2965,7 +2950,7 @@
       "cd": 4.0,
       "power": 1.7,
       "base": "str",
-      "acc": 85
+      "acc": 70
     },
     "grade": "elite",
     "rank": "C",
@@ -3036,7 +3021,7 @@
         }
       ],
       "base": "str",
-      "acc": 85
+      "acc": 80
     },
     "grade": "normal",
     "rank": "C",
@@ -3300,7 +3285,8 @@
         }
       ],
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "acc": 70
     },
     "grade": "elite",
     "rank": "B",
@@ -3436,8 +3422,7 @@
       "cd": 3.2,
       "power": 0.9,
       "pierce": 0.4,
-      "base": "str",
-      "acc": 90
+      "base": "str"
     },
     "grade": "chief",
     "rank": "C",
@@ -3463,7 +3448,7 @@
       "cd": 5.5,
       "power": 1.9,
       "base": "str",
-      "acc": 85
+      "acc": 80
     },
     "grade": "chief",
     "rank": "C",
