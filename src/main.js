@@ -759,6 +759,14 @@ function cmpRows(a, b) {
   const ta = Object.keys(a.traits), tb = Object.keys(b.traits);
   for (const t of tb.filter((t) => !ta.includes(t))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t}</span>`);
   for (const t of ta.filter((t) => !tb.includes(t))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t}</span>`);
+  // 스킬에 붙는 특성(흡혈·맹독·필중)은 전체 특성 목록에 없어 스킬별로 따로 비교
+  const bnd = (pl) => { const m = {}; for (const sk of pl.skills) for (const t of Object.keys(sk.bound || {})) (m[t] ||= []).push(sk.name); return m; };
+  const ba = bnd(a), bb = bnd(b);
+  for (const t of new Set([...Object.keys(ba), ...Object.keys(bb)])) {
+    const la = ba[t] || [], lb = bb[t] || [];
+    for (const n of lb.filter((n) => !la.includes(n))) rows.push(`<span class="cmp up">특성 + ${D.traits[t]?.name || t} <span class="dim">(${n})</span></span>`);
+    for (const n of la.filter((n) => !lb.includes(n))) rows.push(`<span class="cmp dn">특성 − ${D.traits[t]?.name || t} <span class="dim">(${n})</span></span>`);
+  }
   const td = Math.round((b.takenBonus - a.takenBonus) * 100);
   if (td) rows.push(`<span class="cmp ${td > 0 ? 'dn' : 'up'}"><i class="stn st-taken">받는 피해</i> ${a.takenBonus ? '+' + Math.round(a.takenBonus * 100) + '%' : '0%'}→+${Math.round(b.takenBonus * 100)}% <b>${td > 0 ? '+' : ''}${td}%</b></span>`);
   if (b.detached > a.detached) rows.push(`<span class="cmp dn">몸통에 안 닿는 파츠 ${b.detached - a.detached}개 비활성</span>`);
