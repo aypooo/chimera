@@ -1561,6 +1561,7 @@ function renderBody() {
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
     ${sacPhase() ? sacBarHtml() : ''}
+    <div class="traitbar"><span class="dim">받는 특성</span> ${traits}</div>
     <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
     <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
       <div class="board">${gridHtml('body')}</div>

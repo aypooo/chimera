@@ -574,3 +574,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .simres { width: 100%; border-collapse: collapse; margin-top: 6px; }
 .simres th, .simres td { border: 1px solid #3a3045; padding: 3px 5px; font-size: 11.5px; text-align: left; }
 #sim-out { margin-top: 8px; line-height: 1.5; }
+
+/* 장비창 윗줄: 지금 받고 있는 특성 */
+.traitbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-bottom: 8px; font-size: 13px; }
+.traitbar .trait { margin: 2px 2px; }
