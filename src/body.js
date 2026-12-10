@@ -271,10 +271,10 @@ export function occupancy(D, body, ignoreUid = null) {
 }
 
 
-export function canPlace(D, body, p, x, y) {
+export function canPlace(D, body, p, x, y, occ0 = null) {
   // 열리지 않은 칸(빈 바닥)에는 무엇이든 임시로 둘 수 있다. 몸통 칸은 몸통 파츠만, 열린 칸은 몸통 파츠 말고 다.
   const torso = D.parts[p.id].slot === 'torso';
-  const occ = occupancy(D, body, p.uid);
+  const occ = occ0 || occupancy(D, body, p.uid);
   for (const [dx, dy] of partCells(D, p)) {
     const cx = x + dx, cy = y + dy;
     if (cy < 0 || cy >= body.h || cx < 0 || cx >= body.w) return false;

@@ -7,6 +7,7 @@ import {
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
+import { botRun, botSummary, BOT_STYLES } from './bot.js';
 import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
 
@@ -1249,7 +1250,38 @@ function simPanelHtml() {
     </div>
     <button class="small" data-act="sim-run">시뮬레이션 실행</button>
     <div id="sim-out" class="dim">종족을 고르고 실행하세요. 적 등급에 유닛이 없으면 일반으로 대신해요.</div>
-    <p class="dim">양쪽 모두 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적도 그 종족의 시작 몸을 같은 규칙으로 계산하고, 등급 배수와 층·전투 번호별 단계 배수(config.enemyStage)를 곱해요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p></details>`;
+    <p class="dim">양쪽 모두 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적도 그 종족의 시작 몸을 같은 규칙으로 계산하고, 등급 배수와 층·전투 번호별 단계 배수(config.enemyStage)를 곱해요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p>
+    <hr>
+    <b>성향 시뮬레이션 (1런 자동 플레이)</b>
+    <div class="simgrid">
+      <label>성향<select id="bot-style">${opt([['all', '전부 비교'], ...Object.entries(BOT_STYLES).map(([k, v]) => [k, v.name])], 'all')}</select></label>
+      <label>판 수<select id="bot-n">${opt([['10', '10'], ['20', '20'], ['40', '40']], '20')}</select></label>
+    </div>
+    <button class="small" data-act="bot-run">성향 시뮬레이션 실행</button>
+    <div id="bot-out" class="dim">성향은 공격·방어·회피·균형·핵심 우선형이에요. 파츠마다 잠깐 끼워 보고 가장 이득인 선택을 하되, 15%는 무작위로 고릅니다. 판이 느려서 20판 안팎을 권해요(전부 비교는 몇 분 걸려요).</div>
+  </details>`;
+}
+let botRunning = false;
+async function botSim() {
+  const out = document.getElementById('bot-out');
+  if (!out || botRunning) return;
+  const v = (id) => document.getElementById(id)?.value;
+  const N = Number(v('bot-n')) || 20, sel = v('bot-style') || 'all';
+  const keys = sel === 'all' ? Object.keys(BOT_STYLES) : [sel];
+  botRunning = true;
+  const rows = [];
+  for (const k of keys) {
+    const res = [];
+    for (let i = 0; i < N; i++) {
+      out.textContent = `${BOT_STYLES[k].name} ${i + 1}/${N}판 진행 중…`;
+      await new Promise((r) => setTimeout(r, 0)); // 화면이 멈추지 않게 한 판마다 쉰다
+      res.push(botRun(D, k));
+    }
+    rows.push([k, botSummary(D, res)]);
+  }
+  botRunning = false;
+  const floors = D.config.floorCount ?? 1;
+  out.innerHTML = `<table class="bottab"><tr><th>성향</th><th>10전 생존</th>${Array.from({ length: floors }, (_, i) => `<th>${i + 1}층 끝</th>`).join('')}<th>완주</th><th>평균 전투</th></tr>${rows.map(([k, s]) => `<tr><td>${BOT_STYLES[k].name}</td><td>${s.alive10.toFixed(0)}%</td>${s.floorEnd.map((x) => `<td>${x.toFixed(0)}%</td>`).join('')}<td>${s.win.toFixed(0)}%</td><td>${s.avgFight.toFixed(1)}</td></tr>`).join('')}</table><div class="dim">${N}판씩. 무작위는 기준선이고, 성향이 현실 플레이어와 같다는 보장은 없어요.</div>`;
 }
 function simRun() {
   const out = document.getElementById('sim-out');
@@ -2122,6 +2154,7 @@ function bindEvents() {
           else if (tutState().skip) newRun(); else startGuide();
         },
         'sim-run': simRun,
+        'bot-run': botSim,
         'title-tab': () => {
           titleTab = actEl.dataset.tab === 'test' ? 'test' : 'normal';
           document.querySelectorAll('#title .title-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === titleTab));

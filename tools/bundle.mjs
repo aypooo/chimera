@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const data = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, JSON.parse(read(`data/${f}.json`))]));
-const js = ['data', 'body', 'combat', 'map', 'art', 'main']
+const js = ['data', 'body', 'combat', 'map', 'bot', 'art', 'main']
   .map((m) => read(`src/${m}.js`).replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '').replace(/^export\s+/gm, ''))
   .join('\n');
 const html = read('index.html')

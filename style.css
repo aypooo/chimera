@@ -617,3 +617,6 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .flesh-ov button { min-height: 0; padding: 1px 8px; font-size: 12px; }
 .flesh-ov.need { border-color: #e0a040; }
 .flesh-ov.on { border-color: var(--cd); }
+
+.bottab { border-collapse: collapse; margin: 6px 0; font-size: 12px; }
+.bottab th, .bottab td { border: 1px solid #3a3040; padding: 2px 8px; text-align: center; }
