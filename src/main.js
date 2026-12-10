@@ -1586,14 +1586,20 @@ function renderBody() {
 function infoBarHtml(p) {
   const stat = Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')
     + `<span class="stat sep" data-stat="def">방어 <b>${p.def}</b></span><span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>`;
-  const race = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
+  const raceChips = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
     const tiers = p.raceBonus.filter((b) => b.race === r);
     if (!tiers.length) return '';
     const txt = tiers.map((b) => `${b.at}개 이상: ${b.text}${b.on ? ' (켜짐)' : ''}`).join('\n');
     const on = tiers.some((b) => b.on);
     return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="${txt.replace(/"/g, '')}"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}</span>`;
-  }).join('');
-  const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
+  }).filter(Boolean);
+  const RACE_SHOW = 3; // 종족이 많으면 위 3개만 보이고 나머지는 눌러서 펼친다
+  const race = raceChips.length > RACE_SHOW && !S.raceOpen
+    ? raceChips.slice(0, RACE_SHOW).join('') + `<span class="rchip more" data-act="race-more" title="나머지 종족 ${raceChips.length - RACE_SHOW}개 보기">+${raceChips.length - RACE_SHOW} ▾</span>`
+    : raceChips.join('') + (raceChips.length > RACE_SHOW ? '<span class="rchip more" data-act="race-more">접기 ▴</span>' : '');
+  const allT = { ...p.traits }; // 흡혈·맹독·필중은 스킬에 붙어서 따로 모은다
+  for (const sk of p.skills) for (const [t, n] of Object.entries(sk.bound || {})) allT[t] = (allT[t] || 0) + n;
+  const traits = Object.entries(allT).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
   const skills = p.skills.map((s, i) => `<span class="skchip" data-skill="${i}" title="${s.name}: 누르면 상세">${s.name} <b>${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''}</b></span>`).join('');
   const bal = balanceHtml(p);
   return `<div class="infobar">
@@ -2122,6 +2128,7 @@ function bindEvents() {
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
+        'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
         'unlock-flesh': unlockFleshCarry,
         'vault-add': () => addVaultCell(Number(actEl.dataset.x), Number(actEl.dataset.y)),
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },
