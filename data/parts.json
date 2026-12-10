@@ -2953,7 +2953,10 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "mods": {
+      "speedMult": 0.97
+    }
   },
   "minotaur_heart": {
     "traits": [
