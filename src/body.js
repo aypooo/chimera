@@ -414,8 +414,24 @@ export function attachedSet(D, body) {
 
 export function socketType(D, p) { return D.parts[p.id].sockets?.type || null; }
 
+// 자동 특성: config.autoTraits 규칙(부위·칸 수)에 맞는 특성 목록
+const autoCache = new WeakMap();
+export function autoTraitsOf(D, id) {
+  let m = autoCache.get(D);
+  if (!m) autoCache.set(D, (m = {}));
+  if (m[id]) return m[id];
+  const def = D.parts[id], n = partShape(D, id, 0).cells.length, out = [];
+  for (const r of D.config.autoTraits || []) {
+    if (!r.slots.includes(def.slot)) continue;
+    if (r.minCells != null && n < r.minCells) continue;
+    if (r.maxCells != null && n > r.maxCells) continue;
+    out.push(r.trait);
+  }
+  return (m[id] = out);
+}
+export const defTraits = (D, id) => [...D.parts[id].traits, ...autoTraitsOf(D, id)];
 export function partTraits(D, p) {
-  return [...D.parts[p.id].traits, ...p.extraTraits];
+  return [...defTraits(D, p.id), ...p.extraTraits];
 }
 
 export function deriveCombat(D, stats, enemy = false) {
@@ -506,28 +522,9 @@ export function raceBase(D, race) {
   }
   return m[race];
 }
+// (팔·다리 개수 체형 규칙은 없앴다. 다리·날개·꼬리가 하나도 없으면 '이동불가' 특성이 자동으로 붙는다.)
 export function bodyBalance(D, arms, legs, base = null, relief = 0, mobile = legs) {
-  const B = D.config.bodyBalance;
-  const r = { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1 };
-  if (!B) return r;
-  const dim = B.diminish ?? 1;
-  const apply = (fx, n) => {
-    if (!fx) return;
-    for (let i = 0; i < n; i++) {
-      const k = dim ** i;
-      for (const key of ['evaMult', 'speedMult', 'powerMult', 'defMult']) {
-        const m = fx[key] ?? 1;
-        r[key] *= m > 1 ? 1 + (m - 1) * k : 1 - (1 - m) * (1 - relief);
-      }
-      r.evaAdd += (fx.evaAdd ?? 0) * k;
-    }
-  };
-  const da = arms - (base?.arms ?? B.baseArms), dl = legs - (base?.legs ?? B.baseLegs);
-  r.baseArms = base?.arms ?? B.baseArms; r.baseLegs = base?.legs ?? B.baseLegs; r.relief = relief;
-  apply(da < 0 ? B.missingArm : B.extraArm, Math.abs(da));
-  if (dl > 0) apply(B.extraLeg, dl);
-  else if (dl < 0 && mobile < 1) apply(B.missingLeg, 1); // 이동 부위가 하나도 없을 때만
-  return r;
+  return { evaMult: 1, evaAdd: 0, speedMult: 1, powerMult: 1, defMult: 1, baseArms: arms, baseLegs: legs, relief: 0 };
 }
 
 export function raceCounts(D, body) {
@@ -616,13 +613,8 @@ export function computePlayer(D, body) {
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
-  const B = cfg.bodyBalance;
-  if (B && arms > balance.baseArms) {
-    const armSkills = skills.filter((s) => s.fromArm).sort((a, b) => b.power - a.power);
-    armSkills.slice(balance.baseArms).forEach((s, i) => { s.power *= (B.extraArmSkillDiminish ?? 1) ** (i + 1); s.extra = true; });
-  }
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
-  if (!hasLegs) { c.eva *= cfg.noLegs.evaMult; c.speed *= cfg.noLegs.speedMult; }
+  if (!hasLegs) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;

@@ -140,8 +140,7 @@
       "str": -1
     },
     "traits": [
-      "venom",
-      "light"
+      "venom"
     ],
     "skill": {
       "name": "할퀴기",
@@ -209,8 +208,7 @@
       "dur": 2
     },
     "traits": [
-      "agile",
-      "light"
+      "agile"
     ],
     "grade": "normal",
     "rank": "D",
@@ -308,8 +306,7 @@
       "int": -1
     },
     "traits": [
-      "regen",
-      "light"
+      "regen"
     ],
     "sockets": {
       "type": "torso",
@@ -675,7 +672,6 @@
       "dur": 2
     },
     "traits": [
-      "flight",
       "flight"
     ],
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
@@ -799,9 +795,7 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [
-      "counterweight"
-    ],
+    "traits": [],
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
@@ -833,9 +827,7 @@
       "str": 3,
       "dur": -1
     },
-    "traits": [
-      "light"
-    ],
+    "traits": [],
     "skill": {
       "name": "발톱",
       "type": "phys",
@@ -1103,8 +1095,7 @@
       "int": -1
     },
     "traits": [
-      "hardened",
-      "bulky"
+      "hardened"
     ],
     "skill": {
       "name": "내려찍기",
@@ -1139,8 +1130,7 @@
       "int": -2
     },
     "traits": [
-      "hardened",
-      "bulky"
+      "hardened"
     ],
     "sockets": {
       "type": "torso",
@@ -1165,9 +1155,7 @@
       "agi": -1,
       "int": -1
     },
-    "traits": [
-      "bulky"
-    ],
+    "traits": [],
     "grade": "elite",
     "rank": "C",
     "core": true
@@ -1216,8 +1204,7 @@
       "dur": -1
     },
     "traits": [
-      "venom",
-      "counterweight"
+      "venom"
     ],
     "skill": {
       "name": "독침",
@@ -1261,9 +1248,7 @@
       "vit": 2,
       "dur": 1
     },
-    "traits": [
-      "flight"
-    ],
+    "traits": [],
     "grade": "elite",
     "rank": "B",
     "core": true
@@ -1473,9 +1458,7 @@
     "core": true
   },
   "imp_arm": {
-    "traits": [
-      "light"
-    ],
+    "traits": [],
     "name": "임프 팔",
     "race": "imp",
     "slot": "arm",
@@ -1541,9 +1524,7 @@
     "core": true
   },
   "imp_wing": {
-    "traits": [
-      "flight"
-    ],
+    "traits": [],
     "name": "임프 날개",
     "race": "imp",
     "slot": "wing",
@@ -1720,9 +1701,7 @@
     "core": true
   },
   "naga_tail": {
-    "traits": [
-      "counterweight"
-    ],
+    "traits": [],
     "name": "나가 꼬리",
     "race": "naga",
     "slot": "tail",
@@ -1863,8 +1842,7 @@
   },
   "goblin_torso": {
     "traits": [
-      "plunder",
-      "light"
+      "plunder"
     ],
     "name": "고블린 몸통",
     "race": "goblin",
@@ -1983,9 +1961,7 @@
     "core": false
   },
   "imp_torso": {
-    "traits": [
-      "light"
-    ],
+    "traits": [],
     "name": "임프 몸통",
     "race": "imp",
     "slot": "torso",
@@ -2179,8 +2155,7 @@
   },
   "troll_arm": {
     "traits": [
-      "regen",
-      "bulky"
+      "regen"
     ],
     "name": "트롤 팔",
     "race": "troll",
@@ -2209,8 +2184,7 @@
   },
   "troll_leg": {
     "traits": [
-      "regen",
-      "bulky"
+      "regen"
     ],
     "name": "트롤 다리",
     "race": "troll",
@@ -2253,8 +2227,7 @@
   "troll_torso": {
     "traits": [
       "regen",
-      "regen",
-      "bulky"
+      "regen"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -2319,9 +2292,7 @@
     "core": false
   },
   "gargoyle_wing": {
-    "traits": [
-      "flight"
-    ],
+    "traits": [],
     "name": "가고일 돌날개",
     "race": "gargoyle",
     "slot": "wing",
@@ -2476,8 +2447,7 @@
   },
   "mycoid_arm": {
     "traits": [
-      "venom",
-      "light"
+      "venom"
     ],
     "name": "마이코니드 팔",
     "race": "mycoid",
@@ -2509,8 +2479,7 @@
   },
   "mycoid_leg": {
     "traits": [
-      "regen",
-      "light"
+      "regen"
     ],
     "name": "마이코니드 다리",
     "race": "mycoid",
@@ -2562,8 +2531,7 @@
   },
   "mycoid_torso": {
     "traits": [
-      "regen",
-      "light"
+      "regen"
     ],
     "name": "마이코니드 몸통",
     "race": "mycoid",
@@ -2625,9 +2593,7 @@
     "core": true
   },
   "cyclops_arm": {
-    "traits": [
-      "bulky"
-    ],
+    "traits": [],
     "name": "사이클롭스 팔",
     "race": "cyclops",
     "slot": "arm",
@@ -2653,9 +2619,7 @@
     "core": true
   },
   "cyclops_leg": {
-    "traits": [
-      "bulky"
-    ],
+    "traits": [],
     "name": "사이클롭스 다리",
     "race": "cyclops",
     "slot": "leg",
@@ -2711,8 +2675,7 @@
   },
   "cyclops_torso": {
     "traits": [
-      "tenacity",
-      "bulky"
+      "tenacity"
     ],
     "name": "사이클롭스 몸통",
     "race": "cyclops",
@@ -2856,8 +2819,7 @@
   },
   "minotaur_torso": {
     "traits": [
-      "frenzy",
-      "bulky"
+      "frenzy"
     ],
     "name": "미노타우로스 몸통",
     "race": "minotaur",
@@ -2967,9 +2929,7 @@
     "core": false
   },
   "ogre_arm": {
-    "traits": [
-      "bulky"
-    ],
+    "traits": [],
     "name": "오우거 팔",
     "race": "ogre",
     "slot": "arm",
@@ -2996,9 +2956,7 @@
     "core": true
   },
   "ogre_leg": {
-    "traits": [
-      "bulky"
-    ],
+    "traits": [],
     "name": "오우거 다리",
     "race": "ogre",
     "slot": "leg",
@@ -3069,8 +3027,7 @@
   },
   "ogre_torso": {
     "traits": [
-      "hardened",
-      "bulky"
+      "hardened"
     ],
     "name": "오우거 몸통",
     "race": "ogre",
@@ -3367,9 +3324,7 @@
     "core": true
   },
   "imp_leg": {
-    "traits": [
-      "light"
-    ],
+    "traits": [],
     "name": "임프 짧은 다리",
     "race": "imp",
     "slot": "leg",
@@ -3386,8 +3341,7 @@
   },
   "gargoyle_leg": {
     "traits": [
-      "hardened",
-      "light"
+      "hardened"
     ],
     "name": "가고일 짧은 다리",
     "race": "gargoyle",

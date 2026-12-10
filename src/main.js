@@ -1,7 +1,7 @@
 import { loadData, CONFIG_KEY, configDiff } from './data.js';
 import {
   makePart, createBody, createRaceBody, partSize, occupancy, canPlace, placePart, removePart,
-  computePlayer, partTraits, bounds, expansionZone, expand,
+  computePlayer, partTraits, defTraits, bounds, expansionZone, expand,
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks,
@@ -1600,42 +1600,16 @@ function raceHtml(p) {
   return rows ? `<div class="racebonus"><div class="dim">종족 보너스 (작동 중인 파츠·장기 수)</div>${rows}</div>` : '';
 }
 
-// 체형(팔·다리 개수) 효과 한 줄과, 손에 든 팔·다리를 붙였을 때의 변화
+// 비대화·소형화·구조적 결함·이동 부위 상태 줄
 function balanceHtml(p) {
-  const B = D.config.bodyBalance;
-  if (!B) return '';
-  const fx = (b) => {
-    const t = [];
-    const pct = (m) => `${m >= 1 ? '+' : ''}${Math.round((m - 1) * 100)}%`;
-    if (Math.abs(b.speedMult - 1) > 0.001) t.push(`속도 ${pct(b.speedMult)}`);
-    if (Math.abs(b.evaMult - 1) > 0.001) t.push(`회피 ${pct(b.evaMult)}`);
-    if (b.evaAdd) t.push(`회피 +${b.evaAdd}`);
-    if (Math.abs(b.powerMult - 1) > 0.001) t.push(`스킬 위력 ${pct(b.powerMult)}`);
-    if (Math.abs(b.defMult - 1) > 0.001) t.push(`방어 ${pct(b.defMult)}`);
-    return t.join(', ');
-  };
-  const dl = p.balance.delta || {};
-  const sg = (v, f = 0) => `${v > 0 ? '+' : ''}${v.toFixed(f)}`;
-  const nums = [
-    Math.abs(dl.def || 0) >= 1 ? `방어 ${sg(dl.def)}` : '',
-    Math.abs(dl.eva || 0) >= 0.1 ? `회피 ${sg(dl.eva, 1)}%p` : '',
-    Math.abs(dl.speed || 0) >= 0.005 ? `속도 ${sg(dl.speed, 2)}` : '',
-  ].filter(Boolean).join(', ');
-  const now = fx(p.balance) + (nums ? ` <span class="dim">→ ${nums}</span>` : '');
-  let next = '';
-  const slot = S.held && D.parts[S.held.id].slot;
-  if (slot === 'arm' || slot === 'leg') {
-    const b = bodyBalance(D, p.arms + (slot === 'arm'), p.legs + (slot === 'leg'), null, 0, p.mobile + (slot === 'leg'));
-    next = `<div class="dim">손에 든 ${slot === 'arm' ? '팔을' : '다리를'} 더 붙이면: ${fx(b) || '효과 없음'}</div>`;
-  }
   const hv = p.balance.heavy;
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
   const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계, 예: ${o.baseCells + 1}~${o.baseCells + o.cellsPerStack}칸 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
   const sbn = D.config.smallBonus, smallTxt = (n) => { const e = smallEffect(D, n); return `민첩 +${e.agi}, 회피 +${e.eva}%`; }, smallLine = sbn ? `<div class="dim">소형화: ${p.smallDeficit ? `${smallStacks(D, p.smallDeficit)}단계 (${sbn.stepCells}칸당 1단계, ${p.smallDeficit}칸 부족) → ${smallTxt(smallStacks(D, p.smallDeficit))}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때, ${sbn.stepCells}칸당 1단계, 예: ${sbn.below - sbn.stepCells}~${sbn.below - 1}칸 1단계: 1단계 ${smallTxt(1)} / 2단계 ${smallTxt(2)} / 3단계 ${smallTxt(3)})`}</div>` : '';
   const F = D.config.structFlaw, flawTxt = (n) => { const e = structFlawEffect(D, n); return `내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}`; };
   const flawLine = F ? `<div class="${p.structFlaw ? 'warnc' : 'dim'}">구조적 결함: 작동 파츠 ${p.partCount}/${F.max}개(장기 제외)${p.structFlaw ? ` · ${p.structFlaw}단계 → ${flawTxt(p.structFlaw)}` : ` · 없음 (${F.max}개 초과 1개마다 1단계: 1단계 ${flawTxt(1)} / 2단계 ${flawTxt(2)} / 3단계 ${flawTxt(3)} (누적))`}</div>` : '';
-  const nl = D.config.noLegs, legLine = `<div class="${p.hasLegs ? 'dim' : 'warnc'}">이동 부위(다리·날개·꼬리): ${p.hasLegs ? '있음' : `없음 → 회피 ${nl.evaMult ? "×" + nl.evaMult : "0"}, 속도 ×${nl.speedMult}`}</div>`;
-  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${smallLine}${flawLine}${legLine}${next}</div>`;
+  const legLine = p.hasLegs ? '' : `<div class="warnc">이동불가 — ${traitDesc('immobile')}</div>`;
+  return `<div class="balance">${heavy}${ogLine}${smallLine}${flawLine}${legLine}</div>`;
 }
 
 function overgrowthText(n) {
@@ -1654,7 +1628,7 @@ function partCard(q, extraCls = '') {
   const qv = q.q || 0, ps = partStats(D, { id: q.id ?? q, level: lv, q: qv });
   const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
-  const tc = {}; for (const t of [...d.traits, ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
+  const tc = {}; for (const t of [...defTraits(D, q.id ?? q), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
   const traits = Object.entries(tc).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
   const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
@@ -2046,8 +2020,8 @@ function statDesc(k) {
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
-    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·다리·날개로 오르고, 팔이 많거나 비대화로 내려가요. 최대 ${d.evaCap}%.`,
-    speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·다리·날개로 오르고 팔 추가·다리 부족·비대화로 내려가요.`,
+    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·소형화·경량 파츠·날개로 오르고, 비대화로 내려가요. 최대 ${d.evaCap}%.`,
+    speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·날개로 오르고 이동 부위 없음·중량 파츠·비대화로 내려가요.`,
   })[k] || '';
 }
 

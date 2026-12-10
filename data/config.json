@@ -21,35 +21,6 @@
     "hpBase": 100,
     "enemyHpPerVit": 10
   },
-  "noLegs": {
-    "evaMult": 0,
-    "speedMult": 0.7
-  },
-  "bodyBalance": {
-    "_comment": "팔·다리 개수가 기준(base)과 다를 때 한 개당 효과. 팔이 적은 건 이득만 있고, 다리(날개·꼬리 포함)가 하나도 없을 때만 다리 부족 페널티가 붙는다. 기준보다 많은 다리는 회피 이득. 페널티는 개수만큼 쌓이고 이득은 diminish만큼씩 줄어든다.",
-    "baseArms": 2,
-    "baseLegs": 2,
-    "diminish": 0.6,
-    "extraArmSkillDiminish": 0.5,
-    "missingArm": {
-      "speedMult": 1.15,
-      "defMult": 1.15
-    },
-    "extraArm": {
-      "speedMult": 0.8,
-      "evaMult": 0.5,
-      "defMult": 0.6
-    },
-    "missingLeg": {
-      "evaMult": 0.5,
-      "speedMult": 0.85
-    },
-    "extraLeg": {
-      "evaAdd": 6,
-      "speedMult": 1.06,
-      "powerMult": 0.88
-    }
-  },
   "defConstant": 100,
   "critChance": 0.05,
   "critMult": 1.5,
@@ -820,5 +791,45 @@
       "dur": 0,
       "spi": 0
     }
-  }
+  },
+  "autoTraits": [
+    {
+      "trait": "light",
+      "slots": [
+        "arm",
+        "leg"
+      ],
+      "maxCells": 2
+    },
+    {
+      "trait": "light",
+      "slots": [
+        "torso"
+      ],
+      "minCells": 3,
+      "maxCells": 4
+    },
+    {
+      "trait": "bulky",
+      "slots": [
+        "arm",
+        "leg"
+      ],
+      "minCells": 6
+    },
+    {
+      "trait": "bulky",
+      "slots": [
+        "torso"
+      ],
+      "minCells": 12
+    },
+    {
+      "trait": "flight",
+      "slots": [
+        "wing"
+      ]
+    }
+  ],
+  "autoTraits_comment": "자동 특성: 파츠의 부위(slots)와 칸 수(minCells~maxCells)가 맞으면 parts.json에 적지 않아도 그 특성이 붙는다."
 }

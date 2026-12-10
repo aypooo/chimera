@@ -84,14 +84,15 @@
       "takenAdd": 0.04
     }
   },
-  "counterweight": {
-    "name": "균형추",
-    "desc": "꼬리: 팔·다리 개수 페널티 {relief}% 감소, 속도 -{pct}%",
-    "relief": 40,
-    "pct": 5,
+  "immobile": {
+    "name": "이동불가",
+    "desc": "다리·날개·꼬리가 하나도 없음: 회피 ×{eva}, 속도 ×{spd}",
+    "eva": 0,
+    "spd": 0.7,
     "mods": {
-      "penaltyRelief": 0.4,
-      "speedMult": 0.95
-    }
+      "evaMult": 0,
+      "speedMult": 0.7
+    },
+    "auto": "noMobility"
   }
 }
