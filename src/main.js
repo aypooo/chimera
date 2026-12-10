@@ -4,7 +4,7 @@ import {
   computePlayer, partTraits, bounds, expansionZone, expand,
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
-  partStats, resizeTorso, qualityName, overgrowthEffect, smallEffect, smallStacks,
+  partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
@@ -1632,8 +1632,10 @@ function balanceHtml(p) {
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
   const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계, 예: ${o.baseCells + 1}~${o.baseCells + o.cellsPerStack}칸 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
   const sbn = D.config.smallBonus, smallTxt = (n) => { const e = smallEffect(D, n); return `민첩 +${e.agi}, 회피 +${e.eva}%`; }, smallLine = sbn ? `<div class="dim">소형화: ${p.smallDeficit ? `${smallStacks(D, p.smallDeficit)}단계 (${sbn.stepCells}칸당 1단계, ${p.smallDeficit}칸 부족) → ${smallTxt(smallStacks(D, p.smallDeficit))}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때, ${sbn.stepCells}칸당 1단계, 예: ${sbn.below - sbn.stepCells}~${sbn.below - 1}칸 1단계: 1단계 ${smallTxt(1)} / 2단계 ${smallTxt(2)} / 3단계 ${smallTxt(3)})`}</div>` : '';
+  const F = D.config.structFlaw, flawTxt = (n) => { const e = structFlawEffect(D, n); return `내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}`; };
+  const flawLine = F ? `<div class="${p.structFlaw ? 'warnc' : 'dim'}">구조적 결함: 작동 파츠 ${p.partCount}/${F.max}개(장기 제외)${p.structFlaw ? ` · ${p.structFlaw}단계 → ${flawTxt(p.structFlaw)}` : ` · 없음 (${F.max}개 초과 1개마다 1단계: 1단계 ${flawTxt(1)} / 2단계 ${flawTxt(2)} / 3단계 ${flawTxt(3)} (누적))`}</div>` : '';
   const nl = D.config.noLegs, legLine = `<div class="${p.hasLegs ? 'dim' : 'warnc'}">이동 부위(다리·날개·꼬리): ${p.hasLegs ? '있음' : `없음 → 회피 ${nl.evaMult ? "×" + nl.evaMult : "0"}, 속도 ×${nl.speedMult}`}</div>`;
-  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${smallLine}${legLine}${next}</div>`;
+  return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${smallLine}${flawLine}${legLine}${next}</div>`;
 }
 
 function overgrowthText(n) {

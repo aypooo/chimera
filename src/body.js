@@ -326,6 +326,22 @@ export function overgrowthEffect(D, n) {
   for (let k = 1; k <= n; k++) { const d = overgrowthIncrement(D, k); t.agi += d.agi; t.spi += d.spi; t.taken += d.taken; }
   return t;
 }
+// 구조적 결함: 작동 중인 그리드 파츠(장기 제외) 개수가 structFlaw.max를 넘은 만큼 단계가 쌓여 내구·정신이 깎인다.
+export function gridPartCount(D, body) {
+  let n = 0;
+  for (const p of connectedSet(D, body)) if (D.parts[p.id].slot !== 'organ') n++;
+  return n;
+}
+export function structFlawEffect(D, n) {
+  const F = D.config.structFlaw, t = { dur: 0, spi: 0 };
+  if (!F) return t;
+  const T = F.stepTable || [], X = F.stepExtra || { dur: 0, spi: 0 };
+  for (let k = 1; k <= n; k++) {
+    const d = k <= T.length ? T[k - 1] : { dur: T[T.length - 1].dur + X.dur * (k - T.length), spi: T[T.length - 1].spi + X.spi * (k - T.length) };
+    t.dur += d.dur; t.spi += d.spi;
+  }
+  return t;
+}
 export function overgrowthStacks(D, body) {
   const o = D.config.overgrowth;
   return Math.ceil(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack); // 기준 초과 1~3칸 → 1단계, 4~6칸 → 2단계
@@ -561,7 +577,9 @@ export function computePlayer(D, body) {
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
   const smE = smallEffect(D, smallStacks(D, smallDef));
   stats.agi += smE.agi - ogE.agi; // 소형화 +민첩, 비대화 -민첩
-  stats.spi -= ogE.spi; // 비대화 단계마다 정신 감소
+  const flawN = Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
+  stats.dur -= flawE.dur;
+  stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   const c = deriveCombat(D, stats);
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
@@ -608,7 +626,7 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
