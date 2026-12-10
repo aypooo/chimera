@@ -3011,7 +3011,8 @@
           "type": "phys",
           "cd": 4.2,
           "power": 1.44,
-          "base": "str"
+          "base": "str",
+          "sure": true
         }
       ],
       "drops": [
@@ -3044,7 +3045,8 @@
           "type": "phys",
           "cd": 3.8,
           "power": 1.53,
-          "base": "str"
+          "base": "str",
+          "sure": true
         },
         {
           "name": "외눈 노려보기",
@@ -3057,7 +3059,8 @@
               "dur": 1.2
             }
           ],
-          "base": "int"
+          "base": "int",
+          "sure": true
         }
       ],
       "drops": [
@@ -3092,7 +3095,8 @@
           "type": "phys",
           "cd": 3.6,
           "power": 1.62,
-          "base": "str"
+          "base": "str",
+          "sure": true
         },
         {
           "name": "외눈 노려보기",
@@ -3105,7 +3109,8 @@
               "dur": 1.2
             }
           ],
-          "base": "int"
+          "base": "int",
+          "sure": true
         }
       ],
       "drops": [
@@ -3141,7 +3146,8 @@
           "type": "phys",
           "cd": 3.4,
           "power": 1.8,
-          "base": "str"
+          "base": "str",
+          "sure": true
         },
         {
           "name": "외눈 노려보기",
@@ -3154,7 +3160,8 @@
               "dur": 1.4
             }
           ],
-          "base": "int"
+          "base": "int",
+          "sure": true
         }
       ],
       "drops": [
@@ -3819,7 +3826,8 @@
           "type": "magic",
           "cd": 3.4,
           "power": 0.9,
-          "base": "int"
+          "base": "int",
+          "sure": true
         }
       ],
       "drops": [
@@ -3849,7 +3857,8 @@
           "type": "magic",
           "cd": 3.2,
           "power": 1.0,
-          "base": "int"
+          "base": "int",
+          "sure": true
         },
         {
           "name": "정신 채찍",
@@ -3862,7 +3871,8 @@
               "type": "stun",
               "dur": 0.8
             }
-          ]
+          ],
+          "sure": true
         }
       ],
       "drops": [
@@ -3896,7 +3906,8 @@
           "type": "magic",
           "cd": 3.0,
           "power": 1.1,
-          "base": "int"
+          "base": "int",
+          "sure": true
         },
         {
           "name": "정신 채찍",
@@ -3909,7 +3920,8 @@
               "type": "stun",
               "dur": 1.0
             }
-          ]
+          ],
+          "sure": true
         }
       ],
       "drops": [
@@ -3944,7 +3956,8 @@
           "type": "magic",
           "cd": 2.8,
           "power": 1.3,
-          "base": "int"
+          "base": "int",
+          "sure": true
         },
         {
           "name": "정신 채찍",
@@ -3957,7 +3970,8 @@
               "type": "stun",
               "dur": 1.2
             }
-          ]
+          ],
+          "sure": true
         }
       ],
       "drops": [

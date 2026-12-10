@@ -152,14 +152,15 @@ export class Battle {
   }
 
   hit(a, t, s) {
+    const sure = s.sure || s.bound?.sure;
     const A = this.cfg.accuracy || { min: 0 };
     const hitCh = Math.max(A.min ?? 0, Math.min(100, (s.acc ?? 100) + (a.acc || 0) - (s.fromArm ? (a.armAcc || 0) : 0)));
-    if (!s.sure && rnd() * 100 >= hitCh) {
+    if (!sure && rnd() * 100 >= hitCh) {
       this.emit('float', { u: t, text: '빗나감', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 빗나감`, 'dim');
       return;
     }
-    if (!s.sure && rnd() * 100 < this.evaOf(t)) {
+    if (!sure && rnd() * 100 < this.evaOf(t)) {
       this.emit('float', { u: t, text: '회피', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 회피`, 'dim');
       return;

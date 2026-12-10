@@ -553,7 +553,7 @@ export function computePlayer(D, body) {
   for (const p of equippedAll(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
-    for (const t of partTraits(D, p)) if (t !== 'lifesteal' && t !== 'venom') traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
+    for (const t of partTraits(D, p)) if (t !== 'lifesteal' && t !== 'venom' && t !== 'sure') traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
     if (def.slot === 'leg') { hasLegs = true; legs++; }
     if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
@@ -567,7 +567,7 @@ export function computePlayer(D, body) {
   for (const host of body.parts.filter((h) => connectedSet(D, body).has(h))) {
     const sk = skills.find((x) => x.partUid === host.uid); if (!sk) continue;
     const bound = {};
-    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (t === 'lifesteal' || t === 'venom') bound[t] = (bound[t] || 0) + 1;
+    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (t === 'lifesteal' || t === 'venom' || t === 'sure') bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
   const og = overgrowthStacks(D, body);
