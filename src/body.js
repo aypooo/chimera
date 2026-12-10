@@ -328,7 +328,7 @@ export function overgrowthEffect(D, n) {
 }
 export function overgrowthStacks(D, body) {
   const o = D.config.overgrowth;
-  return Math.floor(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack);
+  return Math.ceil(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack); // 기준 초과 1~3칸 → 1단계, 4~6칸 → 2단계
 }
 // 소형화: 장기를 뺀 칸 합이 smallBonus.below 미만이면 모자란 칸마다 민첩·회피 보너스
 // 소형화 n단계의 누적 효과 {agi, eva}
@@ -339,7 +339,7 @@ export function smallEffect(D, n) {
   const l = T[T.length - 1], m = n - T.length;
   return { agi: l.agi + X.agi * m, eva: l.eva + X.eva * m };
 }
-export const smallStacks = (D, def) => Math.floor(def / (D.config.smallBonus?.stepCells || 3));
+export const smallStacks = (D, def) => Math.ceil(def / (D.config.smallBonus?.stepCells || 3)); // 기준 미달 1~3칸 → 1단계, 4~6칸 → 2단계
 export function smallDeficit(D, body) {
   const s = D.config.smallBonus;
   return s ? Math.max(0, s.below - equippedCells(D, body)) : 0;
@@ -459,7 +459,7 @@ export function sizeBonus(D, id) {
   const amount = pos.length && !bodySlot ? Math.floor((cells - 1) * S.statPerCell + heavy * (S.heavyStatPerCell || 0) + 1e-9) : 0;
   return {
     cells, stat: amount ? pos[0][0] : null, amount,
-    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: (S.heavyTakenPerCell || 0) * heavy,
+    heavy, speedMult: (1 - (S.heavySpeedPerCell || 0)) ** heavy, evaSub: (S.heavyEvaPerCell || 0) * heavy, dmg: (S.heavyDmgPerCell || 0) * heavy, taken: heavy ? (S.heavyTakenFirst ?? S.heavyTakenPerCell ?? 0) + (S.heavyTakenPerCell || 0) * (heavy - 1) : 0, // 첫 칸 +1%, 그 뒤 칸당 +3%
   };
 }
 

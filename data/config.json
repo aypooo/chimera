@@ -514,8 +514,9 @@
     "heavyEvaPerCell": 0,
     "heavyDmgPerCell": 0,
     "heavyStatPerCell": 0,
-    "heavyTakenPerCell": 0.05,
-    "bodyHeavyFrom": 10
+    "heavyTakenPerCell": 0.03,
+    "bodyHeavyFrom": 10,
+    "heavyTakenFirst": 0.01
   },
   "floor": {
     "steps": [

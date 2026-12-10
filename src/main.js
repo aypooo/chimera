@@ -847,7 +847,7 @@ const TUTORIALS = {
     { target: () => q$('.flesh-bar'), text: '<b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
     { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < tut.flesh0 || !S.unlockMode },
     { target: () => q$('[data-act=flesh-done]'), text: '다 늘렸으면 <b>완료</b>를 눌러요.', done: () => !S.unlockMode },
-    { target: () => [], info: true, text: '살점은 더 큰 몸통으로 바꿀 때와 전리품 다시 뽑기에도 써요. 몸에 단 파츠(장기 제외)가 28칸을 넘으면 3칸마다 <b>비대화</b>가 쌓여 민첩·정신이 깎이고 받는 피해가 늘어요.<br><br><b>튜토리얼 끝!</b> 연습은 여기까지이고, 새 런을 시작해요.' },
+    { target: () => [], info: true, text: '살점은 더 큰 몸통으로 바꿀 때와 전리품 다시 뽑기에도 써요. 몸에 단 파츠(장기 제외)가 28칸을 넘으면 3칸마다(29~31칸 1단계, 32~34칸 2단계…) <b>비대화</b>가 쌓여 민첩·정신이 깎이고 받는 피해가 늘어요.<br><br><b>튜토리얼 끝!</b> 연습은 여기까지이고, 새 런을 시작해요.' },
   ] },
 };
 let tut = null; // { id, step, flesh0 }
@@ -1630,8 +1630,8 @@ function balanceHtml(p) {
   }
   const hv = p.balance.heavy;
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
-  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.cellsPerStack}칸 넘을 때마다 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
-  const sbn = D.config.smallBonus, smallTxt = (n) => { const e = smallEffect(D, n); return `민첩 +${e.agi}, 회피 +${e.eva}%`; }, smallLine = sbn ? `<div class="dim">소형화: ${p.smallDeficit ? `${smallStacks(D, p.smallDeficit)}단계 (${sbn.stepCells}칸당 1단계, ${p.smallDeficit}칸 부족)${smallStacks(D, p.smallDeficit) ? ` → ${smallTxt(smallStacks(D, p.smallDeficit))}` : ' → 아직 효과 없음'}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때, ${sbn.stepCells}칸당 1단계: 1단계 ${smallTxt(1)} / 2단계 ${smallTxt(2)} / 3단계 ${smallTxt(3)})`}</div>` : '';
+  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계, 예: ${o.baseCells + 1}~${o.baseCells + o.cellsPerStack}칸 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
+  const sbn = D.config.smallBonus, smallTxt = (n) => { const e = smallEffect(D, n); return `민첩 +${e.agi}, 회피 +${e.eva}%`; }, smallLine = sbn ? `<div class="dim">소형화: ${p.smallDeficit ? `${smallStacks(D, p.smallDeficit)}단계 (${sbn.stepCells}칸당 1단계, ${p.smallDeficit}칸 부족) → ${smallTxt(smallStacks(D, p.smallDeficit))}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때, ${sbn.stepCells}칸당 1단계, 예: ${sbn.below - sbn.stepCells}~${sbn.below - 1}칸 1단계: 1단계 ${smallTxt(1)} / 2단계 ${smallTxt(2)} / 3단계 ${smallTxt(3)})`}</div>` : '';
   const nl = D.config.noLegs, legLine = `<div class="${p.hasLegs ? 'dim' : 'warnc'}">이동 부위(다리·날개·꼬리): ${p.hasLegs ? '있음' : `없음 → 회피 ${nl.evaMult ? "×" + nl.evaMult : "0"}, 속도 ×${nl.speedMult}`}</div>`;
   return `<div class="balance">${heavy}체형: 팔 ${p.arms} · 다리 ${p.legs} <span class="dim">(기준 ${p.balance.baseArms ?? B.baseArms}·${p.balance.baseLegs ?? B.baseLegs})</span>${p.balance.relief ? ` <span class="dim">· 꼬리 균형: 페널티 -${Math.round(p.balance.relief * 100)}%</span>` : ''} ${now ? `<b>${now}</b>` : '<span class="dim">균형 · 효과 없음</span>'}${ogLine}${smallLine}${legLine}${next}</div>`;
 }
@@ -1677,7 +1677,7 @@ function sizeText(id) {
   if (!b.amount && !b.heavy) return '';
   const t = [];
   if (b.amount) t.push(`크기 ${b.cells}칸: ${STAT_NAMES[b.stat]} +${b.amount} 포함`);
-  if (b.heavy && D.config.sizeBonus.heavyTakenPerCell) t.push(`<span class="warnc">큰 파츠: 받는 피해 +${Math.round(b.heavy * D.config.sizeBonus.heavyTakenPerCell * 100)}%</span>`);
+  if (b.heavy && b.taken) t.push(`<span class="warnc">큰 파츠: 받는 피해 +${Math.round(b.taken * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
 function effText(e) {
