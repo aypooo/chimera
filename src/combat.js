@@ -37,7 +37,9 @@ export function stageMult(D, ctx) {
   const fl = Math.max(1, Math.min(T.floors.length, ctx.floor || 1)), row = T.floors[fl - 1];
   const t = Math.max(0, Math.min(1, ((ctx.fight || 0) - ((ctx.floor || 1) - 1) * n) / (n - 1)));
   const lerp = (a) => a[0] + (a[1] - a[0]) * t;
-  return { hp: lerp(row.hp), atk: lerp(row.atk), def: lerp(row.def) };
+  const E = T.early, f0 = ctx.fight || 0;
+  const em = E && f0 < E.fights ? E.from + (E.to - E.from) * (E.fights > 1 ? f0 / (E.fights - 1) : 0) : 1; // 초반 완화
+  return { hp: lerp(row.hp) * em, atk: lerp(row.atk) * em, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
