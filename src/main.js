@@ -1561,8 +1561,7 @@ function renderBody() {
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
     ${sacPhase() ? sacBarHtml() : ''}
-    <div class="traitbar"><span class="dim">받는 특성</span> ${traits}</div>
-    <div class="viewbar"><button data-act="view-toggle" class="${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
+    <div class="topinfo">${infoBarHtml(p)}</div>
     <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
       <div class="board">${gridHtml('body')}</div>
       ${holdCompareHtml()}
@@ -1574,20 +1573,28 @@ function renderBody() {
     ${!S.held && B.parts.some((q) => socketFree(D, B, q) > 0) ? '<div class="hint-sock">몸통·머리의 <b>+</b> 동그라미는 빈 소켓이에요. 전리품으로 얻은 심장·뇌·눈 같은 장기를 넣을 수 있어요.</div>' : ''}
     ${held}${unlock}${digest}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}
-    <button class="statstoggle" data-act="stats-toggle">📊 능력치·특성·스킬 ${S.statsOpen ? '숨기기 ▴' : '보기 ▾'}</button>
-    ${S.statsOpen ? `<div class="stats">
-      <div class="statrow">${Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')}</div>
-      <div class="statrow">
-        <span class="stat" data-stat="def">방어 <b>${p.def}</b></span>
-        <span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>
-      </div>
-      ${balanceHtml(p)}
-      ${raceHtml(p)}
-      ${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요(흐리게 표시). 다른 파츠 끝에 이어진 파츠는 남아 있지만 효과가 없어요.</div>` : ''}
-      <div class="traits">특성: ${traits}</div>
-      <ul class="skills">${skills}</ul>
-    </div>` : ''}
     <div class="partinfo dim">${lastPointer === 'mouse' ? '파츠에 마우스를 올리면 능력치가 떠요.' : '파츠를 탭하면 손에 들리고 능력치가 보여요.'}</div>`;
+}
+
+// 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
+function infoBarHtml(p) {
+  const stat = Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')
+    + `<span class="stat sep" data-stat="def">방어 <b>${p.def}</b></span><span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>`;
+  const race = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
+    const tiers = p.raceBonus.filter((b) => b.race === r);
+    if (!tiers.length) return '';
+    const txt = tiers.map((b) => `${b.at}개 이상: ${b.text}${b.on ? ' (켜짐)' : ''}`).join('\n');
+    const on = tiers.some((b) => b.on);
+    return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="${txt.replace(/"/g, '')}"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}</span>`;
+  }).join('');
+  const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
+  const skills = p.skills.map((s, i) => `<span class="skchip" data-skill="${i}" title="${s.name}: 누르면 상세">${s.name} <b>${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''}</b></span>`).join('');
+  const bal = balanceHtml(p);
+  return `<div class="infobar">
+    <div class="irow">${stat}</div>
+    <div class="irow"><span class="dim">종족</span>${race || '<span class="dim">없음</span>'}<span class="dim sepl">특성</span>${traits || '<span class="dim">없음</span>'}<details class="balsum"><summary>체형·패널티 ▾</summary><div class="balbody">${bal}${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요.</div>` : ''}</div></details></div>
+    <div class="irow"><span class="dim">스킬</span>${skills || '<span class="dim">없음 (팔이나 머리를 다세요)</span>'}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
+  </div>`;
 }
 
 // 종족 보너스: 몸에 있는 종족마다 단계와 켜짐 여부
@@ -2047,6 +2054,8 @@ function bindEvents() {
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
     const ski = t.closest('[data-skill]');
     if (ski) { e.stopPropagation(); e.preventDefault(); const sk = profile().skills[+ski.dataset.skill]; if (sk) showTextTip(skillDesc(sk), e); return; }
+    const rc = t.closest('[data-race]');
+    if (rc) { e.stopPropagation(); e.preventDefault(); const r = rc.dataset.race, tiers = profile().raceBonus.filter((b) => b.race === r); showTextTip(`<b>${RACE_NAMES[r]}</b> (작동 중 ${profile().races[r]}개)<br>${tiers.map((b) => `${b.on ? '✔' : '○'} ${b.at}개 이상: ${b.text}`).join('<br>')}`, e); return; }
     const tr = t.closest('[data-trait]');
     if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
