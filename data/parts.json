@@ -140,7 +140,8 @@
       "str": -1
     },
     "traits": [
-      "venom"
+      "venom",
+      "light"
     ],
     "skill": {
       "name": "할퀴기",
@@ -152,9 +153,6 @@
     },
     "grade": "chief",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": true
   },
   "goblin_head": {
@@ -211,13 +209,11 @@
       "dur": 2
     },
     "traits": [
-      "agile"
+      "agile",
+      "light"
     ],
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "goblin_heart": {
@@ -312,7 +308,8 @@
       "int": -1
     },
     "traits": [
-      "regen"
+      "regen",
+      "light"
     ],
     "sockets": {
       "type": "torso",
@@ -320,9 +317,6 @@
     },
     "grade": "elite",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": true
   },
   "orc_leg": {
@@ -680,12 +674,10 @@
       "str": -1,
       "dur": 2
     },
-    "traits": [],
-    "mods": {
-      "evaAdd": 8,
-      "speedMult": 1.08,
-      "takenAdd": 0.1
-    },
+    "traits": [
+      "flight",
+      "flight"
+    ],
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "chief",
     "rank": "D",
@@ -807,11 +799,9 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [],
-    "mods": {
-      "penaltyRelief": 0.5,
-      "speedMult": 0.95
-    },
+    "traits": [
+      "counterweight"
+    ],
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
@@ -843,7 +833,9 @@
       "str": 3,
       "dur": -1
     },
-    "traits": [],
+    "traits": [
+      "light"
+    ],
     "skill": {
       "name": "발톱",
       "type": "phys",
@@ -854,9 +846,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "lizard_head": {
@@ -1114,7 +1103,8 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "bulky"
     ],
     "skill": {
       "name": "내려찍기",
@@ -1131,9 +1121,6 @@
     },
     "grade": "elite",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "golem_torso": {
@@ -1152,7 +1139,8 @@
       "int": -2
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "bulky"
     ],
     "sockets": {
       "type": "torso",
@@ -1160,9 +1148,6 @@
     },
     "grade": "elite",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "golem_leg": {
@@ -1180,12 +1165,11 @@
       "agi": -1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "bulky"
+    ],
     "grade": "elite",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "golem_core": {
@@ -1232,12 +1216,9 @@
       "dur": -1
     },
     "traits": [
-      "venom"
+      "venom",
+      "counterweight"
     ],
-    "mods": {
-      "penaltyRelief": 0.3,
-      "speedMult": 0.97
-    },
     "skill": {
       "name": "독침",
       "type": "phys",
@@ -1280,12 +1261,9 @@
       "vit": 2,
       "dur": 1
     },
-    "traits": [],
-    "mods": {
-      "evaAdd": 5,
-      "speedMult": 1.05,
-      "takenAdd": 0.06
-    },
+    "traits": [
+      "flight"
+    ],
     "grade": "elite",
     "rank": "B",
     "core": true
@@ -1495,7 +1473,9 @@
     "core": true
   },
   "imp_arm": {
-    "traits": [],
+    "traits": [
+      "light"
+    ],
     "name": "임프 팔",
     "race": "imp",
     "slot": "arm",
@@ -1522,9 +1502,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "imp_head": {
@@ -1564,7 +1541,9 @@
     "core": true
   },
   "imp_wing": {
-    "traits": [],
+    "traits": [
+      "flight"
+    ],
     "name": "임프 날개",
     "race": "imp",
     "slot": "wing",
@@ -1586,11 +1565,6 @@
       "vit": 2,
       "dur": -1,
       "str": 2
-    },
-    "mods": {
-      "evaAdd": 4,
-      "speedMult": 1.06,
-      "takenAdd": 0.04
     },
     "_note": "작은 날개: 회피 +3, 속도 +3%",
     "grade": "chief",
@@ -1746,7 +1720,9 @@
     "core": true
   },
   "naga_tail": {
-    "traits": [],
+    "traits": [
+      "counterweight"
+    ],
     "name": "나가 꼬리",
     "race": "naga",
     "slot": "tail",
@@ -1769,10 +1745,6 @@
       "str": 6,
       "vit": 3,
       "agi": -1
-    },
-    "mods": {
-      "penaltyRelief": 0.4,
-      "speedMult": 0.93
     },
     "skill": {
       "name": "휘감기",
@@ -1891,7 +1863,8 @@
   },
   "goblin_torso": {
     "traits": [
-      "plunder"
+      "plunder",
+      "light"
     ],
     "name": "고블린 몸통",
     "race": "goblin",
@@ -1911,9 +1884,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "harpy_torso": {
@@ -2013,7 +1983,9 @@
     "core": false
   },
   "imp_torso": {
-    "traits": [],
+    "traits": [
+      "light"
+    ],
     "name": "임프 몸통",
     "race": "imp",
     "slot": "torso",
@@ -2031,9 +2003,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "naga_torso": {
@@ -2210,7 +2179,8 @@
   },
   "troll_arm": {
     "traits": [
-      "regen"
+      "regen",
+      "bulky"
     ],
     "name": "트롤 팔",
     "race": "troll",
@@ -2235,14 +2205,12 @@
     },
     "grade": "elite",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "troll_leg": {
     "traits": [
-      "regen"
+      "regen",
+      "bulky"
     ],
     "name": "트롤 다리",
     "race": "troll",
@@ -2259,9 +2227,6 @@
     },
     "grade": "normal",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": false
   },
   "troll_head": {
@@ -2288,7 +2253,8 @@
   "troll_torso": {
     "traits": [
       "regen",
-      "regen"
+      "regen",
+      "bulky"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -2309,9 +2275,6 @@
     },
     "grade": "chief",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "troll_heart": {
@@ -2356,7 +2319,9 @@
     "core": false
   },
   "gargoyle_wing": {
-    "traits": [],
+    "traits": [
+      "flight"
+    ],
     "name": "가고일 돌날개",
     "race": "gargoyle",
     "slot": "wing",
@@ -2378,12 +2343,6 @@
       "vit": 1,
       "agi": 2,
       "str": -1
-    },
-    "mods": {
-      "evaAdd": 3,
-      "speedMult": 1.03,
-      "takenAdd": 0.02,
-      "defMult": 1.1
     },
     "_note": "돌날개: 회피 +2, 방어 +10%",
     "grade": "chief",
@@ -2517,7 +2476,8 @@
   },
   "mycoid_arm": {
     "traits": [
-      "venom"
+      "venom",
+      "light"
     ],
     "name": "마이코니드 팔",
     "race": "mycoid",
@@ -2545,14 +2505,12 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "mycoid_leg": {
     "traits": [
-      "regen"
+      "regen",
+      "light"
     ],
     "name": "마이코니드 다리",
     "race": "mycoid",
@@ -2566,9 +2524,6 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "mycoid_head": {
@@ -2607,7 +2562,8 @@
   },
   "mycoid_torso": {
     "traits": [
-      "regen"
+      "regen",
+      "light"
     ],
     "name": "마이코니드 몸통",
     "race": "mycoid",
@@ -2627,9 +2583,6 @@
     },
     "grade": "elite",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": true
   },
   "mycoid_heart": {
@@ -2672,7 +2625,9 @@
     "core": true
   },
   "cyclops_arm": {
-    "traits": [],
+    "traits": [
+      "bulky"
+    ],
     "name": "사이클롭스 팔",
     "race": "cyclops",
     "slot": "arm",
@@ -2695,13 +2650,12 @@
     },
     "grade": "chief",
     "rank": "B",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "cyclops_leg": {
-    "traits": [],
+    "traits": [
+      "bulky"
+    ],
     "name": "사이클롭스 다리",
     "race": "cyclops",
     "slot": "leg",
@@ -2716,9 +2670,6 @@
     },
     "grade": "normal",
     "rank": "B",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": false
   },
   "cyclops_head": {
@@ -2760,7 +2711,8 @@
   },
   "cyclops_torso": {
     "traits": [
-      "tenacity"
+      "tenacity",
+      "bulky"
     ],
     "name": "사이클롭스 몸통",
     "race": "cyclops",
@@ -2781,9 +2733,6 @@
     },
     "grade": "normal",
     "rank": "B",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": false
   },
   "cyclops_heart": {
@@ -2907,7 +2856,8 @@
   },
   "minotaur_torso": {
     "traits": [
-      "frenzy"
+      "frenzy",
+      "bulky"
     ],
     "name": "미노타우로스 몸통",
     "race": "minotaur",
@@ -2929,10 +2879,7 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false,
-    "mods": {
-      "speedMult": 0.97
-    }
+    "core": false
   },
   "minotaur_heart": {
     "traits": [
@@ -3020,7 +2967,9 @@
     "core": false
   },
   "ogre_arm": {
-    "traits": [],
+    "traits": [
+      "bulky"
+    ],
     "name": "오우거 팔",
     "race": "ogre",
     "slot": "arm",
@@ -3044,13 +2993,12 @@
     },
     "grade": "elite",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "ogre_leg": {
-    "traits": [],
+    "traits": [
+      "bulky"
+    ],
     "name": "오우거 다리",
     "race": "ogre",
     "slot": "leg",
@@ -3065,9 +3013,6 @@
     },
     "grade": "normal",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": false
   },
   "ogre_heart": {
@@ -3124,7 +3069,8 @@
   },
   "ogre_torso": {
     "traits": [
-      "hardened"
+      "hardened",
+      "bulky"
     ],
     "name": "오우거 몸통",
     "race": "ogre",
@@ -3146,9 +3092,6 @@
     },
     "grade": "chief",
     "rank": "C",
-    "mods": {
-      "speedMult": 0.97
-    },
     "core": true
   },
   "ogre_gut": {
@@ -3424,7 +3367,9 @@
     "core": true
   },
   "imp_leg": {
-    "traits": [],
+    "traits": [
+      "light"
+    ],
     "name": "임프 짧은 다리",
     "race": "imp",
     "slot": "leg",
@@ -3437,14 +3382,12 @@
     },
     "grade": "normal",
     "rank": "D",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "gargoyle_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "light"
     ],
     "name": "가고일 짧은 다리",
     "race": "gargoyle",
@@ -3459,9 +3402,6 @@
     },
     "grade": "normal",
     "rank": "C",
-    "mods": {
-      "evaAdd": 3
-    },
     "core": false
   },
   "spider_shortleg": {

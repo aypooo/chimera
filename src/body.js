@@ -584,7 +584,7 @@ export function computePlayer(D, body) {
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
-  const mods = equippedAll(D, body).map((p) => D.parts[p.id].mods).filter(Boolean);
+  const mods = equippedAll(D, body).flatMap((p) => [D.parts[p.id].mods, ...partTraits(D, p).map((t) => D.traits[t]?.mods)]).filter(Boolean); // 특수 효과는 특성의 mods(옛 파츠 mods도 호환)
   const relief = Math.max(0, ...mods.map((m) => m.penaltyRelief || 0));
   const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase || raceBase(D, torsoDef?.race), relief, mobile);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
