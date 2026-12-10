@@ -205,3 +205,4 @@
 - 12/10 최대 명중 95로 변경.
 - 12/10 PC 좁은 패널에서 보상 카드 2열 강제로 글자가 쪼개지던 문제: .rewards를 auto-fit minmax(170px)로.
 - 12/10 초반 완화: 첫 5전투 적 체력·공격 ×0.6→0.9(config.enemyStage.early).
+- 12/10 첫 5전투 동행(적 2명) 금지(config.escortFreeFights).

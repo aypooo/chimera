@@ -845,5 +845,6 @@
     "armFree": 3,
     "armPenalty": 15,
     "max": 95
-  }
+  },
+  "escortFreeFights": 5
 }

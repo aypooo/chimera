@@ -57,7 +57,7 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
     const enemyIds = [main.id];
     // 일반 조우는 갈수록 둘이 나올 확률이 오르고, 높은 등급은 가끔 일반 부하를 데려온다
     const escort = main.grade === 'normal' ? 0.2 + 0.08 * fightIndex : main.grade === 'transcend' ? 0 : (fightIndex >= 5 ? 0.4 : 0);
-    if (Math.random() < Math.min(0.8, escort)) enemyIds.push(unitOf(race, 'normal').id);
+    if (fightIndex >= (cfg.escortFreeFights ?? 0) && Math.random() < Math.min(0.8, escort)) enemyIds.push(unitOf(race, 'normal').id);
     doors.push({ envId, tier: main.grade === 'normal' ? 'normal' : 'elite', grade: main.grade, race, enemyIds });
   }
   return doors;
