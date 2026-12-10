@@ -2026,7 +2026,19 @@ function skillDesc(s) {
   }[base] || [p.atk, `힘 ${Math.round(sa.str)} × ${d.atkPerStr}`];
   const stat = [expr[1], expr[0]];
   const per = Math.round(stat[1] * s.power * mult * g * 10) / 10;
-  return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+  // 부가 효과(기절·독·출혈), 스킬에 붙은 특성(흡혈·맹독·필중), 명중
+  const P = profile(), A = D.config.accuracy;
+  const hit = Math.max(A.min, Math.min(A.max ?? 100, (s.acc ?? 100) + (P.acc || 0) - (s.fromArm ? P.armAcc || 0 : 0)));
+  const sure = s.bound?.sure;
+  const effLines = (s.effects || []).map((e) => e.type === 'stun' ? `기절 ${e.dur}초` : `${e.type === 'poison' ? '독' : '출혈'} 초당 ${e.dps} · ${e.dur}초`);
+  const bl = Object.entries(s.bound || {}).filter(([t]) => t !== 'sure').map(([t, n]) => {
+    const T = D.traits[t];
+    if (t === 'lifesteal') return `흡혈${n > 1 ? '×' + n : ''}: 준 피해의 ${Math.min(n, T.max || 99) * T.pct}% 회복`;
+    if (t === 'venom') return `맹독: 초당 ${T.dps} · ${T.dur}초 독 부여`;
+    return `${T.name}${n > 1 ? '×' + n : ''}`;
+  });
+  const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
+  return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
 }
 function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
