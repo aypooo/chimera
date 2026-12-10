@@ -94,5 +94,12 @@
       "speedMult": 0.7
     },
     "auto": "noMobility"
+  },
+  "tangled": {
+    "name": "손꼬임",
+    "desc": "팔이 {from}개 이상: 팔 스킬 명중 -{pen}%p (팔 {from}개부터 1개당)",
+    "from": 4,
+    "pen": 15,
+    "auto": "manyArms"
   }
 }

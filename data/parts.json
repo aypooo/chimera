@@ -416,7 +416,8 @@
           "dur": 4
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "D",
@@ -742,7 +743,8 @@
           "dur": 0.8
         }
       ],
-      "base": "int"
+      "base": "int",
+      "sure": true
     },
     "grade": "normal",
     "rank": "D",
@@ -1274,7 +1276,8 @@
           "dur": 0.8
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 85
     },
     "sockets": {
       "type": "head",
@@ -1477,7 +1480,8 @@
           "dur": 2
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "D",
@@ -1513,7 +1517,8 @@
           "dur": 3
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 85
     },
     "grade": "chief",
     "rank": "D",
@@ -1609,7 +1614,8 @@
           "dur": 3
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "D",
@@ -1759,7 +1765,8 @@
       "type": "magic",
       "cd": 2.8,
       "power": 1.2,
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "C",
@@ -1794,7 +1801,8 @@
           "dur": 1.2
         }
       ],
-      "base": "int"
+      "base": "int",
+      "sure": true
     },
     "grade": "elite",
     "rank": "C",
@@ -2337,7 +2345,8 @@
       "type": "magic",
       "cd": 3.2,
       "power": 0.9,
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "C",
@@ -2372,7 +2381,8 @@
           "dur": 1.5
         }
       ],
-      "base": "int"
+      "base": "int",
+      "sure": true
     },
     "grade": "normal",
     "rank": "C",
@@ -2468,7 +2478,8 @@
           "dur": 3
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "D",
@@ -2520,7 +2531,8 @@
           "dur": 1.0
         }
       ],
-      "base": "int"
+      "base": "int",
+      "acc": 85
     },
     "grade": "normal",
     "rank": "D",
@@ -2665,7 +2677,8 @@
           "dur": 1.2
         }
       ],
-      "base": "int"
+      "base": "int",
+      "sure": true
     },
     "grade": "chief",
     "rank": "B",
@@ -3124,7 +3137,8 @@
       "type": "magic",
       "cd": 4.5,
       "power": 1.5,
-      "base": "int"
+      "base": "int",
+      "sure": true
     },
     "grade": "chief",
     "rank": "C",
@@ -3168,7 +3182,8 @@
       "type": "magic",
       "cd": 2.8,
       "power": 0.95,
-      "base": "int"
+      "base": "int",
+      "acc": 90
     },
     "grade": "normal",
     "rank": "C",

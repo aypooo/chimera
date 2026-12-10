@@ -615,11 +615,12 @@ export function computePlayer(D, body) {
   for (const s of skills) s.power *= balance.powerMult;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
+  if (arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
   if (!hasLegs) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: Math.max(0, arms - (cfg.accuracy?.armFree ?? 2)) * (cfg.accuracy?.armPenalty ?? 0), overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)) * (cfg.accuracy?.armPenalty ?? 0), overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
