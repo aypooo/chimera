@@ -834,10 +834,10 @@
   ],
   "autoTraits_comment": "자동 특성: 파츠의 부위(slots)와 칸 수(minCells~maxCells)가 맞으면 parts.json에 적지 않아도 그 특성이 붙는다.",
   "accuracy": {
-    "_comment": "명중: 스킬 명중(acc, 기본 100; sure=필중은 명중·회피 판정 없음) + (민첩-accRefAgi)×accPerAgi - 손꼬임(팔 from개부터 초과 1개당 penalty, 팔 스킬만)을 [min,max(90)]로 제한. 명중 판정 후 회피 판정. 마법도 동일.",
+    "_comment": "명중: 스킬 명중(acc, 기본 100; sure=필중은 명중·회피 판정 없음) + (민첩-accRefAgi)×accPerAgi - 손꼬임(팔 from개부터 초과 1개당 penalty, 팔 스킬만)을 [min,max(95)]로 제한. 명중 판정 후 회피 판정. 마법도 동일.",
     "min": 40,
     "armFree": 3,
     "armPenalty": 15,
-    "max": 90
+    "max": 95
   }
 }
