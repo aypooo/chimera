@@ -65,7 +65,8 @@
     "slowMult": 0.8,
     "bigTargetAt": 99,
     "dmgTakenAdd": 0.3,
-    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계마다 민첩 -agiPerStack, 받는 피해 +takenPerStack. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)"
+    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. 단계마다 민첩 -agiPerStack, 받는 피해 +takenPerStack. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99)",
+    "spiPerStack": 1
   },
   "levelFlatBonus": 0.5,
   "levelStatBonus": 0,

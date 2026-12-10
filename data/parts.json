@@ -560,8 +560,9 @@
       2
     ],
     "stats": {
-      "agi": 5,
-      "dur": -1
+      "agi": 4,
+      "dur": -1,
+      "spi": 2
     },
     "traits": [
       "venom"
@@ -625,8 +626,8 @@
       "..X"
     ],
     "stats": {
-      "agi": 4,
-      "vit": 3,
+      "agi": 3,
+      "vit": 2,
       "int": -1
     },
     "traits": [
@@ -649,7 +650,7 @@
       3
     ],
     "stats": {
-      "vit": 3,
+      "vit": 2,
       "agi": 2,
       "int": -1,
       "str": 2
@@ -2239,7 +2240,7 @@
     ],
     "stats": {
       "str": 6,
-      "vit": 2,
+      "vit": 1,
       "dur": 2,
       "agi": -1,
       "int": -1
@@ -2270,9 +2271,10 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 3,
       "str": 4,
-      "dur": -1
+      "dur": -1,
+      "agi": 1
     },
     "grade": "normal",
     "rank": "C",
@@ -2291,8 +2293,8 @@
       2
     ],
     "stats": {
-      "vit": 6,
-      "agi": -1
+      "vit": 3,
+      "spi": 2
     },
     "sockets": {
       "type": "head",
@@ -2315,10 +2317,9 @@
       3
     ],
     "stats": {
-      "vit": 11,
+      "vit": 8,
       "dur": 4,
       "str": 3,
-      "int": -2,
       "agi": -2
     },
     "sockets": {
@@ -2365,7 +2366,9 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 2,
+      "int": 1,
+      "spi": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -2391,7 +2394,7 @@
     ],
     "stats": {
       "dur": 4,
-      "vit": 2,
+      "vit": 1,
       "agi": 2,
       "str": -1
     },
@@ -2418,7 +2421,7 @@
       3
     ],
     "stats": {
-      "int": 5,
+      "int": 3,
       "agi": -1
     },
     "skill": {
@@ -2442,8 +2445,8 @@
       2
     ],
     "stats": {
-      "int": 4,
-      "spi": 2,
+      "int": 3,
+      "spi": 6,
       "vit": -1
     },
     "sockets": {
@@ -2480,7 +2483,7 @@
     ],
     "stats": {
       "dur": 6,
-      "vit": 4,
+      "vit": 3,
       "int": 2,
       "agi": -2,
       "str": -2
@@ -2523,7 +2526,8 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 2,
+      "spi": 4
     },
     "scout": true,
     "grade": "normal",
@@ -2993,9 +2997,10 @@
       3
     ],
     "stats": {
-      "agi": 4,
+      "agi": 3,
       "vit": 1,
-      "dur": -1
+      "dur": -1,
+      "str": 1
     },
     "traits": [
       "venom"
@@ -3092,7 +3097,7 @@
       1
     ],
     "stats": {
-      "vit": 2
+      "vit": 1
     },
     "socket": "torso",
     "grade": "normal",
@@ -3110,7 +3115,8 @@
     ],
     "stats": {
       "str": 6,
-      "vit": -1
+      "vit": -1,
+      "spi": 4
     },
     "sockets": {
       "type": "head",
@@ -3145,7 +3151,7 @@
       3
     ],
     "stats": {
-      "vit": 9,
+      "vit": 7,
       "dur": 5,
       "str": 4,
       "agi": -2,
@@ -3197,7 +3203,7 @@
     "stats": {
       "vit": 11,
       "str": 5,
-      "dur": 4,
+      "dur": 5,
       "agi": -2,
       "int": -2
     },
@@ -3206,7 +3212,7 @@
       "count": 6
     },
     "grade": "normal",
-    "rank": "D",
+    "rank": "C",
     "core": false
   },
   "beholder_head": {
@@ -3292,10 +3298,10 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
-      "vit": 5,
+      "vit": 6,
       "str": -1
     },
     "grade": "normal",
@@ -3486,10 +3492,10 @@
     ],
     "startPair": true,
     "stats": {
-      "agi": 2,
+      "agi": 1,
       "dur": 3,
       "vit": 1,
-      "int": -2
+      "int": -1
     },
     "grade": "normal",
     "rank": "D",
@@ -3523,7 +3529,7 @@
       1
     ],
     "stats": {
-      "str": 3,
+      "str": 4,
       "dur": -1
     },
     "skill": {
@@ -3535,7 +3541,7 @@
       "base": "str"
     },
     "grade": "chief",
-    "rank": "D",
+    "rank": "C",
     "core": true
   },
   "slime_tooth": {
@@ -3549,7 +3555,7 @@
       1
     ],
     "stats": {
-      "str": 3,
+      "str": 4,
       "vit": -1
     },
     "skill": {
@@ -3560,7 +3566,7 @@
       "base": "str"
     },
     "grade": "chief",
-    "rank": "D",
+    "rank": "C",
     "core": true
   },
   "slime_mucus": {
@@ -3576,11 +3582,11 @@
       1
     ],
     "stats": {
-      "vit": 3,
+      "vit": 4,
       "dur": -1
     },
     "grade": "chief",
-    "rank": "D",
+    "rank": "C",
     "core": true
   }
 }
