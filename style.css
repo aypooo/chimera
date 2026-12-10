@@ -604,3 +604,10 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 .board { position: relative; }
 .boardtrash { position: absolute; right: 6px; bottom: 6px; z-index: 4; min-height: 0; padding: 4px 12px; font-size: 13px; border-radius: 8px; }
+
+/* PC: 소켓을 크게 */
+@media (min-width: 901px) {
+  .sock { width: 44px !important; height: 44px !important; font-size: 18px; }
+  .part.tiny .sock { width: 32px !important; height: 32px !important; }
+  .sock.wide { width: 90px !important; }
+}
