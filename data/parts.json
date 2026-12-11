@@ -7435,6 +7435,37 @@
     ],
     "gen": true
   },
+  "dragon_tail": {
+    "name": "드래곤 꼬리",
+    "race": "dragon",
+    "slot": "tail",
+    "size": [
+      2,
+      4
+    ],
+    "stats": {
+      "str": 6,
+      "agi": 3,
+      "dur": 3,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "shape": [
+      "X.",
+      "XX",
+      ".X",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "gen": true
+  },
   "dragon_sp": {
     "name": "드래곤 날개",
     "race": "dragon",

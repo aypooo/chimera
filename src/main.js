@@ -1918,7 +1918,7 @@ function racePortrait(race, maxPx = 64) {
     const cs = Math.max(3, Math.min(9, Math.floor(maxPx / Math.max(bw, bh))));
     // 파츠 그림 가장자리의 빈 여백 때문에 벌어져 보이므로, 몸통 쪽으로 살짝 당겨 겹치고 조금 키운다
     const torso = items.find((i) => i.q === mainTorso(D, body)) || items[0];
-    const tcx = torso.q.x + torso.w / 2, tcy = torso.q.y + torso.h / 2, pull = cs * 0.4, grow = cs * 0.5;
+    const tcx = torso.q.x + torso.w / 2, tcy = torso.q.y + torso.h / 2, pull = cs * 0.2, grow = cs * 0.25;
     const spans = items.map(({ q, w, h }) => {
       let dx = 0, dy = 0;
       if (q !== torso.q) {

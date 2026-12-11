@@ -865,17 +865,18 @@ function fireWing(W, H) {
 }
 // 드래곤 날개: 접합 1칸(어깨) + 뒤쪽 2×3 막. 기준 모양 .XXX / XXXX, 어깨는 왼쪽 아래 칸(몸통 첫 줄에 붙고 막은 위로 올라간다). 위팔뼈가 손목까지 뻗고 손가락뼈 4대가 막을 펼친다.
 function dragonWing(W, H) {
-  const u = W / 4, root = [u * 0.5, u * 0.52], wrist = [u * 1.9, u * 0.3];
-  const tips = [[W - 10, u * 0.18], [W - u * 0.35, u * 1.05], [u * 2.7, H - 10], [u * 1.45, H - 14]];
-  let edge = `M${root[0]} ${root[1] - 14} Q ${u} ${u * 0.1} ${wrist[0]} ${wrist[1]} L ${tips[0][0]} ${tips[0][1]}`;
-  edge += ` Q ${W - u * 0.55} ${u * 0.7} ${tips[1][0]} ${tips[1][1]} Q ${W - u * 0.9} ${u * 1.3} ${tips[2][0]} ${tips[2][1]}`;
-  edge += ` Q ${u * 2.1} ${H * 0.78} ${tips[3][0]} ${tips[3][1]} Q ${u * 1.2} ${u * 1.25} ${u * 1.02} ${u * 1.02} L ${root[0] + 10} ${root[1] + 14} Z`;
-  let s = `<path d="${edge}" fill="${BODY}" opacity=".9"/><path d="${edge}" fill="${SHADE}" stroke="none" opacity=".5"/>`;
+  // 칸: 윗줄 1~3열, 아랫줄 0~3열(왼쪽 위 칸은 비어 있다). 어깨는 왼쪽 아래 칸 가운데.
+  const u = W / 4, root = [u * 0.5, u * 1.5], wrist = [u * 1.55, u * 0.42];
+  const tips = [[W - 8, u * 0.16], [W - 6, u * 0.92], [u * 2.75, H - 8], [u * 1.15, H - 8]];
+  let edge = `M${root[0] - 6} ${root[1] + 6} L ${u * 0.98} ${u * 1.2} Q ${u * 1.1} ${u * 0.5} ${wrist[0]} ${wrist[1] - 6} Q ${u * 2.4} ${u * 0.04} ${tips[0][0]} ${tips[0][1]}`;
+  edge += ` Q ${W - u * 0.55} ${u * 0.62} ${tips[1][0]} ${tips[1][1]} Q ${W - u * 0.8} ${u * 1.3} ${tips[2][0]} ${tips[2][1]}`;
+  edge += ` Q ${u * 2.1} ${H * 0.82} ${tips[3][0]} ${tips[3][1]} Q ${u * 0.7} ${H * 0.9} ${root[0] - 6} ${root[1] + 6} Z`;
+  let s = `<path d="${edge}" fill="${BODY}" opacity=".92"/><path d="${edge}" fill="${SHADE}" stroke="none" opacity=".5"/>`;
   for (const [x, y] of tips) s += `<path d="M${wrist[0]} ${wrist[1]} L ${x} ${y}" stroke="${INK}" stroke-width="9"/><path d="M${wrist[0]} ${wrist[1]} L ${x} ${y}" stroke="${BONE}" stroke-width="4"/>`;
-  s += `<path d="M${root[0]} ${root[1]} Q ${u} ${u * 0.14} ${wrist[0]} ${wrist[1]}" fill="none" stroke="${INK}" stroke-width="17"/><path d="M${root[0]} ${root[1]} Q ${u} ${u * 0.14} ${wrist[0]} ${wrist[1]}" fill="none" stroke="${BONE}" stroke-width="9"/>`;
-  s += `<path d="M${wrist[0]} ${wrist[1]} l8 -16" stroke="${BONE}" stroke-width="7"/>`; // 손목 발톱
-  s += `<ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.34}" ry="${u * 0.36}" fill="${WOUND}"/><ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.14}" ry="${u * 0.15}" fill="${BONE}"/>`; // 어깨 접합부
-  return g(`<g transform="translate(0 ${H}) scale(1 -1)">${s}</g>`); // 접합부가 아랫줄(왼쪽 아래 칸)에 오도록 위아래로 뒤집는다
+  s += `<path d="M${root[0]} ${root[1]} L ${wrist[0]} ${wrist[1]}" fill="none" stroke="${INK}" stroke-width="17"/><path d="M${root[0]} ${root[1]} L ${wrist[0]} ${wrist[1]}" fill="none" stroke="${BONE}" stroke-width="9"/>`;
+  s += `<path d="M${wrist[0]} ${wrist[1]} l-4 -16" stroke="${BONE}" stroke-width="7"/>`; // 손목 발톱
+  s += `<ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.3}" ry="${u * 0.3}" fill="${WOUND}"/><ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.12}" ry="${u * 0.12}" fill="${BONE}"/>`; // 어깨 접합부
+  return g(s);
 }
 
 // 드래곤 다리: 한 번 꺾인 4칸(XX / .X / .X). 허벅지가 몸통 옆에서 바깥으로 나가고 무릎에서 아래로 꺾여 발톱 발로 끝난다.
@@ -923,7 +924,7 @@ const RACE_ART = {
   asura: { head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'giant', { arms: true, deco: 'flame' }) },
   vampire: { head: RH({ fangs: true, ears: true, eyeColor: '#d02030', brow: true }), arm: (W, H) => arm(W, H, { thick: 0.3, claw: true, handR: 20 }), leg: (W, H) => leg(W, H, { thick: 0.34 }), torso: (W, H) => silTorso(W, H, 'demon', { collar: true, deco: 'ribsglow' }), wing: (W, H) => wing(W, H) },
   illithid: { head: FH('tent'), arm: (W, H) => arm(W, H, { thick: 0.3, handR: 18 }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => silTorso(W, H, 'demon', { deco: 'tent' }) },
-  dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: dragonLeg, torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, spikeLen: 34, belly: 5, bellyColor: '#e2a266' }), wing: dragonWing },
+  dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: dragonLeg, tail: { width: 40, tail: true }, torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, spikeLen: 34, belly: 5, bellyColor: '#e2a266' }), wing: dragonWing },
   titan: { head: FH('brute'), arm: (W, H) => rarm(W, H, { thick: 0.66, handR: 46 }), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 30 }), torso: (W, H) => silTorso(W, H, 'giant', { deco: 'stone' }) },
   worldtree: { head: FH('tree', { eyeColor: '#94e4e0' }), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => silTorso(W, H, 'tree', { spikes: true, spikeColor: '#668a52', deco: 'bark' }) },
   lich: { head: FH('hood', { skull: true, crown: true, eyeColor: '#c89ce2' }), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: (W, H) => rtorso(W, H, { ribs: true }, 'ribsglow') },
@@ -943,6 +944,7 @@ function raceArt(D, id, W, H) {
     if (d.slot === 'wing') return (ra.wing || wing)(W, H);
     return chain(D, id, ra.tail || { width: 30, tail: true });
   }
+  if (key === 'tail') return chain(D, id, ra.tail || { width: 30, tail: true });
   if (key === 'heart') return heart(W, H, RACE_TINT[d.race]);
   if (key === 'brain') return d.socket === 'head' ? brain(W, H, RACE_TINT[d.race]) : gland(W, H);
   return null;
