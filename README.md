@@ -246,3 +246,4 @@
 - 2026-12-11: 적 패널티 제거, 플레이 기록(chimera.runs.v1)·분석 스크립트, 규칙 안내(chimera.hints.v1), 난이도 scale0.3/ease0.35 (봇 완주 평균 19%).
 - 2026-12-11: BGM 관리자(src/audio.js, 코드로 만든 임시 곡 4종·크로스페이드·음소거·볼륨, assets/bgm/CREDITS.md). 외부 음원 사이트는 네트워크에서 막혀 내려받지 못함.
 - 2026-12-11: 사람 기록 수집은 로그인 없는 '이번 판 결과 보내기'(CHIMERA1: 코드, 공유 창/복사)로 결정. 분석은 node tools/analyze-runs.mjs 파일. DB 업로드 코드(uploadRuns)는 있으나 규칙 선언이 자동 승인에서 막혀 비활성.
+- 2026-12-11: 구글 폼 자동 전송 켬(FORM_ENTRY 1974839743, 응답은 폼의 구글 시트). 분석: 시트의 기록 열을 줄마다 텍스트 파일로 저장해 node tools/analyze-runs.mjs 에 넣는다.

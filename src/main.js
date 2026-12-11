@@ -71,7 +71,7 @@ function logEnd(result) {
 // 자동 전송: 판이 끝나면 요약 코드를 구글 폼(응답은 시트에 쌓임)으로 보낸다. 로그인 없이, 이름·계정 정보는 담지 않는다.
 // 끝 화면에 안내가 뜨고 메뉴에서 끌 수 있다(꺼짐이 저장되면 보내지 않음). FORM_ENTRY가 비어 있으면 전송 기능은 꺼져 있다.
 const SHARE_KEY = 'chimera.share.v1';
-const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '1974839743';
 const shareState = () => { try { return localStorage.getItem(SHARE_KEY) === 'off' ? 'off' : 'on'; } catch { return 'on'; } };
 function setShare(v) { try { localStorage.setItem(SHARE_KEY, v); } catch { /* 저장소 없음 */ } render(); }
 function autoSend(run) {
