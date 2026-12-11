@@ -189,6 +189,7 @@ function build() {
   }
   // raceBonus 배열에는 gen 표시를 못 붙이므로 만든 종족 id 목록을 따로 둔다
   cfg.genRaces = SPECS.map((s) => s.id);
+  cfg.meta.startRaces = [...new Set([...cfg.meta.startRaces, ...SPECS.map((x) => x.id)])]; // 신규 종족도 처음부터 선택 가능(12/11 요청)
   cfg.meta.raceCost = { D: 10, C: 20, B: 40, A: 70, S: 120 };
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg);
   return report;

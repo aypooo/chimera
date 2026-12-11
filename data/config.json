@@ -1166,7 +1166,38 @@
       "minotaur",
       "ogre",
       "slime",
-      "beholder"
+      "beholder",
+      "gnoll",
+      "sahagin",
+      "kobold",
+      "pixie",
+      "ratman",
+      "merfolk",
+      "abomination",
+      "wyvern",
+      "griffin",
+      "treant",
+      "cockatrice",
+      "succubus",
+      "specter",
+      "scorpion",
+      "ifrit",
+      "shoggoth",
+      "arachne",
+      "basilisk",
+      "behemoth",
+      "leviathan",
+      "phoenix",
+      "kraken",
+      "hydra",
+      "asura",
+      "vampire",
+      "illithid",
+      "dragon",
+      "titan",
+      "worldtree",
+      "lich",
+      "fenrir"
     ],
     "raceCost": {
       "D": 10,
@@ -1526,6 +1557,6 @@
   "enemyBonus": {
     "_comment": "적 전용 보정(12/11): 명중 +acc %p, 회피 +eva %p (회피는 derive.evaCap까지)",
     "acc": 30,
-    "eva": 30
+    "eva": 15
   }
 }
