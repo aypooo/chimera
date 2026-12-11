@@ -68,19 +68,20 @@ function logEnd(result) {
   runLog.finalParts = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`);
   const all = loadRuns(); all.push(runLog); saveRuns(all); autoSend(runLog); runLog = null;
 }
-// 자동 전송: 판이 끝나면 요약 코드를 구글 폼(응답은 시트에 쌓임)으로 보낸다. 로그인 없이, 이름·계정 정보는 담지 않는다.
-// 끝 화면에 안내가 뜨고 메뉴에서 끌 수 있다(꺼짐이 저장되면 보내지 않음). FORM_ENTRY가 비어 있으면 전송 기능은 꺼져 있다.
+// 자동 전송은 불가능하다: 아티팩트 화면은 외부 주소로 보내는 요청(fetch·폼·이미지·iframe)을 보안 정책으로 막는다(구글 폼 전송 시험도 실패).
+// 그래서 '이번 판 결과 보내기'로 코드를 복사해 메신저에 붙여넣는 방식만 쓴다. 복사가 막힌 환경에서는 코드를 상자에 띄워 직접 복사하게 한다.
+// 자동 전송은 이 화면의 보안 정책이 허용하는 곳(예: github.io 같은 일반 웹 호스팅)에서만 켠다. 아티팩트에서는 시도하지 않는다.
+const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '1974839743';
+const AUTO_OK = /(^|\.)github\.io$/.test(location.hostname);
 const SHARE_KEY = 'chimera.share.v1';
-const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '1974839743';
-const shareState = () => { try { return localStorage.getItem(SHARE_KEY) === 'off' ? 'off' : 'on'; } catch { return 'on'; } };
-function setShare(v) { try { localStorage.setItem(SHARE_KEY, v); } catch { /* 저장소 없음 */ } render(); }
+const shareOn = () => { try { return localStorage.getItem(SHARE_KEY) !== 'off'; } catch { return true; } };
+function setShareOn(v) { try { localStorage.setItem(SHARE_KEY, v ? 'on' : 'off'); } catch { /* 저장소 없음 */ } render(); }
 function autoSend(run) {
-  if (!FORM_ENTRY || shareState() !== 'on' || !run || S.tutRun) return;
-  try {
-    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ['entry.' + FORM_ENTRY]: runCode(run) }) }).catch(() => {});
-  } catch { /* 전송 실패는 무시: 기록은 이 기기에 남아 있다 */ }
+  if (!AUTO_OK || !shareOn() || !run || S.tutRun) return;
+  fetch(FORM_POST, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ['entry.' + FORM_ENTRY]: runCode(run) }) })
+    .then(() => { S.sendState = 'sent'; render(); }, () => { S.sendState = 'fail'; render(); }); // no-cors는 성공 여부를 못 읽으므로 '네트워크 오류'만 실패로 안다
 }
-function shareText() { return shareState() === 'on' ? '🟢 익명 기록 전송 켜짐' : '⚪ 익명 기록 전송 꺼짐'; }
+const FORM_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/viewform';
 // 로그인 없이 보내기: 이번 판 요약을 'CHIMERA1:'로 시작하는 짧은 코드(JSON을 base64로)로 만들어, 폰에서는 공유 창(메신저 선택), 그 밖에는 복사로 보낸다.
 // 받은 코드는 tools/analyze-runs.mjs 로 한꺼번에 분석한다.
 function runCode(run) {
@@ -93,10 +94,12 @@ async function sendRun() {
   const run = all[all.length - 1];
   if (!run) { toast('아직 보낼 기록이 없어요'); return; }
   const text = `키메라 테스트 결과\n${runCode(run)}`;
-  try {
-    if (navigator.share) { await navigator.share({ text }); return; }
-  } catch (e) { if (e && e.name === 'AbortError') return; }
-  Promise.resolve(navigator.clipboard?.writeText(text)).then(() => toast('결과를 복사했어요. 메신저에 붙여넣어 보내 주세요'), () => toast('복사가 막혀 있어요'));
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch { /* 복사가 막힌 환경 */ }
+  const box = document.getElementById('send-fallback');
+  if (ok) { toast('결과를 복사했어요. 메신저에 붙여넣어 보내 주세요'); if (box) box.hidden = true; return; }
+  if (box) { box.hidden = false; box.querySelector('textarea').value = text; box.querySelector('textarea').select(); }
+  toast('복사가 막혀 있어요. 아래 상자의 글자를 직접 복사해 주세요');
 }
 function copyRuns() {
   const all = loadRuns();
@@ -1591,7 +1594,6 @@ function renderHeader() {
       <button data-act="savecode">저장 코드</button>
       <button data-act="bgm-toggle">${bgmLabel()}</button>
       <button data-act="bgm-down">볼륨 −</button><button data-act="bgm-up">볼륨 +</button>
-      <button data-act="share-toggle">${shareText()}</button>
       <button data-act="runs-copy">플레이 기록 복사 (${loadRuns().length}판)</button>
       <button data-act="runs-clear">기록 지우기</button>
       <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>
@@ -2194,8 +2196,10 @@ function renderEnd() {
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
-    ${FORM_ENTRY ? `<p class="dim">${shareState() === 'on' ? '이번 판 기록이 개발자에게 익명으로 자동 전송돼요(이름·계정 정보 없음). 메뉴에서 끌 수 있어요.' : '기록 전송이 꺼져 있어요.'}</p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과를 보내 주세요(이름·계정 정보는 안 담겨요).</p>`}
-    <button ${FORM_ENTRY ? '' : 'class="big" '}data-act="send-run">이번 판 결과 보내기</button>
+    ${AUTO_OK && shareOn() ? `<p class="dim">${S.sendState === 'fail' ? '⚠ 전송에 실패했어요. 아래 버튼으로 복사해 메신저로 보내 주세요.' : '이번 판 기록을 개발자에게 익명으로 자동 전송했어요(이름·계정 정보 없음).'} <button class="small" data-act="share-off2">전송 끄기</button></p>` : AUTO_OK ? `<p class="dim">기록 전송이 꺼져 있어요. <button class="small" data-act="share-on2">켜기</button></p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과 코드를 복사해 메신저로 보내 주세요(이름·계정 정보는 안 담겨요). 이 화면에서는 자동 전송이 막혀 있어요.</p>`}
+    <button class="big" data-act="send-run">이번 판 결과 복사</button>
+    <div id="send-fallback" hidden><p class="warn">복사가 막혀 있어요. 아래 글자를 전체 선택해 복사하세요.</p><textarea readonly rows="4" style="width:100%"></textarea></div>
+    <p class="dim" style="font-size:11px">메신저가 어렵다면 복사한 뒤 <a href="${FORM_VIEW}" target="_blank" rel="noopener">구글 폼</a>의 '기록' 칸에 붙여넣어 제출해도 돼요.</p>
     <button data-act="runs-copy">플레이 기록 복사</button>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
@@ -2410,7 +2414,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
-        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'send-run': sendRun, 'runs-copy': copyRuns, 'runs-clear': clearRuns,
+        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'send-run': sendRun, 'share-off2': () => setShareOn(false), 'share-on2': () => setShareOn(true), 'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
