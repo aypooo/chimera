@@ -547,7 +547,7 @@ export function raceBonuses(D, counts) {
 }
 
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
-export function computePlayer(D, body) {
+export function computePlayer(D, body, opts = {}) {
   const cfg = D.config;
   const stats = { ...cfg.statBase };
   const traits = {};
@@ -573,7 +573,7 @@ export function computePlayer(D, body) {
     for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (SKILL_TRAITS.includes(t)) bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
-  const og = overgrowthStacks(D, body);
+  const og = opts.noOvergrowth ? 0 : overgrowthStacks(D, body); // 적은 비대화 규칙을 받지 않는다
   const ogE = overgrowthEffect(D, og);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
   const smE = smallEffect(D, smallStacks(D, smallDef));

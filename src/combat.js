@@ -29,7 +29,7 @@ const raceProfiles = new WeakMap();
 function raceProfile(D, race) {
   let m = raceProfiles.get(D);
   if (!m) raceProfiles.set(D, (m = {}));
-  if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race));
+  if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race), { noOvergrowth: true });
   return m[race];
 }
 export function stageMult(D, ctx) {
