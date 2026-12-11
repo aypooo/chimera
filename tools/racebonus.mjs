@@ -38,7 +38,7 @@ const RB = {
   wyvern: P({ atk: 1.08, speed: 1.04 }, { atk: 1.08, eva: 4 }),
   griffin: P({ speed: 1.08 }, { eva: 5, atk: 1.08 }),
   treant: P({ def: 1.12 }, { maxHp: 1.12, heal: 0.04 }),
-  cockatrice: P({ atk: 1.08, eva: 2 }, { speed: 1.06, atk: 1.08 }),
+  cockatrice: P({ matk: 1.08, eva: 2 }, { speed: 1.06, matk: 1.08 }),
   succubus: P({ matk: 1.1 }, { matk: 1.06, heal: 0.04, eva: 3 }),
   specter: P({ eva: 5 }, { matk: 1.1, mdef: 1.12 }),
   scorpion: P({ def: 1.1 }, { atk: 1.1, speed: 1.04 }),
@@ -51,7 +51,7 @@ const RB = {
   basilisk: P({ def: 1.12 }, { maxHp: 1.12, atk: 1.08 }),
   // A
   behemoth: P({ atk: 1.12, maxHp: 1.08 }, { def: 1.15, maxHp: 1.1 }),
-  leviathan: P({ matk: 1.1, maxHp: 1.08 }, { mdef: 1.15, heal: 0.06 }),
+  leviathan: P({ atk: 1.1, maxHp: 1.08 }, { def: 1.15, heal: 0.06 }),
   phoenix: P({ matk: 1.1, heal: 0.05 }, { speed: 1.08, eva: 5 }),
   kraken: P({ atk: 1.12, def: 1.06 }, { maxHp: 1.15, mdef: 1.1 }),
   hydra: P({ atk: 1.08, heal: 0.06 }, { maxHp: 1.15, atk: 1.06 }),

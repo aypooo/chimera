@@ -1007,11 +1007,11 @@
       ],
       "skills": [
         {
-          "name": "뼈 찌르기",
-          "type": "phys",
+          "name": "뼈 가시",
+          "type": "magic",
           "cd": 2.2,
           "power": 0.425,
-          "base": "str",
+          "base": "int",
           "hits": 2
         }
       ],
@@ -1041,11 +1041,11 @@
       ],
       "skills": [
         {
-          "name": "뼈 찌르기",
-          "type": "phys",
+          "name": "뼈 가시",
+          "type": "magic",
           "cd": 2.2,
           "power": 0.425,
-          "base": "str",
+          "base": "int",
           "hits": 2
         },
         {
@@ -1536,11 +1536,11 @@
       ],
       "skills": [
         {
-          "name": "뼈 찌르기",
-          "type": "phys",
+          "name": "뼈 가시",
+          "type": "magic",
           "cd": 2.2,
           "power": 0.425,
-          "base": "str",
+          "base": "int",
           "hits": 2
         },
         {
@@ -2412,7 +2412,7 @@
         },
         {
           "name": "휘감기",
-          "type": "phys",
+          "type": "magic",
           "cd": 4.5,
           "power": 0.6,
           "effects": [
@@ -2421,7 +2421,7 @@
               "dur": 1.2
             }
           ],
-          "base": "str"
+          "base": "int"
         }
       ],
       "drops": [
@@ -3233,10 +3233,10 @@
       "skills": [
         {
           "name": "뼈 베기",
-          "type": "phys",
+          "type": "magic",
           "cd": 2.5,
           "power": 1.1,
-          "base": "str"
+          "base": "int"
         },
         {
           "name": "저주",
@@ -6171,11 +6171,11 @@
       ],
       "skills": [
         {
-          "name": "발톱 차기",
-          "type": "phys",
+          "name": "석화 가루",
+          "type": "magic",
           "cd": 2.4,
           "power": 0.36,
-          "base": "str",
+          "base": "int",
           "hits": 2
         }
       ],
@@ -6200,19 +6200,19 @@
       ],
       "skills": [
         {
-          "name": "발톱 차기",
-          "type": "phys",
+          "name": "석화 가루",
+          "type": "magic",
           "cd": 2.2,
           "power": 0.36,
-          "base": "str",
+          "base": "int",
           "hits": 2
         },
         {
-          "name": "석화의 부리",
-          "type": "phys",
+          "name": "석화의 시선",
+          "type": "magic",
           "cd": 4.2,
           "power": 1.04,
-          "base": "str",
+          "base": "int",
           "effects": [
             {
               "type": "stun",
@@ -6245,19 +6245,19 @@
       ],
       "skills": [
         {
-          "name": "발톱 차기",
-          "type": "phys",
+          "name": "석화 가루",
+          "type": "magic",
           "cd": 2,
           "power": 0.378,
-          "base": "str",
+          "base": "int",
           "hits": 2
         },
         {
-          "name": "석화의 부리",
-          "type": "phys",
+          "name": "석화의 시선",
+          "type": "magic",
           "cd": 3.9,
           "power": 1.092,
-          "base": "str",
+          "base": "int",
           "effects": [
             {
               "type": "stun",
@@ -6292,19 +6292,19 @@
       ],
       "skills": [
         {
-          "name": "발톱 차기",
-          "type": "phys",
+          "name": "석화 가루",
+          "type": "magic",
           "cd": 1.9,
           "power": 0.396,
-          "base": "str",
+          "base": "int",
           "hits": 2
         },
         {
-          "name": "석화의 부리",
-          "type": "phys",
+          "name": "석화의 시선",
+          "type": "magic",
           "cd": 3.6,
           "power": 1.144,
-          "base": "str",
+          "base": "int",
           "effects": [
             {
               "type": "stun",
@@ -7681,10 +7681,10 @@
         },
         {
           "name": "해일 포효",
-          "type": "magic",
+          "type": "phys",
           "cd": 6.5,
           "power": 1.5,
-          "base": "int",
+          "base": "str",
           "acc": 80,
           "effects": [
             {
@@ -7734,10 +7734,10 @@
         },
         {
           "name": "해일 포효",
-          "type": "magic",
+          "type": "phys",
           "cd": 5.1,
           "power": 1.65,
-          "base": "int",
+          "base": "str",
           "acc": 80,
           "effects": [
             {
@@ -8109,11 +8109,18 @@
           "hits": 3
         },
         {
+          "name": "수라의 일격",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.02,
+          "base": "str"
+        },
+        {
           "name": "분노의 일갈",
-          "type": "magic",
+          "type": "phys",
           "cd": 5.8,
           "power": 1.4,
-          "base": "int",
+          "base": "str",
           "acc": 80,
           "effects": [
             {
@@ -8128,6 +8135,7 @@
         "asura_leg",
         "asura_torso",
         "asura_heart",
+        "asura_arm2",
         "asura_head",
         "asura_brain"
       ],
@@ -8155,11 +8163,18 @@
           "hits": 3
         },
         {
+          "name": "수라의 일격",
+          "type": "phys",
+          "cd": 3,
+          "power": 1.122,
+          "base": "str"
+        },
+        {
           "name": "분노의 일갈",
-          "type": "magic",
+          "type": "phys",
           "cd": 4.5,
           "power": 1.54,
-          "base": "int",
+          "base": "str",
           "acc": 80,
           "effects": [
             {
@@ -8174,6 +8189,7 @@
         "asura_leg",
         "asura_torso",
         "asura_heart",
+        "asura_arm2",
         "asura_head",
         "asura_brain"
       ],

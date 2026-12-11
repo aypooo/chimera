@@ -699,8 +699,11 @@ export function createRaceBody(D, race, opts = {}) {
   // 날개는 몸통 첫 줄 옆면에 가로로 붙는 종족(wingTop)은 팔보다 먼저 놓는다
   const wingFirst = (D.config.wingTop || []).includes(race), wing0 = idsOf(race, 'wing')[0];
   if (wingFirst && wing0) { place(wing0, [T.x - 1.5, T.y], 'L'); place(wing0, [T.x + tw + 1.5, T.y], 'R'); }
-  const arm = (D.config.noStartArms || []).includes(race) ? null : pickId('arm');
-  if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
+  // 팔이 두 쌍인 종족: 꺾인 윗팔(arm2)을 어깨 줄에 먼저 붙이고, 곧은 아랫팔이 그 밑으로 간다
+  const arm2 = idsOf(race, 'arm').find((k) => k.endsWith('_arm2'));
+  if (arm2) { place(arm2, [T.x - 1.5, T.y - 0.5], 'L'); place(arm2, [T.x + tw + 1.5, T.y - 0.5], 'R'); }
+  const arm = (D.config.noStartArms || []).includes(race) ? null : idsOf(race, 'arm').find((k) => !k.endsWith('_arm2')) || pickId('arm');
+  if (arm) { const ay = arm2 ? T.y + th * 0.6 : T.y + th * 0.3; place(arm, [T.x - 1, ay], 'L'); place(arm, [T.x + tw + 1, ay], 'R'); }
   const noLegs = (D.config.noStartLegs || []).includes(race), legIds = noLegs ? [] : idsOf(race, 'leg'), leg = legIds.find((k) => !D.parts[k].startPair), extraLeg = legIds.find((k) => D.parts[k].startPair), tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
   const legSide = (D.config.legSide || []).includes(race); // 다리를 몸통 아래쪽 양옆에 붙이는 종족
   if (leg && legSide) { place(leg, [T.x - 1, T.y + th + 0.5], 'L'); place(leg, [T.x + tw + 1, T.y + th + 0.5], 'R'); if (tail) place(tail, [tcx, T.y + th + 2], null); } // 다리는 몸통 마지막 줄에, 꼬리는 몸통 아래 가운데에

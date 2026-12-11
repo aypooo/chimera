@@ -938,6 +938,7 @@ function raceArt(D, id, W, H) {
   const key = id.slice(d.race.length + 1);
   if (key === 'head') return ra.head(W, H);
   if (key === 'arm') return ra.arm(W, H, D);
+  if (key === 'arm2') return chain(D, id, ra.arm2 || { width: 34 });
   if (key === 'leg') return ra.leg(W, H, D);
   if (key === 'torso') return ra.torso(W, H);
   if (key === 'sp') {

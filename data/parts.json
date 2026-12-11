@@ -357,7 +357,8 @@
       3
     ],
     "stats": {
-      "agi": 4,
+      "agi": 2,
+      "int": 3,
       "str": -1
     },
     "traits": [
@@ -365,11 +366,12 @@
       "bleed"
     ],
     "skill": {
-      "name": "뼈 찌르기",
-      "type": "phys",
+      "name": "뼈 가시",
+      "type": "magic",
       "cd": 2.2,
       "power": 0.294,
-      "hits": 2
+      "hits": 2,
+      "base": "int"
     },
     "grade": "normal",
     "rank": "D",
@@ -1628,16 +1630,16 @@
       ".X"
     ],
     "stats": {
-      "str": 6,
+      "int": 6,
       "vit": 3,
       "agi": -1
     },
     "skill": {
       "name": "휘감기",
-      "type": "phys",
+      "type": "magic",
       "cd": 4.5,
       "power": 0.6,
-      "base": "str"
+      "base": "int"
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
@@ -4946,7 +4948,7 @@
     ],
     "stats": {
       "int": 4,
-      "str": 2,
+      "spi": 2,
       "agi": -1
     },
     "traits": [
@@ -4960,11 +4962,11 @@
       "count": 1
     },
     "skill": {
-      "name": "석화의 부리",
-      "type": "phys",
+      "name": "석화의 시선",
+      "type": "magic",
       "cd": 4.6,
       "power": 1.04,
-      "base": "str"
+      "base": "int"
     },
     "gen": true
   },
@@ -4977,20 +4979,20 @@
       3
     ],
     "stats": {
-      "str": 3,
+      "int": 3,
       "agi": 2,
-      "int": -1
+      "str": -1
     },
     "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
     "skill": {
-      "name": "발톱 차기",
-      "type": "phys",
+      "name": "석화 가루",
+      "type": "magic",
       "cd": 2.4,
       "power": 0.36,
-      "base": "str",
+      "base": "int",
       "hits": 2
     },
     "gen": true
@@ -6339,13 +6341,13 @@
       2
     ],
     "stats": {
-      "str": 5,
-      "int": 4,
+      "str": 7,
+      "vit": 2,
       "agi": -1
     },
     "traits": [
       "stun",
-      "arcane"
+      "keen"
     ],
     "grade": "normal",
     "rank": "A",
@@ -6356,10 +6358,10 @@
     },
     "skill": {
       "name": "해일 포효",
-      "type": "magic",
+      "type": "phys",
       "cd": 6.5,
       "power": 1.5,
-      "base": "int",
+      "base": "str",
       "acc": 80
     },
     "gen": true
@@ -7009,8 +7011,8 @@
     ],
     "stats": {
       "str": 7,
-      "int": 2,
-      "agi": -1
+      "agi": 2,
+      "int": -1
     },
     "traits": [
       "stun"
@@ -7024,10 +7026,10 @@
     },
     "skill": {
       "name": "분노의 일갈",
-      "type": "magic",
+      "type": "phys",
       "cd": 5.8,
       "power": 1.4,
-      "base": "int",
+      "base": "str",
       "acc": 80
     },
     "gen": true
@@ -7058,6 +7060,41 @@
       "power": 0.2,
       "base": "str",
       "hits": 3
+    },
+    "gen": true
+  },
+  "asura_arm2": {
+    "name": "아수라 윗팔",
+    "race": "asura",
+    "slot": "arm",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "str": 7,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "shape": [
+      "X..",
+      "XXX"
+    ],
+    "attach": [
+      2,
+      1,
+      "right"
+    ],
+    "skill": {
+      "name": "수라의 일격",
+      "type": "phys",
+      "cd": 3.9,
+      "power": 1.02,
+      "base": "str"
     },
     "gen": true
   },
