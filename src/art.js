@@ -239,8 +239,10 @@ function torso(W, H, o = {}) {
   for (let i = 0; i < 3; i++) { const y = H * (0.47 + i * 0.08), w = sh * (0.8 - i * 0.08); s += `<path d="M${cx + 14} ${y} q ${w * 0.6} -6 ${w} ${H * 0.04}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="7"/>`; }
   // 옆구리의 벌어진 상처: 살이 갈라져 갈비뼈가 보인다
   const wx = cx - sh * 0.48, wy = H * 0.58, wr = W * 0.14;
+  if (!o.noSeam) {
   s += `<ellipse cx="${wx}" cy="${wy}" rx="${wr + 6}" ry="${wr * 0.85 + 6}" fill="${GORE}"/><ellipse cx="${wx}" cy="${wy}" rx="${wr}" ry="${wr * 0.85}" fill="${DK}"/>`;
   s += [-0.45, 0.05, 0.55].map((f) => `<path d="M${wx - wr} ${wy + f * wr * 0.8} Q ${wx} ${wy + f * wr * 0.8 - 8} ${wx + wr} ${wy + f * wr * 0.8}" fill="none" stroke="${BONE}" stroke-width="8" stroke-linecap="butt"/>`).join('');
+  }
   // 어깨 단면
   s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * (sh - 12)}" cy="38" rx="16" ry="20" fill="${WOUND}"/><circle cx="${cx + sg * (sh - 12)}" cy="38" r="6" fill="${BONE}" stroke="none"/>`).join('');
   // Y자 부검 봉합: 굵은 상처선 + 검은 실
@@ -250,7 +252,7 @@ function torso(W, H, o = {}) {
     for (let k = 0; k < n; k++) { const f = (k + 0.5) / n, x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f; t += `<path d="M${x - ux} ${y - uy} L${x + ux} ${y + uy}" stroke="${DK}" stroke-width="5"/>`; }
     return t;
   };
-  s += seam(cx - sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx + sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx, H * 0.4, cx, H - 30, 4);
+  if (!o.noSeam) s += seam(cx - sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx + sh * 0.62, 44, cx, H * 0.4, 3) + seam(cx, H * 0.4, cx, H - 30, 4);
   if (o.scars) s += `<path d="M${cx + sh * 0.25} ${H * 0.62} l${sh * 0.5} -${H * 0.1} M${cx + sh * 0.3} ${H * 0.72} l${sh * 0.4} -${H * 0.06}" stroke="${GORE}" stroke-width="9"/>`;
   if (o.bulk) s += [-1, 1].map((sg) => `<path d="M${cx + sg * sh * 0.55} 14 l${sg * 6} -22 l${sg * 12} 20 Z M${cx + sg * sh * 0.8} 22 l${sg * 8} -18 l${sg * 8} 20 Z" fill="${BONE}"/>`).join(''); // 어깨 뼈가시
   s += `<ellipse cx="${cx}" cy="${H - 16}" rx="${wa}" ry="10" fill="${WOUND}"/>`; // 허리 단면
@@ -402,10 +404,11 @@ function chain(D, id, o = {}) {
   s += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${wAt(0) * 0.5}" fill="${WOUND}"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${wAt(0) * 0.18}" fill="${BONE}" stroke="none"/>`; // 붙는 쪽 단면
   const [ex, ey] = pts.at(-1), [px, py] = pts.at(-2) ?? [ex, ey - 1];
   const ang = (Math.atan2(ey - py, ex - px) * 180) / Math.PI;
-  s += o.blade
+  const capX = o.sting ? `<path d="M-6 -${wAt(n) / 2} C 40 -${wAt(n) * 1.6}, 74 -${wAt(n) * 1.1}, 84 -${wAt(n) * 0.2} C 70 -${wAt(n) * 0.5}, 40 -4, -6 ${wAt(n) / 2}Z" fill="${BODY}" transform="translate(${ex} ${ey}) rotate(${ang})"/><path d="M70 -${wAt(n) * 0.7} L100 -${wAt(n) * 0.1} L72 -${wAt(n) * 0.25}Z" fill="#dfe6c8" transform="translate(${ex} ${ey}) rotate(${ang})"/>` : o.fin ? `<path d="M-4 -${wAt(n) / 2} C 40 -70, 70 -60, 80 -48 C 58 -26, 66 -10, 80 0 C 66 10, 58 26, 80 48 C 70 60, 40 70, -4 ${wAt(n) / 2}Z" fill="#32a2b6" transform="translate(${ex} ${ey}) rotate(${ang})"/>` : '';
+  s += capX || (o.blade
     ? `<path d="M0 -14 C 30 -40, 70 -30, 62 10 C 50 -8, 26 -6, 0 14 Z" fill="#dfe6c8" transform="translate(${ex} ${ey}) rotate(${ang})"/>`
     : o.tail ? `<path d="M-2 -${wAt(n) / 2} Q 30 -4 44 0 Q 30 4 -2 ${wAt(n) / 2} Z" fill="${BODY}" transform="translate(${ex} ${ey}) rotate(${ang})"/>`
-    : `<path d="M-4 -${wAt(n) / 2} Q 26 -${wAt(n) / 2} 40 -16 L 30 2 L 46 8 L 18 ${wAt(n) / 2} L -4 ${wAt(n) / 2} Z" fill="#1a1414" transform="translate(${ex} ${ey}) rotate(${ang})"/>`;
+    : `<path d="M-4 -${wAt(n) / 2} Q 26 -${wAt(n) / 2} 40 -16 L 30 2 L 46 8 L 18 ${wAt(n) / 2} L -4 ${wAt(n) / 2} Z" fill="#1a1414" transform="translate(${ex} ${ey}) rotate(${ang})"/>`);
   return g(s);
 }
 
@@ -553,9 +556,325 @@ export const ART = {
   gargoyle_eye: (W, H) => eye(W, H),
 };
 
+// ---------- 신규 종족 그림 (기획서 52종 확장) ----------
+// 기존 종족이 정면 얼굴·같은 팔다리 골격을 같이 써서 비슷해 보였다. 새 종족은 옆모습 짐승 머리, 부리, 갈기, 비늘, 깃털,
+// 껍질, 나무껍질, 촉수 같은 종족 고유 실루엣으로 따로 그린다. 색은 종족 램프(--rc)를 따르고 장식만 뼈색·피색을 쓴다.
+const DK = '#0b0608';
+const eyeDot = (x, y, r, c) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.85}" fill="${DK}"/><circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="${c}" stroke="none"/>`;
+const spikes = (pts, h, fill) => pts.map(([x, y, a = -90]) => { const r = (a * Math.PI) / 180; return `<path d="M${x - Math.sin(r) * 7} ${y + Math.cos(r) * 7} L${x + Math.cos(r) * h} ${y + Math.sin(r) * h} L${x + Math.sin(r) * 7} ${y - Math.cos(r) * 7}Z" fill="${fill}"/>`; }).join('');
+
+// 옆모습 머리: 주둥이가 오른쪽. 용·와이번·바실리스크·그리핀·수탉뱀·불사조·놀·래트맨·펜리르·베히모스·물고기 등이 옵션만 달리 쓴다.
+function profileHead(W, H, o = {}) {
+  const cx = W * 0.4, cy = H * 0.47, r = Math.min(W, H) * 0.27, sl = r * (o.snout ?? 1.7), sh = r * (o.snoutH ?? 0.5), jo = o.jaw ?? 8;
+  const eyeC = o.eyeColor ?? '#f2a63a', toothC = o.beak ? '#e0b050' : BONE;
+  let s = '';
+  s += `<path d="M${cx - r * 0.5} ${cy + r * 0.5} L${cx - r * 0.4} ${H - 8} L${cx + r * 0.6} ${H - 8} L${cx + r * 0.45} ${cy + r * 0.6}Z" fill="${BODY}"/><ellipse cx="${cx + r * 0.1}" cy="${H - 8}" rx="${r * 0.5}" ry="8" fill="${WOUND}"/>`;
+  if (o.mane) s += spikes(Array.from({ length: 9 }, (_, i) => [cx - r * 0.6 + i * r * 0.28, cy - r * 0.95 + Math.abs(i - 4) * 5, -100 - i * 4]), r * 0.7, '#3b3260');
+  if (o.frill) s += `<path d="M${cx - r * 0.4} ${cy - r * 0.7} L${cx - r * 1.5} ${cy - r * 1.25} L${cx - r * 1.2} ${cy - r * 0.45} L${cx - r * 1.75} ${cy - r * 0.2} L${cx - r * 1.1} ${cy + r * 0.2} L${cx - r * 0.5} ${cy + r * 0.3}Z" fill="${o.frillColor ?? '#bc2a58'}"/><path d="M${cx - r * 0.5} ${cy - r * 0.5} L${cx - r * 1.45} ${cy - r * 1.2} M${cx - r * 0.5} ${cy - r * 0.2} L${cx - r * 1.65} ${cy - r * 0.2}" stroke="${BONE}" stroke-width="4"/>`;
+  for (let i = 0; i < (o.horn ?? 0); i++) s += `<path d="M${cx - r * (0.1 + i * 0.35)} ${cy - r * 0.8} C ${cx - r * (0.7 + i * 0.4)} ${cy - r * (1.3 + i * 0.2)}, ${cx - r * (1.3 + i * 0.4)} ${cy - r * (1.1 + i * 0.15)}, ${cx - r * (1.6 + i * 0.4)} ${cy - r * (1.7 + i * 0.1)} C ${cx - r * (1.1 + i * 0.4)} ${cy - r * 1.0}, ${cx - r * (0.6 + i * 0.3)} ${cy - r * 0.9}, ${cx + r * (0.05 - i * 0.2)} ${cy - r * 0.55}Z" fill="${BONE}"/>`;
+  if (o.fHorn) s += `<path d="M${cx + r * 0.1} ${cy - r * 0.8} C ${cx + r * 0.7} ${cy - r * 1.9}, ${cx + r * 1.6} ${cy - r * 1.7}, ${cx + r * 1.8} ${cy - r * 1.2} C ${cx + r * 1.4} ${cy - r * 1.4}, ${cx + r * 0.8} ${cy - r * 1.3}, ${cx + r * 0.5} ${cy - r * 0.6}Z" fill="${BONE}"/>`;
+  if (o.comb) s += [0, 1, 2].map((i) => `<circle cx="${cx - r * 0.2 + i * r * 0.38}" cy="${cy - r * (0.98 + (i === 1 ? 0.2 : 0))}" r="${r * 0.24}" fill="#d02030"/>`).join('');
+  if (o.flame) s += [-0.6, -0.2, 0.2, 0.6].map((a, i) => `<path d="M${cx + a * r} ${cy - r * 0.7} C ${cx + a * r - 14} ${cy - r * 1.3}, ${cx + a * r + 12} ${cy - r * (1.5 + (i % 2) * 0.4)}, ${cx + a * r + 4} ${cy - r * (2 + (i % 2) * 0.4)} C ${cx + a * r + 22} ${cy - r * 1.4}, ${cx + a * r + 18} ${cy - r * 0.9}, ${cx + a * r + 12} ${cy - r * 0.7}Z" fill="${i % 2 ? '#f2668e' : '#e2a266'}"/>`).join('');
+  if (o.ear === 'tuft') s += [0, 1].map((i) => `<path d="M${cx - r * 0.2 - i * r * 0.4} ${cy - r * 0.75} l-${r * 0.2} -${r * 0.85} l${r * 0.55} ${r * 0.6}Z" fill="${BODY}"/>`).join('');
+  if (o.ear === 'round') s += `<circle cx="${cx - r * 0.35}" cy="${cy - r * 0.95}" r="${r * 0.48}" fill="${BODY}"/><circle cx="${cx - r * 0.35}" cy="${cy - r * 0.95}" r="${r * 0.28}" fill="#c29888" stroke="none"/><circle cx="${cx + r * 0.35}" cy="${cy - r * 1.0}" r="${r * 0.4}" fill="${BODY}"/>`;
+  if (o.ear === 'point') s += `<path d="M${cx - r * 0.7} ${cy - r * 0.5} L${cx - r * 0.55} ${cy - r * 1.7} L${cx + r * 0.1} ${cy - r * 0.8}Z M${cx - r * 0.1} ${cy - r * 0.75} L${cx + r * 0.25} ${cy - r * 1.6} L${cx + r * 0.6} ${cy - r * 0.6}Z" fill="${BODY}"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.9}" fill="${BODY}"/>`;
+  const x0 = cx + r * 0.55, ex = x0 + sl;
+  if (o.beak) { // 갈고리 부리
+    s += `<path d="M${cx + r * 0.3} ${cy - r * 0.5} C ${cx + r * 1.2} ${cy - r * 0.75}, ${ex} ${cy - r * 0.3}, ${ex + 6} ${cy + sh * 1.6} C ${ex - r * 0.3} ${cy + sh * 0.6}, ${ex - r * 0.6} ${cy + sh * 0.3}, ${cx + r * 0.3} ${cy + r * 0.12}Z" fill="${toothC}"/>`;
+    s += `<path d="M${cx + r * 0.3} ${cy + r * 0.12} L${ex - r * 0.5} ${cy + sh * 0.4 + jo} L${ex - r * 0.7} ${cy + sh * 0.75 + jo} L${cx + r * 0.2} ${cy + r * 0.55}Z" fill="${toothC}"/>`;
+    s += `<path d="M${cx + r * 0.3} ${cy + r * 0.12} L${ex - r * 0.5} ${cy + sh * 0.4}" stroke="${DK}" stroke-width="4"/>`;
+    if (o.wattle) s += `<path d="M${cx + r * 0.9} ${cy + r * 0.5} q ${r * 0.1} ${r * 0.9} ${r * 0.45} ${r * 0.8} q ${r * 0.1} -${r * 0.4} -${r * 0.1} -${r * 0.8}Z" fill="#d02030"/>`;
+  } else {
+    s += `<path d="M${cx + r * 0.3} ${cy - r * 0.6} Q ${x0 + sl * 0.5} ${cy - r * 0.62 - sh * 0.4} ${ex} ${cy - sh * 0.25} L ${ex} ${cy + sh * 0.15} L ${cx + r * 0.2} ${cy + r * 0.15}Z" fill="${BODY}"/>`;
+    s += `<path d="M${cx + r * 0.15} ${cy + r * 0.2} L ${ex - r * 0.1} ${cy + sh * 0.2 + jo} Q ${ex - r * 0.2} ${cy + sh * 0.65 + jo} ${cx + r * 0.9} ${cy + r * 0.75} L ${cx + r * 0.2} ${cy + r * 0.78}Z" fill="${BODY}"/>`;
+    s += `<path d="M${cx + r * 0.2} ${cy + r * 0.15} L ${ex - r * 0.05} ${cy + sh * 0.18} L ${ex - r * 0.1} ${cy + sh * 0.2 + jo - 2} L ${cx + r * 0.2} ${cy + r * 0.3}Z" fill="${DK}"/>`;
+    const nT = Math.max(3, Math.round(sl / 18));
+    for (let i = 0; i < nT; i++) { const t = (i + 0.5) / nT, x = cx + r * 0.4 + (ex - cx - r * 0.55) * t; s += `<path d="M${x - 5} ${cy + r * 0.16 + (sh * 0.04) * t} l5 ${o.big ? 17 : 11} l5 -${o.big ? 17 : 11}Z" fill="${BONE}" stroke="none"/><path d="M${x - 5} ${cy + sh * 0.2 + jo * t - 2} l5 -${o.big ? 14 : 9} l5 ${o.big ? 14 : 9}Z" fill="${BONE}" stroke="none"/>`; }
+    if (o.buck) s += `<rect x="${ex - 16}" y="${cy + sh * 0.12}" width="12" height="18" fill="${BONE}"/>`;
+    if (o.tusk) s += `<path d="M${ex - r * 0.5} ${cy + sh * 0.2} C ${ex - r * 0.2} ${cy - r * 0.3}, ${ex + r * 0.3} ${cy - r * 0.6}, ${ex + r * 0.1} ${cy - r * 1.1} L ${ex - r * 0.1} ${cy - r * 0.2}Z" fill="${BONE}"/>`;
+    if (o.whisk) s += [-1, 0, 1].map((k) => `<path d="M${ex - r * 0.5} ${cy + sh * 0.05 + k * 5} q ${r * 0.6} ${k * 14 - 6} ${r * 1.1} ${k * 22}" fill="none" stroke="${BONE}" stroke-width="3"/>`).join('');
+    s += `<ellipse cx="${ex - 8}" cy="${cy - sh * 0.1}" rx="6" ry="5" fill="${DK}"/>`;
+  }
+  s += eyeDot(cx + r * 0.38, cy - r * 0.32, r * 0.22, eyeC) + `<path d="M${cx + r * 0.1} ${cy - r * 0.55} L${cx + r * 0.7} ${cy - r * 0.35}" stroke="${DK}" stroke-width="6"/>`;
+  if (o.fin) s += spikes(Array.from({ length: 5 }, (_, i) => [cx - r * 0.5 + i * r * 0.32, cy - r * 0.86 + (i % 2) * 4, -95]), r * 0.55, '#32a2b6');
+  if (o.gill) s += [0, 1, 2].map((i) => `<path d="M${cx - r * 0.3 + i * 12} ${cy + r * 0.1} q -4 20 4 36" fill="none" stroke="${DK}" stroke-width="4"/>`).join('');
+  if (o.scar) s += `<path d="M${cx - r * 0.1} ${cy - r * 0.6} l${r * 0.5} ${r * 0.9}" stroke="${GORE}" stroke-width="6"/>`;
+  if (o.spots) s += [[-0.5, -0.1, 7], [-0.2, 0.35, 5], [0.1, -0.5, 6]].map(([a, b, rr]) => `<circle cx="${cx + a * r}" cy="${cy + b * r}" r="${rr}" fill="rgba(0,0,0,.35)" stroke="none"/>`).join('');
+  return g(s, 'stroke-width="5"');
+}
+
+// 정면 얼굴 변형: 후드·머리카락·촉수 수염·곤충 겹눈·나무 얼굴·요정 큰 눈 등
+function faceHead(W, H, kind, o = {}) {
+  const cx = W / 2, cy = H * 0.45, r = Math.min(W, H) * 0.33;
+  let s = '';
+  const neck = () => `<rect x="${cx - r * 0.3}" y="${cy + r * 0.9}" width="${r * 0.6}" height="${H - (cy + r) - 4}" fill="${BODY}"/><ellipse cx="${cx}" cy="${H - 8}" rx="${r * 0.32}" ry="8" fill="${WOUND}"/>`;
+  if (kind === 'hood') { // 후드를 쓴 망령: 얼굴은 어둠, 눈만 빛난다
+    s += `<path d="M${cx - r * 1.25} ${H - 6} C ${cx - r * 1.5} ${cy - r * 0.2}, ${cx - r * 0.9} ${cy - r * 1.3}, ${cx} ${cy - r * 1.35} C ${cx + r * 0.9} ${cy - r * 1.3}, ${cx + r * 1.5} ${cy - r * 0.2}, ${cx + r * 1.25} ${H - 6} L ${cx + r * 0.6} ${H - 16} L ${cx + r * 0.2} ${H - 4} L ${cx - r * 0.3} ${H - 18} L ${cx - r * 0.8} ${H - 6}Z" fill="${BODY}"/>`;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${r * 0.72}" ry="${r * 0.85}" fill="${DK}"/>`;
+    s += eyeDot(cx - r * 0.3, cy - r * 0.1, r * 0.17, o.eyeColor ?? '#94e4e0') + eyeDot(cx + r * 0.3, cy - r * 0.1, r * 0.17, o.eyeColor ?? '#94e4e0');
+    if (o.skull) s += `<path d="M${cx - r * 0.35} ${cy + r * 0.35} h${r * 0.7} M${cx - r * 0.2} ${cy + r * 0.25} v${r * 0.25} M${cx} ${cy + r * 0.25} v${r * 0.25} M${cx + r * 0.2} ${cy + r * 0.25} v${r * 0.25}" stroke="${BONE}" stroke-width="5"/>`;
+    if (o.crown) s += `<path d="M${cx - r * 0.7} ${cy - r * 1.0} l0 -${r * 0.55} l${r * 0.35} ${r * 0.3} l${r * 0.35} -${r * 0.6} l${r * 0.35} ${r * 0.6} l${r * 0.35} -${r * 0.3} l0 ${r * 0.55}z" fill="#e2a266"/>`;
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'tent') { // 일리시드: 둥근 보라 머리, 큰 눈, 입 주변 촉수
+    s += neck();
+    s += `<path d="M${cx - r * 0.95} ${cy + r * 0.1} C ${cx - r * 1.1} ${cy - r * 1.3}, ${cx + r * 1.1} ${cy - r * 1.3}, ${cx + r * 0.95} ${cy + r * 0.1} Q ${cx + r * 0.7} ${cy + r * 0.8} ${cx} ${cy + r * 0.7} Q ${cx - r * 0.7} ${cy + r * 0.8} ${cx - r * 0.95} ${cy + r * 0.1}Z" fill="${BODY}"/>`;
+    s += `<path d="M${cx - r * 0.6} ${cy - r * 0.9} q ${r * 0.6} -${r * 0.3} ${r * 1.2} 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="8"/>`;
+    s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * r * 0.42}" cy="${cy - r * 0.1}" rx="${r * 0.27}" ry="${r * 0.2}" fill="#f4e9cf"/><circle cx="${cx + sg * r * 0.42}" cy="${cy - r * 0.1}" r="${r * 0.1}" fill="#d02030" stroke="none"/>`).join('');
+    s += [-0.5, -0.17, 0.17, 0.5].map((a, i) => `<path d="M${cx + a * r} ${cy + r * 0.4} q ${a * r * 0.6 + (i % 2 ? 8 : -8)} ${r * 0.5} ${a * r * 0.9} ${r * 0.9 + (i % 2) * 10}" fill="none" stroke="${BODY}" stroke-width="${r * 0.2}"/><path d="M${cx + a * r} ${cy + r * 0.4} q ${a * r * 0.6 + (i % 2 ? 8 : -8)} ${r * 0.5} ${a * r * 0.9} ${r * 0.9 + (i % 2) * 10}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3"/>`).join('');
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'tree') { // 나무 얼굴: 껍질 결, 옹이 눈, 머리 위 가지와 잎
+    s += `<rect x="${cx - r * 0.5}" y="${cy + r * 0.6}" width="${r}" height="${H - cy - r * 0.6 - 4}" fill="${BODY}"/><ellipse cx="${cx}" cy="${H - 8}" rx="${r * 0.5}" ry="8" fill="${WOUND}"/>`;
+    s += [[-0.7, -1.0, -1.5, -1.9], [-0.2, -1.1, -0.35, -2.0], [0.4, -1.1, 0.8, -1.95], [0.8, -0.7, 1.5, -1.3]].map(([a, b, c, d]) => `<path d="M${cx + a * r} ${cy + b * r * 0.7} Q ${cx + (a + c) * r * 0.5} ${cy + b * r} ${cx + c * r} ${cy + d * r * 0.55}" fill="none" stroke="${BODY}" stroke-width="12"/><path d="M${cx + c * r} ${cy + d * r * 0.55} l-10 -8 l16 -4 l0 14z" fill="#668a52"/>`).join('');
+    s += `<path d="M${cx - r * 0.95} ${cy + r * 0.8} L${cx - r} ${cy - r * 0.6} Q ${cx} ${cy - r * 1.15} ${cx + r} ${cy - r * 0.6} L${cx + r * 0.95} ${cy + r * 0.8}Z" fill="${BODY}"/>`;
+    s += [-0.5, -0.1, 0.4, 0.7].map((a) => `<path d="M${cx + a * r} ${cy - r * 0.9} q -6 ${r} 4 ${r * 1.6}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="5"/>`).join('');
+    s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * r * 0.42}" cy="${cy - r * 0.1}" rx="${r * 0.2}" ry="${r * 0.14}" fill="${DK}"/><circle cx="${cx + sg * r * 0.42}" cy="${cy - r * 0.1}" r="${r * 0.07}" fill="${o.eyeColor ?? '#e2a266'}" stroke="none"/>`).join('');
+    s += `<path d="M${cx - r * 0.3} ${cy + r * 0.4} q ${r * 0.3} ${r * 0.25} ${r * 0.6} 0" fill="none" stroke="${DK}" stroke-width="8"/>`;
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'fish') { // 인어: 얼굴 옆 지느러미 귀, 이마 지느러미, 큰 눈
+    s += neck();
+    s += [-1, 1].map((sg) => `<path d="M${cx + sg * r * 0.8} ${cy - r * 0.1} L${cx + sg * r * 1.7} ${cy - r * 0.9} L${cx + sg * r * 1.45} ${cy} L${cx + sg * r * 1.75} ${cy + r * 0.6} L${cx + sg * r * 0.85} ${cy + r * 0.45}Z" fill="#32a2b6"/>`).join('');
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${r * 0.88}" ry="${r}" fill="${BODY}"/>`;
+    s += spikes([[cx - r * 0.45, cy - r * 0.9, -100], [cx - r * 0.15, cy - r * 1.0, -95], [cx + r * 0.15, cy - r * 1.02, -90], [cx + r * 0.45, cy - r * 0.92, -80]], r * 0.7, '#32a2b6');
+    s += [-1, 1].map((sg) => eyeDot(cx + sg * r * 0.42, cy - r * 0.1, r * 0.26, '#f4e9cf')).join('') + [-1, 1].map((sg) => `<circle cx="${cx + sg * r * 0.42}" cy="${cy - r * 0.1}" r="${r * 0.1}" fill="${DK}" stroke="none"/>`).join('');
+    s += `<path d="M${cx - r * 0.3} ${cy + r * 0.5} q ${r * 0.3} ${r * 0.15} ${r * 0.6} 0" fill="none" stroke="${DK}" stroke-width="6"/>` + [-1, 1].map((sg) => [0, 1, 2].map((i) => `<path d="M${cx + sg * (r * 0.78 - i * 6)} ${cy + r * 0.2} l0 ${r * 0.3}" stroke="rgba(0,0,0,.4)" stroke-width="3"/>`).join('')).join('');
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'hair') { // 아라크네: 긴 머리카락, 이마의 거미 눈 넷, 날카로운 송곳니
+    s += `<path d="M${cx - r * 1.25} ${H - 10} C ${cx - r * 1.5} ${cy - r * 0.4}, ${cx - r} ${cy - r * 1.4}, ${cx} ${cy - r * 1.3} C ${cx + r} ${cy - r * 1.4}, ${cx + r * 1.5} ${cy - r * 0.4}, ${cx + r * 1.25} ${H - 10} L ${cx + r * 0.6} ${cy + r * 0.2} L ${cx - r * 0.6} ${cy + r * 0.2}Z" fill="#20132f"/>`;
+    s += neck() + `<ellipse cx="${cx}" cy="${cy}" rx="${r * 0.78}" ry="${r * 0.92}" fill="${BODY}"/>`;
+    s += `<path d="M${cx - r * 0.78} ${cy - r * 0.2} Q ${cx - r * 0.2} ${cy - r * 1.05} ${cx} ${cy - r * 0.55} Q ${cx + r * 0.2} ${cy - r * 1.05} ${cx + r * 0.78} ${cy - r * 0.2} L ${cx + r * 0.78} ${cy - r * 0.9} Q ${cx} ${cy - r * 1.45} ${cx - r * 0.78} ${cy - r * 0.9}Z" fill="#20132f"/>`;
+    s += [[-0.4, -0.05, 0.14], [0.4, -0.05, 0.14], [-0.2, -0.42, 0.1], [0.2, -0.42, 0.1]].map(([a, b, rr]) => eyeDot(cx + a * r, cy + b * r, r * rr * 1.5, '#d02030')).join('');
+    s += `<path d="M${cx - r * 0.3} ${cy + r * 0.45} q ${r * 0.3} ${r * 0.12} ${r * 0.6} 0" fill="none" stroke="${DK}" stroke-width="6"/><path d="M${cx - r * 0.22} ${cy + r * 0.45} l3 ${r * 0.32} l5 -${r * 0.3} M${cx + r * 0.22} ${cy + r * 0.45} l-3 ${r * 0.32} l-5 -${r * 0.3}" fill="${BONE}" stroke="none"/>`;
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'pixie') { // 픽시: 작은 머리, 큰 눈, 더듬이, 잎사귀 머리
+    s += `<rect x="${cx - r * 0.2}" y="${cy + r * 0.7}" width="${r * 0.4}" height="${H - cy - r * 0.7 - 4}" fill="${BODY}"/><ellipse cx="${cx}" cy="${H - 8}" rx="${r * 0.22}" ry="6" fill="${WOUND}"/>`;
+    s += [-1, 1].map((sg) => `<path d="M${cx + sg * r * 0.3} ${cy - r * 0.8} Q ${cx + sg * r * 0.8} ${cy - r * 1.7} ${cx + sg * r * 1.2} ${cy - r * 1.45}" fill="none" stroke="${BODY}" stroke-width="6"/><circle cx="${cx + sg * r * 1.2}" cy="${cy - r * 1.45}" r="9" fill="#f2668e"/>`).join('');
+    s += [-1, 0, 1].map((a) => `<path d="M${cx + a * r * 0.5} ${cy - r * 0.7} Q ${cx + a * r * 0.9} ${cy - r * 1.6} ${cx + a * r * 0.3} ${cy - r * 1.7} Q ${cx + a * r * 0.1} ${cy - r * 1.1} ${cx + a * r * 0.5} ${cy - r * 0.7}Z" fill="#668a52"/>`).join('');
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${r * 0.85}" ry="${r * 0.8}" fill="${BODY}"/>`;
+    s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * r * 0.38}" cy="${cy}" rx="${r * 0.3}" ry="${r * 0.36}" fill="${DK}"/><ellipse cx="${cx + sg * r * 0.38}" cy="${cy - 3}" rx="${r * 0.2}" ry="${r * 0.26}" fill="#94e4e0" stroke="none"/><circle cx="${cx + sg * r * 0.3}" cy="${cy - r * 0.12}" r="5" fill="#fff" stroke="none"/>`).join('');
+    s += `<path d="M${cx - 8} ${cy + r * 0.5} q 8 6 16 0" fill="none" stroke="${DK}" stroke-width="4"/>`;
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'carapace') { // 전갈: 단단한 갑각 머리, 여러 눈, 큰 큰턱
+    s += `<ellipse cx="${cx}" cy="${cy + r * 0.2}" rx="${r * 1.05}" ry="${r * 0.9}" fill="${BODY}"/>`;
+    s += [-0.5, 0, 0.5].map((a) => `<path d="M${cx + a * r} ${cy - r * 0.6} l0 ${r * 1.5}" stroke="rgba(0,0,0,.3)" stroke-width="5"/>`).join('');
+    s += [[-0.5, -0.1], [0.5, -0.1], [-0.25, -0.4], [0.25, -0.4]].map(([a, b], i) => eyeDot(cx + a * r, cy + b * r, r * (i < 2 ? 0.2 : 0.12), '#d02030')).join('');
+    s += [-1, 1].map((sg) => `<path d="M${cx + sg * r * 0.3} ${cy + r * 0.5} C ${cx + sg * r * 0.9} ${cy + r * 0.5}, ${cx + sg * r * 1.2} ${cy + r * 1.1}, ${cx + sg * r * 0.8} ${cy + r * 1.35} C ${cx + sg * r * 0.8} ${cy + r * 1.0}, ${cx + sg * r * 0.5} ${cy + r * 0.85}, ${cx + sg * r * 0.15} ${cy + r * 0.8}Z" fill="#cdb595"/>`).join('');
+    s += `<rect x="${cx - r * 0.2}" y="${cy + r * 1.05}" width="${r * 0.4}" height="${H - (cy + r * 1.05) - 4}" fill="${BODY}"/>`;
+    return g(s, 'stroke-width="5"');
+  }
+  if (kind === 'brute') { // 거인(타이탄)·어보미네이션: 정면 큰 얼굴, 수염/비대칭 눈
+    s += neck() + `<path d="M${cx - r * 1.0} ${cy - r * 0.2} Q ${cx - r * 1.1} ${cy - r * 1.1} ${cx} ${cy - r * 1.1} Q ${cx + r * 1.1} ${cy - r * 1.1} ${cx + r} ${cy - r * 0.2} L ${cx + r * 0.85} ${cy + r * 0.95} Q ${cx} ${cy + r * 1.1} ${cx - r * 0.85} ${cy + r * 0.95}Z" fill="${BODY}"/>`;
+    if (o.abom) {
+      s += eyeDot(cx - r * 0.45, cy - r * 0.35, r * 0.3, '#d8ccb0') + eyeDot(cx + r * 0.3, cy - r * 0.05, r * 0.12, '#d02030') + eyeDot(cx + r * 0.55, cy - r * 0.55, r * 0.09, '#d02030');
+      s += `<path d="M${cx - r * 0.7} ${cy + r * 0.35} Q ${cx} ${cy + r * 0.2} ${cx + r * 0.8} ${cy + r * 0.55} L ${cx + r * 0.6} ${cy + r * 0.85} Q ${cx} ${cy + r * 0.7} ${cx - r * 0.7} ${cy + r * 0.75}Z" fill="${DK}"/>` + Array.from({ length: 6 }, (_, i) => `<path d="M${cx - r * 0.6 + i * r * 0.22} ${cy + r * 0.38 + i * 3} l4 14 l5 -14z" fill="${BONE}" stroke="none"/>`).join('');
+      s += `<path d="M${cx - r * 0.2} ${cy - r * 1.0} l${r * 0.4} ${r * 0.7} M${cx + r * 0.7} ${cy - r * 0.3} l-${r * 0.5} ${r * 0.5}" stroke="${GORE}" stroke-width="7"/>` + stitches(cx - r * 0.2, cy - r * 1.0, cx + r * 0.2, cy - r * 0.3, 4);
+      return g(s, 'stroke-width="6"');
+    }
+    s += `<path d="M${cx - r * 0.95} ${cy - r * 0.55} h${r * 1.9} v${r * 0.3} h-${r * 1.9}Z" fill="${DK}" opacity=".35" stroke="none"/>`;
+    s += [-1, 1].map((sg) => eyeDot(cx + sg * r * 0.4, cy - r * 0.18, r * 0.18, o.eyeColor ?? '#94e4e0')).join('');
+    s += `<path d="M${cx - r * 0.9} ${cy + r * 0.1} Q ${cx - r * 0.9} ${cy + r * 1.7} ${cx} ${cy + r * 1.75} Q ${cx + r * 0.9} ${cy + r * 1.7} ${cx + r * 0.9} ${cy + r * 0.1} Q ${cx + r * 0.5} ${cy + r * 0.45} ${cx} ${cy + r * 0.35} Q ${cx - r * 0.5} ${cy + r * 0.45} ${cx - r * 0.9} ${cy + r * 0.1}Z" fill="#cdb595"/>`;
+    s += `<path d="M${cx - r * 0.95} ${cy - r * 0.8} l${r * 0.2} -${r * 0.5} l${r * 0.3} ${r * 0.35} l${r * 0.25} -${r * 0.55} l${r * 0.25} ${r * 0.55} l${r * 0.3} -${r * 0.35} l${r * 0.2} ${r * 0.5}Z" fill="#a4abd2"/>`; // 돌 왕관
+    return g(s, 'stroke-width="5"');
+  }
+  return head(W, H, o);
+}
+
+// ---------- 몸통 장식 ----------
+const torsoShape = (W, H, o) => torso(W, H, o);
+function deco(kind, W, H) {
+  const cx = W / 2;
+  let s = '';
+  const sh = W * 0.42;
+  if (kind === 'fur') {
+    s += Array.from({ length: 11 }, (_, i) => { const y = 40 + i * ((H - 90) / 10); return `<path d="M${cx - sh} ${y} l-${14 + (i % 2) * 8} 12 l${14 + (i % 2) * 8} 6Z M${cx + sh} ${y + 6} l${14 + (i % 3) * 7} 10 l-${14 + (i % 3) * 7} 6Z" fill="${BODY}"/>`; }).join('');
+    s += Array.from({ length: 7 }, (_, i) => `<path d="M${cx - sh * 0.5 + i * sh * 0.17} ${H * 0.3 + (i % 2) * 8} l4 18 M${cx - sh * 0.45 + i * sh * 0.17} ${H * 0.55 + (i % 2) * 9} l4 16" stroke="rgba(0,0,0,.35)" stroke-width="6"/>`).join('');
+  } else if (kind === 'scales') {
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 6; x++) s += `<path d="M${cx - sh * 0.8 + x * sh * 0.32 + (y % 2) * sh * 0.16} ${H * 0.2 + y * H * 0.1} q ${sh * 0.16} ${H * 0.07} ${sh * 0.32} 0" fill="none" stroke="rgba(0,0,0,.62)" stroke-width="6"/>`;
+    s += spikes(Array.from({ length: 5 }, (_, i) => [cx - sh * 0.5 + i * sh * 0.25, 22 + Math.abs(i - 2) * 6, -90]), 22, BONE);
+  } else if (kind === 'bark') {
+    s += Array.from({ length: 6 }, (_, i) => `<path d="M${cx - sh * 0.8 + i * sh * 0.32} 30 q ${i % 2 ? 10 : -10} ${H * 0.35} 0 ${H * 0.62}" fill="none" stroke="rgba(0,0,0,.62)" stroke-width="6"/>`).join('');
+    s += `<circle cx="${cx - sh * 0.3}" cy="${H * 0.4}" r="${sh * 0.2}" fill="rgba(0,0,0,.45)"/><circle cx="${cx + sh * 0.35}" cy="${H * 0.62}" r="${sh * 0.14}" fill="rgba(0,0,0,.45)"/>`;
+    s += [[-0.8, 0.25], [0.8, 0.45], [-0.7, 0.7]].map(([a, b]) => `<path d="M${cx + a * sh} ${H * b} q ${a * 30} -22 ${a * 52} -2 q ${-a * 22} 24 ${-a * 52} 2Z" fill="#668a52"/>`).join('');
+  } else if (kind === 'shell') {
+    for (let y = 0; y < 4; y++) s += `<path d="M${cx - sh * 0.95} ${H * (0.18 + y * 0.2)} q ${sh * 0.95} ${H * 0.12} ${sh * 1.9} 0 l0 ${H * 0.06} q -${sh * 0.95} ${H * 0.12} -${sh * 1.9} 0Z" fill="rgba(0,0,0,.25)" stroke="${INK}"/>`;
+    s += spikes([[cx - sh * 0.7, 24, -120], [cx + sh * 0.7, 24, -60], [cx, 14, -90]], 26, '#cdb595');
+  } else if (kind === 'feather') {
+    for (let y = 0; y < 6; y++) for (let x = 0; x < 5; x++) s += `<path d="M${cx - sh * 0.8 + x * sh * 0.4 + (y % 2) * sh * 0.2} ${H * 0.2 + y * H * 0.11} q ${sh * 0.2} ${H * 0.1} ${sh * 0.4} 0 q -${sh * 0.2} ${H * 0.03} -${sh * 0.4} 0Z" fill="rgba(255,255,255,.3)" stroke="rgba(0,0,0,.62)" stroke-width="3"/>`;
+  } else if (kind === 'flame') {
+    s += [-1, 0, 1].map((a, i) => `<path d="M${cx + a * sh * 0.7} 30 C ${cx + a * sh * 0.7 - 16} -8, ${cx + a * sh * 0.7 + 14} -4, ${cx + a * sh * 0.7 + 4} -${44 + i * 6} C ${cx + a * sh * 0.7 + 26} -8, ${cx + a * sh * 0.7 + 22} 20, ${cx + a * sh * 0.7 + 14} 30Z" fill="${i % 2 ? '#f2668e' : '#e2a266'}"/>`).join('');
+    s += `<path d="M${cx - sh * 0.5} ${H * 0.5} q ${sh * 0.5} -30 ${sh} 0 M${cx - sh * 0.4} ${H * 0.65} q ${sh * 0.4} -24 ${sh * 0.8} 0" fill="none" stroke="#e2a266" stroke-width="5"/>`;
+  } else if (kind === 'stone') {
+    s += `<path d="M${cx - sh * 0.3} 30 l12 ${H * 0.2} l-14 ${H * 0.16} l10 ${H * 0.2} M${cx + sh * 0.5} ${H * 0.2} l-10 ${H * 0.2} l12 ${H * 0.18}" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="6"/>`;
+    s += `<circle cx="${cx}" cy="${H * 0.42}" r="${sh * 0.2}" fill="#94e4e0" opacity=".8"/>`;
+  } else if (kind === 'tent') {
+    s += [-0.6, -0.2, 0.2, 0.6].map((a, i) => `<path d="M${cx + a * sh} ${H - 20} q ${a * 20 + (i % 2 ? 14 : -14)} 26 ${a * 30} 52" fill="none" stroke="${BODY}" stroke-width="16"/>`).join('');
+  } else if (kind === 'ribsglow') {
+    s += `<path d="M${cx - sh * 0.4} ${H * 0.35} q ${sh * 0.4} 16 ${sh * 0.8} 0 M${cx - sh * 0.45} ${H * 0.5} q ${sh * 0.45} 18 ${sh * 0.9} 0 M${cx - sh * 0.4} ${H * 0.65} q ${sh * 0.4} 16 ${sh * 0.8} 0" fill="none" stroke="#94e4e0" stroke-width="5"/>`;
+  } else if (kind === 'eyes') {
+    s += [[-0.4, 0.3], [0.3, 0.45], [-0.1, 0.65], [0.45, 0.25], [-0.5, 0.58]].map(([a, b], i) => eyeDot(cx + a * sh, H * b, 9 + (i % 2) * 4, '#f2668e')).join('');
+  }
+  return `<g stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${s}</g>`;
+}
+const rtorso = (W, H, o, d) => torso(W, H, { ...o, noSeam: !o.stitch }) + (o.stitch ? '' : `<g stroke="none"><ellipse cx="${W / 2}" cy="${H * 0.52}" rx="${W * 0.2}" ry="${H * 0.3}" fill="rgba(255,255,255,.2)"/><path d="M${W * 0.18} ${H * 0.2} Q ${W * 0.5} ${H * 0.1} ${W * 0.82} ${H * 0.2}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="8"/></g>`) + (d ? deco(d, W, H) : '');
+// 유령 몸통: 속이 빈 너덜너덜한 수의, 아래가 찢겨 흩어진다
+function ghostTorso(W, H) {
+  const cx = W / 2;
+  let s = `<path d="M${cx - W * 0.4} 30 Q ${cx} 4 ${cx + W * 0.4} 30 L ${cx + W * 0.46} ${H - 40} L ${cx + W * 0.34} ${H - 14} L ${cx + W * 0.24} ${H - 38} L ${cx + W * 0.12} ${H - 8} L ${cx} ${H - 34} L ${cx - W * 0.12} ${H - 10} L ${cx - W * 0.24} ${H - 38} L ${cx - W * 0.35} ${H - 12} L ${cx - W * 0.46} ${H - 40}Z" fill="${BODY}" opacity=".85"/>`;
+  s += `<path d="M${cx - W * 0.2} ${H * 0.3} q ${W * 0.2} 26 ${W * 0.4} 0 M${cx - W * 0.22} ${H * 0.45} q ${W * 0.22} 30 ${W * 0.44} 0 M${cx - W * 0.2} ${H * 0.6} q ${W * 0.2} 26 ${W * 0.4} 0" fill="none" stroke="#94e4e0" stroke-width="5" opacity=".9"/>`;
+  s += `<circle cx="${cx}" cy="${H * 0.45}" r="12" fill="#94e4e0" stroke="none"/>`;
+  return g(s);
+}
+
+// ---------- 팔·다리 ----------
+const tufts = (cx, H, w, n = 6) => Array.from({ length: n }, (_, i) => { const y = 30 + i * ((H - 80) / n); return `<path d="M${cx - w / 2} ${y} l-10 8 l10 6Z M${cx + w / 2} ${y + 6} l10 8 l-10 6Z" fill="${BODY}"/>`; }).join('');
+const bigClaws = (cx, H, n = 3, len = 30) => Array.from({ length: n }, (_, i) => `<path d="M${cx - (n - 1) * 9 + i * 18 - 5} ${H - 22} q 3 ${len * 0.7} ${i - (n - 1) / 2 > 0 ? 8 : -8} ${len} q 8 -${len * 0.6} 8 -${len}Z" fill="${BONE}"/>`).join('');
+function rarm(W, H, o = {}, d) {
+  const cx = W / 2;
+  let s = arm(W, H, o);
+  if (d === 'fur') s += `<g stroke="${INK}" stroke-width="3">${tufts(cx, H, W * (o.thick ?? 0.42) * 1.2)}</g>`;
+  if (d === 'scale') s += `<g fill="none" stroke="rgba(0,0,0,.4)" stroke-width="4">${Array.from({ length: 6 }, (_, i) => `<path d="M${cx - W * 0.16} ${40 + i * (H * 0.11)} q ${W * 0.16} 12 ${W * 0.32} 0"/>`).join('')}</g>`;
+  if (o.bigClaw) s += `<g stroke="${INK}" stroke-width="3">${bigClaws(cx, H, 3, 34)}</g>`;
+  return s;
+}
+function rleg(W, H, o = {}, d) {
+  const cx = W / 2;
+  let s = leg(W, H, o);
+  if (d === 'fur') s += `<g stroke="${INK}" stroke-width="3">${tufts(cx, H, W * (o.thick ?? 0.46) * 1.2, 5)}</g>`;
+  if (d === 'scale') s += `<g fill="none" stroke="rgba(0,0,0,.4)" stroke-width="4">${Array.from({ length: 5 }, (_, i) => `<path d="M${cx - W * 0.16} ${34 + i * (H * 0.13)} q ${W * 0.16} 12 ${W * 0.32} 0"/>`).join('')}</g>`;
+  if (o.bigClaw) s += `<g stroke="${INK}" stroke-width="3">${bigClaws(cx + 12, H + 8, 3, 22)}</g>`;
+  return s;
+}
+// 집게팔(전갈), 뱀 목(히드라), 나뭇가지팔, 지느러미팔
+function pincerArm(W, H) {
+  const cx = W / 2;
+  let s = `<path d="M${cx - W * 0.2} 14 C ${cx - W * 0.26} ${H * 0.3}, ${cx - W * 0.18} ${H * 0.5}, ${cx - W * 0.12} ${H * 0.58} L ${cx + W * 0.12} ${H * 0.58} C ${cx + W * 0.18} ${H * 0.5}, ${cx + W * 0.26} ${H * 0.3}, ${cx + W * 0.2} 14Z" fill="${BODY}"/>`;
+  s += `<path d="M${cx - W * 0.34} ${H * 0.58} C ${cx - W * 0.5} ${H * 0.8}, ${cx - W * 0.3} ${H - 8}, ${cx - W * 0.06} ${H - 6} C ${cx - W * 0.1} ${H * 0.82}, ${cx - W * 0.06} ${H * 0.72}, ${cx} ${H * 0.62}Z" fill="${BODY}"/>`;
+  s += `<path d="M${cx + W * 0.34} ${H * 0.58} C ${cx + W * 0.5} ${H * 0.8}, ${cx + W * 0.3} ${H - 8}, ${cx + W * 0.06} ${H - 6} C ${cx + W * 0.1} ${H * 0.8}, ${cx + W * 0.14} ${H * 0.68}, ${cx} ${H * 0.62}Z" fill="${BODY}"/>`;
+  s += `<path d="M${cx - W * 0.3} ${H * 0.74} l-8 8 M${cx + W * 0.3} ${H * 0.74} l8 8" stroke="${BONE}" stroke-width="5"/>` + stump(cx, 16, W * 0.4);
+  return g(s);
+}
+function snakeArm(W, H) {
+  const cx = W / 2, pts = Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [cx + W * 0.22 * Math.sin(t * 5 + 0.5), 20 + t * (H - 70)]; });
+  let s = '';
+  for (let i = 0; i < 8; i++) s += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i + 1][0]}" y2="${pts[i + 1][1]}" stroke="${INK}" stroke-width="${30 - i * 2 + 6}" stroke-linecap="round"/>`;
+  for (let i = 0; i < 8; i++) s += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i + 1][0]}" y2="${pts[i + 1][1]}" stroke="${BODY}" stroke-width="${30 - i * 2}" stroke-linecap="round"/>`;
+  const [hx, hy] = pts[8];
+  s += `<path d="M${hx - 20} ${hy - 4} Q ${hx} ${hy - 22} ${hx + 20} ${hy - 4} L ${hx + 12} ${H - 8} L ${hx} ${H - 22} L ${hx - 12} ${H - 8}Z" fill="${BODY}"/>` + eyeDot(hx - 8, hy + 6, 5, '#d8c840') + eyeDot(hx + 8, hy + 6, 5, '#d8c840') + `<path d="M${hx - 6} ${H - 14} l-2 10 M${hx + 6} ${H - 14} l2 10" stroke="${BONE}" stroke-width="4"/>`;
+  return g(s) + stump(cx, 16, 34);
+}
+function branchArm(W, H) {
+  const cx = W / 2;
+  let s = `<path d="M${cx - W * 0.2} 14 C ${cx - W * 0.3} ${H * 0.4}, ${cx - W * 0.1} ${H * 0.6}, ${cx - W * 0.12} ${H - 10} L ${cx + W * 0.1} ${H - 10} C ${cx + W * 0.1} ${H * 0.6}, ${cx + W * 0.3} ${H * 0.4}, ${cx + W * 0.2} 14Z" fill="${BODY}"/>`;
+  s += [0.3, 0.5, 0.7].map((t, i) => `<path d="M${cx + (i % 2 ? 1 : -1) * W * 0.12} ${H * t} l${(i % 2 ? 1 : -1) * 36} -22 l${(i % 2 ? 1 : -1) * 6} 14" fill="none" stroke="${BODY}" stroke-width="10"/><path d="M${cx + (i % 2 ? 1 : -1) * (W * 0.12 + 36)} ${H * t - 22} l${(i % 2 ? 1 : -1) * 14} -14 l-2 18z" fill="#668a52"/>`).join('');
+  s += `<path d="M${cx - 6} ${H - 10} l-14 18 M${cx} ${H - 10} l0 20 M${cx + 6} ${H - 10} l14 18" stroke="${BODY}" stroke-width="9"/>`;
+  s += [-0.1, 0.05].map((a) => `<path d="M${cx + a * W} 30 q 8 ${H * 0.3} 0 ${H * 0.5}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="5"/>`).join('') + stump(cx, 16, W * 0.4);
+  return g(s);
+}
+function finArm(W, H) {
+  const cx = W / 2;
+  let s = arm(W, H, { thick: 0.3, handR: 18 });
+  s += `<path d="M${cx + W * 0.1} ${H * 0.3} Q ${cx + W * 0.55} ${H * 0.45} ${cx + W * 0.4} ${H * 0.85} L ${cx + W * 0.08} ${H * 0.7}Z" fill="#32a2b6" opacity=".9"/><path d="M${cx + W * 0.12} ${H * 0.36} l${W * 0.3} ${H * 0.3} M${cx + W * 0.1} ${H * 0.5} l${W * 0.25} ${H * 0.2}" stroke="${BONE}" stroke-width="3"/>`;
+  return s;
+}
+function fishLeg(W, H) { // 인어·물고기 꼬리: 아래로 갈수록 가늘어지다 꼬리지느러미로 퍼진다
+  const cx = W / 2;
+  let s = `<path d="M${cx - W * 0.36} 12 C ${cx - W * 0.4} ${H * 0.35}, ${cx - W * 0.2} ${H * 0.6}, ${cx - W * 0.1} ${H * 0.72} L ${cx + W * 0.1} ${H * 0.72} C ${cx + W * 0.2} ${H * 0.6}, ${cx + W * 0.4} ${H * 0.35}, ${cx + W * 0.36} 12Z" fill="${BODY}"/>`;
+  s += `<path d="M${cx - W * 0.08} ${H * 0.7} C ${cx - W * 0.5} ${H * 0.78}, ${cx - W * 0.6} ${H * 0.95}, ${cx - W * 0.45} ${H - 4} C ${cx - W * 0.25} ${H * 0.92}, ${cx - W * 0.1} ${H * 0.9}, ${cx} ${H * 0.86} C ${cx + W * 0.1} ${H * 0.9}, ${cx + W * 0.25} ${H * 0.92}, ${cx + W * 0.45} ${H - 4} C ${cx + W * 0.6} ${H * 0.95}, ${cx + W * 0.5} ${H * 0.78}, ${cx + W * 0.08} ${H * 0.7}Z" fill="#32a2b6"/>`;
+  s += Array.from({ length: 5 }, (_, i) => `<path d="M${cx - W * 0.25 + i * W * 0.12} ${H * 0.18 + (i % 2) * 8} q 8 14 0 28" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="4"/>`).join('');
+  return g(s) + stump(cx, 14, W * 0.7);
+}
+
+// ---------- 날개 ----------
+function featherWing(W, H, c1 = '#cdb595', c2 = '#a4abd2') {
+  let s = '';
+  for (let i = 0; i < 6; i++) { const a = -0.15 + i * 0.22, L = H * (0.9 - i * 0.05), x = 18 + i * 8; s += `<path d="M${x} 30 Q ${x + W * 0.35} ${24 + i * 22} ${W * (0.55 + i * 0.07)} ${H * (0.2 + i * 0.13) + 24} Q ${x + W * 0.1} ${40 + i * 18 + L * 0.2} ${x} 44Z" fill="${i % 2 ? c1 : c2}"/>`; }
+  s += `<path d="M14 30 Q ${W * 0.5} 4 ${W - 10} ${H * 0.42}" fill="none" stroke="${INK}" stroke-width="14"/><path d="M14 30 Q ${W * 0.5} 4 ${W - 10} ${H * 0.42}" fill="none" stroke="${BODY}" stroke-width="8"/>`;
+  s += `<ellipse cx="14" cy="38" rx="14" ry="16" fill="${WOUND}"/>`;
+  return g(s);
+}
+function insectWing(W, H) {
+  let s = `<path d="M16 36 C ${W * 0.3} -6, ${W * 0.95} 4, ${W - 6} ${H * 0.4} C ${W * 0.7} ${H * 0.55}, ${W * 0.35} ${H * 0.5}, 16 40Z" fill="rgba(200,230,255,.5)"/><path d="M16 40 C ${W * 0.3} ${H * 0.55}, ${W * 0.6} ${H * 0.95}, ${W * 0.5} ${H - 6} C ${W * 0.25} ${H * 0.9}, ${W * 0.1} ${H * 0.7}, 16 44Z" fill="rgba(200,230,255,.45)"/>`;
+  s += `<path d="M16 38 L ${W * 0.85} ${H * 0.28} M16 40 L ${W * 0.6} ${H * 0.45} M16 42 L ${W * 0.4} ${H * 0.82}" stroke="${BODY}" stroke-width="3" fill="none"/>`;
+  return g(s, 'stroke-width="3"');
+}
+function fireWing(W, H) {
+  let s = '';
+  for (let i = 0; i < 7; i++) { const x = 20 + i * (W - 60) / 6; s += `<path d="M${x} ${36} C ${x - 10} ${H * 0.4}, ${x + 24} ${H * 0.6}, ${x + 6} ${H * (0.55 + (i % 3) * 0.15)} C ${x + 36} ${H * 0.5}, ${x + 30} ${H * 0.25}, ${x + 14} 36Z" fill="${i % 2 ? '#f2668e' : '#e2a266'}"/>`; }
+  s += `<path d="M14 34 Q ${W * 0.5} 6 ${W - 10} 30" fill="none" stroke="#6e1638" stroke-width="10"/><ellipse cx="14" cy="38" rx="14" ry="16" fill="${WOUND}"/>`;
+  return g(s);
+}
+function dragonWing(W, H) { // 막날개 + 뼈 가시
+  return wing(W, H) + `<g stroke="${INK}" stroke-width="3">${spikes([[W * 0.45, 12, -90], [W * 0.7, 22, -80], [W - 10, 28, -45]], 22, BONE)}</g>`;
+}
+
+// ---------- 종족별 그림표 ----------
+const T = (D, id, o) => chain(D, id, o);
+const PH = (o) => (W, H) => profileHead(W, H, o), FH = (k, o) => (W, H) => faceHead(W, H, k, o);
+const RH = (o) => (W, H) => head(W, H, o);
+const RACE_ART = {
+  gnoll: { head: PH({ snout: 1.3, ear: 'round', mane: true, spots: true, jaw: 14, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 28 }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'fur') },
+  sahagin: { head: PH({ snout: 1.0, fin: true, gill: true, jaw: 12, eyeColor: '#f4e9cf', big: true }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.44, footLen: 34 }, 'scale'), torso: (W, H) => rtorso(W, H, { scars: true }, 'scales') },
+  kobold: { head: PH({ snout: 1.2, horn: 2, ear: 'point', eyeColor: '#d8c840', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.32, handR: 20, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.36, footLen: 26 }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'scales') },
+  pixie: { head: FH('pixie'), arm: (W, H) => arm(W, H, { thick: 0.26, handR: 16 }), leg: (W, H) => leg(W, H, { thick: 0.3, footLen: 14 }), torso: (W, H) => torso(W, H, {}), wing: insectWing },
+  ratman: { head: PH({ snout: 1.5, snoutH: 0.36, ear: 'round', buck: true, whisk: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 30 }, 'fur'), torso: (W, H) => rtorso(W, H, {}, 'fur'), tail: { width: 14, tail: true } },
+  merfolk: { head: FH('fish'), arm: finArm, leg: fishLeg, torso: (W, H) => rtorso(W, H, {}, 'scales') },
+  abomination: { head: FH('brute', { abom: true }), arm: (W, H) => rarm(W, H, { thick: 0.6, handR: 38, bigClaw: true }), leg: (W, H) => rleg(W, H, { thick: 0.6, footLen: 30 }), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true, stitch: true }, 'eyes') },
+  wyvern: { head: PH({ snout: 1.6, horn: 1, frill: true, frillColor: '#668a52', big: true, eyeColor: '#d8d040', jaw: 12 }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), wing: dragonWing, tail: { width: 30, tail: true, blade: true } },
+  griffin: { head: PH({ snout: 1.2, snoutH: 0.7, beak: true, ear: 'tuft', eyeColor: '#f2a63a', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.42, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'feather'), wing: (W, H) => featherWing(W, H) },
+  treant: { head: FH('tree'), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'bark') },
+  cockatrice: { head: PH({ snout: 1.0, snoutH: 0.5, beak: true, comb: true, wattle: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.34, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 32, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'feather'), wing: (W, H) => featherWing(W, H, '#d02030', '#cdb595') },
+  succubus: { head: RH({ horns: true, fangs: true, ears: true, eyeColor: '#f2668e' }), arm: (W, H) => arm(W, H, { thick: 0.32, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => torso(W, H, {}), wing: (W, H) => wing(W, H) },
+  specter: { head: FH('hood'), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: ghostTorso },
+  scorpion: { head: FH('carapace'), arm: pincerArm, leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'shell'), tail: { width: 34, tail: true, sting: true } },
+  ifrit: { head: RH({ horns: true, brow: true, maw: true, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.5, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'flame') },
+  shoggoth: { head: (W, H) => blob(W, H, { rx: 0.4, ry: 0.36, cy: 0.5, seed: 9, eyes: true, nucleus: true }), arm: (W, H) => tentacle(W, H, { phase: 1, thick: 0.4 }), leg: (W, H) => tentacle(W, H, { phase: 2, waves: 1.2, thick: 0.45 }), torso: (W, H) => rtorso(W, H, {}, 'eyes') },
+  arachne: { head: FH('hair'), arm: (W, H, D) => rarm(W, H, { thick: 0.3, claw: true }), leg: (W, H, D) => chain(D, 'arachne_leg', { width: 24, chitin: true }), torso: (W, H) => spiderTorso(W, H) },
+  basilisk: { head: PH({ snout: 1.5, horn: 1, fin: true, big: true, eyeColor: '#7ae870', jaw: 14 }), arm: (W, H) => rarm(W, H, { thick: 0.44, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 34, tail: true } },
+  behemoth: { head: PH({ snout: 0.9, snoutH: 0.8, fHorn: true, horn: 1, tusk: true, jaw: 6, eyeColor: '#e2a266', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.64, handR: 42, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 28 }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true }, 'fur') },
+  leviathan: { head: PH({ snout: 1.8, big: true, fin: true, gill: true, jaw: 16, eyeColor: '#94e4e0' }), arm: finArm, leg: fishLeg, torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 40, tail: true, fin: true } },
+  phoenix: { head: PH({ snout: 1.1, snoutH: 0.6, beak: true, flame: true, eyeColor: '#f4e9cf', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.32, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'flame'), wing: fireWing },
+  kraken: { head: FH('tent', { }), arm: (W, H) => tentacle(W, H, { phase: 0.5, thick: 0.46 }), leg: (W, H) => tentacle(W, H, { phase: 2.5, waves: 1.4, thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'tent') },
+  hydra: { head: PH({ snout: 1.4, frill: true, frillColor: '#668a52', fin: true, big: true, eyeColor: '#d8d040', jaw: 14 }), arm: snakeArm, leg: (W, H) => rleg(W, H, { thick: 0.58, footLen: 28 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 36, tail: true } },
+  asura: { head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true }, 'flame') },
+  vampire: { head: RH({ fangs: true, ears: true, eyeColor: '#d02030', brow: true }), arm: (W, H) => arm(W, H, { thick: 0.3, claw: true, handR: 20 }), leg: (W, H) => leg(W, H, { thick: 0.34 }), torso: (W, H) => torso(W, H, {}), wing: (W, H) => wing(W, H) },
+  illithid: { head: FH('tent'), arm: (W, H) => arm(W, H, { thick: 0.3, handR: 18 }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => rtorso(W, H, {}, 'tent') },
+  dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.56, footLen: 34, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), wing: dragonWing },
+  titan: { head: FH('brute'), arm: (W, H) => rarm(W, H, { thick: 0.66, handR: 46 }), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 30 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'stone') },
+  worldtree: { head: FH('tree', { eyeColor: '#94e4e0' }), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'bark') },
+  lich: { head: FH('hood', { skull: true, crown: true, eyeColor: '#c89ce2' }), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: (W, H) => rtorso(W, H, { ribs: true }, 'ribsglow') },
+  fenrir: { head: PH({ snout: 1.9, ear: 'point', mane: true, big: true, jaw: 16, eyeColor: '#d02030', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.5, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'fur') },
+};
+// 신규 종족 파츠 id → 그림. 파츠 id = `${race}_${key}`
+const SLOT_KEY = { head: 'head', arm: 'arm', leg: 'leg', torso: 'torso' };
+function raceArt(D, id, W, H) {
+  const d = D.parts[id], ra = RACE_ART[d.race];
+  if (!ra) return null;
+  const key = id.slice(d.race.length + 1);
+  if (key === 'head') return ra.head(W, H);
+  if (key === 'arm') return ra.arm(W, H, D);
+  if (key === 'leg') return ra.leg(W, H, D);
+  if (key === 'torso') return ra.torso(W, H);
+  if (key === 'sp') {
+    if (d.slot === 'wing') return (ra.wing || wing)(W, H);
+    return chain(D, id, ra.tail || { width: 30, tail: true });
+  }
+  if (key === 'heart') return heart(W, H, RACE_TINT[d.race]);
+  if (key === 'brain') return d.socket === 'head' ? brain(W, H, RACE_TINT[d.race]) : gland(W, H);
+  return null;
+}
+const RACE_TINT = { gnoll: '#a0602a', sahagin: '#2f8f8f', kobold: '#a8683a', pixie: '#c07ad8', ratman: '#8a5a5a', merfolk: '#4aa0c8', abomination: '#a86a70', wyvern: '#5a8a4a', griffin: '#c8a050', treant: '#5a7a3a', cockatrice: '#d02030', succubus: '#d04a8a', specter: '#8a9ac8', scorpion: '#b8723a', ifrit: '#e0602a', shoggoth: '#7a4aa8', arachne: '#9a5ac0', basilisk: '#6a9a3a', behemoth: '#a8602a', leviathan: '#2a7ab0', phoenix: '#f08030', kraken: '#6a3a98', hydra: '#4a8a5a', asura: '#c03a3a', vampire: '#a0204a', illithid: '#8a50b8', dragon: '#d03a2a', titan: '#b8a070', worldtree: '#4a9a4a', lich: '#7a8ad0', fenrir: '#9aa0b8' };
+
 // 부위별 기본 그림 (ART에 없는 새 파츠용)
 function fallback(D, id, W, H) {
   const d = D.parts[id];
+  const ra = raceArt(D, id, W, H);
+  if (ra) return ra;
   if (d.shape) return chain(D, id);
   if (d.slot === 'wing') return wing(W, H);
   if (d.slot === 'arm') return W * H <= 10000 ? clawHand(W, H) : arm(W, H);
