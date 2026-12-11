@@ -1912,11 +1912,9 @@ function penaltyList(p) {
   if (p.smallDeficit) out.push({ k: 'small', good: true, name: `소형화 ${smallStacks(D, p.smallDeficit)}단계`, d: `파츠가 적어 가벼워졌어요(보너스): ${smallEffect(D, smallStacks(D, p.smallDeficit)).agi ? `민첩 +${smallEffect(D, smallStacks(D, p.smallDeficit)).agi}, ` : ''}회피 +${smallEffect(D, smallStacks(D, p.smallDeficit)).eva}%.` });
   return out;
 }
-function penaltyRow(p) {
+function penaltyRow(p) { // 걸린 패널티 이름표. 누르면 적용 내용이 말풍선(오버레이)으로 뜬다
   const list = penaltyList(p);
-  S.penOpen ??= {};
-  const open = list.filter((x) => S.penOpen[x.k]);
-  return `<div class="irow penrow"><span class="dim">패널티</span>${list.length ? list.map((x) => `<span class="pen${x.good ? ' good' : ''}${S.penOpen[x.k] ? ' on' : ''}" data-act="pen-toggle" data-k="${x.k}" title="누르면 적용 내용을 펼쳐요">${x.good ? '✚' : '⚠'} ${x.name}</span>`).join('') : '<span class="dim">없음</span>'}</div>${open.map((x) => `<div class="pendetail${x.good ? ' good' : ''}"><b>${x.name}</b> — ${x.d}</div>`).join('')}`;
+  return `<div class="irow penrow"><span class="dim">패널티</span>${list.length ? list.map((x) => `<span class="pen${x.good ? ' good' : ''}" data-pen="${x.k}" title="누르면 적용 내용을 보여 줘요">${x.good ? '✚' : '⚠'} ${x.name}</span>`).join('') : '<span class="dim">없음</span>'}</div>`;
 }
 function overgrowthText(n) {
   const e = overgrowthEffect(D, n);
@@ -2434,6 +2432,8 @@ function bindEvents() {
     if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat') && !t.closest('[data-act^=bgm-]') && !t.closest('[data-act=share-toggle]')) { S.menuOpen = false; renderHeader(); }
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
+    const pn = t.closest('[data-pen]');
+    if (pn) { e.stopPropagation(); e.preventDefault(); const it = penaltyList(profile()).find((x) => x.k === pn.dataset.pen); if (it) showTextTip(`<b>${it.name}</b><br>${it.d}`, e); return; }
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
     const esk = t.closest('[data-eskill]');
     if (esk && S.battle) { e.stopPropagation(); e.preventDefault(); const [ei, ej] = esk.dataset.eskill.split(':').map(Number), eu = S.battle.enemies[ei], es = eu?.skills[ej]; if (es) showTextTip(enemySkillDesc(eu, es), e); return; }
@@ -2505,7 +2505,6 @@ function bindEvents() {
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
-        'pen-toggle': () => { S.penOpen ??= {}; const k = actEl.dataset.k; S.penOpen[k] = !S.penOpen[k]; renderBody(); },
         'unlock-flesh': unlockFleshCarry,
         'vault-add': () => addVaultCell(Number(actEl.dataset.x), Number(actEl.dataset.y)),
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },
