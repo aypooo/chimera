@@ -2351,9 +2351,10 @@ function skillDesc(s) {
   if (bs) {
     const line = (label, a, b, fmt, upGood = true) => { const same = Math.abs(a - b) < 1e-6; const good = upGood ? b > a : b < a; return `<div>${label} ${fmt(a)} → <b class="${same ? 'dim' : good ? 'cmp-up' : 'cmp-down'}">${fmt(b)}</b>${same ? ' (변화 없음)' : ''}</div>`; };
     const stunMul = (s.effects || []).some((e) => e.type === 'stun') || s.bound?.stun ? D.config.stunCdMult ?? 1 : 1;
-    cmp = `<div class="cmpbox"><div class="dim">원래 → 지금 실제(레벨·등급·손상·손꼬임·속도 반영)</div>`
+    const qk = s.type === 'magic' ? 1 + ((P.traits?.quicken || 0) * (D.traits.quicken?.pct || 0)) / 100 : 1; // 주문 가속: 마법 스킬 충전 속도(전투 계산과 같은 식)
+    cmp = `<div class="cmpbox"><div class="dim">원래 → 지금 실제(레벨·등급·손상·손꼬임·속도·주문 가속 반영)</div>`
       + line('위력', bs.power * 100, s.power * 100, (v) => `${Math.round(v)}%`)
-      + line('쿨타임', bs.cd, (s.cd * stunMul) / (P.speed || 1), (v) => `${v.toFixed(1)}초`, false)
+      + line('쿨타임', bs.cd, (s.cd * stunMul) / ((P.speed || 1) * qk), (v) => `${v.toFixed(1)}초`, false)
       + (sure ? '' : line('명중', bs.acc ?? 100, hit, (v) => `${Math.round(v)}%`))
       + `</div>`;
   }
@@ -2367,7 +2368,7 @@ function enemySkillDesc(u, s) {
   const per = Math.round(stat * s.power * g * 10) / 10;
   const hit = s.sure ? '필중' : `${Math.round(Math.max(A.min ?? 0, Math.min(A.max ?? 100, (s.acc ?? 100) + (u.acc || 0))))}%`;
   const fx = (s.effects || []).map((e) => (e.type === 'stun' ? '기절: 맞으면 충전 중인 내 스킬 쿨타임이 처음부터' : `${DOT_NAME[e.type] || '출혈'} 초당 ${e.dps} · ${e.dur}초`));
-  return `<b>${u.name} · ${s.name}</b><br>${s.barrier ? `보호막 ${s.barrier}초` : magic ? '마법' : '물리'} 위력 ${Math.round(s.power * 100)}%${s.hits > 1 ? ` × ${s.hits}타` : ''}<br>쿨타임 약 ${(s.cd / (u.speed || 1)).toFixed(1)}초 · 명중 ${hit}<br>방어 전 피해 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}` : ''}${fx.length ? `<br>${fx.join('<br>')}` : ''}`;
+  return `<b>${u.name} · ${s.name}</b><br>${s.barrier ? `보호막 ${s.barrier}초` : magic ? '마법' : '물리'} 위력 ${Math.round(s.power * 100)}%${s.hits > 1 ? ` × ${s.hits}타` : ''}<br>쿨타임 약 ${(s.cd / ((u.speed || 1) * (magic ? 1 + ((u.traits?.quicken || 0) * (D.traits.quicken?.pct || 0)) / 100 : 1))).toFixed(1)}초 · 명중 ${hit}<br>방어 전 피해 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}` : ''}${fx.length ? `<br>${fx.join('<br>')}` : ''}`;
 }
 function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
