@@ -731,6 +731,60 @@ function ghostTorso(W, H) {
   return g(s);
 }
 
+// ---------- 종족별 몸통 윤곽 ----------
+// 폭 프로파일 [높이 비율, 반폭 비율]로 윤곽을 그리고, 털 톱니·등/어깨 가시·배판·아가미 같은 장식을 얹는다.
+const PROF = {
+  beast: [[0, 0.42], [0.08, 0.92], [0.3, 1.0], [0.55, 0.84], [0.8, 0.7], [1, 0.62]],
+  reptile: [[0, 0.4], [0.1, 0.8], [0.35, 0.86], [0.6, 0.8], [0.85, 0.72], [1, 0.62]],
+  bird: [[0, 0.34], [0.12, 0.74], [0.4, 0.98], [0.7, 0.86], [0.92, 0.56], [1, 0.42]],
+  fish: [[0, 0.4], [0.1, 0.72], [0.4, 0.82], [0.75, 0.66], [1, 0.52]],
+  tree: [[0, 0.5], [0.12, 0.86], [0.5, 0.68], [0.8, 0.8], [0.94, 1.0], [1, 1.0]],
+  demon: [[0, 0.34], [0.1, 0.72], [0.4, 0.55], [0.6, 0.46], [0.85, 0.72], [1, 0.64]],
+  giant: [[0, 0.6], [0.08, 1.0], [0.5, 0.96], [1, 0.84]],
+  mantle: [[0, 0.3], [0.15, 0.76], [0.5, 0.96], [0.8, 0.8], [0.92, 0.58]],
+  segment: [[0, 0.5], [0.1, 0.92], [0.3, 0.8], [0.36, 0.92], [0.6, 0.8], [0.66, 0.9], [1, 0.7]],
+  flame: [[0, 0.5], [0.1, 1.0], [0.5, 0.74], [1, 0.52]],
+  slim: [[0, 0.3], [0.1, 0.56], [0.5, 0.46], [0.8, 0.7], [1, 0.62]],
+};
+function silTorso(W, H, kind, o = {}) {
+  const cx = W / 2, hw = W * 0.5 - 8, top = 16, span = H - 30;
+  const prof = PROF[kind];
+  const Lp = prof.map(([t, w]) => [cx - w * hw, top + t * span]), Rp = prof.map(([t, w]) => [cx + w * hw, top + t * span]);
+  let pts = [...Lp, ...Rp.slice().reverse()];
+  if (o.jag) { // 털·갈기 톱니
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      out.push(a);
+      const side = a[0] < cx - 1 && b[0] < cx - 1 ? -1 : a[0] > cx + 1 && b[0] > cx + 1 ? 1 : 0;
+      if (side) { const n = Math.max(2, Math.round(Math.abs(b[1] - a[1]) / 18)); for (let k = 1; k <= n; k++) { const t = k / (n + 1); out.push([a[0] + (b[0] - a[0]) * t + side * (k % 2 ? 11 : 0), a[1] + (b[1] - a[1]) * t]); } }
+    }
+    pts = out;
+  }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const n = pts.length;
+  let d = `M${mid(pts[n - 1], pts[0]).join(' ')}`;
+  for (let i = 0; i < n; i++) d += o.jag ? ` L ${pts[i].join(' ')}` : ` Q ${pts[i].join(' ')} ${mid(pts[i], pts[(i + 1) % n]).join(' ')}`;
+  d += ' Z';
+  let s = '';
+  if (o.spikes) s += spikes([...Lp.slice(1, 4).map(([x, y]) => [x + 4, y, 180 + 40]), ...Rp.slice(1, 4).map(([x, y]) => [x - 4, y, -40])], o.spikeLen ?? 26, o.spikeColor ?? BONE);
+  s += `<path d="${d}" fill="${BODY}"/>`;
+  s += `<path d="M${cx - hw * 0.5} ${top + span * 0.1} Q ${cx} ${top - 4} ${cx + hw * 0.5} ${top + span * 0.1}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="8"/>`; // 어깨 하이라이트
+  s += `<path d="${d}" fill="rgba(0,0,0,.18)" stroke="none" transform="translate(${W * 0.05} 0)" clip-path="none" opacity=".0"/>`;
+  if (o.belly) { // 배판: 밝은 가로 띠
+    const y0 = top + span * 0.22, y1 = top + span * 0.92, k = o.belly;
+    s += `<path d="M${cx - hw * 0.28} ${y0} Q ${cx} ${y0 - 8} ${cx + hw * 0.28} ${y0} L ${cx + hw * 0.4} ${y1} Q ${cx} ${y1 + 8} ${cx - hw * 0.4} ${y1}Z" fill="${o.bellyColor ?? '#cdb595'}" opacity=".78"/>`;
+    for (let i = 1; i < k; i++) s += `<path d="M${cx - hw * 0.34} ${y0 + ((y1 - y0) * i) / k} Q ${cx} ${y0 + ((y1 - y0) * i) / k + 8} ${cx + hw * 0.34} ${y0 + ((y1 - y0) * i) / k}" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="5"/>`;
+  }
+  if (o.gill) s += [-1, 1].map((sg) => [0, 1, 2].map((i) => `<path d="M${cx + sg * hw * (0.55 - i * 0.07)} ${top + span * (0.3 + i * 0.08)} l${sg * 4} ${span * 0.12}" stroke="rgba(0,0,0,.55)" stroke-width="5"/>`).join('')).join('');
+  if (o.collar) s += `<path d="M${cx - hw * 0.5} ${top - 2} L${cx - hw * 0.15} ${top + span * 0.3} L${cx} ${top + span * 0.12} L${cx + hw * 0.15} ${top + span * 0.3} L${cx + hw * 0.5} ${top - 2} L${cx + hw * 0.62} ${top + span * 0.5} Q ${cx} ${top + span * 0.35} ${cx - hw * 0.62} ${top + span * 0.5}Z" fill="#2e0d24"/><path d="M${cx - hw * 0.15} ${top + span * 0.3} L${cx} ${top + span * 0.12} L${cx + hw * 0.15} ${top + span * 0.3}" fill="none" stroke="#bc2a58" stroke-width="6"/>`;
+  if (o.arms) s += [-1, 1].map((sg) => `<path d="M${cx + sg * hw * 0.8} ${top + span * 0.3} q ${sg * 26} ${span * 0.1} ${sg * 14} ${span * 0.3}" fill="none" stroke="${BODY}" stroke-width="14"/><path d="M${cx + sg * hw * 0.8} ${top + span * 0.3} q ${sg * 26} ${span * 0.1} ${sg * 14} ${span * 0.3}" fill="none" stroke="${INK}" stroke-width="2"/>`).join('');
+  // 절단면(목·어깨·허리)
+  s += `<ellipse cx="${cx}" cy="${top + 2}" rx="${hw * 0.2}" ry="8" fill="${WOUND}"/><ellipse cx="${cx}" cy="${H - 14}" rx="${hw * (prof[prof.length - 1][1] * 0.9)}" ry="9" fill="${WOUND}"/>`;
+  s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * hw * prof[1][1] * 0.9}" cy="${top + span * prof[1][0] + 8}" rx="14" ry="18" fill="${WOUND}"/><circle cx="${cx + sg * hw * prof[1][1] * 0.9}" cy="${top + span * prof[1][0] + 8}" r="5" fill="${BONE}" stroke="none"/>`).join('');
+  return g(s, 'stroke-width="5"') + (o.deco ? deco(o.deco, W, H) : '');
+}
+
 // ---------- 팔·다리 ----------
 const tufts = (cx, H, w, n = 6) => Array.from({ length: n }, (_, i) => { const y = 30 + i * ((H - 80) / n); return `<path d="M${cx - w / 2} ${y} l-10 8 l10 6Z M${cx + w / 2} ${y + 6} l10 8 l-10 6Z" fill="${BODY}"/>`; }).join('');
 const bigClaws = (cx, H, n = 3, len = 30) => Array.from({ length: n }, (_, i) => `<path d="M${cx - (n - 1) * 9 + i * 18 - 5} ${H - 22} q 3 ${len * 0.7} ${i - (n - 1) / 2 > 0 ? 8 : -8} ${len} q 8 -${len * 0.6} 8 -${len}Z" fill="${BONE}"/>`).join('');
@@ -818,37 +872,37 @@ const T = (D, id, o) => chain(D, id, o);
 const PH = (o) => (W, H) => profileHead(W, H, o), FH = (k, o) => (W, H) => faceHead(W, H, k, o);
 const RH = (o) => (W, H) => head(W, H, o);
 const RACE_ART = {
-  gnoll: { head: PH({ snout: 1.3, ear: 'round', mane: true, spots: true, jaw: 14, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 28 }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'fur') },
-  sahagin: { head: PH({ snout: 1.0, fin: true, gill: true, jaw: 12, eyeColor: '#f4e9cf', big: true }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.44, footLen: 34 }, 'scale'), torso: (W, H) => rtorso(W, H, { scars: true }, 'scales') },
-  kobold: { head: PH({ snout: 1.2, horn: 2, ear: 'point', eyeColor: '#d8c840', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.32, handR: 20, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.36, footLen: 26 }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'scales') },
-  pixie: { head: FH('pixie'), arm: (W, H) => arm(W, H, { thick: 0.26, handR: 16 }), leg: (W, H) => leg(W, H, { thick: 0.3, footLen: 14 }), torso: (W, H) => torso(W, H, {}), wing: insectWing },
-  ratman: { head: PH({ snout: 1.5, snoutH: 0.36, ear: 'round', buck: true, whisk: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 30 }, 'fur'), torso: (W, H) => rtorso(W, H, {}, 'fur'), tail: { width: 14, tail: true } },
-  merfolk: { head: FH('fish'), arm: finArm, leg: fishLeg, torso: (W, H) => rtorso(W, H, {}, 'scales') },
+  gnoll: { head: PH({ snout: 1.3, ear: 'round', mane: true, spots: true, jaw: 14, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 28 }, 'fur'), torso: (W, H) => silTorso(W, H, 'beast', { jag: true, deco: 'fur' }) },
+  sahagin: { head: PH({ snout: 1.0, fin: true, gill: true, jaw: 12, eyeColor: '#f4e9cf', big: true }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.44, footLen: 34 }, 'scale'), torso: (W, H) => silTorso(W, H, 'fish', { gill: true, belly: 3, bellyColor: '#94e4e0', deco: 'scales' }) },
+  kobold: { head: PH({ snout: 1.2, horn: 2, ear: 'point', eyeColor: '#d8c840', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.32, handR: 20, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.36, footLen: 26 }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { belly: 3, deco: 'scales' }) },
+  pixie: { head: FH('pixie'), arm: (W, H) => arm(W, H, { thick: 0.26, handR: 16 }), leg: (W, H) => leg(W, H, { thick: 0.3, footLen: 14 }), torso: (W, H) => silTorso(W, H, 'slim', { belly: 2, bellyColor: '#f2668e' }), wing: insectWing },
+  ratman: { head: PH({ snout: 1.5, snoutH: 0.36, ear: 'round', buck: true, whisk: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 30 }, 'fur'), torso: (W, H) => silTorso(W, H, 'beast', { jag: true, deco: 'fur' }), tail: { width: 14, tail: true } },
+  merfolk: { head: FH('fish'), arm: finArm, leg: fishLeg, torso: (W, H) => silTorso(W, H, 'fish', { gill: true, belly: 3, bellyColor: '#94e4e0', deco: 'scales' }) },
   abomination: { head: FH('brute', { abom: true }), arm: (W, H) => rarm(W, H, { thick: 0.6, handR: 38, bigClaw: true }), leg: (W, H) => rleg(W, H, { thick: 0.6, footLen: 30 }), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true, stitch: true }, 'eyes') },
-  wyvern: { head: PH({ snout: 1.6, horn: 1, frill: true, frillColor: '#668a52', big: true, eyeColor: '#d8d040', jaw: 12 }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), wing: dragonWing, tail: { width: 30, tail: true, blade: true } },
-  griffin: { head: PH({ snout: 1.2, snoutH: 0.7, beak: true, ear: 'tuft', eyeColor: '#f2a63a', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.42, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'feather'), wing: (W, H) => featherWing(W, H) },
-  treant: { head: FH('tree'), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'bark') },
-  cockatrice: { head: PH({ snout: 1.0, snoutH: 0.5, beak: true, comb: true, wattle: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.34, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 32, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'feather'), wing: (W, H) => featherWing(W, H, '#d02030', '#cdb595') },
-  succubus: { head: RH({ horns: true, fangs: true, ears: true, eyeColor: '#f2668e' }), arm: (W, H) => arm(W, H, { thick: 0.32, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => torso(W, H, {}), wing: (W, H) => wing(W, H) },
+  wyvern: { head: PH({ snout: 1.6, horn: 1, frill: true, frillColor: '#668a52', big: true, eyeColor: '#d8d040', jaw: 12 }), arm: (W, H) => rarm(W, H, { thick: 0.4, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, belly: 4, deco: 'scales' }), wing: dragonWing, tail: { width: 30, tail: true, blade: true } },
+  griffin: { head: PH({ snout: 1.2, snoutH: 0.7, beak: true, ear: 'tuft', eyeColor: '#f2a63a', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.42, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.42, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => silTorso(W, H, 'bird', { deco: 'feather' }), wing: (W, H) => featherWing(W, H) },
+  treant: { head: FH('tree'), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => silTorso(W, H, 'tree', { deco: 'bark' }) },
+  cockatrice: { head: PH({ snout: 1.0, snoutH: 0.5, beak: true, comb: true, wattle: true, eyeColor: '#d02030', jaw: 8 }), arm: (W, H) => rarm(W, H, { thick: 0.34, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 32, bigClaw: true }, 'scale'), torso: (W, H) => silTorso(W, H, 'bird', { deco: 'feather' }), wing: (W, H) => featherWing(W, H, '#d02030', '#cdb595') },
+  succubus: { head: RH({ horns: true, fangs: true, ears: true, eyeColor: '#f2668e' }), arm: (W, H) => arm(W, H, { thick: 0.32, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => silTorso(W, H, 'demon', { collar: true }), wing: (W, H) => wing(W, H) },
   specter: { head: FH('hood'), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: ghostTorso },
-  scorpion: { head: FH('carapace'), arm: pincerArm, leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'shell'), tail: { width: 34, tail: true, sting: true } },
-  ifrit: { head: RH({ horns: true, brow: true, maw: true, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.5, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'flame') },
-  shoggoth: { head: (W, H) => blob(W, H, { rx: 0.4, ry: 0.36, cy: 0.5, seed: 9, eyes: true, nucleus: true }), arm: (W, H) => tentacle(W, H, { phase: 1, thick: 0.4 }), leg: (W, H) => tentacle(W, H, { phase: 2, waves: 1.2, thick: 0.45 }), torso: (W, H) => rtorso(W, H, {}, 'eyes') },
+  scorpion: { head: FH('carapace'), arm: pincerArm, leg: (W, H) => rleg(W, H, { thick: 0.34, footLen: 24 }, 'scale'), torso: (W, H) => silTorso(W, H, 'segment', { spikes: true, spikeColor: '#cdb595', deco: 'shell' }), tail: { width: 34, tail: true, sting: true } },
+  ifrit: { head: RH({ horns: true, brow: true, maw: true, eyeColor: '#e2a266' }), arm: (W, H) => rarm(W, H, { thick: 0.5, claw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'flame', { deco: 'flame' }) },
+  shoggoth: { head: (W, H) => blob(W, H, { rx: 0.4, ry: 0.36, cy: 0.5, seed: 9, eyes: true, nucleus: true }), arm: (W, H) => tentacle(W, H, { phase: 1, thick: 0.4 }), leg: (W, H) => tentacle(W, H, { phase: 2, waves: 1.2, thick: 0.45 }), torso: (W, H) => blob(W, H, { rx: 0.44, ry: 0.42, cy: 0.52, seed: 11, eyes: true, nucleus: true, drips: [[-0.5, 30], [0.4, 40], [0.7, 20]] }) },
   arachne: { head: FH('hair'), arm: (W, H, D) => rarm(W, H, { thick: 0.3, claw: true }), leg: (W, H, D) => chain(D, 'arachne_leg', { width: 24, chitin: true }), torso: (W, H) => spiderTorso(W, H) },
-  basilisk: { head: PH({ snout: 1.5, horn: 1, fin: true, big: true, eyeColor: '#7ae870', jaw: 14 }), arm: (W, H) => rarm(W, H, { thick: 0.44, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 34, tail: true } },
-  behemoth: { head: PH({ snout: 0.9, snoutH: 0.8, fHorn: true, horn: 1, tusk: true, jaw: 6, eyeColor: '#e2a266', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.64, handR: 42, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 28 }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true }, 'fur') },
-  leviathan: { head: PH({ snout: 1.8, big: true, fin: true, gill: true, jaw: 16, eyeColor: '#94e4e0' }), arm: finArm, leg: fishLeg, torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 40, tail: true, fin: true } },
-  phoenix: { head: PH({ snout: 1.1, snoutH: 0.6, beak: true, flame: true, eyeColor: '#f4e9cf', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.32, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, {}, 'flame'), wing: fireWing },
-  kraken: { head: FH('tent', { }), arm: (W, H) => tentacle(W, H, { phase: 0.5, thick: 0.46 }), leg: (W, H) => tentacle(W, H, { phase: 2.5, waves: 1.4, thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'tent') },
-  hydra: { head: PH({ snout: 1.4, frill: true, frillColor: '#668a52', fin: true, big: true, eyeColor: '#d8d040', jaw: 14 }), arm: snakeArm, leg: (W, H) => rleg(W, H, { thick: 0.58, footLen: 28 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), tail: { width: 36, tail: true } },
-  asura: { head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => rtorso(W, H, { bulk: true, scars: true }, 'flame') },
-  vampire: { head: RH({ fangs: true, ears: true, eyeColor: '#d02030', brow: true }), arm: (W, H) => arm(W, H, { thick: 0.3, claw: true, handR: 20 }), leg: (W, H) => leg(W, H, { thick: 0.34 }), torso: (W, H) => torso(W, H, {}), wing: (W, H) => wing(W, H) },
-  illithid: { head: FH('tent'), arm: (W, H) => arm(W, H, { thick: 0.3, handR: 18 }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => rtorso(W, H, {}, 'tent') },
-  dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.56, footLen: 34, bigClaw: true }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'scales'), wing: dragonWing },
-  titan: { head: FH('brute'), arm: (W, H) => rarm(W, H, { thick: 0.66, handR: 46 }), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 30 }), torso: (W, H) => rtorso(W, H, { bulk: true }, 'stone') },
-  worldtree: { head: FH('tree', { eyeColor: '#94e4e0' }), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'bark') },
+  basilisk: { head: PH({ snout: 1.5, horn: 1, fin: true, big: true, eyeColor: '#7ae870', jaw: 14 }), arm: (W, H) => rarm(W, H, { thick: 0.44, claw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.46, footLen: 30 }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { belly: 4, bellyColor: '#b6c47c', deco: 'scales' }), tail: { width: 34, tail: true } },
+  behemoth: { head: PH({ snout: 0.9, snoutH: 0.8, fHorn: true, horn: 1, tusk: true, jaw: 6, eyeColor: '#e2a266', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.64, handR: 42, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 28 }, 'fur'), torso: (W, H) => silTorso(W, H, 'giant', { jag: true, spikes: true, deco: 'fur' }) },
+  leviathan: { head: PH({ snout: 1.8, big: true, fin: true, gill: true, jaw: 16, eyeColor: '#94e4e0' }), arm: finArm, leg: fishLeg, torso: (W, H) => silTorso(W, H, 'fish', { gill: true, belly: 5, bellyColor: '#94e4e0', spikes: true, spikeColor: '#32a2b6' }), tail: { width: 40, tail: true, fin: true } },
+  phoenix: { head: PH({ snout: 1.1, snoutH: 0.6, beak: true, flame: true, eyeColor: '#f4e9cf', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.32, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => silTorso(W, H, 'bird', { deco: 'flame' }), wing: fireWing },
+  kraken: { head: FH('tent', { }), arm: (W, H) => tentacle(W, H, { phase: 0.5, thick: 0.46 }), leg: (W, H) => tentacle(W, H, { phase: 2.5, waves: 1.4, thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'mantle', { deco: 'tent' }) },
+  hydra: { head: PH({ snout: 1.4, frill: true, frillColor: '#668a52', fin: true, big: true, eyeColor: '#d8d040', jaw: 14 }), arm: snakeArm, leg: (W, H) => rleg(W, H, { thick: 0.58, footLen: 28 }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, belly: 4, bellyColor: '#b6c47c' }), tail: { width: 36, tail: true } },
+  asura: { head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'giant', { arms: true, deco: 'flame' }) },
+  vampire: { head: RH({ fangs: true, ears: true, eyeColor: '#d02030', brow: true }), arm: (W, H) => arm(W, H, { thick: 0.3, claw: true, handR: 20 }), leg: (W, H) => leg(W, H, { thick: 0.34 }), torso: (W, H) => silTorso(W, H, 'demon', { collar: true, deco: 'ribsglow' }), wing: (W, H) => wing(W, H) },
+  illithid: { head: FH('tent'), arm: (W, H) => arm(W, H, { thick: 0.3, handR: 18 }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => silTorso(W, H, 'demon', { deco: 'tent' }) },
+  dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.56, footLen: 34, bigClaw: true }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, spikeLen: 34, belly: 5, bellyColor: '#e2a266' }), wing: dragonWing },
+  titan: { head: FH('brute'), arm: (W, H) => rarm(W, H, { thick: 0.66, handR: 46 }), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 30 }), torso: (W, H) => silTorso(W, H, 'giant', { deco: 'stone' }) },
+  worldtree: { head: FH('tree', { eyeColor: '#94e4e0' }), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => silTorso(W, H, 'tree', { spikes: true, spikeColor: '#668a52', deco: 'bark' }) },
   lich: { head: FH('hood', { skull: true, crown: true, eyeColor: '#c89ce2' }), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: (W, H) => rtorso(W, H, { ribs: true }, 'ribsglow') },
-  fenrir: { head: PH({ snout: 1.9, ear: 'point', mane: true, big: true, jaw: 16, eyeColor: '#d02030', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.5, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => rtorso(W, H, { bulk: true }, 'fur') },
+  fenrir: { head: PH({ snout: 1.9, ear: 'point', mane: true, big: true, jaw: 16, eyeColor: '#d02030', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.5, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => silTorso(W, H, 'beast', { jag: true, spikes: true, spikeColor: '#a4abd2', deco: 'fur' }) },
 };
 // 신규 종족 파츠 id → 그림. 파츠 id = `${race}_${key}`
 const SLOT_KEY = { head: 'head', arm: 'arm', leg: 'leg', torso: 'torso' };
