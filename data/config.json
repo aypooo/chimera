@@ -1563,5 +1563,11 @@
     "_comment": "적 전용 보정(12/11): 명중 +acc %p, 회피 +eva %p (회피는 derive.evaCap까지)",
     "acc": 30,
     "eva": 15
-  }
+  },
+  "wingTop": [
+    "dragon"
+  ],
+  "legSide": [
+    "dragon"
+  ]
 }

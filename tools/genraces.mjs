@@ -25,7 +25,7 @@ function dist(total, w, pen) {
   return res;
 }
 const cellsOf = (size, shape) => (shape ? shape.join('').split('X').length - 1 : size[0] * size[1]);
-const SH = { dwing: { shape: ['XXXX', 'XXX.'], size: [4, 2], attach: [0, 0, 'left'] }, wing: { shape: ['XXX', 'XX.'], size: [3, 2], attach: [0, 0, 'left'] }, swing: { shape: ['XX', 'X.'], size: [2, 2], attach: [0, 0, 'left'] }, tail: { shape: ['X.', 'XX', '.X'], size: [2, 3], attach: [0, 0, 'up'] }, stail: { shape: ['X', 'X'], size: [1, 2], attach: [0, 0, 'up'] } };
+const SH = { dwing: { shape: ['XXXX', '.XXX'], size: [4, 2], attach: [0, 0, 'left'] }, wing: { shape: ['XXX', 'XX.'], size: [3, 2], attach: [0, 0, 'left'] }, swing: { shape: ['XX', 'X.'], size: [2, 2], attach: [0, 0, 'left'] }, tail: { shape: ['X.', 'XX', '.X'], size: [2, 3], attach: [0, 0, 'up'] }, stail: { shape: ['X', 'X'], size: [1, 2], attach: [0, 0, 'up'] } };
 const EFF = { venom: { type: 'poison', dps: 2, dur: 4 }, bleed: { type: 'bleed', dps: 2, dur: 3 }, stun: { type: 'stun', dur: 1.0 } };
 const BONUS = {
   brute: [{ at: 2, atk: 1.1, text: '물리 피해 +10%' }, { at: 4, maxHp: 1.12, text: '최대 체력 +12%' }],
@@ -117,6 +117,7 @@ function build() {
   for (const k of Object.keys(en.units)) if (en.units[k]?.gen) delete en.units[k];
   for (const k of Object.keys(en.races)) if (en.races[k]?.gen) delete en.races[k];
   en.bosses = en.bosses.filter((b) => en.units[b]);
+  cfg.wingTop = [...new Set([...(cfg.wingTop || []), 'dragon'])]; cfg.legSide = [...new Set([...(cfg.legSide || []), 'dragon'])];
   for (const k of cfg.genRaces || []) delete cfg.raceBonus[k];
   const report = [];
   for (const r of SPECS) {

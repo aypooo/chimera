@@ -695,13 +695,18 @@ export function createRaceBody(D, race, opts = {}) {
   const [hw, hh] = head ? partSize(D, makePart(head)) : [2, 2];
   const placed = {};
   if (head) placed.head = place(head, [tcx, T.y - hh / 2]);
+  // 날개는 몸통 첫 줄 옆면에 가로로 붙는 종족(wingTop)은 팔보다 먼저 놓는다
+  const wingFirst = (D.config.wingTop || []).includes(race), wing0 = idsOf(race, 'wing')[0];
+  if (wingFirst && wing0) { place(wing0, [T.x - 1, T.y + 0.5], 'L'); place(wing0, [T.x + tw + 1, T.y + 0.5], 'R'); }
   const arm = (D.config.noStartArms || []).includes(race) ? null : pickId('arm');
   if (arm) { place(arm, [T.x - 1, T.y + th * 0.3], 'L'); place(arm, [T.x + tw + 1, T.y + th * 0.3], 'R'); }
   const noLegs = (D.config.noStartLegs || []).includes(race), legIds = noLegs ? [] : idsOf(race, 'leg'), leg = legIds.find((k) => !D.parts[k].startPair), extraLeg = legIds.find((k) => D.parts[k].startPair), tail = idsOf(race, 'tail')[0], wing = idsOf(race, 'wing')[0];
-  if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th], 'R'); }
+  const legSide = (D.config.legSide || []).includes(race); // 다리를 몸통 아래쪽 양옆에 붙이는 종족
+  if (leg && legSide) { place(leg, [T.x - 1.5, T.y + th - 0.5], 'L'); place(leg, [T.x + tw + 1.5, T.y + th - 0.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th], 'R'); }
+  else if (leg) { place(leg, [tcx - legDx, T.y + th + 1.5], 'L'); place(leg, [tcx + legDx, T.y + th + 1.5], 'R'); if (tail) place(tail, [T.x + tw + 1.5, T.y + th], 'R'); }
   else if (tail) place(tail, [tcx, T.y + th + 1.5]);
   if (extraLeg) { place(extraLeg, [T.x - 1, T.y + th - 0.5], 'L'); place(extraLeg, [T.x + tw + 1, T.y + th - 0.5], 'R'); }
-  if (wing && !tail) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
+  if (wing && !tail && !wingFirst) { place(wing, [T.x - 1, T.y + th * 0.5], 'L'); place(wing, [T.x + tw + 1, T.y + th * 0.5], 'R'); }
   if (!leg && !tail && !wing && !extraLeg && !noLegs) { const hl = idsOf('human', 'leg')[0]; if (hl) { place(hl, [tcx - legDx, T.y + th + 1.5], 'L'); place(hl, [tcx + legDx, T.y + th + 1.5], 'R'); } }
   // 장기: 종족 장기 → 없으면 인간 장기
   const fill = (host, type) => {
