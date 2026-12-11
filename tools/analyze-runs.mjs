@@ -27,3 +27,29 @@ console.log('\n빌드 성향(마지막 전투 기준): 마법 스킬 수 > 물�
 const lasts = runs.map((r) => r.fights?.at(-1)?.build).filter(Boolean);
 console.log(`  마법 중심 ${lasts.filter((b) => b.magicSk > b.physSk).length} / ${lasts.length} · 평균 체력 ${(lasts.reduce((a, b) => a + b.hp, 0) / (lasts.length || 1)).toFixed(0)}`);
 console.log('\n시작 종족: ' + Object.entries(runs.reduce((a, r) => (a[r.race] = (a[r.race] || 0) + 1, a), {})).map(([k, v]) => `${k} ${v}`).join(', '));
+
+// ---- 확장 기록(버전 2026-12-12 이후): 보상 선택·제단·살점 ----
+const withEv = runs.filter((r) => r.ev);
+console.log(`\n확장 기록이 있는 판: ${withEv.length} / ${n}`);
+if (withEv.length) {
+  const shown = {}, picked = {}, skipped = { count: 0, total: 0 }, rev = [0, 0], rr = [0, 0];
+  const flIn = {}, flOut = {}, alt = {}, sacReq = {};
+  for (const r of withEv) for (const e of r.ev) {
+    if (e[0] === 'r') {
+      const [, , opts, pick, reverts, rerolls] = e;
+      skipped.total++; if (!pick) skipped.count++;
+      rev[0] += reverts; rev[1]++; rr[0] += rerolls; rr[1]++;
+      for (const o of new Set(opts)) shown[o.split(':')[0]] = (shown[o.split(':')[0]] || 0) + 1;
+      if (pick) picked[pick] = (picked[pick] || 0) + 1;
+    } else if (e[0] === 'f') { const [, , d, why] = e; const t = d > 0 ? flIn : flOut; t[why] = (t[why] || 0) + Math.abs(d); }
+    else if (e[0] === 'a') { alt[e[2]] = (alt[e[2]] || 0) + 1; if (e[2] === 'sac') sacReq[e[3]] = (sacReq[e[3]] || 0) + 1; }
+  }
+  const top = (o, k = 8) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, k).map(([a, b]) => `${a} ${b}`).join(', ') || '-';
+  console.log(`보상: ${skipped.total}회 중 안 고름 ${skipped.count}회(${(skipped.count / skipped.total * 100).toFixed(0)}%) · 되돌리기 평균 ${(rev[0] / rev[1]).toFixed(2)}회 · 다시 뽑기 평균 ${(rr[0] / rr[1]).toFixed(2)}회`);
+  const rate = Object.entries(shown).filter(([, v]) => v >= 3).map(([k, v]) => [k, (picked[k] || 0) / v, v]).sort((a, b) => b[1] - a[1]);
+  console.log('많이 고른 파츠(선택률, 나온 횟수 3+): ' + rate.slice(0, 8).map(([k, r, v]) => `${k} ${(r * 100).toFixed(0)}%(${v})`).join(', '));
+  console.log('잘 안 고른 파츠: ' + rate.slice(-8).reverse().map(([k, r, v]) => `${k} ${(r * 100).toFixed(0)}%(${v})`).join(', '));
+  console.log('살점 획득처: ' + top(flIn)); console.log('살점 사용처: ' + top(flOut));
+  console.log('제단 행동: ' + top({ 봉합: alt.sut || 0, 단련: alt.lv || 0, 살점: alt.fl || 0, 제물: alt.sac || 0, 안바치고떠남: alt.leave || 0 }));
+  console.log('제단 요구 크기별 바친 횟수: ' + top(sacReq));
+}

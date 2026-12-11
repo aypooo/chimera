@@ -48,7 +48,9 @@ export function stageMult(D, ctx) {
   // 후반 완화: 층이 올라갈수록 체력·공격을 (1 - ease×진행률)배로 낮춰, 몸 성장이 따라갈 수 있는 곡선으로 편다. 방어는 easeDef 별도.
   const prog = T.floors.length > 1 ? (fl - 1 + t) / (T.floors.length - 1) : 0;
   const le = 1 - (T.ease ?? 0) * prog, ld = 1 - (T.easeDef ?? 0) * prog;
-  return { hp: lerp(row.hp) * em * sc * le, atk: lerp(row.atk) * em * sc * le, def: lerp(row.def) * ld };
+  let hm = T.hpMult ? T.hpMult[Math.min(T.hpMult.length - 1, fl - 1)] : 1;
+  if (ctx.boss) hm = 1 + (hm - 1) * (T.bossHpMultShare ?? 1); // 보스는 체력 배수를 일부만 받는다(보스는 bossMult가 따로 있다) // 체력만 따로 올리는 층별 배수(공격·방어는 그대로)
+  return { hp: lerp(row.hp) * em * sc * le * hm, atk: lerp(row.atk) * em * sc * le, def: lerp(row.def) * ld };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
@@ -65,8 +67,8 @@ export function enemyUnit(D, id, ctx) {
   };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
-  if (ctx.boss && D.config.bossMult) { const B = D.config.bossMult; c.maxHp = Math.round(c.maxHp * B.hp); c.atk *= B.atk; c.matk *= B.atk; c.dex *= B.atk; c.def *= B.def; c.mdef *= B.def; } // 보스 특별 보정
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0 });
+  if (ctx.boss && D.config.bossMult) { const B = D.config.bossMult, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
 }
 
 export class Battle {
@@ -200,6 +202,7 @@ export class Battle {
     dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
     if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
+    if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
     dmg = Math.max(1, Math.round(dmg));
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');

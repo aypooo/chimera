@@ -355,7 +355,7 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .tut-x { font-size: 12px; padding: 3px 8px; }
 .tut-body { line-height: 1.55; }
 .tut-nav { display: flex; justify-content: space-between; margin-top: 8px; }
-body.has-tut { padding-bottom: 220px; }
+body.has-tut { padding-bottom: 42vh; }
 
 #heldbar { flex-wrap: wrap; justify-content: center; position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 6px;
   background: rgba(35,28,40,.96); border: 1px solid var(--accent); border-radius: 12px; padding: 6px 8px; box-shadow: 0 6px 24px rgba(0,0,0,.6); max-width: calc(100vw - 12px); }

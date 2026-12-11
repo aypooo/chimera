@@ -20,7 +20,9 @@ export function tuneAll() {
   cfg.skipFleshChanceByFloor = [0.25, 0.2, 0.1, 0.08, 0.065, 0.05, 0.04, 0.03, 0.02]; // 보상을 안 고를 때 살점 확률(층별)
   cfg.grades.floorRankWeights.rows[7] = [0.5, 1, 14, 45, 39.5]; // 8층: B 미만은 거의 안 나온다
   cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
-  cfg.bossMult = { hp: 1.5, atk: 1.25, def: 1.15 }; // 보스(층 마지막 전투) 특별 보정
+  cfg.enemyStage.hpMult = [2.0, 1.8, 1.7, 1.5, 1.4, 1.4, 1.25, 1.2, 1.1]; cfg.enemyStage.bossHpMultShare = 0.4; cfg.enemyStage.early.rampUntil = 5; // 체력만 층별 보정(12/11 사용자 플레이 의견)
+  cfg.bossMult = { hp: 1.5, atk: 1.25, def: 1.15, rampFloors: 5 }; // 보스(층 마지막 전투) 특별 보정
+  cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
   cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
   cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
   cfg.partDamage = { chancePerHit: 0.02, maxPerBattle: 2, statLoss: 0.35, skillLoss: 0.25, repairFlesh: 1 }; // 전투 중 피격마다 낮은 확률로 파츠 손상

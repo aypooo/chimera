@@ -46,7 +46,7 @@ let hoverSock = null; // 장기를 든 채 가리키는 소켓 { uid, i } (비�
 
 // ---------- 플레이 기록(사람 플레이 데이터) ----------
 // 한 판마다 전투별 결과와 그때의 빌드 요약을 localStorage에 쌓고, 메뉴의 '플레이 기록 복사'로 JSON을 내보낸다.
-const RUNS_KEY = 'chimera.runs.v1', RUN_LOG_VER = '2026-12-11';
+const RUNS_KEY = 'chimera.runs.v1', RUN_LOG_VER = '2026-12-12';
 let runLog = null;
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY) || '[]'); } catch { return []; } }
 function saveRuns(list) { try { localStorage.setItem(RUNS_KEY, JSON.stringify(list.slice(-60))); } catch { /* 저장소가 막혀 있어도 게임은 계속 */ } }
@@ -56,6 +56,13 @@ function buildSummary(p) {
   const mag = p.skills.filter((x) => x.type === 'magic' && !x.barrier).length, phy = p.skills.filter((x) => x.type !== 'magic').length;
   return { hp: p.maxHp, atk: Math.round(p.atk), matk: Math.round(p.matk), def: p.def, mdef: p.mdef, speed: +p.speed.toFixed(2), eva: Math.round(p.eva), skills: p.skills.length, magicSk: mag, physSk: phy, parts: S.body.parts.length, races: top, traits: Object.keys(p.traits).slice(0, 12) };
 }
+// 판 기록에 짧은 이벤트를 덧붙인다. 'f'=살점 증감[n,+/-양,이유], 'r'=보상[n,선택지,고른 것,되돌린 횟수,다시뽑기], 'a'=제단[n,행동,상세...]
+function ev(...a) {
+  if (S.tutRun) return;
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, race: S.startRace || startRace || 'human', fights: [], result: null };
+  (runLog.ev ||= []).push([a[0], S.fightIndex, ...a.slice(1)]);
+}
+const fleshEv = (delta, why) => { if (delta) ev('f', delta, why); };
 function logFight(win) {
   if (S.tutRun) return;
   if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, race: S.startRace || startRace || 'human', fights: [], result: null };
@@ -158,7 +165,7 @@ function nextFloor() {
   S.step = 0;
   S.plan = buildPlan(D);
   S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * (D.config.floorClearHealPct ?? 1)));
-  S.flesh += D.config.floorClearFlesh ?? 0;
+  S.flesh += D.config.floorClearFlesh ?? 0; fleshEv(D.config.floorClearFlesh ?? 0, 'floor');
   prepareStep();
   render();
 }
@@ -238,7 +245,7 @@ function repairPart(uid) {
   const q = equippedAll(D, S.body).find((x) => x.uid === uid), cost = D.config.partDamage?.repairFlesh ?? 1;
   if (!q || !q.hurt) return;
   if (S.flesh < cost) { toast(`살점 ${cost}개가 필요해요`); return; }
-  S.flesh -= cost; q.hurt = false;
+  S.flesh -= cost; q.hurt = false; fleshEv(-cost, 'repair');
   toast(`${D.parts[q.id].name}을(를) 수리했어요`);
   render();
 }
@@ -390,7 +397,7 @@ function cellClick(g, x, y) {
   if (S.unlockMode) {
     if (q) { toast('임시로 둔 파츠가 있는 칸은 늘릴 수 없어요'); return; }
     if (g === 'body' && expand(S.body, x, y)) {
-      S.flesh = Math.max(0, S.flesh - 1);
+      S.flesh = Math.max(0, S.flesh - 1); fleshEv(-1, 'grow');
       if (S.flesh <= 0) S.unlockMode = false;
       toast(`칸이 하나 늘었어요${S.flesh ? ` (남은 살점 ${S.flesh})` : ''}`); render();
     } else toast('몸 바깥쪽 점선 칸을 누르세요');
@@ -442,7 +449,7 @@ function swapTorso(nt, old) {
   // 손에서 내려놓기 전에 혹시 바닥에 있던 새 몸통이면 판에서 뺀다
   if (S.body.parts.includes(nt)) removePart(S.body, nt);
   const r = resizeTorso(D, S.body, nt, old);
-  S.flesh = Math.max(0, S.flesh - r.opened.length); // 새로 생긴 칸만큼 살점 소모
+  S.flesh = Math.max(0, S.flesh - r.opened.length); fleshEv(-r.opened.length, 'torso'); // 새로 생긴 칸만큼 살점 소모
   let lost = 0;
   for (const p of [...(old ? [old] : []), ...r.dropped]) {
     if (stashPart(p)) continue;
@@ -644,7 +651,7 @@ function doSuture() {
   if (busy() || !looseGuard() || !fleshGate()) return;
   const p = profile();
   S.wounds = Math.max(0, S.wounds - Math.round(p.maxHp * D.config.sutureHealPct));
-  toast('봉합: 상처를 꿰맸다');
+  ev('a', 'sut', Math.round(S.wounds)); toast('봉합: 상처를 꿰맸다');
   commitLoose();
   nextStep();
 }
@@ -654,7 +661,7 @@ function levelPick(q) {
   const host = S.body.parts.find((h) => h === q || h.organs.includes(q));
   if (!host || !live.has(host)) { toast('몸통에 직접 닿은(작동하는) 파츠를 고르세요'); return; }
   if (q.level >= D.config.maxPartLevel) { toast('이미 최대 레벨이에요'); return; }
-  q.level++;
+  q.level++; ev('a', 'lv', q.id + ':L' + q.level);
   toast(`단련: ${D.parts[q.id].name} Lv${q.level}`);
   commitLoose();
   nextStep();
@@ -701,6 +708,7 @@ function takeReward(i) {
 function revertReward(quiet = false) {
   const ro = S.rewardOut;
   if (!ro) return;
+  if (!quiet) S.rwRevert = (S.rwRevert || 0) + 1;
   if (ro.vaulted && meta?.vault?.uid === ro.uid) { meta.vault = null; saveMeta(); }
   const snap = structuredClone(ro.snap);
   S.body = snap.body; S.held = snap.held; S.wounds = snap.wounds; S.flesh = snap.flesh;
@@ -719,7 +727,7 @@ function rerollRewards() {
   const cost = D.config.rerollCost ?? 1;
   if (!S.freeRerolls && S.flesh < cost) { toast('살점이 모자라요'); return; }
   if (S.rewardOut) revertReward(true);
-  if (S.freeRerolls) S.freeRerolls--; else S.flesh -= cost;
+  if (S.freeRerolls) S.freeRerolls--; else { S.flesh -= cost; fleshEv(-cost, 'reroll'); }
   S.rewards = generateRewards(D, S.door.enemyIds, 0, allowedRaces());
   S.rerolls = (S.rerolls || 0) + 1;
   toast('전리품을 다시 뽑았어요');
@@ -736,9 +744,15 @@ function confirmReward() {
   if (S.held && S.rewardOut?.uid === S.held.uid) { revertReward(true); toast('붙이지 않은 보상은 고르지 않은 것으로 처리했어요'); } // 보상 파츠를 들기만 하고 확정 = 선택 안 함
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖 바닥에 내려놓으세요'); return; }
   if (!looseGuard()) return;
+  { // 이번 보상: 나온 선택지·고른 것·되돌린 횟수·다시 뽑은 횟수
+    const opts = S.rewards.map((r) => (r.kind === 'part' ? r.id + (r.level > 1 ? ':L' + r.level : '') : r.kind));
+    const picked = S.rewardOut ? (S.rewards[S.rewardOut.i]?.kind === 'part' ? S.rewards[S.rewardOut.i].id : S.rewards[S.rewardOut.i]?.kind) : '';
+    ev('r', opts, picked || '', S.rwRevert || 0, S.rerolls || 0);
+    S.rwRevert = 0; S.rerolls = 0;
+  }
   // 아무 보상도 안 고르면 살점
   if (!S.rewardOut && D.config.skipRewardFlesh) {
-    if (Math.random() < skipFleshChance()) { S.flesh += D.config.skipRewardFlesh; toast(`살점 +${D.config.skipRewardFlesh}`); }
+    if (Math.random() < skipFleshChance()) { S.flesh += D.config.skipRewardFlesh; fleshEv(D.config.skipRewardFlesh, 'skip'); toast(`살점 +${D.config.skipRewardFlesh}`); }
     else toast('살점은 얻지 못했어요');
   }
   S.unlockMode = false;
@@ -934,30 +948,30 @@ const q$ = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.offset
 const swapTarget = () => (S.held && isOrgan(D, S.held) ? q$('[data-grid=body] [data-sock]') : q$('[data-grid=body] .cell.can').length ? q$('[data-grid=body]') : q$('[data-grid=body] .part.can-swap, [data-grid=body] .part.swap-now, [data-grid=body] .part.preview'));
 const TUTORIALS = {
   guide: { title: '기본 배우기', steps: [
-    { target: () => q$('#header'), info: true, text: '위쪽은 <b>체력</b>과 이번 층의 진행 줄이에요. 아이콘 순서대로 전투·제단·보스가 이어져요.' },
-    { target: () => q$('#body'), info: true, text: '여기가 <b>장비창</b>이에요. 몸통 둘레 칸에 파츠를 붙여 캐릭터를 조립해요. 팔·머리는 <b>스킬</b>을, 다리는 속도·회피를 주고, 몸통·머리의 소켓에는 <b>장기</b>가 들어가요. 몸통에 직접 닿은 파츠만 작동해요.' },
-    { target: () => q$('.doors'), info: true, text: '<b>갈림길</b>이에요. 카드마다 환경(효과)과 만날 적이 달라요. 환경 효과는 나와 적 모두에게 적용돼요.' },
-    { target: () => q$('.doors'), text: '문 하나를 눌러 <b>전투</b>를 시작해 보세요. (연습이라 적이 약해요)', done: () => S.phase === 'battle' },
-    { target: () => q$('#u-player-0'), info: true, text: '전투는 <b>실시간</b>이에요. 왼쪽이 나, 오른쪽이 적. 초록 줄이 체력이에요. 지금은 일시정지 상태예요.' },
-    { target: () => q$('#u-player-0 .skills'), info: true, text: '파츠마다 스킬이 하나씩 있고, <b>쿨타임 막대</b>가 차면 자동으로 발동해요. <b>수동</b>을 켜면 준비됐을 때 직접 눌러 발동해요. 스킬 이름을 장비창에서 누르면 피해 공식을 볼 수 있어요.' },
-    { target: () => q$('.envbar'), info: true, text: '위쪽 줄은 이 방의 <b>환경</b>이에요. 속도·회복 같은 효과가 적용돼요.' },
-    { target: () => q$('[data-act=pause]'), text: '<b>계속</b>을 눌러 전투를 시작하세요. 옆의 ×2·×4로 빠르게, 적을 눌러 공격 대상을 정할 수 있어요.', done: () => !S.paused },
-    { target: () => q$('.controls'), text: '전투가 끝날 때까지 지켜보세요. 속도 버튼은 눌러 봐도 좋아요.', done: () => S.phase === 'reward' },
-    { target: () => q$('.rewards'), info: true, text: '이겼어요! 이것이 <b>파밍</b>이에요. 이긴 뒤 전리품 3개 중 <b>하나</b>를 골라 몸에 붙여요. 확정 전에는 되돌리거나 다른 카드로 바꿀 수 있어요.' },
-    { target: () => q$('[data-reward="0"]'), text: '첫 번째 카드를 눌러 파츠를 <b>손에 드세요</b>.', done: () => !!S.rewardOut },
+    { target: () => q$('#header'), info: true, text: '맨 위는 <b>체력</b>과 이번 층의 <b>진행 줄</b>이에요. ⚔ 전투, ⛩ 제단, 👑 보스가 차례로 이어져요.' },
+    { target: () => q$('#body .topinfo'), info: true, text: '이건 내 <b>능력치</b>예요. 숫자를 누르면 설명이 떠요.' },
+    { target: () => q$('[data-grid=body]'), info: true, text: '이건 <b>장비창</b>이에요. 몸통에 파츠를 붙여 캐릭터를 만들어요. 몸통에 <b>직접 닿은</b> 파츠만 작동해요.' },
+    { target: () => q$('.doors'), info: true, text: '이건 <b>갈림길</b>이에요. 카드마다 만날 적과 환경이 달라요.' },
+    { target: () => q$('.doors'), text: '문을 하나 눌러 <b>전투</b>를 시작해 보세요. (연습이라 적이 약해요)', done: () => S.phase === 'battle' },
+    { target: () => q$('#u-player-0'), info: true, text: '왼쪽이 나, 오른쪽이 적이에요. 초록 줄은 <b>체력</b>이에요. 지금은 멈춰 있어요.' },
+    { target: () => q$('#u-player-0 .skills'), info: true, text: '파츠마다 <b>스킬</b>이 있어요. 막대가 차면 자동으로 발동해요.' },
+    { target: () => q$('[data-act=pause]'), text: '<b>계속</b>을 눌러 싸우세요. ×2·×4는 빨리 감기예요.', done: () => !S.paused },
+    { target: () => q$('.controls'), text: '끝날 때까지 지켜보세요.', done: () => S.phase === 'reward' },
+    { target: () => q$('.rewards'), info: true, text: '이겼어요! 이게 <b>전리품</b>이에요. 3개 중 <b>하나</b>만 골라요. 확정 전에는 바꿀 수 있어요.' },
+    { target: () => q$('[data-reward="0"]'), text: '첫 번째 카드를 눌러 <b>손에 드세요</b>.', done: () => !!S.rewardOut },
     { target: swapTarget,
       text: () => (q$('[data-grid=body] .cell.can').length
-        ? '<b>초록으로 빛나는 칸</b>을 눌러 붙이세요. 폰에서는 첫 탭이 미리보기, 같은 칸을 한 번 더 누르면 놓아요. 회전·좌우 반전은 화면 아래 바에서 해요.'
-        : '빈 자리가 없으면 <b>밝게 표시된 파츠 위</b>에 놓아 <b>교체</b>해요. 첫 탭이 미리보기(능력치 비교가 떠요), 같은 곳을 한 번 더 누르면 바뀌어요. 떼어낸 파츠는 확정하면 사라져요.'),
+        ? '<b>초록 칸</b>을 눌러 붙이세요. 폰은 첫 탭이 미리보기, 한 번 더 누르면 놓아요.'
+        : '<b>밝은 파츠 위</b>에 놓으면 <b>교체</b>돼요. 폰은 첫 탭이 미리보기, 한 번 더 누르면 바뀌어요.'),
       done: () => !!S.rewardOut && !S.held },
-    { target: () => q$('[data-reward="1"]'), text: '이번엔 <b>두 번째 카드</b>를 눌러 보세요. 방금 배치는 자동으로 되돌려지고 그 파츠를 들어요. 몸에 이미 있는 것과 <b>같은 파츠</b>예요.', done: () => S.rewardOut?.i === 1 && !!S.held },
-    { target: () => q$('[data-grid=body] .part.can-absorb, [data-grid=body] .part.absorb'), text: '노란 테두리 파츠가 같은 파츠예요. 그 위에 놓으면 교체하지 않고 <b>흡수해서 강화</b>돼요(레벨당 능력치 +0.5, 스킬 +15%, 최대 Lv5). 눌러서 흡수해 보세요.', done: () => !S.held },
-    { target: () => q$('#stage [data-act=confirm]'), text: '마음에 들면 <b>확정하고 다음으로</b>를 누르세요. 몸에 붙지 않은 파츠(빨간 점선)는 이때 사라져요.', done: () => S.phase !== 'reward' },
-    { target: () => q$('.flesh-bar'), enter: () => { S.flesh += 2; tut.flesh0 = S.flesh; render(); }, info: true, text: '연습용으로 <b>살점 2개</b>를 드렸어요. 살점은 보상을 고르지 않거나 제단·층 돌파 때 얻고, 몸 바깥으로 칸을 한 칸씩 늘리는 데 써요.' },
+    { target: () => q$('[data-reward="1"]'), text: '이번엔 <b>두 번째 카드</b>를 눌러 보세요. 방금 배치는 자동으로 취소돼요.', done: () => S.rewardOut?.i === 1 && !!S.held },
+    { target: () => q$('[data-grid=body] .part.can-absorb, [data-grid=body] .part.absorb'), text: '<b>노란 테두리</b>가 같은 파츠예요. 그 위에 놓으면 <b>흡수</b>해서 강해져요.', done: () => !S.held },
+    { target: () => q$('#stage [data-act=confirm]'), text: '<b>확정하고 다음으로</b>를 누르세요. 몸에 안 붙은 파츠는 사라져요.', done: () => S.phase !== 'reward' },
+    { target: () => q$('.flesh-bar'), enter: () => { S.flesh += 2; tut.flesh0 = S.flesh; render(); }, info: true, text: '<b>살점</b> 2개를 드렸어요. 살점으로 몸을 한 칸씩 <b>넓혀요</b>.' },
     { target: () => q$('.flesh-bar'), text: '<b>칸 늘리기</b>를 누르세요.', done: () => !!S.unlockMode },
-    { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요. 살점 1개가 들고 그 칸이 몸이 돼요.', done: () => S.flesh < tut.flesh0 || !S.unlockMode },
-    { target: () => q$('[data-act=flesh-done]'), text: '다 늘렸으면 <b>완료</b>를 눌러요.', done: () => !S.unlockMode },
-    { target: () => [], info: true, text: '살점은 더 큰 몸통으로 바꿀 때와 전리품 다시 뽑기에도 써요. 몸에 단 파츠(장기 제외)가 28칸을 넘으면 3칸마다(29~31칸 1단계, 32~34칸 2단계…) <b>비대화</b>가 쌓여 민첩·정신이 깎이고 받는 피해가 늘어요.<br><br><b>튜토리얼 끝!</b> 연습은 여기까지이고, 새 런을 시작해요.' },
+    { target: () => q$('[data-grid=body]'), text: '몸 바깥의 <b>점선 칸</b>을 눌러 보세요.', done: () => S.flesh < tut.flesh0 || !S.unlockMode },
+    { target: () => q$('[data-act=flesh-done]'), text: '<b>완료</b>를 누르세요.', done: () => !S.unlockMode },
+    { target: () => [], info: true, text: '<b>끝!</b> 파츠가 너무 많으면 <b>비대화</b> 같은 규칙이 생겨요. 그건 처음 만날 때 따로 알려 드려요. 이제 진짜 런을 시작해요.' },
   ] },
 };
 let tut = null; // { id, step, flesh0 }
@@ -974,12 +988,12 @@ function enterTutStep() {
   const st = TUTORIALS[tut.id].steps[tut.step];
   st.enter?.();
   const t = st.target();
-  if (t[0]) setTimeout(() => t[0].scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
 }
 function startGuide() {
   newRun();
   S.tutRun = true;
   tut = { id: 'guide', step: 0, flesh0: 0 };
+  document.getElementById('hint')?.remove();
   S.bodyOpen = true;
   render();
   enterTutStep();
@@ -1019,7 +1033,7 @@ globalThis.__bgm = bgmState; // 디버그용
 const HINT_KEY = 'chimera.hints.v1';
 const HINTS = {
   overgrowth: { when: (P) => P.overgrowth > 0, text: '<b>비대화</b>예요. 몸에 단 파츠(몸통·장기 제외)가 너무 많아졌어요. 넘친 칸 3개마다 단계가 올라 충전이 느려지고 받는 피해가 늘어요. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.' },
-  tangle: { when: (P) => (P.traits && P.traits.tangled) || P.armPow < 1, text: '<b>손꼬임</b>이에요. 팔이 기본 3개를 넘으면 명중률과 스킬 위력이 단계적으로 떨어져요. 팔을 늘릴 때는 그만한 이득이 있는지 능력치 비교로 확인하세요.' },
+  tangle: { when: (P) => (P.traits && P.traits.tangled) || P.armPow > 0 || P.armAcc > 0, text: '<b>손꼬임</b>이에요. 팔이 기본 3개를 넘으면 명중률과 스킬 위력이 단계적으로 떨어져요. 팔을 늘릴 때는 그만한 이득이 있는지 능력치 비교로 확인하세요.' },
   flaw: { when: (P) => P.structFlaw > 0, text: '<b>구조 결함</b>이에요. 파츠 개수가 몸이 버틸 수 있는 한도를 넘었어요. 안 쓰는 파츠를 떼거나 더 큰 몸통으로 바꾸면 사라져요.' },
 };
 function checkHints() {
@@ -1530,11 +1544,6 @@ function tutFrame() {
   const els = st.target();
   const pad = 6, W = innerWidth, H = innerHeight;
   // 대상이 화면 밖이면 한 번 스크롤해서 보이게 한다(단계마다 한 번)
-  if (els[0] && tut.scrolled !== tut.step) {
-    const b0 = els[0].getBoundingClientRect();
-    tut.scrolled = tut.step;
-    if (b0.bottom < 60 || b0.top > H - 160 || b0.height > H * 0.7) els[0].scrollIntoView({ block: b0.height > H * 0.7 ? 'start' : 'center', behavior: 'auto' });
-  }
   let r = null;
   for (const e of els) {
     const b = e.getBoundingClientRect();
@@ -1546,12 +1555,28 @@ function tutFrame() {
     const L = Math.max(0, r.l - pad), Tp = Math.max(0, r.t - pad), R = Math.min(W, r.r + pad), B = Math.min(H, r.b + pad);
     hole.hidden = false; set(hole, L, Tp, R - L, B - Tp);
     set(bl('t'), 0, 0, W, Tp); set(bl('b'), 0, B, W, H - B); set(bl('l'), 0, Tp, L, B - Tp); set(bl('r'), R, Tp, W - R, B - Tp);
-    // 설명 카드는 구멍과 겹치지 않는 쪽(위/아래)에
+    // 카드는 위/아래 중 대상과 덜 겹치는 쪽에 붙이고(높이 36vh 이하), 겹치면 대상을 빈 띠 안으로 스크롤한다
     const card = el.querySelector('.tut-card');
-    // 구멍과 겹치지 않도록 더 넓은 쪽에 두고, 모자라면 카드 높이를 줄인다
-    const below = H - B >= Tp, room = (below ? H - B : Tp) - 20;
-    card.style.maxHeight = `${Math.max(90, room)}px`; card.style.overflowY = 'auto';
-    card.style.top = below ? 'auto' : '10px'; card.style.bottom = below ? '10px' : 'auto';
+    card.style.maxHeight = `${Math.round(H * 0.36)}px`; card.style.overflowY = 'auto';
+    const ch = card.offsetHeight + 14;
+    const ovBottom = Math.max(0, Math.min(B, H) - (H - ch)), ovTop = Math.max(0, ch - Math.max(Tp, 0));
+    const hb = document.getElementById('heldbar'), hbTop = hb && document.body.classList.contains('has-held') ? hb.getBoundingClientRect().top : H;
+    const dockTop = hbTop < H || (tut.dock && tut.dockStep === tut.step ? tut.dock === 'top' : ovTop < ovBottom);
+    tut.dock = dockTop ? 'top' : 'bottom'; tut.dockStep = tut.step;
+    card.style.top = dockTop ? '8px' : 'auto'; card.style.bottom = dockTop ? 'auto' : '8px';
+    const fTop = dockTop ? ch : 0, fBot = dockTop ? Math.min(H, hbTop - 4) : H - ch;
+    if (tut.adjStep !== tut.step) { tut.adjStep = tut.step; tut.adjN = 0; }
+    const rT = r.t - pad, rB = r.b + pad;
+    if (els[0] && tut.adjN < 14 && (rT < fTop || rB > fBot)) {
+      let dy = 0;
+      if (rB - rT <= fBot - fTop) dy = rT < fTop ? rT - fTop - 4 : rB - fBot + 4;
+      else dy = rT - fTop - 4;
+      tut.adjN++;
+      if (Math.abs(dy) > 2) { scrollBy(0, dy); tutRaf = requestAnimationFrame(tutFrame); return; }
+    }
+    // 구멍은 카드가 덮지 않는 띠 안으로만 보여 준다
+    const cT = Math.max(Tp, fTop), cB = Math.min(B, fBot);
+    if (cB > cT) { set(hole, L, cT, R - L, cB - cT); set(bl('t'), 0, 0, W, cT); set(bl('b'), 0, cB, W, H - cB); set(bl('l'), 0, cT, L, cB - cT); set(bl('r'), R, cT, W - R, cB - cT); }
   } else {
     hole.hidden = true; set(bl('t'), 0, 0, W, H); for (const k of ['b', 'l', 'r']) set(bl(k), 0, 0, 0, 0);
     const card = el.querySelector('.tut-card'); card.style.top = 'auto'; card.style.bottom = '12px';
@@ -1999,13 +2024,14 @@ function doSacrifice(uid) {
   const host = S.body.parts.find((h) => h.organs.includes(q));
   if (host) host.organs.splice(host.organs.indexOf(q), 1);
   else { removePart(S.body, q); spillOrgans(q); }
-  S.flesh += v.flesh; toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`);
+  S.flesh += v.flesh; fleshEv(v.flesh, 'sac'); ev('a', 'sac', S.sacReq, q.id + (q.level > 1 ? ':L' + q.level : '')); toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`);
   S.sacPick = null;
   S.sacReq = -1; // 제단은 한 번만 받는다
   render();
 }
 function leaveEvent() {
   if (busy() || !looseGuard() || !fleshGate()) return;
+  if (S.eventKind === 'sacrifice' && S.sacReq !== -1) ev('a', 'leave', S.sacReq);
   commitLoose();
   nextStep();
 }
@@ -2380,7 +2406,7 @@ function bindEvents() {
         'level-cancel': () => { S.levelPick = false; render(); },
         flesh: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh > 0) { S.unlockMode = 'multi'; render(); } },
         'flesh-done': () => { S.unlockMode = false; render(); },
-        'altar-flesh': () => { if (busy() || !looseGuard() || !fleshGate()) return; S.flesh += D.config.altarFlesh ?? 2; toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
+        'altar-flesh': () => { if (busy() || !looseGuard() || !fleshGate()) return; S.flesh += D.config.altarFlesh ?? 2; fleshEv(D.config.altarFlesh ?? 2, 'altar'); ev('a', 'fl'); toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
         pause: () => { S.paused = !S.paused; renderStageControls(); },
         'tut-next': nextTutStep,
         'title-start': () => {

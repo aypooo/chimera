@@ -9,6 +9,7 @@ const load = (f) => { const j = JSON.parse(readFileSync(new URL(`../data/${f}.js
 const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
 if (process.env.OVR) Object.assign(D.config, JSON.parse(process.env.OVR));
 if (process.env.ESC) { const [a, b, c] = process.env.ESC.split(',').map(Number); Object.assign(D.config.enemyStage, { scale: a, ease: b, easeDef: c ?? 0 }); } // ESC=scale,ease,easeDef
+if (process.env.HPM) D.config.enemyStage.hpMult = process.env.HPM.split(',').map(Number); // HPM=층별 체력 배수 목록
 const N = Number(process.argv[2] || 300);
 const arg = process.argv[3] || 'random';
 const keys = arg === 'all' ? Object.keys(BOT_STYLES) : [arg];

@@ -1419,11 +1419,23 @@
       "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
       "easyFights": 3,
       "easy": 0.6,
-      "rampUntil": 7
+      "rampUntil": 5
     },
     "scale": 0.3,
     "ease": 0.35,
-    "easeDef": 0.18
+    "easeDef": 0.18,
+    "hpMult": [
+      2,
+      1.8,
+      1.7,
+      1.5,
+      1.4,
+      1.4,
+      1.25,
+      1.2,
+      1.1
+    ],
+    "bossHpMultShare": 0.4
   },
   "quality": {
     "_comment": "파츠 품질: 보상 파츠가 나올 때마다 -2~+2 보정을 주 스탯에 더한다(시작 몸·적 몸은 0 고정). chance는 각 보정의 확률(나머지가 0).",
@@ -1593,7 +1605,8 @@
   "bossMult": {
     "hp": 1.5,
     "atk": 1.25,
-    "def": 1.15
+    "def": 1.15,
+    "rampFloors": 5
   },
   "stunCdMult": 1.3,
   "gradeSkillPow": {
@@ -1608,5 +1621,16 @@
     "statLoss": 0.35,
     "skillLoss": 0.25,
     "repairFlesh": 1
-  }
+  },
+  "enemyMinHit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
 }
