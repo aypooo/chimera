@@ -10,6 +10,7 @@ import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
 import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
+import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 let CELL = 46;
@@ -722,6 +723,7 @@ function render() {
   checkTutorial();
   checkAchievements();
   checkHints();
+  syncBgm();
   autoSave();
 }
 
@@ -937,6 +939,18 @@ function nextTutStep() {
   enterTutStep();
   renderTutorial();
 }
+
+// ---------- BGM ----------
+// 화면 상황에 맞는 곡을 고른다: 전투(보스전은 따로)·제단·그 밖(탐험). 첫 터치에서 오디오를 깨운다(브라우저 자동재생 제한).
+function syncBgm() {
+  const mood = S.phase === 'battle' ? (S.door?.tier === 'boss' ? 'boss' : 'battle') : S.phase === 'altar' ? 'altar' : 'explore';
+  setMood(mood);
+}
+const bgmLabel = () => { const b = bgmState(); return b.muted ? '🔇 BGM 꺼짐' : `🔊 BGM ${Math.round(b.vol * 100)}%`; };
+function bgmBtn() { const b = bgmState(); setBgmMuted(!b.muted); renderHeader(); }
+function bgmStep(d) { const b = bgmState(); if (b.muted) setBgmMuted(false); setBgmVolume(Math.round((b.vol + d) * 10) / 10); renderHeader(); }
+document.addEventListener('pointerdown', () => { unlockAudio(); }, { passive: true });
+globalThis.__bgm = bgmState; // 디버그용
 
 // ---------- 단계별 규칙 안내 ----------
 // 처음에는 배치·교체만 보이고, 비대화·손꼬임·구조 결함 같은 고급 규칙은 처음 걸리는 순간 한 번만 짧게 알려 준다(알았다고 누르면 다시 안 뜸).
@@ -1514,6 +1528,8 @@ function renderHeader() {
       <button data-act="restart">처음부터</button>
       <button data-act="savenow">저장</button>
       <button data-act="savecode">저장 코드</button>
+      <button data-act="bgm-toggle">${bgmLabel()}</button>
+      <button data-act="bgm-down">볼륨 −</button><button data-act="bgm-up">볼륨 +</button>
       <button data-act="runs-copy">플레이 기록 복사 (${loadRuns().length}판)</button>
       <button data-act="runs-clear">기록 지우기</button>
       <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>
@@ -2233,7 +2249,7 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     const t = e.target;
     // 메뉴: 토글 버튼이 아닌 곳을 누르면(메뉴 안 버튼 포함) 닫는다
-    if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat')) { S.menuOpen = false; renderHeader(); }
+    if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat') && !t.closest('[data-act^=bgm-]')) { S.menuOpen = false; renderHeader(); }
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
@@ -2300,7 +2316,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
-        'runs-copy': copyRuns, 'runs-clear': clearRuns,
+        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
