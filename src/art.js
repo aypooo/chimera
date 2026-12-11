@@ -893,22 +893,49 @@ function dragonLeg(W, H) {
   return g(s);
 }
 
-// 리치 몸통: 로브 차림. 좁은 어깨 + 허리 띠 + 아래로 펼쳐지는 너덜너덜한 자락, 목깃 안으로 빛나는 갈비뼈가 보인다.
+// 리치 몸통: 흑막 같은 후드 로브. 어깨까지 덮는 두꺼운 망토, 앞이 갈라진 검은 로브, 가슴팍 틈으로 살짝 보이는 뼈, 바닥에 끌리는 너덜한 자락.
 function lichRobe(W, H) {
-  const cx = W / 2, hw = W * 0.5 - 6, ROBE = '#3b2a5e', ROBE_D = '#271a40', TRIM = '#c8a24a';
-  const hem = H - 12, waist = H * 0.52;
-  const hemPts = Array.from({ length: 8 }, (_, i) => { const x = cx + hw * (1 - (i / 7) * 2); return `L ${x} ${hem + (i % 2 ? -14 : 4)}`; }).join(' ');
-  const body = `M${cx - hw * 0.42} 22 Q ${cx} 10 ${cx + hw * 0.42} 22 L ${cx + hw * 0.62} ${H * 0.26} L ${cx + hw * 0.4} ${waist} L ${cx + hw} ${hem} ${hemPts} L ${cx - hw} ${hem} L ${cx - hw * 0.4} ${waist} L ${cx - hw * 0.62} ${H * 0.26} Z`;
+  const cx = W / 2, hw = W * 0.5 - 4, ROBE = '#2a1f3d', ROBE_L = '#43325f', ROBE_D = '#0f0918', TRIM = '#7e58ac';
+  const hem = H - 10, sh = H * 0.2;
+  const jag = Array.from({ length: 9 }, (_, i) => { const x = cx + hw * (1 - (i / 8) * 2); return `L ${x} ${hem + (i % 2 ? -18 : 2)}`; }).join(' ');
+  // 망토: 어깨가 넓고 각진 실루엣에서 발치까지 곧게 떨어진다
+  const body = `M${cx - hw * 0.5} 14 L ${cx + hw * 0.5} 14 L ${cx + hw * 0.98} ${sh} L ${cx + hw * 0.88} ${H * 0.55} L ${cx + hw} ${hem} ${jag} L ${cx - hw} ${hem} L ${cx - hw * 0.88} ${H * 0.55} L ${cx - hw * 0.98} ${sh} Z`;
   let s = `<path d="${body}" fill="${ROBE}"/>`;
-  s += `<path d="M${cx + hw * 0.1} ${waist} L ${cx + hw} ${hem} ${hemPts} L ${cx - hw} ${hem} L ${cx + hw * 0.1} ${waist}" fill="${ROBE_D}" stroke="none" opacity=".55" transform="translate(${hw * 0.32} 0)"/>`; // 오른쪽 그늘
-  s += [-0.55, -0.2, 0.2, 0.55].map((k) => `<path d="M${cx + hw * k * 0.5} ${waist + 8} L ${cx + hw * k * 1.05} ${hem - 6}" stroke="${ROBE_D}" stroke-width="5" fill="none"/>`).join(''); // 주름
-  s += `<path d="M${cx - hw * 0.42} 22 L ${cx} ${H * 0.34} L ${cx + hw * 0.42} 22 Z" fill="#150c20"/>`; // 목깃 안쪽
-  s += [0, 1, 2].map((i) => `<path d="M${cx - hw * 0.2 + i * 0} ${H * 0.13 + i * 12} q ${hw * 0.2} 6 ${hw * 0.4} 0" stroke="#d6b7f0" stroke-width="4" fill="none" opacity="${0.9 - i * 0.2}"/>`).join(''); // 갈비뼈 빛
-  s += `<path d="M${cx - hw * 0.42} 22 L ${cx} ${H * 0.34} L ${cx + hw * 0.42} 22" fill="none" stroke="${TRIM}" stroke-width="6"/>`; // 목깃 금테
-  s += `<path d="M${cx - hw * 0.45} ${waist} L ${cx + hw * 0.45} ${waist}" stroke="${TRIM}" stroke-width="9"/><circle cx="${cx}" cy="${waist}" r="9" fill="${TRIM}"/><path d="M${cx + 6} ${waist + 8} L ${cx + 14} ${hem - 18}" stroke="${TRIM}" stroke-width="6"/>`; // 허리띠와 늘어진 끈
-  s += `<path d="M${cx - hw} ${hem} ${hemPts.replace(/L/g, 'L')} L ${cx - hw} ${hem}" fill="none" stroke="${TRIM}" stroke-width="4" opacity=".7"/>`; // 자락 금테
-  s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * hw * 0.6}" cy="${H * 0.26}" rx="14" ry="18" fill="${WOUND}"/>`).join(''); // 어깨 절단면(팔이 붙는 자리)
+  s += `<path d="M${cx - hw * 0.98} ${sh} L ${cx - hw * 0.5} 14 L ${cx - hw * 0.1} 14 L ${cx - hw * 0.5} ${H * 0.6} L ${cx - hw * 0.88} ${H * 0.55} Z" fill="${ROBE_L}" stroke="none" opacity=".7"/>`; // 왼쪽 빛
+  s += [-0.7, -0.4, 0.4, 0.7].map((k) => `<path d="M${cx + hw * k * 0.7} ${H * 0.45} L ${cx + hw * k * 1.0} ${hem - 8}" stroke="${ROBE_D}" stroke-width="6" fill="none"/>`).join(''); // 깊은 주름
+  // 앞이 갈라진 로브: 가운데가 어둡게 벌어지고 속옷·뼈가 살짝 보인다
+  s += `<path d="M${cx - hw * 0.3} 20 L ${cx + hw * 0.3} 20 L ${cx + hw * 0.34} ${H * 0.55} L ${cx + hw * 0.5} ${hem - 6} L ${cx - hw * 0.5} ${hem - 6} L ${cx - hw * 0.34} ${H * 0.55} Z" fill="${ROBE_D}"/>`;
+  s += `<path d="M${cx - hw * 0.26} 24 Q ${cx} 34 ${cx + hw * 0.26} 24" fill="none" stroke="#e6dcc0" stroke-width="5"/>`; // 쇄골
+  s += [0, 1, 2, 3].map((i) => `<path d="M${cx - hw * (0.24 - i * 0.025)} ${H * 0.17 + i * 11} Q ${cx} ${H * 0.17 + i * 11 + 7} ${cx + hw * (0.24 - i * 0.025)} ${H * 0.17 + i * 11}" fill="none" stroke="#e6dcc0" stroke-width="5" opacity="${0.95 - i * 0.18}"/>`).join(''); // 갈비뼈가 벌어진 가슴팍 틈으로 살짝
+  s += `<path d="M${cx} 30 L ${cx} ${H * 0.34}" stroke="#e6dcc0" stroke-width="4" opacity=".7"/>`; // 흉골
+  // 후드: 어깨 위로 높게 솟은 깃, 안쪽은 칠흑
+  s += `<path d="M${cx - hw * 0.62} 18 Q ${cx - hw * 0.4} 4 ${cx} 8 Q ${cx + hw * 0.4} 4 ${cx + hw * 0.62} 18 L ${cx + hw * 0.3} ${H * 0.2} L ${cx} ${H * 0.13} L ${cx - hw * 0.3} ${H * 0.2} Z" fill="${ROBE_L}"/>`;
+  s += `<path d="M${cx - hw * 0.62} 18 Q ${cx - hw * 0.4} 4 ${cx} 8 Q ${cx + hw * 0.4} 4 ${cx + hw * 0.62} 18" fill="none" stroke="${TRIM}" stroke-width="4"/>`; // 깃 보랏빛 테
+  // 가는 보랏빛 룬 자수와 사슬 걸쇠, 너덜한 가장자리
+  s += `<path d="M${cx - hw * 0.34} ${H * 0.55} L ${cx - hw * 0.5} ${hem - 6} M${cx + hw * 0.34} ${H * 0.55} L ${cx + hw * 0.5} ${hem - 6}" stroke="${TRIM}" stroke-width="3" opacity=".8"/>`;
+  s += `<path d="M${cx - hw * 0.36} ${H * 0.3} L ${cx + hw * 0.36} ${H * 0.3}" stroke="#5a5a64" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${cx}" cy="${H * 0.3}" r="7" fill="#7a6a9a"/>`;
+  s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * hw * 0.92}" cy="${sh + 6}" rx="10" ry="16" fill="${WOUND}"/>`).join(''); // 어깨 절단면(팔이 붙는 자리)
   return g(s, 'stroke-width="5"');
+}
+
+// 아수라 윗팔: 어깨에서 바깥으로 근육 팔뚝이 뻗고 팔꿈치에서 위로 꺾여 주먹을 치켜든다(ㄴ자). 기준 모양 X.. / XXX, 어깨는 오른쪽 아래 칸.
+function asuraUpperArm(W, H) {
+  const u = W / 3, t = u * 0.5, sx = W - 6, y = H - u * 0.5, ex = u * 0.5;
+  let s = '';
+  const P = `M${sx} ${y} L ${ex} ${y} L ${ex} ${u * 0.62}`;
+  s += `<path d="${P}" fill="none" stroke="${INK}" stroke-width="${t + 14}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // 윗팔 근육: 어깨 쪽이 굵고 팔꿈치로 좁아진다
+  s += `<path d="M${sx} ${y - t * 0.8} C ${u * 2} ${y - t * 0.95}, ${u * 1.1} ${y - t * 0.55}, ${ex + t * 0.45} ${y - t * 0.5} L ${ex + t * 0.45} ${y + t * 0.5} C ${u * 1.2} ${y + t * 0.6}, ${u * 2} ${y + t * 0.9}, ${sx} ${y + t * 0.8} Z" fill="${BODY}"/>`;
+  // 아래팔: 위로 뻗는다
+  s += `<path d="M${ex - t * 0.45} ${y + t * 0.5} L ${ex - t * 0.38} ${u * 0.7} L ${ex + t * 0.38} ${u * 0.7} L ${ex + t * 0.45} ${y - t * 0.5} Z" fill="${BODY}"/>`;
+  s += `<circle cx="${ex}" cy="${y}" r="${t * 0.55}" fill="${BODY}"/><path d="M${ex - t * 0.3} ${y + t * 0.1} l ${t * 0.6} ${-t * 0.4}" stroke="${BONE}" stroke-width="6"/>`; // 팔꿈치 뼈 돌기
+  s += `<path d="M${u * 2.3} ${y - t * 0.55} Q ${u * 1.6} ${y - t * 0.1} ${u * 1.1} ${y - t * 0.3}" fill="none" stroke="${LIGHT}" stroke-width="6"/><path d="M${u * 2.4} ${y + t * 0.3} Q ${u * 1.7} ${y + t * 0.5} ${u * 1.1} ${y + t * 0.3}" fill="none" stroke="${SHADE}" stroke-width="7"/>`; // 근육 명암
+  s += vein(`M${u * 1.9} ${y - t * 0.2} q ${-u * 0.4} ${-t * 0.2} ${-u * 0.7} ${t * 0.05}`);
+  // 주먹과 발톱
+  s += `<circle cx="${ex}" cy="${u * 0.5}" r="${t * 0.7}" fill="${BODY}"/>`;
+  s += `<g stroke="${INK}" stroke-width="3">${[-1, 0, 1].map((k) => `<path d="M${ex + k * t * 0.35} ${u * 0.18} l ${k * 3} -16 l 6 12 Z" fill="${BONE}"/>`).join('')}</g>`;
+  s += `<ellipse cx="${sx}" cy="${y}" rx="8" ry="${t * 0.85}" fill="${WOUND}"/>`; // 어깨 절단면
+  return g(s);
 }
 
 // ---------- 종족별 그림표 ----------
@@ -939,7 +966,7 @@ const RACE_ART = {
   phoenix: { head: PH({ snout: 1.1, snoutH: 0.6, beak: true, flame: true, eyeColor: '#f4e9cf', jaw: 6 }), arm: (W, H) => rarm(W, H, { thick: 0.3, claw: true, bigClaw: true }, 'scale'), leg: (W, H) => rleg(W, H, { thick: 0.32, footLen: 30, bigClaw: true }, 'scale'), torso: (W, H) => silTorso(W, H, 'bird', { deco: 'flame' }), wing: fireWing },
   kraken: { head: FH('tent', { }), arm: (W, H) => tentacle(W, H, { phase: 0.5, thick: 0.46 }), leg: (W, H) => tentacle(W, H, { phase: 2.5, waves: 1.4, thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'mantle', { deco: 'tent' }) },
   hydra: { head: PH({ snout: 1.4, frill: true, frillColor: '#668a52', fin: true, big: true, eyeColor: '#d8d040', jaw: 14 }), arm: snakeArm, leg: (W, H) => rleg(W, H, { thick: 0.58, footLen: 28 }, 'scale'), torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, belly: 4, bellyColor: '#b6c47c' }), tail: { width: 36, tail: true } },
-  asura: { head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'giant', { arms: true, deco: 'flame' }) },
+  asura: { arm2: asuraUpperArm, head: RH({ horns: true, tusks: true, brow: true, eyes: 'many', eyeColor: '#f2668e', maw: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }), leg: (W, H) => leg(W, H, { thick: 0.5 }), torso: (W, H) => silTorso(W, H, 'giant', { arms: true, deco: 'flame' }) },
   vampire: { head: RH({ fangs: true, ears: true, eyeColor: '#d02030', brow: true }), arm: (W, H) => arm(W, H, { thick: 0.3, claw: true, handR: 20 }), leg: (W, H) => leg(W, H, { thick: 0.34 }), torso: (W, H) => silTorso(W, H, 'demon', { collar: true, deco: 'ribsglow' }), wing: (W, H) => wing(W, H) },
   illithid: { head: FH('tent'), arm: (W, H) => arm(W, H, { thick: 0.3, handR: 18 }), leg: (W, H) => leg(W, H, { thick: 0.36 }), torso: (W, H) => silTorso(W, H, 'demon', { deco: 'tent' }) },
   dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: dragonLeg, tail: { width: 40, tail: true }, torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, spikeLen: 34, belly: 5, bellyColor: '#e2a266' }), wing: dragonWing },
@@ -956,7 +983,7 @@ function raceArt(D, id, W, H) {
   const key = id.slice(d.race.length + 1);
   if (key === 'head') return ra.head(W, H);
   if (key === 'arm') return d.slot === 'wing' ? (ra.wing || wing)(W, H) : ra.arm(W, H, D);
-  if (key === 'arm2') return chain(D, id, ra.arm2 || { width: 34 });
+  if (key === 'arm2') return (ra.arm2 || ((W2, H2) => chain(D, id, { width: 34 })))(W, H);
   if (key === 'leg') return ra.leg(W, H, D);
   if (key === 'torso') return ra.torso(W, H);
   if (key === 'sp') {
