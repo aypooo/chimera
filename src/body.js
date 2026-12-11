@@ -573,12 +573,13 @@ export function computePlayer(D, body, opts = {}) {
     for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (SKILL_TRAITS.includes(t)) bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
-  const og = opts.noOvergrowth ? 0 : overgrowthStacks(D, body); // 적은 비대화 규칙을 받지 않는다
+  const NP = !!(opts.noPenalties || opts.noOvergrowth); // 적: 플레이어 전용 패널티(비대화·손꼬임·구조 결함·큰 파츠·이동불가)를 받지 않는다
+  const og = NP ? 0 : overgrowthStacks(D, body);
   const ogE = overgrowthEffect(D, og);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
   const smE = smallEffect(D, smallStacks(D, smallDef));
   stats.agi += smE.agi - ogE.agi; // 소형화 +민첩, 비대화 -민첩
-  const flawN = Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
+  const flawN = NP ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   const c = deriveCombat(D, stats);
@@ -595,6 +596,7 @@ export function computePlayer(D, body, opts = {}) {
   // 큰 파츠의 무게 페널티
   let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
   for (const p of equippedAll(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
+  if (NP) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; }
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgBonus = heavyDmg;
@@ -617,12 +619,12 @@ export function computePlayer(D, body, opts = {}) {
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 손꼬임: 팔이 기준(armFree)을 넘은 개수만큼 단계표로 팔 스킬 위력·명중이 누적 감소
-  const tn = Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
+  const tn = NP ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
   if (tang.pow) for (const s of skills) if (s.fromArm) s.power *= 1 - tang.pow;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
-  if (arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
-  if (!hasLegs) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
+  if (!NP && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
+  if (!hasLegs && !NP) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;

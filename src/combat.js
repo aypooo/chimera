@@ -29,7 +29,7 @@ const raceProfiles = new WeakMap();
 function raceProfile(D, race) {
   let m = raceProfiles.get(D);
   if (!m) raceProfiles.set(D, (m = {}));
-  if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race), { noOvergrowth: true });
+  if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race), { noPenalties: true });
   return m[race];
 }
 export function stageMult(D, ctx) {
@@ -45,7 +45,10 @@ export function stageMult(D, ctx) {
     else if (n < E.rampUntil) em = E.easy + (1 - E.easy) * ((n - E.easyFights) / (E.rampUntil - E.easyFights));
   }
   const sc = T.scale ?? 1; // 적 체력·공격 전체 배율(약화는 0.7 = -30%)
-  return { hp: lerp(row.hp) * em * sc, atk: lerp(row.atk) * em * sc, def: lerp(row.def) };
+  // 후반 완화: 층이 올라갈수록 체력·공격을 (1 - ease×진행률)배로 낮춰, 몸 성장이 따라갈 수 있는 곡선으로 편다. 방어는 easeDef 별도.
+  const prog = T.floors.length > 1 ? (fl - 1 + t) / (T.floors.length - 1) : 0;
+  const le = 1 - (T.ease ?? 0) * prog, ld = 1 - (T.easeDef ?? 0) * prog;
+  return { hp: lerp(row.hp) * em * sc * le, atk: lerp(row.atk) * em * sc * le, def: lerp(row.def) * ld };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {

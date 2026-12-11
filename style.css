@@ -653,3 +653,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .door .enemy .portrait { display: block; margin: 4px auto 6px; }
 
 .st.burn { background: #5a2410; color: #ffb070; }
+
+.hint-card { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(94vw, 460px); z-index: 60; background: #1d2331; border: 1px solid #6e86c9; border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px #000a; font-size: 13px; line-height: 1.45; }
+.hint-card .hint-body { flex: 1; }
+.hint-card button { flex: none; }

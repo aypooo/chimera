@@ -43,8 +43,41 @@ let S; // 런 상태
 let hover = null; // 그리드 위 마우스 위치
 let hoverSock = null; // 장기를 든 채 가리키는 소켓 { uid, i } (비교창용)
 
+// ---------- 플레이 기록(사람 플레이 데이터) ----------
+// 한 판마다 전투별 결과와 그때의 빌드 요약을 localStorage에 쌓고, 메뉴의 '플레이 기록 복사'로 JSON을 내보낸다.
+const RUNS_KEY = 'chimera.runs.v1', RUN_LOG_VER = '2026-12-11';
+let runLog = null;
+function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY) || '[]'); } catch { return []; } }
+function saveRuns(list) { try { localStorage.setItem(RUNS_KEY, JSON.stringify(list.slice(-60))); } catch { /* 저장소가 막혀 있어도 게임은 계속 */ } }
+function buildSummary(p) {
+  const rc = {}; for (const q of S.body.parts.flatMap((x) => [x, ...x.organs])) { const r = D.parts[q.id].race; rc[r] = (rc[r] || 0) + 1; }
+  const top = Object.entries(rc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r, n]) => `${r}:${n}`);
+  const mag = p.skills.filter((x) => x.type === 'magic' && !x.barrier).length, phy = p.skills.filter((x) => x.type !== 'magic').length;
+  return { hp: p.maxHp, atk: Math.round(p.atk), matk: Math.round(p.matk), def: p.def, mdef: p.mdef, speed: +p.speed.toFixed(2), eva: Math.round(p.eva), skills: p.skills.length, magicSk: mag, physSk: phy, parts: S.body.parts.length, races: top, traits: Object.keys(p.traits).slice(0, 12) };
+}
+function logFight(win) {
+  if (S.tutRun) return;
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, race: S.startRace || startRace || 'human', fights: [], result: null };
+  const b = S.battle, p = profile();
+  runLog.fights.push({ n: S.fightIndex + 1, floor: S.floor, tier: S.door?.tier, grade: S.door?.grade, enemies: S.door?.enemyIds, win, hpLeft: Math.round(Math.max(0, b.player.hp)), hpMax: p.maxHp, sec: Math.round(b.time), build: buildSummary(p) });
+}
+function logEnd(result) {
+  if (S.tutRun || !runLog || runLog.result) return;
+  runLog.result = result; runLog.floor = S.floor; runLog.fightsWon = S.fightsWon; runLog.minutes = +((Date.now() - runLog.t0) / 60000).toFixed(1);
+  runLog.finalParts = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`);
+  const all = loadRuns(); all.push(runLog); saveRuns(all); runLog = null;
+}
+function copyRuns() {
+  const all = loadRuns();
+  if (!all.length) { toast('아직 저장된 기록이 없어요. 한 판을 끝내면 쌓여요'); return; }
+  const text = JSON.stringify({ game: 'chimera', ver: RUN_LOG_VER, runs: all });
+  Promise.resolve(navigator.clipboard?.writeText(text)).then(() => toast(`플레이 기록 ${all.length}판을 복사했어요`), () => toast('복사가 막혀 있어요'));
+}
+function clearRuns() { try { localStorage.removeItem(RUNS_KEY); } catch { /* 무시 */ } runLog = null; toast('플레이 기록을 지웠어요'); renderHeader(); }
+
 // ---------- 런 상태 ----------
 function newRun() {
+  runLog = null;
   S = {
     phase: 'map',
     body: createBody(D),
@@ -157,6 +190,7 @@ function frame(now) {
 function endBattle() {
   const b = S.battle;
   const p = profile();
+  logFight(b.result === 'win');
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
   const hpEnd = Math.max(1, Math.round(b.player.hp));
   S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
@@ -687,6 +721,7 @@ function render() {
   }
   checkTutorial();
   checkAchievements();
+  checkHints();
   autoSave();
 }
 
@@ -901,6 +936,30 @@ function nextTutStep() {
   tut.step++;
   enterTutStep();
   renderTutorial();
+}
+
+// ---------- 단계별 규칙 안내 ----------
+// 처음에는 배치·교체만 보이고, 비대화·손꼬임·구조 결함 같은 고급 규칙은 처음 걸리는 순간 한 번만 짧게 알려 준다(알았다고 누르면 다시 안 뜸).
+const HINT_KEY = 'chimera.hints.v1';
+const HINTS = {
+  overgrowth: { when: (P) => P.overgrowth > 0, text: '<b>비대화</b>예요. 몸에 단 파츠(몸통·장기 제외)가 너무 많아졌어요. 넘친 칸 3개마다 단계가 올라 충전이 느려지고 받는 피해가 늘어요. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.' },
+  tangle: { when: (P) => (P.traits && P.traits.tangled) || P.armPow < 1, text: '<b>손꼬임</b>이에요. 팔이 기본 3개를 넘으면 명중률과 스킬 위력이 단계적으로 떨어져요. 팔을 늘릴 때는 그만한 이득이 있는지 능력치 비교로 확인하세요.' },
+  flaw: { when: (P) => P.structFlaw > 0, text: '<b>구조 결함</b>이에요. 파츠 개수가 몸이 버틸 수 있는 한도를 넘었어요. 안 쓰는 파츠를 떼거나 더 큰 몸통으로 바꾸면 사라져요.' },
+};
+function checkHints() {
+  if (tut || S.phase === 'battle' || S.tutRun || document.getElementById('hint')) return;
+  let st; try { st = JSON.parse(localStorage.getItem(HINT_KEY)) || {}; } catch { st = {}; }
+  if (tutState().skip && !st._force) return;
+  let P; try { P = profile(); } catch { return; }
+  for (const [k, h] of Object.entries(HINTS)) {
+    if (st[k] || !h.when(P)) continue;
+    const el = document.createElement('div');
+    el.id = 'hint'; el.className = 'hint-card';
+    el.innerHTML = `<div class="hint-body">${h.text}</div><button class="big">알겠어요</button>`;
+    el.querySelector('button').onclick = () => { st[k] = true; try { localStorage.setItem(HINT_KEY, JSON.stringify(st)); } catch { /* 저장소 없음 */ } el.remove(); };
+    document.body.appendChild(el);
+    return;
+  }
 }
 
 // ---------- 저장 ----------
@@ -1170,6 +1229,7 @@ function checkAchievements() {
   // 런이 끝나면 도달한 층과 이긴 전투 수만큼 포인트
   if ((S.phase === 'gameover' || S.phase === 'victory') && !S.pointsGiven) {
     S.pointsGiven = true;
+    logEnd(S.phase === 'victory' ? 'victory' : 'death');
     const P = D.config.meta.points;
     S.pointsEarned = cleared * P.perFloorCleared + Math.floor(S.fightsWon / P.fightsPerPoint);
     addPoints(S.pointsEarned); saveMeta(); renderStage();
@@ -1454,6 +1514,8 @@ function renderHeader() {
       <button data-act="restart">처음부터</button>
       <button data-act="savenow">저장</button>
       <button data-act="savecode">저장 코드</button>
+      <button data-act="runs-copy">플레이 기록 복사 (${loadRuns().length}판)</button>
+      <button data-act="runs-clear">기록 지우기</button>
       <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>
     </div>`;
   $('#header').classList.toggle('menuopen', !!S.menuOpen);
@@ -2048,6 +2110,8 @@ function renderEnd() {
     <p class="dim">플레이 시간 ${mins}분 · 승리한 전투 ${S.fightsWon}회</p>
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
+    <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
+    <button data-act="runs-copy">플레이 기록 복사</button>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
 }
@@ -2236,6 +2300,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
+        'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },

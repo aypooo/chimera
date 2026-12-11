@@ -103,7 +103,8 @@ function botBestEquip(D, body, r, st, ref, trials = 2) {
 }
 
 // 1런을 끝까지 플레이. styleKey가 random이면 예전 runsim과 같은 무작위 플레이.
-export function botRun(D, styleKey = 'random') {
+export function botRun(D, styleKey = 'random', ro = {}) {
+  // ro.startFloor: 그 층 전까지는 적을 ro.easy배(기본 0.3)로 약하게 해 몸만 키우고, 그 층부터 실제 난이도로 겨룬다(후반 검증용)
   const st = BOT_STYLES[styleKey] || BOT_STYLES.random, rnd = styleKey === 'random';
   let body = createBody(D);
   const ref0 = botMetrics(D, body, st), ref = { dps: ref0.dps, hp: ref0.hp, def: ref0.def, eva: ref0.eva, speed: ref0.speed };
@@ -130,7 +131,7 @@ export function botRun(D, styleKey = 'random') {
         continue;
       }
       const door = botPick(generateDoors(D, kind, fight, floor));
-      const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor })), D.environments[door.envId]);
+      const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor, diff: ro.startFloor && floor < ro.startFloor ? (ro.easy ?? 0.3) : 1 })), D.environments[door.envId]);
       while (!b.result && b.time < 180) b.update(0.05);
       if (b.result !== 'win') return { won: false, fight, flesh };
       wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));

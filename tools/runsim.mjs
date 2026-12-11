@@ -8,10 +8,12 @@ import { botRun, botSummary, BOT_STYLES } from '../src/bot.js';
 const load = (f) => { const j = JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))); delete j._comment; return j; };
 const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
 if (process.env.OVR) Object.assign(D.config, JSON.parse(process.env.OVR));
+if (process.env.ESC) { const [a, b, c] = process.env.ESC.split(',').map(Number); Object.assign(D.config.enemyStage, { scale: a, ease: b, easeDef: c ?? 0 }); } // ESC=scale,ease,easeDef
 const N = Number(process.argv[2] || 300);
 const arg = process.argv[3] || 'random';
 const keys = arg === 'all' ? Object.keys(BOT_STYLES) : [arg];
 const floors = D.config.floorCount ?? 1;
+const RO = process.env.START ? { startFloor: Number(process.env.START), easy: Number(process.env.EASY || 0.3) } : {}; // 후반 검증: START=5 이면 4층까지는 약한 적으로 키우고 5층부터 실제 난이도
 const rows = [];
 const isJson = process.argv.includes('--json');
 if (keys.length > 1) { // 성향 전부: 성향마다 자식 프로세스로 나눠 병렬 실행
@@ -19,7 +21,7 @@ if (keys.length > 1) { // 성향 전부: 성향마다 자식 프로세스로 나
   rows.push(...(await Promise.all(jobs)));
 }
 for (const k of keys.length > 1 ? [] : keys) {
-  const res = Array.from({ length: N }, () => botRun(D, k));
+  const res = Array.from({ length: N }, () => botRun(D, k, RO));
   const s = botSummary(D, res);
   rows.push({ k, s });
   if (isJson) console.log(JSON.stringify(s));
