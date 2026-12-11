@@ -8,7 +8,7 @@ import {
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
-import { generateDoors, generateRewards, buildPlan, isEvent } from './map.js';
+import { generateDoors, generateRewards, buildPlan, isEvent, skipChance } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
@@ -173,6 +173,7 @@ function prepareStep() {
   S.levelPick = false;
   S.sacMode = false;
   S.sacPick = null;
+  S.sacReq = S.eventKind === 'sacrifice' ? rollSacReq() : null;
 }
 
 function nextStep() {
@@ -192,7 +193,7 @@ function startBattle(door) {
   commitLoose();
   const p = profile();
   S.door = door;
-  const ectx = { fight: S.fightIndex, floor: S.floor, tut: S.tutRun ? 0.3 : 1 };
+  const ectx = { fight: S.fightIndex, floor: S.floor, tut: S.tutRun ? 0.3 : 1, boss: door.tier === 'boss' };
   const player = playerUnit(D, p, curHp(p), S.manual);
   const enemies = door.enemyIds.map((id) => enemyUnit(D, id, ectx));
   S.battle = new Battle(D, player, enemies, D.environments[door.envId], onBattleEvent);
@@ -218,6 +219,32 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+// 전투 중 맞은 횟수마다 낮은 확률로 파츠가 손상된다(한 전투 최대 maxPerBattle개). 손상: 양수 능력치·스킬 위력 감소, 살점으로 수리.
+function rollPartDamage(hits) {
+  const C = D.config.partDamage;
+  if (!C || S.tutRun) return;
+  let n = 0;
+  for (let i = 0; i < Math.min(hits, 200) && n < C.maxPerBattle; i++) if (Math.random() < C.chancePerHit) n++;
+  const pool = equippedAll(D, S.body).filter((q) => !q.hurt && D.parts[q.id].slot !== 'torso');
+  const names = [];
+  while (n-- > 0 && pool.length) { const q = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; q.hurt = true; names.push(D.parts[q.id].name); }
+  S.dmgNote = names.length ? `⚠ 전투 중 ${names.join(', ')}이(가) 손상됐어요. 살점으로 수리할 수 있어요` : null;
+  if (names.length) toast(S.dmgNote);
+}
+function repairPart(uid) {
+  const q = equippedAll(D, S.body).find((x) => x.uid === uid), cost = D.config.partDamage?.repairFlesh ?? 1;
+  if (!q || !q.hurt) return;
+  if (S.flesh < cost) { toast(`살점 ${cost}개가 필요해요`); return; }
+  S.flesh -= cost; q.hurt = false;
+  toast(`${D.parts[q.id].name}을(를) 수리했어요`);
+  render();
+}
+function repairHtml() {
+  if (S.phase === 'battle' || S.held) return '';
+  const hurt = equippedAll(D, S.body).filter((q) => q.hurt), cost = D.config.partDamage?.repairFlesh ?? 1;
+  if (!hurt.length) return '';
+  return `<div class="repairs"><b>⚠ 손상된 파츠</b> ${hurt.map((q) => `<button data-act="repair" data-uid="${q.uid}" ${S.flesh < cost ? 'disabled' : ''}>🛠 ${D.parts[q.id].name} 수리 (살점 ${cost})</button>`).join(' ')}${S.flesh < cost ? ' <span class="dim">살점이 모자라요</span>' : ''}</div>`;
+}
 function endBattle() {
   const b = S.battle;
   const p = profile();
@@ -226,6 +253,7 @@ function endBattle() {
   const hpEnd = Math.max(1, Math.round(b.player.hp));
   S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
   S.lastBattle = { hpEnd, healed: p.maxHp - S.wounds - hpEnd };
+  rollPartDamage(b.player.hitsTaken || 0);
   S.fightIndex++;
   S.fightsWon++;
   if (meta && !S.tutRun && !S.startRace && S.door.enemyIds.some((id) => D.enemies.units[id].grade === 'transcend')) { meta.flags.transcend = true; saveMeta(); }
@@ -697,12 +725,12 @@ function rerollRewards() {
 
 // 보상을 건너뛸 때 살점을 얻을 확률: 층이 오를수록 낮아진다
 function skipFleshChance() {
-  const c = D.config;
-  return Math.max(c.skipFleshChanceMin ?? 0, (c.skipFleshChance ?? 1) - (c.skipFleshChanceDropPerFloor ?? 0) * (S.floor - 1));
+  return skipChance(D, S.floor);
 }
 
 function confirmReward() {
   if (!headGuard()) return;
+  if (S.held && S.rewardOut?.uid === S.held.uid) { revertReward(true); toast('붙이지 않은 보상은 고르지 않은 것으로 처리했어요'); } // 보상 파츠를 들기만 하고 확정 = 선택 안 함
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖 바닥에 내려놓으세요'); return; }
   if (!looseGuard()) return;
   // 아무 보상도 안 고르면 살점
@@ -977,8 +1005,9 @@ function syncBgm() {
   setMood(mood);
 }
 const bgmLabel = () => { const b = bgmState(); return b.muted ? '🔇 BGM 꺼짐' : `🔊 BGM ${Math.round(b.vol * 100)}%`; };
-function bgmBtn() { const b = bgmState(); setBgmMuted(!b.muted); renderHeader(); }
-function bgmStep(d) { const b = bgmState(); if (b.muted) setBgmMuted(false); setBgmVolume(Math.round((b.vol + d) * 10) / 10); renderHeader(); }
+const bgmRefresh = () => { document.querySelectorAll('[data-act=bgm-toggle]').forEach((b) => { b.textContent = bgmLabel(); }); };
+function bgmBtn() { const b = bgmState(); setBgmMuted(!b.muted); bgmRefresh(); }
+function bgmStep(d) { const b = bgmState(); if (b.muted) setBgmMuted(false); setBgmVolume(Math.round((b.vol + d) * 10) / 10); bgmRefresh(); }
 document.addEventListener('pointerdown', () => { unlockAudio(); }, { passive: true });
 globalThis.__bgm = bgmState; // 디버그용
 
@@ -1463,11 +1492,13 @@ function showTitle() {
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
+    <div class="title-btns"><button class="small" data-act="bgm-toggle">${bgmLabel()}</button><button class="small" data-act="bgm-down">볼륨 −</button><button class="small" data-act="bgm-up">볼륨 +</button></div>
     <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button>
       <span class="tab-normal"><button class="small" data-act="meta-open">🔓 해금 (${meta.points}P)</button></span></div>
     <p class="dim savestat">${saveModeText()}</p>
   </div>`;
   document.body.appendChild(el);
+  setMood('explore'); // 시작 화면 BGM(첫 터치 뒤부터 들린다)
 }
 function renderTutorial() {
   let el = document.getElementById('tut');
@@ -1649,7 +1680,7 @@ function gridHtml(g) {
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
       const sk = holdingOrgan && g === 'body' && D.parts[S.held.id].socket === d.sockets.type ? (canAbsorb(S.held, o) ? ' can-absorb' : sameKind(S.held, o) ? ' maxed' : ' can-swap') : '';
-      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${sk}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+      socks += `<span class="sock race-${D.parts[o.id].race} lv${o.level}${o.hurt ? ' hurt' : ''}${wide ? ' wide' : ''}${sk}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
     });
     for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
       socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
@@ -1665,11 +1696,11 @@ function gridHtml(g) {
     }
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';
-    return `<div class="part race-${d.race} lv${q.level}${upg.has(q.uid) ? ' can-up' : ''}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
+    return `<div class="part race-${d.race} lv${q.level}${q.hurt ? ' hurt' : ''}${upg.has(q.uid) ? ' can-up' : ''}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
-      ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}
+      ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}${q.hurt ? '<span class="badtag hurttag" title="손상: 능력치와 스킬 위력이 줄었어요. 살점으로 수리할 수 있어요">⚠ 손상</span>' : ''}
       ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
@@ -1746,14 +1777,14 @@ function renderBody() {
       ${S.phase === 'reward' && editable && !S.held ? bodyConfirmHtml() : ''}
     </div>
     ${editable && !S.tutRun ? vaultHtml() : ''}
-    ${held}${digest}
+    ${held}${digest}${editable ? repairHtml() : ''}
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}`;
 }
 
 // 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
 function infoBarHtml(p) {
   const stat = Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')
-    + `<span class="stat sep" data-stat="def">방어 <b>${p.def}</b></span><span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>`;
+    + `<span class="stat sep" data-stat="crit">치명 <b>${critPctOf(p)}%</b></span><span class="stat" data-stat="def">방어 <b>${p.def}</b></span><span class="stat" data-stat="mdef">마방 <b>${p.mdef}</b></span><span class="stat" data-stat="eva">회피 <b>${Math.round(p.eva)}%</b></span><span class="stat" data-stat="speed">속도 <b>×${p.speed.toFixed(2)}</b></span>`;
   const raceChips = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
     const tiers = p.raceBonus.filter((b) => b.race === r);
     if (!tiers.length) return '';
@@ -1805,6 +1836,13 @@ function overgrowthText(n) {
   return `민첩 -${e.agi}${e.spi ? `, 정신 -${e.spi}` : ''}, 받는 피해 +${Math.round(e.taken * 100)}%`;
 }
 
+// 특정 파츠의 스킬/내장에서만 작동하는 특성은 지금 어느 파츠에서 작동 중인지 이름만 알려 준다
+const PART_ONLY = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'regen']);
+function traitHosts(t) {
+  if (!PART_ONLY.has(t) || !S.body) return '';
+  const names = [...new Set(equippedAll(D, S.body).filter((q) => defTraits(D, q.id).includes(t)).map((q) => D.parts[q.id].name))];
+  return names.join(', ');
+}
 function traitDesc(t) {
   const T = D.traits[t];
   return T.desc.replace(/\{(\w+)\}/g, (_, k) => T[k]);
@@ -1813,16 +1851,16 @@ function traitDesc(t) {
 function partCard(q, extraCls = '') {
   const d = D.parts[q.id ?? q];
   const lv = q.level || 1;
-  const qv = q.q || 0, ps = partStats(D, { id: q.id ?? q, level: lv, q: qv });
-  const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${v}${v !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
-  const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
+  const qv = q.q || 0, ps = partStats(D, { id: q.id ?? q, level: lv, q: qv, uid: q.uid, hurt: q.hurt }), f1 = (v) => Math.round(v * 10) / 10;
+  const stats = Object.entries(ps).map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : ''}${f1(v)}${f1(v) !== d.stats[k] ? `<span class="up">(기본 ${d.stats[k]})</span>` : ''}`).join(', ');
+  const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) * (D.config.gradeSkillPow?.[d.grade || 'normal'] ?? 1) * (q.hurt ? 1 - (D.config.partDamage?.skillLoss ?? 0) : 1) : 0;
   const tc = {}; for (const t of [...defTraits(D, q.id ?? q), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
   const traits = Object.entries(tc).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
   const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)} ${qv > 0 ? '+' : ''}${qv}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
+    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${q.hurt ? `<div class="warn">⚠ 손상: 양수 능력치 -${Math.round((D.config.partDamage?.statLoss ?? 0) * 100)}%, 스킬 위력 -${Math.round((D.config.partDamage?.skillLoss ?? 0) * 100)}%. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
@@ -1910,17 +1948,14 @@ function renderAltar() {
 }
 
 // ---------- 제물의 제단 ----------
-function sacValue(q) {
-  const d = D.parts[q.id], C = D.config.sacrifice;
-  const cells = isOrgan(D, q) ? 1 : partSize(D, q)[0] * partSize(D, q)[1];
-  const gm = C.gradeMult[d.grade || 'normal'] ?? 1, lv = q.level || 1;
-  return {
-    cells,
-    flesh: Math.max(1, Math.round((cells * C.fleshPerCell + (lv - 1) * C.fleshPerLevel) * gm)),
-    heal: Math.min(1, (C.healPctBase + cells * C.healPctPerCell + (lv - 1) * C.healPctPerLevel) * gm),
-  };
+function sacCells(q) { return isOrgan(D, q) ? 1 : partSize(D, q)[0] * partSize(D, q)[1]; }
+function sacValue(q) { return { cells: sacCells(q), flesh: D.config.sacrifice.fixedFlesh ?? 1 }; }
+// 제단이 그때그때 요구하는 파츠 크기: 지금 바칠 수 있는 파츠들의 칸 수 중 하나를 무작위로 정한다(없으면 null)
+function rollSacReq() {
+  const sizes = [...new Set(sacAll().map(sacCells))];
+  return sizes.length ? sizes[Math.floor(Math.random() * sizes.length)] : null;
 }
-function sacCandidates() {
+function sacAll() {
   const live = attachedSet(D, S.body), torso = mainTorso(D, S.body), out = [];
   for (const q of S.body.parts) {
     if (!live.has(q)) continue;
@@ -1929,41 +1964,42 @@ function sacCandidates() {
   }
   return out;
 }
+function sacCandidates() { return sacAll().filter((q) => S.sacReq == null || sacCells(q) === S.sacReq); }
 const sacPhase = () => S.phase === 'altar' && S.eventKind === 'sacrifice';
 const sacCls = (q) => (sacPhase() ? ` ${sacCandidates().includes(q) ? 'sac-ok' : ''}${S.sacPick === q.uid ? ' sac-pick' : ''}` : '');
 // 장비창에서 바칠 파츠를 직접 눌러 고른다(다시 누르면 취소)
 function sacSelect(q) {
   if (!q) return;
-  if (!sacCandidates().includes(q)) { toast('몸통과 몸에 붙지 않은 파츠는 바칠 수 없어요'); return; }
+  if (!sacCandidates().includes(q)) { toast(S.sacReq == null ? '바칠 수 없는 파츠예요' : `이번에는 ${S.sacReq}칸짜리 파츠만 받아요`); return; }
   S.sacPick = S.sacPick === q.uid ? null : q.uid;
   render();
 }
+const reqText = () => (S.sacReq === -1 ? '이미 제물을 받았어요(떠나세요)' : S.sacReq == null ? '바칠 수 있는 파츠가 없어요' : S.sacReq === 1 ? '1칸짜리 파츠(장기 포함)' : `${S.sacReq}칸짜리 파츠`);
 function sacBarHtml() {
   const q = S.sacPick ? sacCandidates().find((x) => x.uid === S.sacPick) : null;
-  const v = q && sacValue(q);
-  const info = q ? `<div class="sacinfo"><b>${D.parts[q.id].name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${v.cells}칸`}</span></div>
-      <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 살점 +${v.flesh}</button><button data-act="sac" data-uid="${q.uid}" data-mode="heal">🩸 체력 +${Math.round(v.heal * 100)}%</button></div>`
-    : '<div class="sacinfo dim">바칠 파츠를 장비창에서 눌러 고르세요(붉은 점선 = 바칠 수 있음)</div>';
-  const intro = '<div class="sacintro"><b>🩸 제물의 제단</b><div class="dim">몸에 붙은 파츠나 장기(몸통 제외) 하나를 바치면 대가로 <b>살점</b>이나 <b>체력</b>을 돌려줘요. 크기·레벨·등급이 클수록 많이 줘요. 바친 파츠는 사라지고, 여러 번 바칠 수 있어요. 다 끝나면 떠나기를 누르세요.</div></div>';
+  const info = q ? `<div class="sacinfo"><b>${D.parts[q.id].name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${sacCells(q)}칸`}</span></div>
+      <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 바치고 살점 +${D.config.sacrifice.fixedFlesh ?? 1}</button></div>`
+    : `<div class="sacinfo dim">제단이 원하는 것: <b>${reqText()}</b>. 장비창에서 눌러 고르세요(붉은 점선 = 바칠 수 있음)</div>`;
+  const intro = `<div class="sacintro"><b>🩸 제물의 제단</b><div class="dim">제단이 <b>${reqText()}</b>를 원해요. 바치면 <b>살점 ${D.config.sacrifice.fixedFlesh ?? 1}개</b>를 줘요. 몸통은 바칠 수 없어요.</div></div>`;
   return `<div class="sacbar">${intro}${info}<button data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
 }
 function renderSacrifice() {
   return `<h2>🩸 제물의 제단</h2><p class="dim flavor">"몸의 일부를 바치면 제단이 대가를 돌려준다."</p>${hpStrip()}
-    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : '<p class="dim">장비창에서 바칠 파츠(몸통 제외)를 직접 눌러 고른 뒤 살점이나 체력으로 바쳐요. 크기·레벨·등급이 클수록 많이 줘요. 여러 번 바칠 수 있고, 바친 파츠는 사라져요. 떼어낸 파츠에 이어진 파츠는 작동하지 않을 수 있어요.</p>'}
+    ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : `<p class="dim">제단이 원하는 것: <b>${reqText()}</b>. 장비창에서 눌러 고른 뒤 바치면 살점 ${D.config.sacrifice.fixedFlesh ?? 1}개를 받아요.</p>`}
     <div class="reroll-row"><button class="big" data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
 }
-function doSacrifice(uid, mode) {
+function doSacrifice(uid) {
   if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; }
   const q = sacCandidates().find((x) => x.uid === uid);
   if (!q) return;
-  const v = sacValue(q), p = profile();
+  const v = sacValue(q);
   const name = D.parts[q.id].name;
   const host = S.body.parts.find((h) => h.organs.includes(q));
   if (host) host.organs.splice(host.organs.indexOf(q), 1);
   else { removePart(S.body, q); spillOrgans(q); }
-  if (mode === 'flesh') { S.flesh += v.flesh; toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`); }
-  else { S.wounds = Math.max(0, S.wounds - Math.round(p.maxHp * v.heal)); toast(`${name}을(를) 바쳐 체력 ${Math.round(v.heal * 100)}% 회복`); }
+  S.flesh += v.flesh; toast(`${name}을(를) 바쳐 살점 ${v.flesh}개를 얻었어요`);
   S.sacPick = null;
+  S.sacReq = -1; // 제단은 한 번만 받는다
   render();
 }
 function leaveEvent() {
@@ -2043,7 +2079,7 @@ function racePortrait(race, maxPx = 64) {
 }
 function unitHtml(u, i) {
   const sk = u.skills.map((s, j) => `
-    <div class="skill ${u.side === 'player' && s.manual ? 'manual' : ''}" data-skill="${u.side === 'player' ? j : ''}" id="sk-${u.side}-${i}-${j}">
+    <div class="skill ${u.side === 'player' && s.manual ? 'manual' : ''}" data-skill="${u.side === 'player' ? j : ''}" ${u.side === 'enemy' ? `data-eskill="${i}:${j}"` : ''} id="sk-${u.side}-${i}-${j}">
       <div class="sname">${s.name}${u.side === 'player' ? `<label class="mt"><input type="checkbox" data-manual="${s.partUid}" ${s.manual ? 'checked' : ''}>수동</label>` : ''}</div>
       <div class="bar small"><div class="fill cd"></div></div>
     </div>`).join('');
@@ -2248,7 +2284,28 @@ function skillDesc(s) {
     return `${T.name}${n > 1 ? '×' + n : ''}`;
   });
   const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${s.fromArm && P.armPow ? `<br>손꼬임: 위력 −${Math.round(P.armPow * 100)}% (이미 반영된 값)` : ''}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
-  return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+  const hostQ = equippedAll(D, S.body).find((q) => q.uid === s.partUid), bs = hostQ && D.parts[hostQ.id].skill;
+  let cmp = '';
+  if (bs) {
+    const line = (label, a, b, fmt, upGood = true) => { const same = Math.abs(a - b) < 1e-6; const good = upGood ? b > a : b < a; return `<div>${label} ${fmt(a)} → <b class="${same ? 'dim' : good ? 'cmp-up' : 'cmp-down'}">${fmt(b)}</b>${same ? ' (변화 없음)' : ''}</div>`; };
+    const stunMul = (s.effects || []).some((e) => e.type === 'stun') || s.bound?.stun ? D.config.stunCdMult ?? 1 : 1;
+    cmp = `<div class="cmpbox"><div class="dim">원래 → 지금 실제(레벨·등급·손상·손꼬임·속도 반영)</div>`
+      + line('위력', bs.power * 100, s.power * 100, (v) => `${Math.round(v)}%`)
+      + line('쿨타임', bs.cd, (s.cd * stunMul) / (P.speed || 1), (v) => `${v.toFixed(1)}초`, false)
+      + (sure ? '' : line('명중', bs.acc ?? 100, hit, (v) => `${Math.round(v)}%`))
+      + `</div>`;
+  }
+  return `<b>${s.name}</b>${cmp}<br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+}
+const critPctOf = (p) => Math.round(Math.min(0.75, D.config.critChance + ((p.traits.keen || 0) * D.traits.keen.pct) / 100) * 100);
+// 적 스킬 정보: 종류·위력·쿨타임·명중·부가 효과, 지금 이 적이 주는 대략적인 피해
+function enemySkillDesc(u, s) {
+  const magic = s.type === 'magic', g = D.config.globalDamageMult, A = D.config.accuracy || {};
+  const stat = (s.base || (magic ? 'int' : 'str')) === 'int' ? u.matk : u.atk;
+  const per = Math.round(stat * s.power * g * 10) / 10;
+  const hit = s.sure ? '필중' : `${Math.round(Math.max(A.min ?? 0, Math.min(A.max ?? 100, (s.acc ?? 100) + (u.acc || 0))))}%`;
+  const fx = (s.effects || []).map((e) => (e.type === 'stun' ? '기절: 맞으면 충전 중인 내 스킬 쿨타임이 처음부터' : `${DOT_NAME[e.type] || '출혈'} 초당 ${e.dps} · ${e.dur}초`));
+  return `<b>${u.name} · ${s.name}</b><br>${s.barrier ? `보호막 ${s.barrier}초` : magic ? '마법' : '물리'} 위력 ${Math.round(s.power * 100)}%${s.hits > 1 ? ` × ${s.hits}타` : ''}<br>쿨타임 약 ${(s.cd / (u.speed || 1)).toFixed(1)}초 · 명중 ${hit}<br>방어 전 피해 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}` : ''}${fx.length ? `<br>${fx.join('<br>')}` : ''}`;
 }
 function statDesc(k) {
   const d = D.config.derive, C = D.config.defConstant, p = profile();
@@ -2260,6 +2317,7 @@ function statDesc(k) {
     int: `<b>지능</b><br>마법 스킬 피해의 바탕이에요. 피해 = 지능 × ${d.matkPerInt} × 스킬 위력%.`,
     spi: `<b>정신</b><br>1당 마방 +${d.mdefPerSpi}. 마법 피해를 줄여 줘요.`,
     dur: `<b>내구</b><br>1당 방어 +${d.defPerDur}. 방어는 받는 물리 피해를 줄여요.`,
+    crit: `<b>치명타 ${critPctOf(p)}%</b><br>스킬이 치명타가 될 확률이에요. 기본 ${Math.round(D.config.critChance * 100)}% + 예리 특성(중첩당 ${D.traits.keen.pct}%p, 최대 75%). 치명타는 피해 ×${D.config.critMult}.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
     eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·소형화·경량 파츠·날개로 오르고, 비대화로 내려가요. 최대 ${d.evaCap}%.`,
@@ -2286,12 +2344,14 @@ function bindEvents() {
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
+    const esk = t.closest('[data-eskill]');
+    if (esk && S.battle) { e.stopPropagation(); e.preventDefault(); const [ei, ej] = esk.dataset.eskill.split(':').map(Number), eu = S.battle.enemies[ei], es = eu?.skills[ej]; if (es) showTextTip(enemySkillDesc(eu, es), e); return; }
     const ski = t.closest('[data-skill]');
     if (ski) { e.stopPropagation(); e.preventDefault(); const sk = profile().skills[+ski.dataset.skill]; if (sk) showTextTip(skillDesc(sk), e); return; }
     const rc = t.closest('[data-race]');
     if (rc) { e.stopPropagation(); e.preventDefault(); const r = rc.dataset.race, tiers = profile().raceBonus.filter((b) => b.race === r); showTextTip(`<b>${RACE_NAMES[r]}</b> (작동 중 ${profile().races[r]}개)<br>${tiers.map((b) => `${b.on ? '✔' : '○'} ${b.at}개 이상: ${b.text}`).join('<br>')}`, e); return; }
     const tr = t.closest('[data-trait]');
-    if (tr) { e.stopPropagation(); e.preventDefault(); showTextTip(`<b>${D.traits[tr.dataset.trait].name}</b><br>${traitDesc(tr.dataset.trait)}`, e); return; }
+    if (tr) { e.stopPropagation(); e.preventDefault(); const tk = tr.dataset.trait, hosts = traitHosts(tk); showTextTip(`<b>${D.traits[tk].name}</b><br>${traitDesc(tk)}${hosts ? `<br><span class="dim">작동 파츠: ${hosts}</span>` : ''}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
     const actEl = t.closest('[data-act]');
     const act = actEl?.dataset.act;
@@ -2308,7 +2368,8 @@ function bindEvents() {
         'next-floor': nextFloor,
         rotate: rotateHeld, flip: flipHeld, swap: () => { if (S.held && isOrgan(D, S.held) && hoverSock) { const hs = hoverSock; socketTap('body', hs.uid, hs.i); } else if (hover) cellClick(hover.g, hover.x, hover.y); }, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
-        sac: () => doSacrifice(Number(actEl.dataset.uid), actEl.dataset.mode),
+        sac: () => doSacrifice(Number(actEl.dataset.uid)),
+        repair: () => repairPart(Number(actEl.dataset.uid)),
         'event-leave': leaveEvent,
         reroll: rerollRewards,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (!looseGuard()) return; S.levelPick = true; render(); },

@@ -5,7 +5,7 @@ import {
   connectedSet, expansionZone, expand, socketCount, socketFree, organSlots, rotations, replaceTorso,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
-import { generateDoors, buildPlan, generateRewards } from './map.js';
+import { generateDoors, buildPlan, generateRewards, skipChance } from './map.js';
 
 const botPick = (a) => a[Math.floor(Math.random() * a.length)];
 const botAbsorbable = (D, p, q) => { const a = D.parts[p.id], b = D.parts[q.id]; return a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel; };
@@ -131,7 +131,7 @@ export function botRun(D, styleKey = 'random', ro = {}) {
         continue;
       }
       const door = botPick(generateDoors(D, kind, fight, floor));
-      const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor, diff: ro.startFloor && floor < ro.startFloor ? (ro.easy ?? 0.3) : 1 })), D.environments[door.envId]);
+      const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor, boss: kind === 'boss', diff: ro.startFloor && floor < ro.startFloor ? (ro.easy ?? 0.3) : 1 })), D.environments[door.envId]);
       while (!b.result && b.time < 180) b.update(0.05);
       if (b.result !== 'win') return { won: false, fight, flesh };
       wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
@@ -139,7 +139,7 @@ export function botRun(D, styleKey = 'random', ro = {}) {
       const rs = generateRewards(D, door.enemyIds, 0);
       if (rnd) {
         const r = botPick([...rs, null]);
-        if (!r) { const ch = Math.max(D.config.skipFleshChanceMin ?? 0, (D.config.skipFleshChance ?? 1) - (D.config.skipFleshChanceDropPerFloor ?? 0) * (floor - 1)); if (Math.random() < ch) { botGrow(body, D.config.skipRewardFlesh ?? 0); flesh += D.config.skipRewardFlesh ?? 0; } }
+        if (!r) { const ch = skipChance(D, floor); if (Math.random() < ch) { botGrow(body, D.config.skipRewardFlesh ?? 0); flesh += D.config.skipRewardFlesh ?? 0; } }
         else if (r.kind === 'part') botEquip(D, body, makePart(r.id, r.level || 1, r.q));
         else if (r.kind === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
         continue;
@@ -155,7 +155,7 @@ export function botRun(D, styleKey = 'random', ro = {}) {
       pick = Math.random() < BOT_EPS ? botPick(opts) : opts.reduce((a, b2) => (b2.gain > a.gain ? b2 : a));
       if (pick.type === 'part') body = pick.body;
       else if (pick.type === 'potion') wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * D.config.potionHealPct));
-      else { const ch = Math.max(D.config.skipFleshChanceMin ?? 0, (D.config.skipFleshChance ?? 1) - (D.config.skipFleshChanceDropPerFloor ?? 0) * (floor - 1)); if (Math.random() < ch) { botGrow(body, D.config.skipRewardFlesh ?? 0); flesh += D.config.skipRewardFlesh ?? 0; } }
+      else { const ch = skipChance(D, floor); if (Math.random() < ch) { botGrow(body, D.config.skipRewardFlesh ?? 0); flesh += D.config.skipRewardFlesh ?? 0; } }
     }
   }
   return { won: true, fight, flesh };

@@ -302,7 +302,7 @@
       "int": -1
     },
     "traits": [
-      "regen"
+      "hunter"
     ],
     "sockets": {
       "type": "torso",
@@ -391,7 +391,6 @@
       "vit": -1
     },
     "traits": [
-      "undead",
       "venom",
       "spellpierce"
     ],
@@ -424,7 +423,8 @@
       "str": -1
     },
     "traits": [
-      "spiked"
+      "spiked",
+      "undead"
     ],
     "sockets": {
       "type": "torso",
@@ -446,7 +446,10 @@
       "vit": 4,
       "dur": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood",
+      "undead"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -465,8 +468,7 @@
     },
     "traits": [
       "hardened",
-      "undead",
-      "coldblood"
+      "undead"
     ],
     "grade": "normal",
     "rank": "D",
@@ -851,8 +853,7 @@
     },
     "traits": [
       "execution",
-      "frenzy",
-      "hunter"
+      "frenzy"
     ],
     "skill": {
       "name": "참수",
@@ -952,7 +953,9 @@
       "dur": -1,
       "str": 2
     },
-    "traits": [],
+    "traits": [
+      "frenzy"
+    ],
     "grade": "chief",
     "rank": "D",
     "core": true
@@ -970,7 +973,6 @@
       "vit": -1
     },
     "traits": [
-      "frenzy",
       "lifesteal",
       "bleed"
     ],
@@ -1223,7 +1225,9 @@
     "core": false
   },
   "orc_brain": {
-    "traits": [],
+    "traits": [
+      "regen"
+    ],
     "name": "오크 뇌",
     "race": "orc",
     "slot": "organ",
@@ -1499,7 +1503,6 @@
   },
   "dryad_arm": {
     "traits": [
-      "regen",
       "bleed",
       "arcane"
     ],
@@ -1556,9 +1559,7 @@
     }
   },
   "dryad_torso": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "드라이어드 고목 몸통",
     "race": "dryad",
     "slot": "torso",
@@ -1801,9 +1802,7 @@
     "core": false
   },
   "lizard_torso": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "리자드맨 몸통",
     "race": "lizard",
     "slot": "torso",
@@ -2057,9 +2056,7 @@
     "core": false
   },
   "troll_arm": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "트롤 팔",
     "race": "troll",
     "slot": "arm",
@@ -2087,9 +2084,7 @@
     "core": true
   },
   "troll_leg": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "트롤 다리",
     "race": "troll",
     "slot": "leg",
@@ -2131,10 +2126,7 @@
     "core": false
   },
   "troll_torso": {
-    "traits": [
-      "regen",
-      "regen"
-    ],
+    "traits": [],
     "name": "트롤 몸통",
     "race": "troll",
     "slot": "torso",
@@ -2379,9 +2371,7 @@
     "core": false
   },
   "mycoid_leg": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "마이코니드 다리",
     "race": "mycoid",
     "slot": "leg",
@@ -2427,9 +2417,7 @@
     "core": false
   },
   "mycoid_torso": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "마이코니드 몸통",
     "race": "mycoid",
     "slot": "torso",
@@ -2473,7 +2461,8 @@
   },
   "mycoid_spore": {
     "traits": [
-      "quicken"
+      "quicken",
+      "regen"
     ],
     "name": "포자낭",
     "race": "mycoid",
@@ -2522,7 +2511,9 @@
     ]
   },
   "cyclops_leg": {
-    "traits": [],
+    "traits": [
+      "arcane"
+    ],
     "name": "사이클롭스 다리",
     "race": "cyclops",
     "slot": "leg",
@@ -2542,8 +2533,7 @@
   "cyclops_head": {
     "traits": [
       "sure",
-      "stun",
-      "arcane"
+      "stun"
     ],
     "name": "사이클롭스 머리",
     "race": "cyclops",
@@ -2981,9 +2971,7 @@
     "core": true
   },
   "slime_torso": {
-    "traits": [
-      "regen"
-    ],
+    "traits": [],
     "name": "슬라임 몸통",
     "race": "slime",
     "slot": "torso",
@@ -3311,7 +3299,9 @@
     "core": false
   },
   "slime_acid": {
-    "traits": [],
+    "traits": [
+      "regen"
+    ],
     "name": "슬라임 산성낭",
     "race": "slime",
     "slot": "organ",

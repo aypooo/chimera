@@ -470,8 +470,13 @@ export function partStats(D, p) {
   const cfg = D.config, def = D.parts[p.id], up = (p.level || 1) - 1;
   const out = {};
   const gm = gradeMult(D, def);
+  // 강화: 레벨이 오를 때마다 그 파츠의 양수 스탯 중 하나(파츠마다 정해진 무작위)에 +levelFlatBonus(0.5)
+  const pos = Object.keys(def.stats).filter((k) => def.stats[k] > 0).sort(), add = {};
+  const seed = String(p.uid ?? p.id);
+  for (let i = 1; i <= up && pos.length; i++) { let h = 2166136261; for (const ch of `${seed}:${i}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const k = pos[h % pos.length]; add[k] = (add[k] || 0) + (cfg.levelFlatBonus ?? 0.5); }
+  const hurt = p.hurt ? 1 - (cfg.partDamage?.statLoss ?? 0) : 1; // 손상된 파츠는 양수 스탯이 줄어든다
   for (const [k, v] of Object.entries(def.stats)) {
-    out[k] = v > 0 ? Math.round(v * gm * (1 + (cfg.levelStatBonus || 0) * up)) + Math.round((cfg.levelFlatBonus ?? 1) * up + 1e-9) : v;
+    out[k] = v > 0 ? (Math.round(v * gm * (1 + (cfg.levelStatBonus || 0) * up)) + (add[k] || 0)) * hurt : v;
   }
   const sb = sizeBonus(D, p.id);
   if (sb.stat) out[sb.stat] += sb.amount;
@@ -562,7 +567,7 @@ export function computePlayer(D, body, opts = {}) {
     if (def.slot === 'arm') arms++;
     if (def.scout) scout = true;
     if (def.skill) {
-      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1));
+      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * (p.hurt ? 1 - (cfg.partDamage?.skillLoss ?? 0) : 1);
       skills.push({ ...def.skill, power, partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
     }
   }

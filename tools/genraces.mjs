@@ -2,6 +2,7 @@
 // 쓰는 법: node tools/genraces.mjs  (다시 돌려도 안전: gen:true 로 표시한 항목을 지우고 다시 만든다)
 // 파츠 스탯 규칙(기존과 동일): 스탯 합 = 칸 수 + (핵심 파츠 +1) + 랭크 보정(C+1·B+2·A+4·S+6, 12/11 사용자 지정).
 import fs from 'node:fs';
+import { tuneAll } from './tune.mjs';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 import RACE_BONUS from './racebonus.mjs';
 const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
@@ -207,6 +208,7 @@ function build() {
   cfg.meta.raceCost = { D: 10, C: 20, B: 40, A: 70, S: 120 };
   for (const [id, tiers] of Object.entries(RACE_BONUS)) cfg.raceBonus[id] = tiers.map((x) => ({ ...x })); // 12/11: 전 종족 보너스 표 적용
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg);
+  tuneAll(); // 12/11 정리 패스(층 구조·기절·특성 분산 등)
   return report;
 }
 if (process.argv[1] && process.argv[1].endsWith('genraces.mjs')) { const rep = build(); console.log(rep.map((x) => x.join(' | ')).join('\n')); }

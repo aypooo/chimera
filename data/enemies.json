@@ -1069,7 +1069,6 @@
         "bone_ribcage",
         "bone_leg",
         "bone_marrow",
-        "lich_brain",
         "skull_ember"
       ],
       "grade": "elite"
@@ -1137,12 +1136,6 @@
           "type": "magic",
           "cd": 6,
           "power": 0.48,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ],
           "base": "int"
         }
       ],
@@ -1222,12 +1215,6 @@
           "type": "magic",
           "cd": 6,
           "power": 0.48,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.2
-            }
-          ],
           "base": "int"
         }
       ],
@@ -1305,12 +1292,6 @@
           "type": "phys",
           "cd": 4.5,
           "power": 0.8,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 0.9
-            }
-          ],
           "base": "str"
         }
       ],
@@ -1564,7 +1545,6 @@
         "bone_ribcage",
         "bone_leg",
         "bone_marrow",
-        "lich_brain",
         "skull_ember"
       ],
       "grade": "chief"
@@ -2439,12 +2419,6 @@
           "type": "magic",
           "cd": 4.5,
           "power": 0.72,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.2
-            }
-          ],
           "base": "int"
         }
       ],
@@ -2484,12 +2458,6 @@
           "type": "magic",
           "cd": 6,
           "power": 0.6,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.8
-            }
-          ],
           "base": "int"
         }
       ],
@@ -2532,12 +2500,6 @@
           "type": "magic",
           "cd": 5.5,
           "power": 0.72,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.8
-            }
-          ],
           "base": "int"
         }
       ],
@@ -2581,12 +2543,6 @@
           "type": "magic",
           "cd": 5,
           "power": 0.84,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 2.1
-            }
-          ],
           "base": "int"
         }
       ],
@@ -3167,12 +3123,6 @@
           "type": "magic",
           "cd": 5,
           "power": 0.48,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ],
           "base": "int"
         }
       ],
@@ -3283,7 +3233,6 @@
         "bone_ribcage",
         "bone_leg",
         "bone_marrow",
-        "lich_brain",
         "skull_ember"
       ],
       "grade": "transcend"
@@ -3363,12 +3312,6 @@
           "type": "magic",
           "cd": 5,
           "power": 0.6,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ],
           "base": "int"
         }
       ],
@@ -3418,12 +3361,6 @@
           "type": "magic",
           "cd": 4.6,
           "power": 0.72,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ],
           "base": "int"
         }
       ],
@@ -3475,12 +3412,6 @@
           "type": "magic",
           "cd": 4.2,
           "power": 0.84,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.8
-            }
-          ],
           "base": "int"
         }
       ],
@@ -3926,12 +3857,6 @@
           "type": "magic",
           "cd": 6,
           "power": 0.36,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.2
-            }
-          ],
           "base": "int"
         }
       ],
@@ -4290,13 +4215,7 @@
           "type": "phys",
           "cd": 4,
           "power": 0.9,
-          "base": "str",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.2
-            }
-          ]
+          "base": "str"
         }
       ],
       "drops": [
@@ -4545,13 +4464,7 @@
           "type": "magic",
           "cd": 5.3,
           "power": 1.2,
-          "base": "int",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "base": "int"
         }
       ],
       "drops": [
@@ -4596,13 +4509,7 @@
           "type": "magic",
           "cd": 4.9,
           "power": 1.26,
-          "base": "int",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "base": "int"
         }
       ],
       "drops": [
@@ -4648,13 +4555,7 @@
           "type": "magic",
           "cd": 4.5,
           "power": 1.32,
-          "base": "int",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "base": "int"
         }
       ],
       "drops": [
@@ -5402,13 +5303,7 @@
           "cd": 5.3,
           "power": 1.44,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -5446,13 +5341,7 @@
           "cd": 4.9,
           "power": 1.512,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -5491,13 +5380,7 @@
           "cd": 4.5,
           "power": 1.584,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -5562,13 +5445,7 @@
           "cd": 5.8,
           "power": 1.452,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -5607,13 +5484,7 @@
           "cd": 5.4,
           "power": 1.525,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -5653,13 +5524,7 @@
           "cd": 4.9,
           "power": 1.597,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7097,13 +6962,7 @@
           "cd": 6,
           "power": 1.56,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7144,13 +7003,7 @@
           "cd": 5.5,
           "power": 1.638,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7192,13 +7045,7 @@
           "cd": 5.1,
           "power": 1.716,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7279,13 +7126,7 @@
           "cd": 4.8,
           "power": 1.404,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7332,13 +7173,7 @@
           "cd": 4.4,
           "power": 1.474,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7386,13 +7221,7 @@
           "cd": 4.1,
           "power": 1.544,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7633,13 +7462,7 @@
           "type": "phys",
           "cd": 3.9,
           "power": 1.02,
-          "base": "str",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "base": "str"
         },
         {
           "name": "뿔 들이받기",
@@ -7678,13 +7501,7 @@
           "type": "phys",
           "cd": 3,
           "power": 1.122,
-          "base": "str",
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "base": "str"
         },
         {
           "name": "뿔 들이받기",
@@ -7730,13 +7547,7 @@
           "cd": 6.5,
           "power": 1.5,
           "base": "str",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         },
         {
           "name": "꼬리 쓸기",
@@ -7783,13 +7594,7 @@
           "cd": 5.1,
           "power": 1.65,
           "base": "str",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         },
         {
           "name": "꼬리 쓸기",
@@ -7941,13 +7746,7 @@
           "cd": 6.5,
           "power": 1.68,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -7993,13 +7792,7 @@
           "cd": 5.1,
           "power": 1.848,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8170,13 +7963,7 @@
           "cd": 5.8,
           "power": 1.4,
           "base": "str",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8224,13 +8011,7 @@
           "cd": 4.5,
           "power": 1.54,
           "base": "str",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8351,13 +8132,7 @@
           "cd": 5.9,
           "power": 1.62,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8397,13 +8172,7 @@
           "cd": 4.6,
           "power": 1.782,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8541,13 +8310,7 @@
           "cd": 6.5,
           "power": 1.8,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8587,13 +8350,7 @@
           "cd": 5.1,
           "power": 1.98,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8734,13 +8491,7 @@
           "cd": 5.9,
           "power": 1.728,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [
@@ -8789,13 +8540,7 @@
           "cd": 4.6,
           "power": 1.901,
           "base": "int",
-          "acc": 80,
-          "effects": [
-            {
-              "type": "stun",
-              "dur": 1.5
-            }
-          ]
+          "acc": 80
         }
       ],
       "drops": [

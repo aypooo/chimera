@@ -142,3 +142,10 @@ export function buildPlan(D) {
   return plan;
 }
 export const isEvent = (k) => typeof k === 'string' && k.startsWith('event:');
+
+// 보상을 안 고를 때 살점을 얻을 확률: 층별 표(skipFleshChanceByFloor), 없으면 옛 공식
+export function skipChance(D, floor) {
+  const c = D.config, a = c.skipFleshChanceByFloor;
+  if (a && a.length) return a[Math.min(a.length - 1, Math.max(0, floor - 1))];
+  return Math.max(c.skipFleshChanceMin ?? 0, (c.skipFleshChance ?? 1) - (c.skipFleshChanceDropPerFloor ?? 0) * (floor - 1));
+}

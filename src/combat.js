@@ -12,7 +12,7 @@ function makeUnit(D, base) {
     stun: 0,
     tenacityUsed: false,
     dead: false,
-    skills: base.skills.map((s, i) => ({ ...s, idx: i, t: rnd() * s.cd * 0.3, manual: s.manual || false, ready: false })),
+    skills: base.skills.map((s, i) => { const st = (s.effects || []).some((e) => e.type === 'stun') || s.bound?.stun; const cd = st && !s._stunCd ? s.cd * (D.config.stunCdMult ?? 1) : s.cd; return { ...s, cd, _stunCd: true, idx: i, t: rnd() * cd * 0.3, manual: s.manual || false, ready: false }; }),
   };
 }
 
@@ -65,6 +65,7 @@ export function enemyUnit(D, id, ctx) {
   };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
+  if (ctx.boss && D.config.bossMult) { const B = D.config.bossMult; c.maxHp = Math.round(c.maxHp * B.hp); c.atk *= B.atk; c.matk *= B.atk; c.dex *= B.atk; c.def *= B.def; c.mdef *= B.def; } // 보스 특별 보정
   return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0 });
 }
 
@@ -198,6 +199,7 @@ export class Battle {
     const ign = Math.min(0.6, (s.pierce || 0) + (magic ? Math.min(nb('spellpierce'), this.T.spellpierce.max) * this.T.spellpierce.pct : Math.min(nb('pierce'), this.T.pierce.max) * this.T.pierce.pct) / 100);
     dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
+    if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
     dmg = Math.max(1, Math.round(dmg));
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
@@ -213,9 +215,9 @@ export class Battle {
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
-      if (s.bound?.stun) this.stunUnit(t, this.T.stun.dur);
+      if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
-        if (e.type === 'stun') this.stunUnit(t, e.dur);
+        if (e.type === 'stun') this.stunUnit(t);
         else this.addDot(t, e.type, e.dps, e.dur);
       }
     }
@@ -228,13 +230,13 @@ export class Battle {
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
   resistOf(u, trait) { return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
-  // 기절: 시간만큼 행동 불가 + 충전 중이던 스킬은 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성이 시간을 줄인다.
-  stunUnit(t, dur) {
-    dur *= 1 - this.resistOf(t, 'steadfast');
-    if (dur <= 0 || t.dead) return;
-    t.stun = Math.max(t.stun, dur);
-    for (const s of t.skills) if (!s.ready) s.t = 0;
-    this.emit('float', { u: t, text: '기절', cls: 'status' });
+  // 기절: 멈추지 않는다. 충전 중이던 스킬의 쿨타임만 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성은 이 효과를 막을 확률(중첩 3이면 면역).
+  stunUnit(t) {
+    if (t.dead) return;
+    if (rnd() < this.resistOf(t, 'steadfast')) { this.emit('float', { u: t, text: '저항', cls: 'status' }); return; }
+    let any = false;
+    for (const s of t.skills) if (!s.ready && s.t > 0) { s.t = 0; any = true; }
+    this.emit('float', { u: t, text: any ? '쿨 초기화' : '기절', cls: 'status' });
   }
   addDot(u, kind, dps, dur) {
     if (u.dead) return;
@@ -271,6 +273,7 @@ export class Battle {
       if (amt <= 0) return;
     }
     u.hp -= amt;
+    if (u.side === 'player' && cls !== 'dot' && cls !== 'reflect') u.hitsTaken = (u.hitsTaken || 0) + 1; // 파츠 손상 굴림용
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
     if (u.hp <= 0) {
       if (u.traits.tenacity && !u.tenacityUsed) {
@@ -292,8 +295,7 @@ export class Battle {
     let dot = 0;
     for (const d of u.dots) {
       const step = Math.min(dt, d.left);
-      if (d.kind === 'poison' && u.traits.undead) this.heal(u, d.dps * step);
-      else dot += d.dps * step;
+      dot += d.dps * step;
       d.left -= dt;
     }
     u.dots = u.dots.filter((d) => d.left > 0);
@@ -301,7 +303,7 @@ export class Battle {
       u.dotAcc = (u.dotAcc || 0) + dot;
       if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
     }
-    if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 * dt);
+    if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 / 2 * dt); // 2초당 pct%
     if (u.traits.undead && this.mods.undeadRegenPct) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
   }
 

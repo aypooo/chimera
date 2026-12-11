@@ -1,0 +1,89 @@
+// 12/11 밸런스·규칙 정리 패스. genraces가 데이터를 다시 만들어도 같은 결과가 나오도록 멱등으로 짠다(genraces 끝에서 호출, 단독 실행도 가능).
+// 하는 일: 층 구조(11전투+보스)·살점 규칙·층별 랭크표·보스 보정·기절 정리·재생=내장 전용·특성 분산·스켈레톤 수정·언데드·파츠 손상/등급 위력 설정.
+import fs from 'node:fs';
+const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
+const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
+const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite']);
+const EXEMPT = { dragon: ['fireproof'], wyvern: ['fireproof'], sahagin: ['coldblood'] }; // 종족 전체에 붙는 특성은 한도에서 뺀다
+const STUN_DROP_RACES = new Set(['insect', 'harpy', 'lizard', 'naga', 'mycoid', 'slime', 'gnoll', 'merfolk', 'abomination', 'shoggoth', 'arachne', 'behemoth', 'leviathan', 'kraken', 'asura', 'illithid', 'titan', 'lich']);
+const TRAIT_CAP = 2;
+
+export function tuneAll() {
+  const parts = J('parts.json'), en = J('enemies.json'), cfg = J('config.json'), tr = J('traits.json');
+  const log = [];
+
+  // ---- 설정 ----
+  cfg.floor.steps = [...Array(10).fill('fight'), 'boss']; // 한 층 = 전투 10회 + 보스(마지막) = 11칸
+  cfg.enemyStage.fightsPerFloor = 11;
+  cfg.floorClearFlesh = 0; // 층 돌파 살점 없음
+  cfg.altarFlesh = 1;
+  cfg.skipFleshChanceByFloor = [0.25, 0.2, 0.1, 0.08, 0.065, 0.05, 0.04, 0.03, 0.02]; // 보상을 안 고를 때 살점 확률(층별)
+  cfg.grades.floorRankWeights.rows[7] = [0.5, 1, 14, 45, 39.5]; // 8층: B 미만은 거의 안 나온다
+  cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
+  cfg.bossMult = { hp: 1.5, atk: 1.25, def: 1.15 }; // 보스(층 마지막 전투) 특별 보정
+  cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
+  cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
+  cfg.partDamage = { chancePerHit: 0.02, maxPerBattle: 2, statLoss: 0.35, skillLoss: 0.25, repairFlesh: 1 }; // 전투 중 피격마다 낮은 확률로 파츠 손상
+  cfg.levelFlatBonus = 0.5;
+  cfg.sacrifice.fixedFlesh = 1; // 제단: 요구한 크기의 파츠를 바치면 살점 1개
+
+  // ---- 특성 ----
+  tr.regen = { ...tr.regen, desc: '2초당 최대 체력의 {pct}% 회복 (중첩당, 내장 전용)', pct: 1 };
+  tr.hardened.pct = 5;
+  tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
+  tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
+  tr.undead = { name: '언데드', desc: '마법 피해 -{pct}% (중첩당, 최대 60%)', pct: 10 };
+  delete tr.stun.dur;
+
+  // ---- 파츠 ----
+  const byRace = {};
+  for (const [id, d] of Object.entries(parts)) { if (d && typeof d === 'object' && d.slot) (byRace[d.race || '?'] ||= []).push(id); }
+  // 스켈레톤 몸통에도 언데드
+  if (parts.bone_ribcage && !parts.bone_ribcage.traits.includes('undead')) { parts.bone_ribcage.traits.push('undead'); log.push('bone_ribcage +undead'); }
+  // 재생은 내장에만
+  for (const [race, ids] of Object.entries(byRace)) {
+    const organs = ids.filter((i) => parts[i].slot === 'organ');
+    for (const id of ids) {
+      const d = parts[id];
+      if (d.slot === 'organ' || !(d.traits || []).includes('regen')) continue;
+      d.traits = d.traits.filter((t) => t !== 'regen');
+      const tgt = organs.filter((o) => !parts[o].traits.includes('regen')).sort((a, b) => parts[a].traits.length - parts[b].traits.length)[0];
+      if (tgt) { parts[tgt].traits.push('regen'); log.push(`regen ${id} -> ${tgt}`); } else log.push(`regen ${id} 제거(내장 없음)`);
+    }
+  }
+  // 특성 분산: 파츠당 최대 TRAIT_CAP개(종족 공통 특성 제외). 넘친 것은 같은 종족의 여유 있는 파츠로.
+  const ex = (race, t) => (EXEMPT[race] || []).includes(t);
+  const cnt = (d, race) => (d.traits || []).filter((t) => !ex(race, t)).length;
+  const okTarget = (d, t) => (SKILL_TRAITS.has(t) ? !!d.skill || (d.slot === 'organ' && ['head', 'arm'].includes(d.socket)) : t === 'regen' ? d.slot === 'organ' : true);
+  const prefer = { arm: 0, head: 1, organ: 2, torso: 3, leg: 4, wing: 5, tail: 6 };
+  for (const [race, ids] of Object.entries(byRace)) {
+    for (const id of ids) {
+      const d = parts[id];
+      let keep = [], extras = [];
+      const ordered = [...(d.traits || [])].sort((a, b) => (SKILL_TRAITS.has(b) ? 1 : 0) - (SKILL_TRAITS.has(a) ? 1 : 0)); // 스킬 귀속 특성을 먼저 남기고 나머지를 옮긴다
+      for (const t of ordered) { if (ex(race, t) || keep.filter((x) => !ex(race, x)).length < TRAIT_CAP) keep.push(t); else extras.push(t); }
+      if (!extras.length) continue;
+      const left = [];
+      for (const t of extras) {
+        const cand = ids.filter((o) => o !== id && (parts[o].slot !== 'torso' || !SKILL_TRAITS.has(t)))
+          .filter((o) => cnt(parts[o], race) < TRAIT_CAP && okTarget(parts[o], t) && !(parts[o].traits || []).includes(t));
+        cand.sort((a, b) => cnt(parts[a], race) - cnt(parts[b], race) || (prefer[parts[a].slot] ?? 9) - (prefer[parts[b].slot] ?? 9));
+        if (cand[0]) { (parts[cand[0]].traits ||= []).push(t); log.push(`${t}: ${id} -> ${cand[0]}`); } else left.push(t);
+      }
+      d.traits = [...keep, ...left];
+    }
+  }
+
+  // ---- 적 ----
+  for (const [uid, u] of Object.entries(en.units)) {
+    if (!u || typeof u !== 'object') continue;
+    if (u.race === 'skeleton' && u.drops) u.drops = u.drops.filter((x) => x !== 'lich_brain'); // 스켈레톤이 리치 뇌를 떨어뜨리던 버그
+    const drop = STUN_DROP_RACES.has(u.race) || u.grade === 'normal'; // 기절 적 줄이기: 일부 종족 전부 + 일반 등급
+    for (const s of u.skills || []) {
+      if (s.effects && drop) { const n = s.effects.length; s.effects = s.effects.filter((e) => e.type !== 'stun'); if (s.effects.length !== n) log.push(`stun 제거 ${uid}/${s.name}`); if (!s.effects.length) delete s.effects; }
+    }
+  }
+  W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr);
+  return log;
+}
+if (process.argv[1] && process.argv[1].endsWith('tune.mjs')) { const l = tuneAll(); console.log(l.join('\n')); console.log(`(${l.length}건 변경)`); }

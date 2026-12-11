@@ -657,3 +657,14 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .hint-card { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(94vw, 460px); z-index: 60; background: #1d2331; border: 1px solid #6e86c9; border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px #000a; font-size: 13px; line-height: 1.45; }
 .hint-card .hint-body { flex: 1; }
 .hint-card button { flex: none; }
+
+.sock.lv2, .sock.lv3, .sock.lv4, .sock.lv5 { border-color: var(--lvc); box-shadow: 0 0 0 2px var(--lvc), 0 0 8px var(--lvc); }
+.sock.lv2 { --lvc: #6fd39a; } .sock.lv3 { --lvc: #5aa8ff; } .sock.lv4 { --lvc: #b07aff; } .sock.lv5 { --lvc: #ffc94a; }
+.part.hurt, .sock.hurt { filter: saturate(.55) brightness(.85); }
+.part.hurt::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(255,70,70,.28) 9px 11px); border-radius: inherit; }
+.sock.hurt { outline: 2px dashed #ff5a5a; outline-offset: 1px; }
+.hurttag { background: #5a1414 !important; color: #ffb4b4 !important; }
+.repairs { margin: 8px 0; padding: 8px; border: 1px solid #7a3a3a; border-radius: 8px; background: #2a1618; font-size: 13px; }
+.repairs button { margin: 2px 4px 2px 0; }
+.cmpbox { margin: 4px 0 6px; padding: 5px 7px; border: 1px solid #3c4658; border-radius: 6px; background: #1a2030; font-size: 12px; }
+.cmp-up { color: #7ce3a0; } .cmp-down { color: #ff8f8f; }
