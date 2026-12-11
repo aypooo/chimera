@@ -85,7 +85,7 @@ function fleshGate() {
   return false;
 }
 function nextFloor() {
-  if (S.phase !== 'floorclear' || busy() || !looseGuard() || !fleshGate()) return;
+  if (S.phase !== 'floorclear' || busy() || !headGuard() || !looseGuard() || !fleshGate()) return;
   commitLoose();
   S.floor++;
   S.step = 0;
@@ -334,7 +334,6 @@ function cellClick(g, x, y) {
       render(); return;
     }
   }
-  if (q && g === 'body' && isHead(q) && liveHeads().length <= 1 && liveHeads().includes(q)) { toast('마지막 머리는 뗄 수 없어요. 다른 머리를 올려 교체하세요'); return; }
   if (q) { S.heldFrom = { uid: q.uid, id: q.id, rot: rotOf(q), x: q.x, y: q.y }; removePart(G, q); S.held = q; hover = { g, x: S.heldFrom.x, y: S.heldFrom.y }; render(); }
 }
 
@@ -498,20 +497,10 @@ function stashHeld() {
   if (!stashPart(S.held)) { toast('몸 밖에 내려놓을 자리가 없어요'); return; }
   S.held = null; render();
 }
-// 보상으로 꺼낸 파츠는 '선택 취소'(보상 되돌리기), 원래 있던 파츠는 버리기
+// 보상으로 꺼낸 파츠는 '선택 취소'(보상 되돌리기). 버리기는 없다: 필요 없는 파츠는 몸 밖 바닥에 두면 확정 때 사라진다
 function trashOrCancel() {
-  if (S.held && S.rewardOut?.uid === S.held.uid) { revertReward(); return; }
-  trashHeld();
+  if (S.held && S.rewardOut?.uid === S.held.uid) revertReward();
 }
-function trashHeld() {
-  if (!S.held) { toast('버릴 파츠를 먼저 집으세요'); return; }
-  const p = S.held;
-  toast(`${D.parts[p.id].name}을(를) 버렸어요${p.organs.length ? ' (안의 장기는 몸 밖에 내려놓음)' : ''}`);
-  S.held = null;
-  spillOrgans(p);
-  render();
-}
-
 // 몸에 붙지 않은 파츠(손, 몸 밖 바닥, 몸통에서 떨어진 파츠)를 모두 없앤다
 function looseParts() {
   const live = attachedSet(D, S.body);
@@ -649,7 +638,7 @@ function skipFleshChance() {
 
 function confirmReward() {
   if (!headGuard()) return;
-  if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖·쓰레기통에 넣으세요'); return; }
+  if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖 바닥에 내려놓으세요'); return; }
   if (!looseGuard()) return;
   // 아무 보상도 안 고르면 살점
   if (!S.rewardOut && D.config.skipRewardFlesh) {
@@ -701,7 +690,7 @@ function render() {
   autoSave();
 }
 
-// 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기·버리기(보상은 선택 취소)
+// 파츠를 집으면 화면 아래에 떠 있는 도구 줄: 스크롤하지 않고 바로 회전·반전·내려놓기(보상은 선택 취소)
 
 // 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
 const CMP_ROWS = [['str', '힘', 0], ['agi', '민첩', 0], ['vit', '건강', 0], ['int', '지능', 0], ['spi', '정신', 0], ['dur', '내구', 0], ['maxHp', '체력', 0], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
@@ -835,7 +824,7 @@ function renderHeldBar() {
     + (organ ? '' : b('rotate', '↻', '회전') + b('flip', MIRROR_SVG, '좌우반전'))
     + swapBtn(b)
     + b('stash', '⤓', '내려놓기')
-    + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : b('trash', '🗑', '버리기', 'danger'));
+    + (fromReward ? b('trash', '✕', '선택 취소', 'danger') : '');
 }
 
 // ---------- 시작 화면 · 튜토리얼 ----------
@@ -1624,7 +1613,7 @@ function renderBody() {
     <div class="held">
       <div class="label">손에 든 파츠${fromReward ? ' (보상 · 아직 확정 전)' : ''}: ${holdingOrgan ? `${D.body.socketNames[D.parts[S.held.id].socket]}(빛나는 동그라미)을 눌러 넣기. 같은 종족 장기 위면 흡수, 다른 장기 위면 맞바꾸기` : `${lastPointer === 'mouse' ? '칸을 눌러 놓기' : '칸을 탭해 미리보기, 한 번 더 탭하면 놓기'}. 초록 칸은 몸통에 직접 닿아 작동하는 자리예요. 방향은 자동으로 맞춰요. 같은 종족·부위 위면 흡수, 다른 파츠 위면 맞바꾸기`}</div>
       ${partCard(S.held)}
-      <div class="dim">회전·반전·내려놓기·버리기는 화면 아래 도구 줄에서 바로 눌러요(키보드 R·F·Esc).</div>
+      <div class="dim">회전·반전·내려놓기는 화면 아래 도구 줄에서 바로 눌러요(키보드 R·F·Esc).</div>
     </div>` : '';
   // 살점: 장비창 오른쪽 위에 겹쳐 놓는 작은 표시
   const needUse = S.flesh > fleshCarry() ? S.flesh - fleshCarry() : 0;
@@ -1643,7 +1632,7 @@ function renderBody() {
     ${sacPhase() ? sacBarHtml() : ''}
     <div class="topinfo">${infoBarHtml(p)}</div>
     <div class="boards${S.phase === 'reward' && editable && !S.held ? ' hasconf' : ''}">
-      <div class="board">${unlock}${gridHtml('body')}${editable ? `<button class="trash boardtrash ${S.held ? 'armed' : ''}" data-act="trash">🗑 버리기</button>` : ''}</div>
+      <div class="board">${unlock}${gridHtml('body')}</div>
       ${holdCompareHtml()}
       ${S.phase === 'reward' && editable && !S.held ? bodyConfirmHtml() : ''}
     </div>
@@ -2265,7 +2254,7 @@ function bindEvents() {
 
   document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
 
-  // PC 드래그 앤 드롭(마우스 전용): 몸의 파츠·소켓의 장기·전리품 카드를 끌어서 칸·소켓·쓰레기통에 놓는다.
+  // PC 드래그 앤 드롭(마우스 전용): 몸의 파츠·소켓의 장기·전리품 카드를 끌어서 칸·소켓에 놓는다.
   // 끌기 시작 = 기존의 '집기'와 같고, 이후 칸 위 미리보기(비교창·초록 칸)는 마우스 이동 처리가 그대로 갱신한다.
   // 놓는 순간 = 그 자리를 클릭한 것과 같다. 놓을 수 없는 곳이면 원래 자리(전리품은 카드)로 돌아간다. R·F 회전·반전, Esc 취소.
   let drag = null; // { e, kind, x, y, active, origin }
