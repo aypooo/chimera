@@ -689,3 +689,5 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .pen.on { box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
 .pendetail { margin: 2px 0 4px; padding: 5px 8px; border-left: 3px solid #8a3a44; background: rgba(74,34,40,.35); font-size: 12px; line-height: 1.5; }
 .pendetail.good { border-left-color: #3f7a58; background: rgba(31,58,44,.35); }
+.sock .slots { position: absolute; left: 2px; bottom: 1px; font: 700 9px/1 sans-serif; font-style: normal; color: #fff; background: rgba(0,0,0,.6); padding: 1px 3px; border-radius: 3px; }
+.sock { position: relative; }

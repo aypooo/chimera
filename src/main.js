@@ -1741,7 +1741,7 @@ function gridHtml(g) {
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
       const sk = holdingOrgan && g === 'body' && D.parts[S.held.id].socket === d.sockets.type ? (canAbsorb(S.held, o) ? ' can-absorb' : sameKind(S.held, o) ? ' maxed' : ' can-swap') : '';
-      socks += `<span class="sock race-${D.parts[o.id].race} lv${o.level}${dmgOf(o) ? (isBroken(D, o) ? ' hurt broken' : ' hurt') : ''}${wide ? ' wide' : ''}${sk}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+      socks += `<span class="sock race-${D.parts[o.id].race} lv${o.level}${dmgOf(o) ? (isBroken(D, o) ? ' hurt broken' : ' hurt') : ''}${wide ? ' wide' : ''}${sk}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}${wide ? `<i class="slots">${organSlots(D, o)}칸</i>` : ''}</span>`;
     });
     for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
       socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
@@ -1946,7 +1946,7 @@ function partCard(q, extraCls = '') {
   const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
-    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)} ${qv > 0 ? '+' : ''}${qv}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
+    <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)} ${qv > 0 ? '+' : ''}${qv}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 전부 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
@@ -2129,7 +2129,7 @@ function compareText(id) {
     const organs = hosts.flatMap((q) => q.organs);
     const free = hosts.reduce((n, q) => n + socketFree(D, B, q), 0);
     const absorb = organs.find((o) => D.parts[o.id].race === d.race);
-    return `<div class="cmp dim">${D.body.socketNames[d.socket]}: ${organs.map((o) => D.parts[o.id].name).join(', ') || '비어 있음'} · 빈 소켓 ${free}${absorb ? ' · <b>흡수 가능</b>' : ''}</div>`;
+    return `<div class="cmp dim">${D.body.socketNames[d.socket]}: ${organs.map((o) => D.parts[o.id].name + (organSlots(D, o) > 1 ? `(${organSlots(D, o)}칸)` : '')).join(', ') || '비어 있음'} · 빈 소켓 ${free}칸 · 이 장기는 ${d.slots || 1}칸을 차지${absorb ? ' · <b>흡수 가능</b>' : ''}</div>`;
   }
   const same = B.parts.filter((q) => D.parts[q.id].slot === d.slot);
   if (!same.length) return `<div class="cmp dim">현재 ${D.body.zoneNames[d.slot]} 비어 있음</div>`;
