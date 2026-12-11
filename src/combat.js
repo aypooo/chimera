@@ -191,7 +191,7 @@ export class Battle {
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
     const lsN = s.bound ? (s.bound.lifesteal || 0) : (a.traits.lifesteal || 0), venomN = s.bound ? (s.bound.venom || 0) : (a.traits.venom || 0); // 플레이어는 스킬을 낸 파츠의 특성만
-    if (lsN && !(this.cfg.noLifestealTargetRaces || []).includes(t.race)) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)), 'steal');
+    if (lsN && !(this.cfg.noLifestealTargetRaces || []).includes(t.race) && this.resistOf(t, 'coldblood') < 1) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)) * (1 - this.resistOf(t, 'coldblood')), 'steal'); // 냉혈: 흡혈 회복 감소
     if (!magic && t.traits.spiked && !a.dead) {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
@@ -201,9 +201,9 @@ export class Battle {
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
-      if (s.bound?.stun) { t.stun = Math.max(t.stun, this.T.stun.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
+      if (s.bound?.stun) { t.stun = Math.max(t.stun, this.T.stun.dur * (1 - this.resistOf(t, 'steadfast'))); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
       for (const e of s.effects || []) {
-        if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
+        if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur * (1 - this.resistOf(t, 'steadfast'))); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
         else this.addDot(t, e.type, e.dps, e.dur);
       }
     }
@@ -214,9 +214,14 @@ export class Battle {
     }
   }
 
+  // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
+  resistOf(u, trait) { return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
   addDot(u, kind, dps, dur) {
     if (u.dead) return;
     if (kind === 'bleed' && u.traits.hardened) return;
+    const res = this.resistOf(u, { poison: 'antidote', bleed: 'clot', burn: 'fireproof' }[kind]);
+    if (res >= 1) return;
+    dps *= 1 - res;
     const same = u.dots.filter((d) => d.kind === kind);
     if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
     u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur });

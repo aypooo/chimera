@@ -341,7 +341,8 @@
       "vit": 1
     },
     "traits": [
-      "tenacity"
+      "tenacity",
+      "clot"
     ],
     "grade": "normal",
     "rank": "D",
@@ -462,7 +463,8 @@
     },
     "traits": [
       "hardened",
-      "undead"
+      "undead",
+      "coldblood"
     ],
     "grade": "normal",
     "rank": "D",
@@ -997,7 +999,9 @@
     "stats": {
       "vit": 1
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -1092,7 +1096,8 @@
       "dur": 2
     },
     "traits": [
-      "spiked"
+      "spiked",
+      "fireproof"
     ],
     "grade": "normal",
     "rank": "C",
@@ -1452,7 +1457,9 @@
     "core": true
   },
   "imp_heart": {
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "name": "임프 심장",
     "race": "imp",
     "slot": "organ",
@@ -1698,7 +1705,9 @@
     "core": true
   },
   "naga_heart": {
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "name": "나가 심장",
     "race": "naga",
     "slot": "organ",
@@ -1999,7 +2008,9 @@
     "core": true
   },
   "ghoul_heart": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "구울 심장",
     "race": "ghoul",
     "slot": "organ",
@@ -2017,7 +2028,8 @@
   },
   "ghoul_brain": {
     "traits": [
-      "undead"
+      "undead",
+      "coldblood"
     ],
     "name": "구울 뇌",
     "race": "ghoul",
@@ -2136,7 +2148,8 @@
   },
   "troll_heart": {
     "traits": [
-      "regen"
+      "regen",
+      "clot"
     ],
     "name": "트롤 심장",
     "race": "troll",
@@ -2290,7 +2303,8 @@
   },
   "gargoyle_core": {
     "traits": [
-      "spiked"
+      "spiked",
+      "fireproof"
     ],
     "name": "가고일 핵",
     "race": "gargoyle",
@@ -2428,7 +2442,8 @@
   },
   "mycoid_heart": {
     "traits": [
-      "regen"
+      "regen",
+      "antidote"
     ],
     "name": "균사 심장",
     "race": "mycoid",
@@ -2575,7 +2590,9 @@
     "core": false
   },
   "cyclops_heart": {
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "name": "거인의 심장",
     "race": "cyclops",
     "slot": "organ",
@@ -2721,7 +2738,8 @@
   },
   "minotaur_heart": {
     "traits": [
-      "frenzy"
+      "frenzy",
+      "steadfast"
     ],
     "name": "황소 심장",
     "race": "minotaur",
@@ -2855,7 +2873,9 @@
     "core": false
   },
   "ogre_heart": {
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "name": "오우거 심장",
     "race": "ogre",
     "slot": "organ",
@@ -3334,7 +3354,8 @@
   },
   "slime_mucus": {
     "traits": [
-      "regen"
+      "regen",
+      "antidote"
     ],
     "name": "슬라임 점액",
     "race": "slime",
@@ -5338,7 +5359,9 @@
     "stats": {
       "spi": 2
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5655,7 +5678,9 @@
     "stats": {
       "int": 3
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -5793,7 +5818,9 @@
     "stats": {
       "vit": 3
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6112,7 +6139,9 @@
     "stats": {
       "vit": 3
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6250,7 +6279,9 @@
     "stats": {
       "vit": 5
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6594,7 +6625,9 @@
     "stats": {
       "vit": 5
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6736,7 +6769,9 @@
     "stats": {
       "vit": 5
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6913,7 +6948,9 @@
     "stats": {
       "vit": 5
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7574,7 +7611,9 @@
     "stats": {
       "vit": 7
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7714,7 +7753,9 @@
     "stats": {
       "vit": 7
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7854,7 +7895,10 @@
     "stats": {
       "vit": 7
     },
-    "traits": [],
+    "traits": [
+      "antidote",
+      "clot"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7996,7 +8040,9 @@
     "stats": {
       "spi": 7
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,

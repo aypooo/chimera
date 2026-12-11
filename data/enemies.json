@@ -6833,7 +6833,8 @@
       "stats": {},
       "traits": [
         "frenzy",
-        "ignite"
+        "ignite",
+        "fireproof"
       ],
       "skills": [
         {
@@ -6869,6 +6870,7 @@
       "traits": [
         "frenzy",
         "ignite",
+        "fireproof",
         "venom"
       ],
       "skills": [
@@ -6914,6 +6916,7 @@
       "traits": [
         "frenzy",
         "ignite",
+        "fireproof",
         "venom",
         "execution"
       ],
@@ -6960,6 +6963,7 @@
       "traits": [
         "frenzy",
         "ignite",
+        "fireproof",
         "venom",
         "execution",
         "tenacity"
@@ -7006,7 +7010,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "frenzy"
+        "frenzy",
+        "antidote"
       ],
       "skills": [
         {
@@ -7035,6 +7040,7 @@
       "traits": [
         "regen",
         "frenzy",
+        "antidote",
         "venom"
       ],
       "skills": [
@@ -7079,6 +7085,7 @@
       "traits": [
         "regen",
         "frenzy",
+        "antidote",
         "venom",
         "spiked"
       ],
@@ -7124,6 +7131,7 @@
       "traits": [
         "regen",
         "frenzy",
+        "antidote",
         "venom",
         "spiked",
         "tenacity"
@@ -7571,7 +7579,8 @@
       "traits": [
         "frenzy",
         "hardened",
-        "pierce"
+        "pierce",
+        "steadfast"
       ],
       "skills": [
         {
@@ -7615,6 +7624,7 @@
         "frenzy",
         "hardened",
         "pierce",
+        "steadfast",
         "tenacity"
       ],
       "skills": [
@@ -7964,7 +7974,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "venom"
+        "venom",
+        "antidote"
       ],
       "skills": [
         {
@@ -8024,6 +8035,7 @@
       "traits": [
         "regen",
         "venom",
+        "antidote",
         "tenacity"
       ],
       "skills": [
@@ -8345,7 +8357,8 @@
       "traits": [
         "hardened",
         "spiked",
-        "spellpierce"
+        "spellpierce",
+        "fireproof"
       ],
       "skills": [
         {
@@ -8393,6 +8406,7 @@
         "hardened",
         "spiked",
         "spellpierce",
+        "fireproof",
         "tenacity"
       ],
       "skills": [
@@ -8441,7 +8455,8 @@
       "traits": [
         "regen",
         "hardened",
-        "pierce"
+        "pierce",
+        "steadfast"
       ],
       "skills": [
         {
@@ -8486,6 +8501,7 @@
         "regen",
         "hardened",
         "pierce",
+        "steadfast",
         "tenacity"
       ],
       "skills": [
@@ -8622,7 +8638,8 @@
         "undead",
         "regen",
         "arcane",
-        "spellpierce"
+        "spellpierce",
+        "coldblood"
       ],
       "skills": [
         {
@@ -8676,6 +8693,7 @@
         "regen",
         "arcane",
         "spellpierce",
+        "coldblood",
         "lifesteal"
       ],
       "skills": [
