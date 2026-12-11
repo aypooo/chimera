@@ -343,8 +343,9 @@ export function structFlawEffect(D, n) {
   return t;
 }
 export function overgrowthStacks(D, body) {
-  const o = D.config.overgrowth;
-  return Math.ceil(Math.max(0, equippedCells(D, body) - (o.baseCells ?? 30)) / o.cellsPerStack); // 기준 초과 1~3칸 → 1단계, 4~6칸 → 2단계
+  const o = D.config.overgrowth, tr = mainTorso(D, body);
+  const base = (tr && o.raceBaseCells?.[D.parts[tr.id].race]) || (o.baseCells ?? 30); // 거인 종족(드래곤·타이탄·세계수)은 기준 칸이 따로 있다
+  return Math.ceil(Math.max(0, equippedCells(D, body) - base) / o.cellsPerStack); // 기준 초과 1~3칸 → 1단계, 4~6칸 → 2단계
 }
 // 소형화: 장기를 뺀 칸 합이 smallBonus.below 미만이면 모자란 칸마다 민첩·회피 보너스
 // 소형화 n단계의 누적 효과 {agi, eva}

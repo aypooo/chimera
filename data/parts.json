@@ -6090,7 +6090,7 @@
     ],
     "stats": {
       "vit": 6,
-      "str": 4,
+      "str": 5,
       "dur": 3,
       "agi": -1
     },
@@ -6113,7 +6113,7 @@
       2
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "dur": 2,
       "agi": -1
     },
@@ -6143,7 +6143,7 @@
       3
     ],
     "stats": {
-      "str": 8,
+      "str": 9,
       "dur": 2,
       "agi": -1
     },
@@ -6172,7 +6172,7 @@
     ],
     "stats": {
       "vit": 5,
-      "str": 2,
+      "str": 3,
       "agi": -1
     },
     "traits": [],
@@ -6190,7 +6190,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -6208,7 +6208,7 @@
       1
     ],
     "stats": {
-      "str": 5
+      "str": 6
     },
     "traits": [],
     "grade": "elite",
@@ -6226,7 +6226,7 @@
       3
     ],
     "stats": {
-      "vit": 6,
+      "vit": 7,
       "dur": 5,
       "int": 2,
       "agi": -1
@@ -6250,7 +6250,7 @@
       2
     ],
     "stats": {
-      "str": 4,
+      "str": 5,
       "int": 4,
       "agi": -1
     },
@@ -6283,7 +6283,7 @@
       4
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "int": 2,
       "agi": -1
     },
@@ -6311,7 +6311,7 @@
     ],
     "stats": {
       "vit": 5,
-      "dur": 2,
+      "dur": 3,
       "agi": -1
     },
     "traits": [],
@@ -6329,7 +6329,7 @@
       3
     ],
     "stats": {
-      "str": 5,
+      "str": 6,
       "vit": 4,
       "agi": -1
     },
@@ -6365,7 +6365,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -6383,7 +6383,7 @@
       1
     ],
     "stats": {
-      "dur": 5
+      "dur": 6
     },
     "traits": [],
     "grade": "elite",
@@ -6401,7 +6401,7 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 5,
       "int": 4,
       "agi": 2,
       "str": -1
@@ -6425,7 +6425,7 @@
       2
     ],
     "stats": {
-      "int": 6,
+      "int": 7,
       "spi": 2,
       "agi": -1
     },
@@ -6455,7 +6455,7 @@
       3
     ],
     "stats": {
-      "int": 5,
+      "int": 6,
       "agi": 2,
       "str": -1
     },
@@ -6485,7 +6485,7 @@
     ],
     "stats": {
       "agi": 5,
-      "vit": 2,
+      "vit": 3,
       "int": -1
     },
     "traits": [],
@@ -6503,7 +6503,7 @@
       2
     ],
     "stats": {
-      "agi": 6,
+      "agi": 7,
       "int": 4,
       "str": -1
     },
@@ -6531,7 +6531,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -6549,7 +6549,7 @@
       1
     ],
     "stats": {
-      "int": 5
+      "int": 6
     },
     "traits": [],
     "grade": "elite",
@@ -6568,7 +6568,7 @@
     ],
     "stats": {
       "vit": 7,
-      "str": 3,
+      "str": 4,
       "dur": 3,
       "agi": -1
     },
@@ -6591,7 +6591,7 @@
       2
     ],
     "stats": {
-      "str": 4,
+      "str": 5,
       "int": 4,
       "agi": -1
     },
@@ -6625,7 +6625,7 @@
     ],
     "stats": {
       "str": 5,
-      "vit": 3,
+      "vit": 4,
       "agi": -1
     },
     "traits": [
@@ -6654,7 +6654,7 @@
     ],
     "stats": {
       "vit": 5,
-      "str": 2,
+      "str": 3,
       "agi": -1
     },
     "traits": [],
@@ -6672,7 +6672,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -6690,7 +6690,7 @@
       1
     ],
     "stats": {
-      "int": 5
+      "int": 6
     },
     "traits": [],
     "grade": "elite",
@@ -6708,7 +6708,7 @@
       3
     ],
     "stats": {
-      "vit": 6,
+      "vit": 7,
       "str": 5,
       "dur": 2,
       "agi": -1
@@ -6732,7 +6732,7 @@
       2
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "int": 2,
       "agi": -1
     },
@@ -6764,7 +6764,7 @@
       4
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "agi": 2,
       "int": -1
     },
@@ -6794,7 +6794,7 @@
     ],
     "stats": {
       "vit": 5,
-      "str": 2,
+      "str": 3,
       "agi": -1
     },
     "traits": [],
@@ -6813,7 +6813,7 @@
     ],
     "stats": {
       "str": 5,
-      "vit": 4,
+      "vit": 5,
       "agi": -1
     },
     "traits": [],
@@ -6848,7 +6848,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -6866,7 +6866,7 @@
       1
     ],
     "stats": {
-      "str": 5
+      "str": 6
     },
     "traits": [],
     "grade": "elite",
@@ -6886,7 +6886,7 @@
     "stats": {
       "vit": 5,
       "str": 5,
-      "agi": 3,
+      "agi": 4,
       "int": -1
     },
     "traits": [],
@@ -6908,7 +6908,7 @@
       2
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "int": 2,
       "agi": -1
     },
@@ -6941,7 +6941,7 @@
       4
     ],
     "stats": {
-      "str": 6,
+      "str": 7,
       "agi": 2,
       "int": -1
     },
@@ -6969,7 +6969,7 @@
     ],
     "stats": {
       "agi": 5,
-      "vit": 2,
+      "vit": 3,
       "int": -1
     },
     "traits": [],
@@ -6987,7 +6987,7 @@
       1
     ],
     "stats": {
-      "vit": 4
+      "vit": 5
     },
     "traits": [],
     "grade": "normal",
@@ -7005,7 +7005,7 @@
       1
     ],
     "stats": {
-      "str": 5
+      "str": 6
     },
     "traits": [],
     "grade": "elite",
@@ -7023,7 +7023,7 @@
       3
     ],
     "stats": {
-      "int": 4,
+      "int": 5,
       "vit": 4,
       "agi": 2,
       "str": -1
@@ -7047,7 +7047,7 @@
       2
     ],
     "stats": {
-      "int": 6,
+      "int": 7,
       "spi": 2,
       "agi": -1
     },
@@ -7079,7 +7079,7 @@
       3
     ],
     "stats": {
-      "agi": 5,
+      "agi": 6,
       "int": 2,
       "str": -1
     },
@@ -7109,7 +7109,7 @@
     ],
     "stats": {
       "agi": 5,
-      "vit": 2,
+      "vit": 3,
       "int": -1
     },
     "traits": [],
@@ -7127,7 +7127,7 @@
       2
     ],
     "stats": {
-      "agi": 6,
+      "agi": 7,
       "int": 4,
       "str": -1
     },
@@ -7155,7 +7155,7 @@
       1
     ],
     "stats": {
-      "int": 4
+      "int": 5
     },
     "traits": [],
     "grade": "normal",
@@ -7173,7 +7173,7 @@
       1
     ],
     "stats": {
-      "vit": 5
+      "vit": 6
     },
     "traits": [],
     "grade": "elite",
@@ -7192,7 +7192,7 @@
     ],
     "stats": {
       "int": 5,
-      "spi": 3,
+      "spi": 4,
       "vit": 2,
       "agi": -1
     },
@@ -7215,7 +7215,7 @@
       2
     ],
     "stats": {
-      "int": 5,
+      "int": 6,
       "spi": 3,
       "agi": -1
     },
@@ -7247,7 +7247,7 @@
       4
     ],
     "stats": {
-      "int": 6,
+      "int": 7,
       "agi": 2,
       "str": -1
     },
@@ -7277,7 +7277,7 @@
     ],
     "stats": {
       "vit": 5,
-      "agi": 2,
+      "agi": 3,
       "int": -1
     },
     "traits": [],
@@ -7295,7 +7295,7 @@
       1
     ],
     "stats": {
-      "int": 4
+      "int": 5
     },
     "traits": [],
     "grade": "normal",
@@ -7313,7 +7313,7 @@
       1
     ],
     "stats": {
-      "spi": 5
+      "spi": 6
     },
     "traits": [],
     "grade": "elite",
@@ -7327,13 +7327,13 @@
     "race": "dragon",
     "slot": "torso",
     "size": [
-      3,
+      4,
       3
     ],
     "stats": {
-      "vit": 5,
-      "str": 5,
-      "dur": 4,
+      "vit": 7,
+      "str": 6,
+      "dur": 6,
       "agi": -1
     },
     "traits": [],
@@ -7342,7 +7342,7 @@
     "core": false,
     "sockets": {
       "type": "torso",
-      "count": 3
+      "count": 4
     },
     "gen": true
   },
@@ -7351,12 +7351,12 @@
     "race": "dragon",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
-      "str": 5,
-      "int": 4,
+      "str": 7,
+      "int": 6,
       "agi": -1
     },
     "traits": [
@@ -7384,12 +7384,12 @@
     "race": "dragon",
     "slot": "arm",
     "size": [
-      1,
+      2,
       4
     ],
     "stats": {
-      "str": 7,
-      "dur": 2,
+      "str": 12,
+      "dur": 3,
       "agi": -1
     },
     "traits": [],
@@ -7411,12 +7411,12 @@
     "race": "dragon",
     "slot": "leg",
     "size": [
-      1,
+      2,
       3
     ],
     "stats": {
-      "vit": 5,
-      "dur": 3,
+      "vit": 9,
+      "dur": 4,
       "agi": -1
     },
     "traits": [],
@@ -7435,8 +7435,8 @@
     ],
     "stats": {
       "agi": 5,
-      "str": 4,
-      "dur": 2,
+      "str": 5,
+      "dur": 3,
       "int": -1
     },
     "traits": [],
@@ -7463,7 +7463,7 @@
       1
     ],
     "stats": {
-      "vit": 5
+      "vit": 7
     },
     "traits": [],
     "grade": "normal",
@@ -7481,7 +7481,7 @@
       1
     ],
     "stats": {
-      "str": 6
+      "str": 8
     },
     "traits": [],
     "grade": "elite",
@@ -7495,13 +7495,13 @@
     "race": "titan",
     "slot": "torso",
     "size": [
-      3,
-      3
+      4,
+      4
     ],
     "stats": {
-      "vit": 6,
-      "str": 4,
-      "dur": 4,
+      "vit": 9,
+      "str": 7,
+      "dur": 7,
       "agi": -1
     },
     "traits": [],
@@ -7510,7 +7510,7 @@
     "core": false,
     "sockets": {
       "type": "torso",
-      "count": 3
+      "count": 4
     },
     "gen": true
   },
@@ -7519,12 +7519,12 @@
     "race": "titan",
     "slot": "head",
     "size": [
-      2,
-      2
+      3,
+      3
     ],
     "stats": {
-      "str": 5,
-      "spi": 4,
+      "str": 10,
+      "spi": 6,
       "agi": -1
     },
     "traits": [
@@ -7553,10 +7553,10 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
-      "str": 9,
+      "str": 13,
       "dur": 2,
       "agi": -1
     },
@@ -7578,12 +7578,12 @@
     "race": "titan",
     "slot": "leg",
     "size": [
-      1,
+      2,
       4
     ],
     "stats": {
-      "vit": 6,
-      "str": 3,
+      "vit": 10,
+      "str": 5,
       "agi": -1
     },
     "traits": [],
@@ -7601,7 +7601,7 @@
       1
     ],
     "stats": {
-      "vit": 5
+      "vit": 7
     },
     "traits": [],
     "grade": "normal",
@@ -7619,7 +7619,7 @@
       1
     ],
     "stats": {
-      "str": 6
+      "str": 8
     },
     "traits": [],
     "grade": "elite",
@@ -7633,13 +7633,13 @@
     "race": "worldtree",
     "slot": "torso",
     "size": [
-      3,
-      3
+      4,
+      4
     ],
     "stats": {
-      "vit": 6,
-      "spi": 4,
-      "dur": 4,
+      "vit": 9,
+      "spi": 7,
+      "dur": 7,
       "agi": -1
     },
     "traits": [],
@@ -7648,7 +7648,7 @@
     "core": false,
     "sockets": {
       "type": "torso",
-      "count": 3
+      "count": 4
     },
     "gen": true
   },
@@ -7657,12 +7657,12 @@
     "race": "worldtree",
     "slot": "head",
     "size": [
-      2,
-      2
+      3,
+      3
     ],
     "stats": {
-      "spi": 5,
-      "int": 4,
+      "spi": 10,
+      "int": 6,
       "agi": -1
     },
     "traits": [],
@@ -7687,12 +7687,12 @@
     "race": "worldtree",
     "slot": "arm",
     "size": [
-      1,
+      2,
       4
     ],
     "stats": {
-      "spi": 5,
-      "str": 4,
+      "spi": 9,
+      "str": 6,
       "agi": -1
     },
     "traits": [
@@ -7716,12 +7716,12 @@
     "race": "worldtree",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      4
     ],
     "stats": {
-      "vit": 4,
-      "dur": 4,
+      "vit": 8,
+      "dur": 7,
       "agi": -1
     },
     "traits": [],
@@ -7739,7 +7739,7 @@
       1
     ],
     "stats": {
-      "vit": 5
+      "vit": 7
     },
     "traits": [],
     "grade": "normal",
@@ -7757,7 +7757,7 @@
       1
     ],
     "stats": {
-      "spi": 6
+      "spi": 8
     },
     "traits": [],
     "grade": "elite",
@@ -7775,9 +7775,9 @@
       3
     ],
     "stats": {
-      "int": 5,
+      "int": 6,
       "spi": 5,
-      "vit": 1,
+      "vit": 2,
       "agi": -1
     },
     "traits": [],
@@ -7799,8 +7799,8 @@
       2
     ],
     "stats": {
-      "int": 6,
-      "spi": 3,
+      "int": 7,
+      "spi": 4,
       "agi": -1
     },
     "traits": [
@@ -7832,7 +7832,7 @@
       4
     ],
     "stats": {
-      "int": 7,
+      "int": 9,
       "spi": 2,
       "agi": -1
     },
@@ -7861,7 +7861,7 @@
       3
     ],
     "stats": {
-      "vit": 5,
+      "vit": 7,
       "spi": 3,
       "agi": -1
     },
@@ -7880,7 +7880,7 @@
       1
     ],
     "stats": {
-      "spi": 5
+      "spi": 7
     },
     "traits": [],
     "grade": "normal",
@@ -7898,7 +7898,7 @@
       1
     ],
     "stats": {
-      "int": 6
+      "int": 8
     },
     "traits": [],
     "grade": "elite",
@@ -7916,8 +7916,8 @@
       3
     ],
     "stats": {
-      "vit": 5,
-      "str": 5,
+      "vit": 6,
+      "str": 6,
       "agi": 4,
       "int": -1
     },
@@ -7940,8 +7940,8 @@
       2
     ],
     "stats": {
-      "str": 7,
-      "agi": 2,
+      "str": 8,
+      "agi": 3,
       "int": -1
     },
     "traits": [
@@ -7973,8 +7973,8 @@
       4
     ],
     "stats": {
-      "str": 6,
-      "agi": 3,
+      "str": 7,
+      "agi": 4,
       "int": -1
     },
     "traits": [
@@ -8002,7 +8002,7 @@
       3
     ],
     "stats": {
-      "agi": 6,
+      "agi": 8,
       "vit": 2,
       "int": -1
     },
@@ -8021,7 +8021,7 @@
       1
     ],
     "stats": {
-      "vit": 5
+      "vit": 7
     },
     "traits": [],
     "grade": "normal",
@@ -8039,7 +8039,7 @@
       1
     ],
     "stats": {
-      "agi": 6
+      "agi": 8
     },
     "traits": [],
     "grade": "elite",
