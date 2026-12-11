@@ -39,7 +39,7 @@
     "skill": {
       "name": "주먹",
       "type": "phys",
-      "cd": 2.5,
+      "cd": 2.9,
       "power": 0.592,
       "hits": 2
     },
@@ -248,7 +248,7 @@
     "skill": {
       "name": "내려찍기",
       "type": "phys",
-      "cd": 3.2,
+      "cd": 4.2,
       "power": 1.5,
       "base": "str",
       "acc": 90
@@ -279,7 +279,7 @@
     "skill": {
       "name": "박치기",
       "type": "phys",
-      "cd": 5.0,
+      "cd": 5,
       "power": 0.7,
       "base": "str"
     },
@@ -397,7 +397,7 @@
     "skill": {
       "name": "저주",
       "type": "magic",
-      "cd": 4.0,
+      "cd": 4.6,
       "power": 1.3,
       "base": "int"
     },
@@ -465,26 +465,6 @@
     "grade": "normal",
     "rank": "D",
     "core": false
-  },
-  "lich_brain": {
-    "name": "썩은 뇌",
-    "race": "skeleton",
-    "slot": "organ",
-    "socket": "head",
-    "size": [
-      1,
-      1
-    ],
-    "stats": {
-      "spi": 3,
-      "vit": -1
-    },
-    "traits": [
-      "lifesteal"
-    ],
-    "grade": "elite",
-    "rank": "D",
-    "core": true
   },
   "spider_leg": {
     "name": "거미 다리",
@@ -707,7 +687,7 @@
     "skill": {
       "name": "괴성",
       "type": "magic",
-      "cd": 6.0,
+      "cd": 6,
       "power": 0.3,
       "base": "int"
     },
@@ -765,7 +745,7 @@
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
-      "cd": 4.0,
+      "cd": 4,
       "power": 0.474,
       "hits": 2
     },
@@ -816,7 +796,7 @@
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
-      "cd": 3.0,
+      "cd": 3,
       "power": 0.235,
       "hits": 2
     },
@@ -868,7 +848,7 @@
     "skill": {
       "name": "참수",
       "type": "phys",
-      "cd": 4.5,
+      "cd": 6.5,
       "power": 2.4,
       "base": "str",
       "acc": 70
@@ -903,7 +883,7 @@
     "skill": {
       "name": "금화 세례",
       "type": "phys",
-      "cd": 2.0,
+      "cd": 2,
       "power": 0.078,
       "hits": 3
     },
@@ -1039,7 +1019,7 @@
     "skill": {
       "name": "내려찍기",
       "type": "phys",
-      "cd": 4.2,
+      "cd": 5.5,
       "power": 1.8,
       "base": "str",
       "acc": 70
@@ -1143,7 +1123,7 @@
     "skill": {
       "name": "독침",
       "type": "phys",
-      "cd": 3.0,
+      "cd": 3,
       "power": 0.338,
       "hits": 2
     },
@@ -1198,7 +1178,7 @@
     "skill": {
       "name": "포효",
       "type": "magic",
-      "cd": 5.0,
+      "cd": 5.8,
       "power": 1.2,
       "base": "int"
     },
@@ -1396,8 +1376,8 @@
     "skill": {
       "name": "화염구",
       "type": "magic",
-      "cd": 2.6,
-      "power": 1.0,
+      "cd": 3,
+      "power": 1,
       "base": "int"
     },
     "grade": "normal",
@@ -1427,7 +1407,7 @@
     "skill": {
       "name": "불씨 저주",
       "type": "magic",
-      "cd": 4.0,
+      "cd": 4,
       "power": 0.8,
       "base": "int"
     },
@@ -1517,7 +1497,7 @@
     "skill": {
       "name": "가시덩굴",
       "type": "magic",
-      "cd": 3.0,
+      "cd": 3,
       "power": 0.9,
       "base": "int"
     },
@@ -1662,7 +1642,7 @@
     "skill": {
       "name": "물의 창",
       "type": "magic",
-      "cd": 2.8,
+      "cd": 3.2,
       "power": 1.2,
       "base": "int",
       "acc": 90
@@ -1694,7 +1674,7 @@
     "skill": {
       "name": "매혹의 노래",
       "type": "magic",
-      "cd": 6.0,
+      "cd": 6,
       "power": 0.5,
       "base": "int"
     },
@@ -1923,7 +1903,7 @@
     "skill": {
       "name": "할퀴기",
       "type": "phys",
-      "cd": 2.0,
+      "cd": 2,
       "power": 0.338,
       "hits": 2
     },
@@ -2059,7 +2039,7 @@
     "skill": {
       "name": "후려치기",
       "type": "phys",
-      "cd": 3.6,
+      "cd": 4.1,
       "power": 1.35,
       "base": "str",
       "acc": 80
@@ -2255,7 +2235,7 @@
     "skill": {
       "name": "석화의 눈길",
       "type": "magic",
-      "cd": 6.0,
+      "cd": 6,
       "power": 0.4,
       "base": "int"
     },
@@ -2344,7 +2324,7 @@
     "skill": {
       "name": "포자 뿜기",
       "type": "magic",
-      "cd": 3.0,
+      "cd": 3,
       "power": 0.7,
       "base": "int"
     },
@@ -2392,7 +2372,7 @@
     "skill": {
       "name": "환각 포자",
       "type": "magic",
-      "cd": 5.0,
+      "cd": 5,
       "power": 0.5,
       "base": "int"
     },
@@ -2480,7 +2460,7 @@
     "skill": {
       "name": "바위 던지기",
       "type": "phys",
-      "cd": 4.2,
+      "cd": 5.5,
       "power": 1.62,
       "base": "str",
       "acc": 70
@@ -2534,7 +2514,7 @@
     "skill": {
       "name": "외눈 노려보기",
       "type": "magic",
-      "cd": 6.0,
+      "cd": 6,
       "power": 0.54,
       "base": "int"
     },
@@ -2624,8 +2604,8 @@
     "skill": {
       "name": "참수",
       "type": "phys",
-      "cd": 5.0,
-      "power": 2.0,
+      "cd": 7.2,
+      "power": 2,
       "base": "str",
       "acc": 70
     },
@@ -2674,7 +2654,7 @@
     "skill": {
       "name": "들이받기",
       "type": "phys",
-      "cd": 4.5,
+      "cd": 5.9,
       "power": 0.888,
       "hits": 2,
       "acc": 70
@@ -2812,7 +2792,7 @@
     "skill": {
       "name": "몽둥이 내려치기",
       "type": "phys",
-      "cd": 4.0,
+      "cd": 5.2,
       "power": 1.7,
       "base": "str",
       "acc": 70
@@ -2879,7 +2859,7 @@
     "skill": {
       "name": "박치기",
       "type": "phys",
-      "cd": 5.0,
+      "cd": 5,
       "power": 0.9,
       "base": "str",
       "acc": 80
@@ -2987,7 +2967,7 @@
     "skill": {
       "name": "분해 광선",
       "type": "magic",
-      "cd": 4.5,
+      "cd": 5.9,
       "power": 1.5,
       "base": "int"
     },
@@ -3137,7 +3117,7 @@
     "skill": {
       "name": "발톱 후리기",
       "type": "phys",
-      "cd": 2.6,
+      "cd": 3.4,
       "power": 0.9,
       "base": "str",
       "hits": 2,
@@ -3300,7 +3280,7 @@
     "skill": {
       "name": "집어삼키기",
       "type": "phys",
-      "cd": 5.5,
+      "cd": 7.2,
       "power": 1.9,
       "base": "str",
       "acc": 80
@@ -3328,5 +3308,4744 @@
     "grade": "chief",
     "rank": "C",
     "core": true
+  },
+  "gnoll_torso": {
+    "name": "놀 몸통",
+    "race": "gnoll",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 4,
+      "str": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "gnoll_head": {
+    "name": "놀 머리",
+    "race": "gnoll",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 3,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "웃음소리",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "gnoll_arm": {
+    "name": "놀 팔",
+    "race": "gnoll",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "agi": 1,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "물어뜯기",
+      "type": "phys",
+      "cd": 2,
+      "power": 0.3,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "gnoll_leg": {
+    "name": "놀 다리",
+    "race": "gnoll",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "gnoll_heart": {
+    "name": "놀 심장",
+    "race": "gnoll",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "gnoll_brain": {
+    "name": "놀 뇌",
+    "race": "gnoll",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "sahagin_torso": {
+    "name": "사하긴 몸통",
+    "race": "sahagin",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "sahagin_head": {
+    "name": "사하긴 머리",
+    "race": "sahagin",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "날카로운 이빨",
+      "type": "phys",
+      "cd": 4.6,
+      "power": 1,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "sahagin_arm": {
+    "name": "사하긴 팔",
+    "race": "sahagin",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 2,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "삼지창 찌르기",
+      "type": "phys",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "sahagin_leg": {
+    "name": "사하긴 다리",
+    "race": "sahagin",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 2,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "sahagin_sp": {
+    "name": "사하긴 지느러미 꼬리",
+    "race": "sahagin",
+    "slot": "tail",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "D",
+    "core": true,
+    "shape": [
+      "X",
+      "X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "꼬리 후려치기",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.75,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "sahagin_heart": {
+    "name": "사하긴 심장",
+    "race": "sahagin",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "sahagin_brain": {
+    "name": "사하긴 뇌",
+    "race": "sahagin",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "kobold_torso": {
+    "name": "코볼트 몸통",
+    "race": "kobold",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 3,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "kobold_head": {
+    "name": "코볼트 머리",
+    "race": "kobold",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 3,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "함정 신호",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "kobold_arm": {
+    "name": "코볼트 팔",
+    "race": "kobold",
+    "slot": "arm",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 2,
+      "str": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "곡괭이질",
+      "type": "phys",
+      "cd": 2.2,
+      "power": 0.66,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "kobold_leg": {
+    "name": "코볼트 다리",
+    "race": "kobold",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 2,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "kobold_heart": {
+    "name": "코볼트 심장",
+    "race": "kobold",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "kobold_brain": {
+    "name": "코볼트 뇌",
+    "race": "kobold",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "pixie_torso": {
+    "name": "픽시 몸통",
+    "race": "pixie",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 3,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "pixie_head": {
+    "name": "픽시 머리",
+    "race": "pixie",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 3,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "가루 뿌리기",
+      "type": "magic",
+      "cd": 4.6,
+      "power": 1,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "pixie_arm": {
+    "name": "픽시 팔",
+    "race": "pixie",
+    "slot": "arm",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "int": 2,
+      "agi": 1,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "요정 마법",
+      "type": "magic",
+      "cd": 2.2,
+      "power": 0.66,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "pixie_leg": {
+    "name": "픽시 다리",
+    "race": "pixie",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 2,
+      "int": 1,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "pixie_sp": {
+    "name": "픽시 날개",
+    "race": "pixie",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 3,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "D",
+    "core": true,
+    "shape": [
+      "XX",
+      "X."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "pixie_heart": {
+    "name": "픽시 심장",
+    "race": "pixie",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "pixie_brain": {
+    "name": "픽시 뇌",
+    "race": "pixie",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "ratman_torso": {
+    "name": "래트맨 몸통",
+    "race": "ratman",
+    "slot": "torso",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "vit": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "ratman_head": {
+    "name": "래트맨 머리",
+    "race": "ratman",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 2,
+      "int": 3,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "역병 숨결",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.1,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "ratman_arm": {
+    "name": "래트맨 팔",
+    "race": "ratman",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 2,
+      "str": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "갉아먹기",
+      "type": "phys",
+      "cd": 1.8,
+      "power": 0.27,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "ratman_leg": {
+    "name": "래트맨 다리",
+    "race": "ratman",
+    "slot": "leg",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 2,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "ratman_sp": {
+    "name": "래트맨 긴 꼬리",
+    "race": "ratman",
+    "slot": "tail",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "D",
+    "core": true,
+    "shape": [
+      "X",
+      "X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "꼬리 채찍",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.75,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "ratman_heart": {
+    "name": "래트맨 심장",
+    "race": "ratman",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "ratman_brain": {
+    "name": "래트맨 뇌",
+    "race": "ratman",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "merfolk_torso": {
+    "name": "인어 몸통",
+    "race": "merfolk",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 4,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "merfolk_head": {
+    "name": "인어 머리",
+    "race": "merfolk",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "spi": 3,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "바다의 노래",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.2,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "merfolk_arm": {
+    "name": "인어 팔",
+    "race": "merfolk",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 3,
+      "spi": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "skill": {
+      "name": "물대포",
+      "type": "magic",
+      "cd": 2.6,
+      "power": 0.78,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "merfolk_leg": {
+    "name": "인어 다리",
+    "race": "merfolk",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "gen": true
+  },
+  "merfolk_heart": {
+    "name": "인어 심장",
+    "race": "merfolk",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "D",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "merfolk_brain": {
+    "name": "인어 뇌",
+    "race": "merfolk",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 2
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "D",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "abomination_torso": {
+    "name": "어보미네이션 몸통",
+    "race": "abomination",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 7,
+      "dur": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "abomination_head": {
+    "name": "어보미네이션 머리",
+    "race": "abomination",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "비명",
+      "type": "magic",
+      "cd": 6.3,
+      "power": 1.21,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "abomination_arm": {
+    "name": "어보미네이션 팔",
+    "race": "abomination",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 5,
+      "vit": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "뭉개기",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.9,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "abomination_leg": {
+    "name": "어보미네이션 다리",
+    "race": "abomination",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 3,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "abomination_heart": {
+    "name": "어보미네이션 심장",
+    "race": "abomination",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "abomination_brain": {
+    "name": "어보미네이션 뇌",
+    "race": "abomination",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "wyvern_torso": {
+    "name": "와이번 몸통",
+    "race": "wyvern",
+    "slot": "torso",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "vit": 4,
+      "str": 2,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "wyvern_head": {
+    "name": "와이번 머리",
+    "race": "wyvern",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "물어뜯기",
+      "type": "phys",
+      "cd": 4.1,
+      "power": 1.008,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "wyvern_arm": {
+    "name": "와이번 팔",
+    "race": "wyvern",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "발톱 할퀴기",
+      "type": "phys",
+      "cd": 2.2,
+      "power": 0.33,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "wyvern_leg": {
+    "name": "와이번 다리",
+    "race": "wyvern",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "wyvern_sp": {
+    "name": "와이번 독침 꼬리",
+    "race": "wyvern",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "vit": 2,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "chief",
+    "rank": "C",
+    "core": true,
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "독침",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.375,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "wyvern_heart": {
+    "name": "와이번 심장",
+    "race": "wyvern",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "wyvern_brain": {
+    "name": "와이번 뇌",
+    "race": "wyvern",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "griffin_torso": {
+    "name": "그리핀 몸통",
+    "race": "griffin",
+    "slot": "torso",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "vit": 4,
+      "agi": 2,
+      "str": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "griffin_head": {
+    "name": "그리핀 머리",
+    "race": "griffin",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "부리 찍기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.952,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "griffin_arm": {
+    "name": "그리핀 팔",
+    "race": "griffin",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "급강하 발톱",
+      "type": "phys",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "griffin_leg": {
+    "name": "그리핀 다리",
+    "race": "griffin",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 4,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "griffin_sp": {
+    "name": "그리핀 날개",
+    "race": "griffin",
+    "slot": "wing",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "agi": 5,
+      "vit": 2,
+      "str": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "C",
+    "core": true,
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "griffin_heart": {
+    "name": "그리핀 심장",
+    "race": "griffin",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "griffin_brain": {
+    "name": "그리핀 뇌",
+    "race": "griffin",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "treant_torso": {
+    "name": "트렌트 몸통",
+    "race": "treant",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "dur": 5,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "treant_head": {
+    "name": "트렌트 머리",
+    "race": "treant",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "spi": 4,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "잎새 폭풍",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.08,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "treant_arm": {
+    "name": "트렌트 팔",
+    "race": "treant",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 5,
+      "dur": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "가지 휘두르기",
+      "type": "phys",
+      "cd": 3.2,
+      "power": 0.96,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "treant_leg": {
+    "name": "트렌트 다리",
+    "race": "treant",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 3,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "treant_heart": {
+    "name": "트렌트 심장",
+    "race": "treant",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "treant_brain": {
+    "name": "트렌트 뇌",
+    "race": "treant",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "cockatrice_torso": {
+    "name": "코카트리스 몸통",
+    "race": "cockatrice",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "agi": 3,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "cockatrice_head": {
+    "name": "코카트리스 머리",
+    "race": "cockatrice",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 4,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "석화의 부리",
+      "type": "phys",
+      "cd": 4.6,
+      "power": 1.04,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "cockatrice_arm": {
+    "name": "코카트리스 팔",
+    "race": "cockatrice",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "발톱 차기",
+      "type": "phys",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "cockatrice_leg": {
+    "name": "코카트리스 다리",
+    "race": "cockatrice",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "cockatrice_sp": {
+    "name": "코카트리스 날개",
+    "race": "cockatrice",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 4,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "C",
+    "core": true,
+    "shape": [
+      "XX",
+      "X."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "cockatrice_heart": {
+    "name": "코카트리스 심장",
+    "race": "cockatrice",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "cockatrice_brain": {
+    "name": "코카트리스 뇌",
+    "race": "cockatrice",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "succubus_torso": {
+    "name": "서큐버스 몸통",
+    "race": "succubus",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 4,
+      "vit": 2,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "succubus_head": {
+    "name": "서큐버스 머리",
+    "race": "succubus",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 5,
+      "spi": 1,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "매혹",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.2,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "succubus_arm": {
+    "name": "서큐버스 팔",
+    "race": "succubus",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 3,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [
+      "lifesteal"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "생기 흡수",
+      "type": "magic",
+      "cd": 2.8,
+      "power": 0.84,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "succubus_leg": {
+    "name": "서큐버스 다리",
+    "race": "succubus",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "succubus_sp": {
+    "name": "서큐버스 박쥐 날개",
+    "race": "succubus",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 3,
+      "int": 3,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "C",
+    "core": true,
+    "shape": [
+      "XX",
+      "X."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "succubus_heart": {
+    "name": "서큐버스 심장",
+    "race": "succubus",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "succubus_brain": {
+    "name": "서큐버스 뇌",
+    "race": "succubus",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "specter_torso": {
+    "name": "스펙터 몸통",
+    "race": "specter",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "spi": 3,
+      "int": 3,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "specter_head": {
+    "name": "스펙터 머리",
+    "race": "specter",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 4,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "공포의 시선",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.2,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "specter_arm": {
+    "name": "스펙터 팔",
+    "race": "specter",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 3,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "냉기 손길",
+      "type": "magic",
+      "cd": 2.6,
+      "power": 0.78,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "specter_leg": {
+    "name": "스펙터 다리",
+    "race": "specter",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "spi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "specter_heart": {
+    "name": "스펙터 심장",
+    "race": "specter",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "specter_brain": {
+    "name": "스펙터 뇌",
+    "race": "specter",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "scorpion_torso": {
+    "name": "자이언트 스콜피온 몸통",
+    "race": "scorpion",
+    "slot": "torso",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "vit": 3,
+      "dur": 3,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "scorpion_head": {
+    "name": "자이언트 스콜피온 머리",
+    "race": "scorpion",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "집게 물기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.952,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "scorpion_arm": {
+    "name": "자이언트 스콜피온 팔",
+    "race": "scorpion",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 4,
+      "dur": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "집게 내리치기",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.9,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "scorpion_leg": {
+    "name": "자이언트 스콜피온 다리",
+    "race": "scorpion",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 3,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "gen": true
+  },
+  "scorpion_sp": {
+    "name": "전갈 독침 꼬리",
+    "race": "scorpion",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 3,
+      "dur": 2,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "chief",
+    "rank": "C",
+    "core": true,
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "치명 독침",
+      "type": "phys",
+      "cd": 3.2,
+      "power": 0.4,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "scorpion_heart": {
+    "name": "자이언트 스콜피온 심장",
+    "race": "scorpion",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 2
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "C",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "scorpion_brain": {
+    "name": "자이언트 스콜피온 뇌",
+    "race": "scorpion",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "dur": 3
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "C",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "ifrit_torso": {
+    "name": "이프리트 몸통",
+    "race": "ifrit",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 4,
+      "vit": 3,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "ifrit_head": {
+    "name": "이프리트 머리",
+    "race": "ifrit",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 5,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "화염 숨결",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.26,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "ifrit_arm": {
+    "name": "이프리트 팔",
+    "race": "ifrit",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "int": 5,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "skill": {
+      "name": "불꽃 채찍",
+      "type": "magic",
+      "cd": 2.6,
+      "power": 0.39,
+      "base": "int",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "ifrit_leg": {
+    "name": "이프리트 다리",
+    "race": "ifrit",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 4,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "gen": true
+  },
+  "ifrit_heart": {
+    "name": "이프리트 심장",
+    "race": "ifrit",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 3
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "ifrit_brain": {
+    "name": "이프리트 뇌",
+    "race": "ifrit",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 4
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "B",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "shoggoth_torso": {
+    "name": "쇼고스 몸통",
+    "race": "shoggoth",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "str": 4,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "shoggoth_head": {
+    "name": "쇼고스 머리",
+    "race": "shoggoth",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 4,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "정신 오염",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.3,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "shoggoth_arm": {
+    "name": "쇼고스 팔",
+    "race": "shoggoth",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 4,
+      "vit": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "skill": {
+      "name": "촉수 후리기",
+      "type": "phys",
+      "cd": 2.6,
+      "power": 0.39,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "shoggoth_leg": {
+    "name": "쇼고스 다리",
+    "race": "shoggoth",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "gen": true
+  },
+  "shoggoth_heart": {
+    "name": "쇼고스 심장",
+    "race": "shoggoth",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 3
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "shoggoth_brain": {
+    "name": "쇼고스 뇌",
+    "race": "shoggoth",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 4
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "B",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "arachne_torso": {
+    "name": "아라크네 몸통",
+    "race": "arachne",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 4,
+      "agi": 3,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "arachne_head": {
+    "name": "아라크네 머리",
+    "race": "arachne",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 5,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "실 토하기",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.17,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "arachne_arm": {
+    "name": "아라크네 팔",
+    "race": "arachne",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 4,
+      "str": 2,
+      "int": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "skill": {
+      "name": "독 바늘",
+      "type": "phys",
+      "cd": 2.2,
+      "power": 0.33,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "arachne_leg": {
+    "name": "아라크네 다리",
+    "race": "arachne",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 5,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "gen": true
+  },
+  "arachne_heart": {
+    "name": "아라크네 심장",
+    "race": "arachne",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 3
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "arachne_brain": {
+    "name": "아라크네 뇌",
+    "race": "arachne",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 4
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "B",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "basilisk_torso": {
+    "name": "바실리스크 몸통",
+    "race": "basilisk",
+    "slot": "torso",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "vit": 3,
+      "dur": 3,
+      "str": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 2
+    },
+    "gen": true
+  },
+  "basilisk_head": {
+    "name": "바실리스크 머리",
+    "race": "basilisk",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "int": 3,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "석화 시선",
+      "type": "magic",
+      "cd": 6.5,
+      "power": 1.5,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "basilisk_arm": {
+    "name": "바실리스크 팔",
+    "race": "basilisk",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "str": 5,
+      "dur": 1,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "skill": {
+      "name": "독니 물기",
+      "type": "phys",
+      "cd": 3,
+      "power": 0.9,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "basilisk_leg": {
+    "name": "바실리스크 다리",
+    "race": "basilisk",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 4,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "gen": true
+  },
+  "basilisk_sp": {
+    "name": "바실리스크 꼬리",
+    "race": "basilisk",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 4,
+      "dur": 2,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "B",
+    "core": true,
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "꼬리 후려치기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.85,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "basilisk_heart": {
+    "name": "바실리스크 심장",
+    "race": "basilisk",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 3
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "B",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "basilisk_brain": {
+    "name": "바실리스크 뇌",
+    "race": "basilisk",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "dur": 4
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "B",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "behemoth_torso": {
+    "name": "베히모스 몸통",
+    "race": "behemoth",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "str": 4,
+      "dur": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "behemoth_head": {
+    "name": "베히모스 머리",
+    "race": "behemoth",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 6,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "뿔 들이받기",
+      "type": "phys",
+      "cd": 5.2,
+      "power": 1.35,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "behemoth_arm": {
+    "name": "베히모스 팔",
+    "race": "behemoth",
+    "slot": "arm",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 8,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "대지 강타",
+      "type": "phys",
+      "cd": 3.9,
+      "power": 1.02,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "behemoth_leg": {
+    "name": "베히모스 다리",
+    "race": "behemoth",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "behemoth_heart": {
+    "name": "베히모스 심장",
+    "race": "behemoth",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "behemoth_brain": {
+    "name": "베히모스 뇌",
+    "race": "behemoth",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "leviathan_torso": {
+    "name": "레비아탄 몸통",
+    "race": "leviathan",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "dur": 5,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "leviathan_head": {
+    "name": "레비아탄 머리",
+    "race": "leviathan",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "int": 4,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "해일 포효",
+      "type": "magic",
+      "cd": 6.5,
+      "power": 1.5,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "leviathan_arm": {
+    "name": "레비아탄 팔",
+    "race": "leviathan",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 6,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "해류 채찍",
+      "type": "phys",
+      "cd": 2.8,
+      "power": 0.42,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "leviathan_leg": {
+    "name": "레비아탄 다리",
+    "race": "leviathan",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "leviathan_sp": {
+    "name": "레비아탄 꼬리",
+    "race": "leviathan",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 5,
+      "vit": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "A",
+    "core": true,
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "꼬리 쓸기",
+      "type": "phys",
+      "cd": 3.6,
+      "power": 0.9,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "leviathan_heart": {
+    "name": "레비아탄 심장",
+    "race": "leviathan",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "leviathan_brain": {
+    "name": "레비아탄 뇌",
+    "race": "leviathan",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "dur": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "phoenix_torso": {
+    "name": "피닉스 몸통",
+    "race": "phoenix",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "vit": 4,
+      "int": 4,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "phoenix_head": {
+    "name": "피닉스 머리",
+    "race": "phoenix",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 6,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "재의 숨결",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.35,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "phoenix_arm": {
+    "name": "피닉스 팔",
+    "race": "phoenix",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "int": 5,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "불꽃 깃털",
+      "type": "magic",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "int",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "phoenix_leg": {
+    "name": "피닉스 다리",
+    "race": "phoenix",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 5,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "phoenix_sp": {
+    "name": "피닉스 불꽃 날개",
+    "race": "phoenix",
+    "slot": "wing",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "agi": 6,
+      "int": 4,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "A",
+    "core": true,
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "phoenix_heart": {
+    "name": "피닉스 심장",
+    "race": "phoenix",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "phoenix_brain": {
+    "name": "피닉스 뇌",
+    "race": "phoenix",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "kraken_torso": {
+    "name": "크라켄 몸통",
+    "race": "kraken",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 7,
+      "str": 3,
+      "dur": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "kraken_head": {
+    "name": "크라켄 머리",
+    "race": "kraken",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 4,
+      "int": 4,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "먹물 분사",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.4,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "kraken_arm": {
+    "name": "크라켄 팔",
+    "race": "kraken",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 5,
+      "vit": 3,
+      "agi": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "촉수 조이기",
+      "type": "phys",
+      "cd": 2.8,
+      "power": 0.42,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "kraken_leg": {
+    "name": "크라켄 다리",
+    "race": "kraken",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "kraken_heart": {
+    "name": "크라켄 심장",
+    "race": "kraken",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "kraken_brain": {
+    "name": "크라켄 뇌",
+    "race": "kraken",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "hydra_torso": {
+    "name": "히드라 몸통",
+    "race": "hydra",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "str": 5,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "hydra_head": {
+    "name": "히드라 머리",
+    "race": "hydra",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 6,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "독 브레스",
+      "type": "magic",
+      "cd": 4.6,
+      "power": 1.2,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "hydra_arm": {
+    "name": "히드라 팔",
+    "race": "hydra",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 6,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "머리 물기",
+      "type": "phys",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "hydra_leg": {
+    "name": "히드라 다리",
+    "race": "hydra",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "hydra_sp": {
+    "name": "히드라 꼬리",
+    "race": "hydra",
+    "slot": "tail",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 5,
+      "vit": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "A",
+    "core": true,
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "skill": {
+      "name": "꼬리 후려치기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.85,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "hydra_heart": {
+    "name": "히드라 심장",
+    "race": "hydra",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "hydra_brain": {
+    "name": "히드라 뇌",
+    "race": "hydra",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "asura_torso": {
+    "name": "아수라 몸통",
+    "race": "asura",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 5,
+      "agi": 3,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "asura_head": {
+    "name": "아수라 머리",
+    "race": "asura",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 6,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "분노의 일갈",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.4,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "asura_arm": {
+    "name": "아수라 팔",
+    "race": "asura",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 6,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "육비 난타",
+      "type": "phys",
+      "cd": 2,
+      "power": 0.2,
+      "base": "str",
+      "hits": 3
+    },
+    "gen": true
+  },
+  "asura_leg": {
+    "name": "아수라 다리",
+    "race": "asura",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 5,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "asura_heart": {
+    "name": "아수라 심장",
+    "race": "asura",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "asura_brain": {
+    "name": "아수라 뇌",
+    "race": "asura",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "vampire_torso": {
+    "name": "뱀파이어 몸통",
+    "race": "vampire",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 4,
+      "vit": 4,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "vampire_head": {
+    "name": "뱀파이어 머리",
+    "race": "vampire",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 6,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "lifesteal"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "피의 속삭임",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.35,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "vampire_arm": {
+    "name": "뱀파이어 팔",
+    "race": "vampire",
+    "slot": "arm",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 5,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [
+      "lifesteal"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "흡혈 손톱",
+      "type": "phys",
+      "cd": 2.2,
+      "power": 0.33,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "vampire_leg": {
+    "name": "뱀파이어 다리",
+    "race": "vampire",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 5,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "vampire_sp": {
+    "name": "뱀파이어 박쥐 날개",
+    "race": "vampire",
+    "slot": "wing",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "agi": 6,
+      "int": 4,
+      "str": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "A",
+    "core": true,
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "vampire_heart": {
+    "name": "뱀파이어 심장",
+    "race": "vampire",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "vampire_brain": {
+    "name": "뱀파이어 뇌",
+    "race": "vampire",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "illithid_torso": {
+    "name": "일리시드 몸통",
+    "race": "illithid",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 5,
+      "spi": 3,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "illithid_head": {
+    "name": "일리시드 머리",
+    "race": "illithid",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 5,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "정신 파쇄",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.35,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "illithid_arm": {
+    "name": "일리시드 팔",
+    "race": "illithid",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "int": 6,
+      "agi": 2,
+      "str": -1
+    },
+    "traits": [
+      "lifesteal"
+    ],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "촉수 두뇌 흡입",
+      "type": "magic",
+      "cd": 2.6,
+      "power": 0.39,
+      "base": "int",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "illithid_leg": {
+    "name": "일리시드 다리",
+    "race": "illithid",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "gen": true
+  },
+  "illithid_heart": {
+    "name": "일리시드 심장",
+    "race": "illithid",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 4
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "A",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "illithid_brain": {
+    "name": "일리시드 뇌",
+    "race": "illithid",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 5
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "A",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "dragon_torso": {
+    "name": "드래곤 몸통",
+    "race": "dragon",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 5,
+      "dur": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "dragon_head": {
+    "name": "드래곤 머리",
+    "race": "dragon",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 5,
+      "int": 4,
+      "agi": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "용의 숨결",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "dragon_arm": {
+    "name": "드래곤 팔",
+    "race": "dragon",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 7,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "용발톱",
+      "type": "phys",
+      "cd": 2.6,
+      "power": 0.39,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "dragon_leg": {
+    "name": "드래곤 다리",
+    "race": "dragon",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "dur": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "gen": true
+  },
+  "dragon_sp": {
+    "name": "드래곤 날개",
+    "race": "dragon",
+    "slot": "wing",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "agi": 5,
+      "str": 4,
+      "dur": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "chief",
+    "rank": "S",
+    "core": true,
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true
+  },
+  "dragon_heart": {
+    "name": "드래곤 심장",
+    "race": "dragon",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 5
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "dragon_brain": {
+    "name": "드래곤 뇌",
+    "race": "dragon",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 6
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "S",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "titan_torso": {
+    "name": "타이탄 몸통",
+    "race": "titan",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "str": 4,
+      "dur": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "titan_head": {
+    "name": "타이탄 머리",
+    "race": "titan",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 5,
+      "spi": 4,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "거인의 일갈",
+      "type": "magic",
+      "cd": 6.5,
+      "power": 1.5,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "titan_arm": {
+    "name": "타이탄 팔",
+    "race": "titan",
+    "slot": "arm",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 9,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "거인의 주먹",
+      "type": "phys",
+      "cd": 3.9,
+      "power": 1.02,
+      "base": "str"
+    },
+    "gen": true
+  },
+  "titan_leg": {
+    "name": "타이탄 다리",
+    "race": "titan",
+    "slot": "leg",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "vit": 6,
+      "str": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "gen": true
+  },
+  "titan_heart": {
+    "name": "타이탄 심장",
+    "race": "titan",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 5
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "titan_brain": {
+    "name": "타이탄 뇌",
+    "race": "titan",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 6
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "S",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "worldtree_torso": {
+    "name": "세계수 화신 몸통",
+    "race": "worldtree",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 6,
+      "spi": 4,
+      "dur": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "worldtree_head": {
+    "name": "세계수 화신 머리",
+    "race": "worldtree",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "spi": 5,
+      "int": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "생명의 빛",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.35,
+      "base": "int"
+    },
+    "gen": true
+  },
+  "worldtree_arm": {
+    "name": "세계수 화신 팔",
+    "race": "worldtree",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "spi": 5,
+      "str": 4,
+      "agi": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "뿌리 채찍",
+      "type": "phys",
+      "cd": 2.8,
+      "power": 0.42,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "worldtree_leg": {
+    "name": "세계수 화신 다리",
+    "race": "worldtree",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 4,
+      "dur": 4,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "gen": true
+  },
+  "worldtree_heart": {
+    "name": "세계수 화신 심장",
+    "race": "worldtree",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 5
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "worldtree_brain": {
+    "name": "세계수 화신 뇌",
+    "race": "worldtree",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 6
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "S",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "lich_torso": {
+    "name": "리치 몸통",
+    "race": "lich",
+    "slot": "torso",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "int": 5,
+      "spi": 5,
+      "vit": 1,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 1
+    },
+    "gen": true
+  },
+  "lich_head": {
+    "name": "리치 머리",
+    "race": "lich",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 6,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "죽음의 마법",
+      "type": "magic",
+      "cd": 5.2,
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "lich_arm": {
+    "name": "리치 팔",
+    "race": "lich",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "int": 7,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "뼈 창",
+      "type": "magic",
+      "cd": 2.4,
+      "power": 0.36,
+      "base": "int",
+      "hits": 2
+    },
+    "gen": true
+  },
+  "lich_leg": {
+    "name": "리치 다리",
+    "race": "lich",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "gen": true
+  },
+  "lich_heart": {
+    "name": "리치 심장",
+    "race": "lich",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 5
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "lich_brain": {
+    "name": "리치 뇌",
+    "race": "lich",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 6
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "S",
+    "core": true,
+    "socket": "head",
+    "gen": true
+  },
+  "fenrir_torso": {
+    "name": "펜리르 몸통",
+    "race": "fenrir",
+    "slot": "torso",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "vit": 5,
+      "str": 5,
+      "agi": 4,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "torso",
+      "count": 3
+    },
+    "gen": true
+  },
+  "fenrir_head": {
+    "name": "펜리르 머리",
+    "race": "fenrir",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 7,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "신의 아귀",
+      "type": "phys",
+      "cd": 5.2,
+      "power": 1.44,
+      "base": "str",
+      "acc": 80
+    },
+    "gen": true
+  },
+  "fenrir_arm": {
+    "name": "펜리르 팔",
+    "race": "fenrir",
+    "slot": "arm",
+    "size": [
+      1,
+      4
+    ],
+    "stats": {
+      "str": 6,
+      "agi": 3,
+      "int": -1
+    },
+    "traits": [
+      "bleed"
+    ],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "사슬 끊는 발톱",
+      "type": "phys",
+      "cd": 2.2,
+      "power": 0.22,
+      "base": "str",
+      "hits": 3
+    },
+    "gen": true
+  },
+  "fenrir_leg": {
+    "name": "펜리르 다리",
+    "race": "fenrir",
+    "slot": "leg",
+    "size": [
+      1,
+      3
+    ],
+    "stats": {
+      "agi": 6,
+      "vit": 2,
+      "int": -1
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "gen": true
+  },
+  "fenrir_heart": {
+    "name": "펜리르 심장",
+    "race": "fenrir",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 5
+    },
+    "traits": [],
+    "grade": "normal",
+    "rank": "S",
+    "core": false,
+    "socket": "torso",
+    "gen": true
+  },
+  "fenrir_brain": {
+    "name": "펜리르 뇌",
+    "race": "fenrir",
+    "slot": "organ",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 6
+    },
+    "traits": [],
+    "grade": "elite",
+    "rank": "S",
+    "core": true,
+    "socket": "head",
+    "gen": true
   }
 }

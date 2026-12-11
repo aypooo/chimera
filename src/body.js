@@ -615,6 +615,9 @@ export function computePlayer(D, body) {
   }
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
+  // 손꼬임: 팔이 기준(armFree)을 넘은 개수만큼 단계표로 팔 스킬 위력·명중이 누적 감소
+  const tn = Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
+  if (tang.pow) for (const s of skills) if (s.fromArm) s.power *= 1 - tang.pow;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
   if (arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
@@ -622,11 +625,18 @@ export function computePlayer(D, body) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)) * (cfg.accuracy?.armPenalty ?? 0), overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
 // 종족에 없는 부위는 인간 파츠로 대신한다. 필요한 칸은 공짜로 연다(살점 소모 없음).
+// 손꼬임 단계표: n = 기준을 넘은 팔 수 → {acc: 명중 -%p, pow: 위력 -비율}
+export function armTangle(cfg, n) {
+  const A = cfg.accuracy || {}, as = A.armPenaltySteps || [], ps = A.armPowerSteps || [];
+  if (n <= 0) return { acc: 0, pow: 0 };
+  const at = (arr, bey) => (n <= arr.length ? arr[n - 1] : (arr[arr.length - 1] || 0) + (n - arr.length) * bey);
+  return { acc: as.length ? at(as, A.armPenaltyBeyond ?? 30) : n * (A.armPenalty ?? 0), pow: Math.min(0.8, ps.length ? at(ps, A.armPowerBeyond ?? 0.15) : 0) };
+}
 export function createRaceBody(D, race, opts = {}) {
   if (race === 'human') return createBody(D);
   const body = createBody(D);

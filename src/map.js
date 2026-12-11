@@ -48,11 +48,18 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
   for (let i = 0; i < cfg.floor.doorsPerStep; i++) {
     const envId = envIds[i % envIds.length];
     const env = D.environments[envId];
-    // 종족 고르기: 기본 랭크(D)보다 높은 종족은 층별 확률(rankChance)을 넘어야 나온다. 환경 편향도 마찬가지
-    const rankOk = (rc) => { const rk = D.enemies.races[rc].rank || 'D'; return rk === 'D' || Math.random() < fl(G?.rankChance?.[rk] ?? [0]); };
-    let race = env.raceBias && ok(env.raceBias) && Math.random() < env.bias && rankOk(env.raceBias) ? env.raceBias : null;
-    for (let k = 0; !race && k < 20; k++) { const rc = pick(races); if (rankOk(rc)) race = rc; }
-    if (!race) { const dr = races.filter((rc) => (D.enemies.races[rc].rank || 'D') === 'D'); race = pick(dr.length ? dr : races); }
+    // 종족 고르기: 층별 랭크 가중치(floorRankWeights)로 랭크를 먼저 뽑고 그 랭크 종족 중에서 고른다. 환경 편향은 그 랭크의 가중치 비율만큼만 통과
+    const frw = G?.floorRankWeights;
+    const rkOf = (rc) => D.enemies.races[rc].rank || 'D';
+    const rw = (rk) => { if (!frw) return 1; const row = fl(frw.rows); const i = frw.ranks.indexOf(rk); return i < 0 ? 0 : row[i]; };
+    const avail = [...new Set(races.map(rkOf))];
+    const wmax = Math.max(1, ...avail.map(rw));
+    let race = env.raceBias && ok(env.raceBias) && Math.random() < env.bias && Math.random() < rw(rkOf(env.raceBias)) / wmax ? env.raceBias : null;
+    if (!race) {
+      let tot = avail.reduce((a, rk) => a + rw(rk), 0), r = Math.random() * tot, rk = avail[0];
+      if (tot <= 0) rk = pick(avail); else for (const k of avail) { r -= rw(k); if (r < 0) { rk = k; break; } }
+      race = pick(races.filter((rc) => rkOf(rc) === rk));
+    }
     const main = unitOf(race, rollGrade());
     const enemyIds = [main.id];
     // 일반 조우는 갈수록 둘이 나올 확률이 오르고, 높은 등급은 가끔 일반 부하를 데려온다

@@ -31,7 +31,7 @@ function store(value) {
     else localStorage.setItem(CONFIG_KEY, JSON.stringify(configDiff(value, D.defaultConfig)));
   } catch { /* 저장 불가 환경이면 이번 세션에만 반영 */ }
 }
-const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '괴물거미', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', ogre: '오우거', slime: '슬라임', beholder: '비홀더', minotaur: '미노타우로스' };
+const RACE_NAMES = { human: '인간', goblin: '고블린', orc: '오크', skeleton: '스켈레톤', insect: '괴물거미', harpy: '하피', lizard: '리자드맨', wolf: '웨어울프', golem: '골렘', manticore: '맨티코어', imp: '임프', dryad: '드라이어드', naga: '나가', ghoul: '구울', troll: '트롤', gargoyle: '가고일', mycoid: '마이코니드', cyclops: '사이클롭스', ogre: '오우거', slime: '슬라임', beholder: '비홀더', minotaur: '미노타우로스', gnoll: '놀', sahagin: '사하긴', kobold: '코볼트', pixie: '픽시', ratman: '래트맨', merfolk: '인어', abomination: '어보미네이션', wyvern: '와이번', griffin: '그리핀', treant: '트렌트', cockatrice: '코카트리스', succubus: '서큐버스', specter: '스펙터', scorpion: '자이언트 스콜피온', ifrit: '이프리트', shoggoth: '쇼고스', arachne: '아라크네', basilisk: '바실리스크', behemoth: '베히모스', leviathan: '레비아탄', phoenix: '피닉스', kraken: '크라켄', hydra: '히드라', asura: '아수라', vampire: '뱀파이어', illithid: '일리시드', dragon: '드래곤', titan: '타이탄', worldtree: '세계수 화신', lich: '리치', fenrir: '펜리르' };
 const SK_BASE = { str: '힘', agi: '민첩', hybrid: '힘·민첩', int: '지능' };
 const skBase = (s) => SK_BASE[s.base || (s.type === 'magic' ? 'int' : 'str')];
 const STAT_NAMES = { str: '힘', agi: '민첩', vit: '건강', int: '지능', spi: '정신', dur: '내구' };
@@ -283,6 +283,10 @@ function planDrop(g, x, y) {
   return null;
 }
 
+// 머리는 몸에 하나 이상 붙어(작동) 있어야 한다: 마지막 머리는 떼거나 바칠 수 없고, 없으면 문·확정이 막힌다
+const isHead = (q) => D.parts[q.id]?.slot === 'head';
+const liveHeads = () => { const live = attachedSet(D, S.body); return S.body.parts.filter((q) => isHead(q) && live.has(q)); };
+function headGuard() { if (liveHeads().length) return true; toast('머리가 하나는 있어야 해요. 머리 파츠를 몸통에 붙이세요'); return false; }
 function cellClick(g, x, y) {
   if (S.phase === 'battle') return;
   const G = gridOf(g);
@@ -330,6 +334,7 @@ function cellClick(g, x, y) {
       render(); return;
     }
   }
+  if (q && g === 'body' && isHead(q) && liveHeads().length <= 1 && liveHeads().includes(q)) { toast('마지막 머리는 뗄 수 없어요. 다른 머리를 올려 교체하세요'); return; }
   if (q) { S.heldFrom = { uid: q.uid, id: q.id, rot: rotOf(q), x: q.x, y: q.y }; removePart(G, q); S.held = q; hover = { g, x: S.heldFrom.x, y: S.heldFrom.y }; render(); }
 }
 
@@ -643,6 +648,7 @@ function skipFleshChance() {
 }
 
 function confirmReward() {
+  if (!headGuard()) return;
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖·쓰레기통에 넣으세요'); return; }
   if (!looseGuard()) return;
   // 아무 보상도 안 고르면 살점
@@ -802,7 +808,15 @@ function compareSocketHtml() {
 
 // 미리보기 중인 자리가 교체(파츠·몸통)일 때 하단 줄에 나오는 교체 버튼: 같은 칸을 한 번 더 누르는 것과 같다
 function swapBtn(b) {
-  if (!S.held || !hover || (isOrgan(D, S.held) && hoverSock)) return '';
+  if (S.held && isOrgan(D, S.held) && hoverSock) {
+    const host = S.body.parts.find((x) => x.uid === hoverSock.uid), cur = host?.organs[hoverSock.i];
+    if (!host || D.parts[S.held.id].socket !== socketType(D, host)) return '';
+    if (!cur) return b('swap', '＋', '장착', 'primary');
+    if (canAbsorb(S.held, cur)) return b('swap', '▲', '강화', 'primary');
+    if (sameKind(S.held, cur)) return '';
+    return b('swap', '⇄', '교체', 'primary');
+  }
+  if (!S.held || !hover) return '';
   const plan = planDrop(hover.g, hover.x, hover.y);
   if (!plan) return '';
   if (plan.type === 'swap') return b('swap', '⇄', '교체', 'primary');
@@ -1086,12 +1100,19 @@ function validVaultCells(c) {
 }
 const vaultShape = () => meta.vaultCells;
 const vaultCells = (p) => (isOrgan(D, p) ? organSlots(D, p) : partShape(D, p.id, 0).cells.length);
-function vaultFits(p) {
+// 보관 소켓 칸 모양에 파츠를 맞춘다: 지금 방향을 먼저, 안 되면 회전·반전해 본다. 맞으면 {rot, cells(소켓 좌표)}
+function vaultFit(p) {
   const cap = new Set(vaultShape().map((c) => c.join(',')));
-  const orient = isOrgan(D, p) ? [Array.from({ length: organSlots(D, p) }, (_, i) => [i, 0]), Array.from({ length: organSlots(D, p) }, (_, i) => [0, i])] : [0, 1, 2, 3, 4, 5, 6, 7].map((r) => partShape(D, p.id, r).cells);
-  const W = 6, H = 6;
-  return orient.some((cells) => { for (let dy = -6; dy <= H; dy++) for (let dx = -6; dx <= W; dx++) if (cells.every(([x, y]) => cap.has(`${x + dx},${y + dy}`))) return true; return false; });
+  const organ = isOrgan(D, p), n = organ ? organSlots(D, p) : 0;
+  const cur = organ ? 0 : rotOf(p);
+  const rots = organ ? [0, 1] : [cur, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((r) => r !== cur)];
+  for (const r of rots) {
+    const cells = organ ? Array.from({ length: n }, (_, i) => (r ? [0, i] : [i, 0])) : partShape(D, p.id, r).cells;
+    for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) if (cells.every(([x, y]) => cap.has(`${x + dx},${y + dy}`))) return { rot: r, cells: cells.map(([x, y]) => [x + dx, y + dy]) };
+  }
+  return null;
 }
+const vaultFits = (p) => !!vaultFit(p);
 const vaultIcon = (cells = meta.vaultCells) => {
   const w = Math.max(...cells.map((c) => c[0])) + 1, h = Math.max(...cells.map((c) => c[1])) + 1, on = new Set(cells.map((c) => c.join(',')));
   let s = '';
@@ -1152,7 +1173,7 @@ function checkAchievements() {
   const cleared = S.floor - 1 + (S.phase === 'floorclear' || S.phase === 'victory' ? 1 : 0);
   if (cleared >= 1) grant('f1');
   if (cleared >= 2) grant('f2');
-  if (cleared >= 4 || S.phase === 'victory') grant('f4');
+  if (cleared >= (D.config.floorCount ?? 4) || S.phase === 'victory') grant('f4');
   const maxL = D.config.maxPartLevel;
   if (S.body.parts.some((q) => q.level >= maxL || q.organs.some((o) => o.level >= maxL))) grant('lv5');
   if (S.fightsWon >= 1 && profile().raceBonus.some((b) => b.on && b.at >= 4 && b.race !== 'human')) grant('race4');
@@ -1180,12 +1201,14 @@ function vaultTap() {
     if (cur) { toast('보관함에는 파츠 하나만 넣을 수 있어요. 먼저 꺼내세요'); return; }
     if (!vaultFits(S.held)) { toast('이 파츠는 보관 소켓 모양에 들어가지 않아요(회전·반전해도). 시작 화면의 해금 창에서 포인트로 늘려요'); return; }
     meta.vault = structuredClone(S.held);
+    { const f = vaultFit(S.held); if (f && !isOrgan(D, S.held)) meta.vault.rot = f.rot; meta.vault.vcells = f.cells; } // 칸 모양 안에서의 자리(회전·반전 포함)를 같이 저장
     if (S.rewardOut && S.rewardOut.uid === S.held.uid) S.rewardOut = { ...S.rewardOut, vaulted: true }; // 보상을 보관함으로: 카드를 다시 누르면 되돌린다
     toast(`${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
     S.held = null; saveMeta(); render(); return;
   }
   if (!cur) { toast('보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
   const p = structuredClone(cur);
+  delete p.vcells;
   meta.vault = null; S.held = p; saveMeta();
   if (S.rewardOut?.vaulted && S.rewardOut.uid === p.uid) S.rewardOut = { ...S.rewardOut, vaulted: false };
   toast(`${D.parts[p.id].name}을(를) 꺼냈어요`);
@@ -1195,13 +1218,27 @@ function vaultHtml() {
   if (!meta) return '';
   const p = meta.vault;
   const nc = vaultNextCost(), next = nc != null ? `확장: 시작 화면 해금 창(${nc}포인트)` : '최대 크기';
-  let slot;
-  if (p) { const d = D.parts[p.id]; slot = `<button class="vslot full race-${d.race}" data-vault="0" title="누르면 꺼내요"><b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸</span></button>${vaultIcon()}`; }
-  else {
-    const big = S.held && !vaultFits(S.held);
-    slot = `<button class="vslot empty ${S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0">${big ? `✕ 이 모양은 안 들어가요 (${vaultCells(S.held)}칸)` : '빈 소켓'}</button>${vaultIcon()}`;
+  const cells = vaultShape(), on = new Set(cells.map((c) => c.join(',')));
+  const w = Math.max(...cells.map((c) => c[0])) + 1, h = Math.max(...cells.map((c) => c[1])) + 1, CS = 30;
+  const fit = p ? (p.vcells ? { cells: p.vcells, rot: rotOf(p) } : vaultFit(p)) : S.held ? vaultFit(S.held) : null;
+  const fill = new Set((fit?.cells || []).map((c) => c.join(',')));
+  const big = !p && S.held && !fit;
+  let g = '';
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = `${x},${y}`;
+    g += `<i class="vcell${on.has(k) ? ' on' : ' off'}${p && fill.has(k) ? ' full' : ''}${!p && S.held && fill.has(k) ? ' pv' : ''}${big && on.has(k) ? ' bad' : ''}"></i>`;
   }
-  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
+  let art = '';
+  if (p && fit) {
+    const xs = fit.cells.map((c) => c[0]), ys = fit.cells.map((c) => c[1]);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), bw = Math.max(...xs) - x0 + 1, bh = Math.max(...ys) - y0 + 1;
+    art = `<span class="vart" style="left:${x0 * (CS + 2)}px;top:${y0 * (CS + 2)}px;width:${bw * (CS + 2) - 2}px;height:${bh * (CS + 2) - 2}px">${artSvg(D, p.id, isOrgan(D, p) ? 0 : fit.rot, 'vart-svg', 'xMidYMid meet')}</span>`;
+  }
+  const d = p ? D.parts[p.id] : null;
+  const label = p ? `<b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸 · 누르면 꺼내요</span>`
+    : big ? `✕ 이 모양은 안 들어가요 (${vaultCells(S.held)}칸, 회전·반전해도)` : S.held ? '✔ 들어가요. 누르면 보관(자동으로 회전·반전해서 맞춰요)' : `빈 소켓 · ${cells.length}칸 모양`;
+  const slot = `<button class="vslot vgridbtn ${p ? 'full race-' + d.race : S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0"><span class="vgrid" style="grid-template-columns:repeat(${w},${CS}px);grid-auto-rows:${CS}px">${g}${art}</span><span class="vlabel">${label}</span></button>`;
+  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 칸 모양에 맞아야 해요 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
 }
 function unlockBoxHtml() {
   const M = D.config.meta;
@@ -1513,7 +1550,8 @@ function gridHtml(g) {
     let socks = '';
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
-      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
+      const sk = holdingOrgan && g === 'body' && D.parts[S.held.id].socket === d.sockets.type ? (canAbsorb(S.held, o) ? ' can-absorb' : sameKind(S.held, o) ? ' maxed' : ' can-swap') : '';
+      socks += `<span class="sock race-${D.parts[o.id].race}${wide ? ' wide' : ''}${sk}${sacCls(o)}${S.levelPick && live?.has(q) ? ' pickable' : ''}" data-sock="${q.uid}:${i}" title="${D.parts[o.id].name}${wide ? ' (소켓 2칸)' : ''}">${artSvg(D, o.id, 0, 'sock-art', 'xMidYMid meet')}${o.level > 1 ? `<b class="slv">${o.level}</b>` : ''}</span>`;
     });
     for (let k = 0, free = socketFree(D, G, q); k < free; k++) {
       socks += `<span class="sock empty${fits ? ' open' : ''}" data-sock="${q.uid}:${q.organs.length + k}" title="빈 ${D.body.socketNames[d.sockets.type]}: 장기를 넣을 수 있어요">+</span>`;
@@ -1787,7 +1825,7 @@ function sacCandidates() {
   const live = attachedSet(D, S.body), torso = mainTorso(D, S.body), out = [];
   for (const q of S.body.parts) {
     if (!live.has(q)) continue;
-    if (q !== torso) out.push(q);
+    if (q !== torso && !(isHead(q) && liveHeads().length <= 1)) out.push(q);
     for (const o of q.organs) out.push(o);
   }
   return out;
@@ -2071,7 +2109,7 @@ function skillDesc(s) {
     if (t === 'stun') return `기절: ${T.dur}초 기절`;
     return `${T.name}${n > 1 ? '×' + n : ''}`;
   });
-  const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
+  const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${s.fromArm && P.armPow ? `<br>손꼬임: 위력 −${Math.round(P.armPow * 100)}% (이미 반영된 값)` : ''}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
   return `<b>${s.name}</b><br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
 }
 function statDesc(k) {
@@ -2130,7 +2168,7 @@ function bindEvents() {
         },
         'toggle-body': () => { if (isNarrow() && S.phase === 'reward' && !S.tutRun) { S.focus = S.focus ? null : 'body'; focusJump = S.focus ? true : 'top'; render(); return; } S.bodyOpen = !S.bodyOpen; render(); },
         'next-floor': nextFloor,
-        rotate: rotateHeld, flip: flipHeld, swap: () => { if (hover) cellClick(hover.g, hover.x, hover.y); }, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
+        rotate: rotateHeld, flip: flipHeld, swap: () => { if (S.held && isOrgan(D, S.held) && hoverSock) { const hs = hoverSock; socketTap('body', hs.uid, hs.i); } else if (hover) cellClick(hover.g, hover.x, hover.y); }, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
         sac: () => doSacrifice(Number(actEl.dataset.uid), actEl.dataset.mode),
         'event-leave': leaveEvent,
@@ -2199,7 +2237,7 @@ function bindEvents() {
     const vs = t.closest('[data-vault]');
     if (vs) { vaultTap(); return; }
     const door = t.closest('[data-door]');
-    if (door && !door.disabled) { startBattle(S.doors[Number(door.dataset.door)]); return; }
+    if (door && !door.disabled) { if (!headGuard()) return; startBattle(S.doors[Number(door.dataset.door)]); return; }
     const reward = t.closest('[data-reward]');
     if (reward && !reward.disabled) { takeReward(Number(reward.dataset.reward)); return; }
     const sp = t.closest('[data-speed]');

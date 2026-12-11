@@ -590,7 +590,7 @@ export const OUTLINE = '#120b17';
 export const RACE_RAMP = {
   human: 'flesh', goblin: 'moss', orc: 'rust', skeleton: 'bone', insect: 'violet', harpy: 'crimson', lizard: 'teal',
   wolf: 'slate', golem: 'slate', manticore: 'crimson', imp: 'crimson', dryad: 'moss', naga: 'teal', ghoul: 'bone',
-  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust', ogre: 'moss', slime: 'teal', beholder: 'violet',
+  troll: 'moss', gargoyle: 'slate', beast: 'slate', mycoid: 'flesh', cyclops: 'bone', minotaur: 'rust', ogre: 'moss', slime: 'teal', beholder: 'violet', gnoll: 'rust', sahagin: 'teal', kobold: 'rust', pixie: 'violet', ratman: 'flesh', merfolk: 'teal', abomination: 'flesh', wyvern: 'moss', griffin: 'rust', treant: 'moss', cockatrice: 'bone', succubus: 'crimson', specter: 'slate', scorpion: 'rust', ifrit: 'crimson', shoggoth: 'violet', arachne: 'violet', basilisk: 'moss', behemoth: 'rust', leviathan: 'teal', phoenix: 'crimson', kraken: 'violet', hydra: 'moss', asura: 'crimson', vampire: 'crimson', illithid: 'violet', dragon: 'crimson', titan: 'bone', worldtree: 'moss', lich: 'slate', fenrir: 'slate',
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function oklab([r, g, b]) {

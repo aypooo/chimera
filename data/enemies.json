@@ -332,6 +332,455 @@
       "transcend": [
         "eye_overlord"
       ]
+    },
+    "gnoll": {
+      "name": "놀",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "gnoll_normal"
+      ],
+      "elite": [
+        "gnoll_elite"
+      ],
+      "chief": [
+        "gnoll_chief"
+      ],
+      "transcend": [
+        "gnoll_transcend"
+      ]
+    },
+    "sahagin": {
+      "name": "사하긴",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "sahagin_normal"
+      ],
+      "elite": [
+        "sahagin_elite"
+      ],
+      "chief": [
+        "sahagin_chief"
+      ],
+      "transcend": [
+        "sahagin_transcend"
+      ]
+    },
+    "kobold": {
+      "name": "코볼트",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "kobold_normal"
+      ],
+      "elite": [
+        "kobold_elite"
+      ],
+      "chief": [
+        "kobold_chief"
+      ],
+      "transcend": [
+        "kobold_transcend"
+      ]
+    },
+    "pixie": {
+      "name": "픽시",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "pixie_normal"
+      ],
+      "elite": [
+        "pixie_elite"
+      ],
+      "chief": [
+        "pixie_chief"
+      ],
+      "transcend": [
+        "pixie_transcend"
+      ]
+    },
+    "ratman": {
+      "name": "래트맨",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "ratman_normal"
+      ],
+      "elite": [
+        "ratman_elite"
+      ],
+      "chief": [
+        "ratman_chief"
+      ],
+      "transcend": [
+        "ratman_transcend"
+      ]
+    },
+    "merfolk": {
+      "name": "인어",
+      "rank": "D",
+      "gen": true,
+      "normal": [
+        "merfolk_normal"
+      ],
+      "elite": [
+        "merfolk_elite"
+      ],
+      "chief": [
+        "merfolk_chief"
+      ],
+      "transcend": [
+        "merfolk_transcend"
+      ]
+    },
+    "abomination": {
+      "name": "어보미네이션",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "abomination_normal"
+      ],
+      "elite": [
+        "abomination_elite"
+      ],
+      "chief": [
+        "abomination_chief"
+      ],
+      "transcend": [
+        "abomination_transcend"
+      ]
+    },
+    "wyvern": {
+      "name": "와이번",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "wyvern_normal"
+      ],
+      "elite": [
+        "wyvern_elite"
+      ],
+      "chief": [
+        "wyvern_chief"
+      ],
+      "transcend": [
+        "wyvern_transcend"
+      ]
+    },
+    "griffin": {
+      "name": "그리핀",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "griffin_normal"
+      ],
+      "elite": [
+        "griffin_elite"
+      ],
+      "chief": [
+        "griffin_chief"
+      ],
+      "transcend": [
+        "griffin_transcend"
+      ]
+    },
+    "treant": {
+      "name": "트렌트",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "treant_normal"
+      ],
+      "elite": [
+        "treant_elite"
+      ],
+      "chief": [
+        "treant_chief"
+      ],
+      "transcend": [
+        "treant_transcend"
+      ]
+    },
+    "cockatrice": {
+      "name": "코카트리스",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "cockatrice_normal"
+      ],
+      "elite": [
+        "cockatrice_elite"
+      ],
+      "chief": [
+        "cockatrice_chief"
+      ],
+      "transcend": [
+        "cockatrice_transcend"
+      ]
+    },
+    "succubus": {
+      "name": "서큐버스",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "succubus_normal"
+      ],
+      "elite": [
+        "succubus_elite"
+      ],
+      "chief": [
+        "succubus_chief"
+      ],
+      "transcend": [
+        "succubus_transcend"
+      ]
+    },
+    "specter": {
+      "name": "스펙터",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "specter_normal"
+      ],
+      "elite": [
+        "specter_elite"
+      ],
+      "chief": [
+        "specter_chief"
+      ],
+      "transcend": [
+        "specter_transcend"
+      ]
+    },
+    "scorpion": {
+      "name": "자이언트 스콜피온",
+      "rank": "C",
+      "gen": true,
+      "normal": [
+        "scorpion_normal"
+      ],
+      "elite": [
+        "scorpion_elite"
+      ],
+      "chief": [
+        "scorpion_chief"
+      ],
+      "transcend": [
+        "scorpion_transcend"
+      ]
+    },
+    "ifrit": {
+      "name": "이프리트",
+      "rank": "B",
+      "gen": true,
+      "normal": [
+        "ifrit_normal"
+      ],
+      "elite": [
+        "ifrit_elite"
+      ],
+      "chief": [
+        "ifrit_chief"
+      ],
+      "transcend": [
+        "ifrit_transcend"
+      ]
+    },
+    "shoggoth": {
+      "name": "쇼고스",
+      "rank": "B",
+      "gen": true,
+      "normal": [
+        "shoggoth_normal"
+      ],
+      "elite": [
+        "shoggoth_elite"
+      ],
+      "chief": [
+        "shoggoth_chief"
+      ],
+      "transcend": [
+        "shoggoth_transcend"
+      ]
+    },
+    "arachne": {
+      "name": "아라크네",
+      "rank": "B",
+      "gen": true,
+      "normal": [
+        "arachne_normal"
+      ],
+      "elite": [
+        "arachne_elite"
+      ],
+      "chief": [
+        "arachne_chief"
+      ],
+      "transcend": [
+        "arachne_transcend"
+      ]
+    },
+    "basilisk": {
+      "name": "바실리스크",
+      "rank": "B",
+      "gen": true,
+      "normal": [
+        "basilisk_normal"
+      ],
+      "elite": [
+        "basilisk_elite"
+      ],
+      "chief": [
+        "basilisk_chief"
+      ],
+      "transcend": [
+        "basilisk_transcend"
+      ]
+    },
+    "behemoth": {
+      "name": "베히모스",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "behemoth_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "leviathan": {
+      "name": "레비아탄",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "leviathan_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "phoenix": {
+      "name": "피닉스",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "phoenix_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "kraken": {
+      "name": "크라켄",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "kraken_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "hydra": {
+      "name": "히드라",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "hydra_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "asura": {
+      "name": "아수라",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "asura_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "vampire": {
+      "name": "뱀파이어",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "vampire_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "illithid": {
+      "name": "일리시드",
+      "rank": "A",
+      "gen": true,
+      "normal": [
+        "illithid_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "dragon": {
+      "name": "드래곤",
+      "rank": "S",
+      "gen": true,
+      "normal": [
+        "dragon_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "titan": {
+      "name": "타이탄",
+      "rank": "S",
+      "gen": true,
+      "normal": [
+        "titan_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "worldtree": {
+      "name": "세계수 화신",
+      "rank": "S",
+      "gen": true,
+      "normal": [
+        "worldtree_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "lich": {
+      "name": "리치",
+      "rank": "S",
+      "gen": true,
+      "normal": [
+        "lich_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
+    },
+    "fenrir": {
+      "name": "펜리르",
+      "rank": "S",
+      "gen": true,
+      "normal": [
+        "fenrir_normal"
+      ],
+      "elite": [],
+      "chief": [],
+      "transcend": []
     }
   },
   "bosses": [
@@ -355,7 +804,38 @@
     "labyrinth_king",
     "ogre_tyrant",
     "slime_king",
-    "eye_overlord"
+    "eye_overlord",
+    "gnoll_transcend",
+    "sahagin_transcend",
+    "kobold_transcend",
+    "pixie_transcend",
+    "ratman_transcend",
+    "merfolk_transcend",
+    "abomination_transcend",
+    "wyvern_transcend",
+    "griffin_transcend",
+    "treant_transcend",
+    "cockatrice_transcend",
+    "succubus_transcend",
+    "specter_transcend",
+    "scorpion_transcend",
+    "ifrit_transcend",
+    "shoggoth_transcend",
+    "arachne_transcend",
+    "basilisk_transcend",
+    "behemoth_boss",
+    "leviathan_boss",
+    "phoenix_boss",
+    "kraken_boss",
+    "hydra_boss",
+    "asura_boss",
+    "vampire_boss",
+    "illithid_boss",
+    "dragon_boss",
+    "titan_boss",
+    "worldtree_boss",
+    "lich_boss",
+    "fenrir_boss"
   ],
   "units": {
     "goblin_slave": {
@@ -417,7 +897,7 @@
         {
           "name": "단검 투척",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.17,
           "base": "str",
           "hits": 3
@@ -450,7 +930,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 3.2,
+          "cd": 3.7,
           "power": 1.3,
           "base": "str"
         }
@@ -482,7 +962,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 3.2,
+          "cd": 3.7,
           "power": 1.3,
           "base": "str"
         },
@@ -494,7 +974,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "str"
@@ -571,7 +1051,7 @@
         {
           "name": "저주",
           "type": "magic",
-          "cd": 4.5,
+          "cd": 5.2,
           "power": 1.1,
           "effects": [
             {
@@ -613,7 +1093,7 @@
         {
           "name": "독니",
           "type": "phys",
-          "cd": 2.0,
+          "cd": 2,
           "power": 0.132,
           "base": "str",
           "hits": 2
@@ -647,7 +1127,7 @@
         {
           "name": "독니",
           "type": "phys",
-          "cd": 2.0,
+          "cd": 2,
           "power": 0.151,
           "base": "str",
           "hits": 2
@@ -655,12 +1135,12 @@
         {
           "name": "거미줄",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.4,
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "int"
@@ -740,7 +1220,7 @@
         {
           "name": "괴성",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.4,
           "effects": [
             {
@@ -780,7 +1260,7 @@
         {
           "name": "발톱",
           "type": "phys",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 0.51,
           "base": "str",
           "hits": 2
@@ -815,7 +1295,7 @@
         {
           "name": "발톱",
           "type": "phys",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 0.51,
           "base": "str",
           "hits": 2
@@ -865,14 +1345,14 @@
         {
           "name": "대도끼",
           "type": "phys",
-          "cd": 3.5,
+          "cd": 4.6,
           "power": 1.5,
           "base": "str"
         },
         {
           "name": "박치기",
           "type": "phys",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.7,
           "effects": [
             {
@@ -885,7 +1365,7 @@
         {
           "name": "전투 함성",
           "type": "buff",
-          "cd": 10.0,
+          "cd": 10,
           "buff": {
             "dmgMult": 0.3,
             "dur": 6
@@ -928,7 +1408,7 @@
         {
           "name": "독 단검",
           "type": "phys",
-          "cd": 4.0,
+          "cd": 4,
           "power": 0.128,
           "effects": [
             {
@@ -975,7 +1455,7 @@
         {
           "name": "단검 투척",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.17,
           "base": "str",
           "hits": 3
@@ -1010,7 +1490,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 3.2,
+          "cd": 3.7,
           "power": 1.3,
           "base": "str"
         },
@@ -1022,7 +1502,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "str"
@@ -1066,7 +1546,7 @@
         {
           "name": "저주",
           "type": "magic",
-          "cd": 4.5,
+          "cd": 5.2,
           "power": 1.1,
           "effects": [
             {
@@ -1240,7 +1720,7 @@
         {
           "name": "물어뜯기",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.266,
           "base": "str",
           "hits": 2
@@ -1275,7 +1755,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 4.2,
+          "cd": 5.5,
           "power": 1.5,
           "base": "str"
         }
@@ -1309,7 +1789,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 4.2,
+          "cd": 5.5,
           "power": 1.5,
           "base": "str"
         }
@@ -1345,7 +1825,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 4.0,
+          "cd": 5.2,
           "power": 1.6,
           "base": "str"
         }
@@ -1381,7 +1861,7 @@
         {
           "name": "내려찍기",
           "type": "phys",
-          "cd": 3.8,
+          "cd": 4.9,
           "power": 1.8,
           "base": "str"
         }
@@ -1415,7 +1895,7 @@
         {
           "name": "독침",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.283,
           "base": "str",
           "hits": 2
@@ -1450,7 +1930,7 @@
         {
           "name": "독침",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.283,
           "base": "str",
           "hits": 2
@@ -1503,7 +1983,7 @@
         {
           "name": "포효",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5.8,
           "power": 1.2,
           "base": "int"
         }
@@ -1549,7 +2029,7 @@
         {
           "name": "포효",
           "type": "magic",
-          "cd": 4.5,
+          "cd": 5.2,
           "power": 1.3,
           "base": "int"
         }
@@ -1585,8 +2065,8 @@
         {
           "name": "화염구",
           "type": "magic",
-          "cd": 2.6,
-          "power": 1.0,
+          "cd": 3,
+          "power": 1,
           "base": "int"
         }
       ],
@@ -1618,14 +2098,14 @@
         {
           "name": "화염구",
           "type": "magic",
-          "cd": 2.4,
-          "power": 1.0,
+          "cd": 2.8,
+          "power": 1,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
-          "cd": 4.0,
+          "cd": 4,
           "power": 0.8,
           "effects": [
             {
@@ -1668,14 +2148,14 @@
         {
           "name": "화염구",
           "type": "magic",
-          "cd": 2.2,
+          "cd": 2.5,
           "power": 1.1,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
-          "cd": 4.0,
+          "cd": 4,
           "power": 0.9,
           "effects": [
             {
@@ -1718,15 +2198,15 @@
         {
           "name": "지옥불",
           "type": "magic",
-          "cd": 2.0,
+          "cd": 2.3,
           "power": 1.3,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
-          "cd": 3.6,
-          "power": 1.0,
+          "cd": 4.1,
+          "power": 1,
           "effects": [
             {
               "type": "poison",
@@ -1767,7 +2247,7 @@
         {
           "name": "가시덩굴",
           "type": "magic",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.9,
           "base": "int"
         }
@@ -1801,7 +2281,7 @@
         {
           "name": "가시덩굴",
           "type": "magic",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.9,
           "effects": [
             {
@@ -1844,8 +2324,8 @@
         {
           "name": "가시덩굴",
           "type": "magic",
-          "cd": 2.8,
-          "power": 1.0,
+          "cd": 3.2,
+          "power": 1,
           "effects": [
             {
               "type": "bleed",
@@ -1887,7 +2367,7 @@
         {
           "name": "세계수의 분노",
           "type": "magic",
-          "cd": 2.6,
+          "cd": 3,
           "power": 1.2,
           "effects": [
             {
@@ -1926,7 +2406,7 @@
         {
           "name": "물의 창",
           "type": "magic",
-          "cd": 2.8,
+          "cd": 3.2,
           "power": 1.1,
           "base": "int"
         },
@@ -1971,14 +2451,14 @@
         {
           "name": "물의 창",
           "type": "magic",
-          "cd": 2.6,
+          "cd": 3,
           "power": 1.1,
           "base": "int"
         },
         {
           "name": "매혹의 노래",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.5,
           "effects": [
             {
@@ -2019,7 +2499,7 @@
         {
           "name": "물의 창",
           "type": "magic",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 1.2,
           "base": "int"
         },
@@ -2068,14 +2548,14 @@
         {
           "name": "해일",
           "type": "magic",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 1.4,
           "base": "int"
         },
         {
           "name": "매혹의 노래",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.7,
           "effects": [
             {
@@ -2115,7 +2595,7 @@
         {
           "name": "할퀴기",
           "type": "phys",
-          "cd": 2.0,
+          "cd": 2,
           "power": 0.34,
           "base": "str",
           "hits": 2
@@ -2261,7 +2741,7 @@
         {
           "name": "게걸스러운 물기",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.468,
           "effects": [
             {
@@ -2304,7 +2784,7 @@
         {
           "name": "후려치기",
           "type": "phys",
-          "cd": 3.6,
+          "cd": 4.1,
           "power": 1.26,
           "base": "str"
         }
@@ -2338,7 +2818,7 @@
         {
           "name": "후려치기",
           "type": "phys",
-          "cd": 3.4,
+          "cd": 3.9,
           "power": 1.26,
           "base": "str"
         }
@@ -2374,14 +2854,14 @@
         {
           "name": "후려치기",
           "type": "phys",
-          "cd": 3.2,
+          "cd": 3.7,
           "power": 1.35,
           "base": "str"
         },
         {
           "name": "짓밟기",
           "type": "phys",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.72,
           "effects": [
             {
@@ -2424,7 +2904,7 @@
         {
           "name": "후려치기",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3.4,
           "power": 1.44,
           "base": "str"
         },
@@ -2436,7 +2916,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "str"
@@ -2471,8 +2951,8 @@
         {
           "name": "돌발톱",
           "type": "phys",
-          "cd": 2.8,
-          "power": 1.0,
+          "cd": 3.2,
+          "power": 1,
           "base": "str"
         }
       ],
@@ -2505,14 +2985,14 @@
         {
           "name": "돌발톱",
           "type": "phys",
-          "cd": 2.6,
-          "power": 1.0,
+          "cd": 3,
+          "power": 1,
           "base": "str"
         },
         {
           "name": "석화의 눈길",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.4,
           "effects": [
             {
@@ -2554,7 +3034,7 @@
         {
           "name": "돌발톱",
           "type": "phys",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 1.1,
           "base": "str"
         },
@@ -2604,14 +3084,14 @@
         {
           "name": "돌발톱",
           "type": "phys",
-          "cd": 2.2,
+          "cd": 2.5,
           "power": 1.2,
           "base": "str"
         },
         {
           "name": "석화의 눈길",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.6,
           "effects": [
             {
@@ -2661,12 +3141,12 @@
         {
           "name": "괴성",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.4,
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "int"
@@ -2702,7 +3182,7 @@
         {
           "name": "발톱",
           "type": "phys",
-          "cd": 2.0,
+          "cd": 2.3,
           "power": 0.561,
           "base": "str",
           "hits": 2
@@ -2710,7 +3190,7 @@
         {
           "name": "물어뜯기",
           "type": "phys",
-          "cd": 3.0,
+          "cd": 3.4,
           "power": 0.51,
           "effects": [
             {
@@ -2754,14 +3234,14 @@
         {
           "name": "뼈 베기",
           "type": "phys",
-          "cd": 2.2,
+          "cd": 2.5,
           "power": 1.1,
           "base": "str"
         },
         {
           "name": "저주",
           "type": "magic",
-          "cd": 4.0,
+          "cd": 4.6,
           "power": 1.2,
           "effects": [
             {
@@ -2803,7 +3283,7 @@
         {
           "name": "포자 뿜기",
           "type": "magic",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.7,
           "effects": [
             {
@@ -2857,12 +3337,12 @@
         {
           "name": "환각 포자",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.5,
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "int"
@@ -2917,7 +3397,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ],
           "base": "int"
@@ -2955,7 +3435,7 @@
         {
           "name": "포자 폭풍",
           "type": "magic",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 1.1,
           "effects": [
             {
@@ -3009,7 +3489,7 @@
         {
           "name": "바위 던지기",
           "type": "phys",
-          "cd": 4.2,
+          "cd": 4.8,
           "power": 1.44,
           "base": "str"
         }
@@ -3042,14 +3522,14 @@
         {
           "name": "바위 던지기",
           "type": "phys",
-          "cd": 3.8,
+          "cd": 4.9,
           "power": 1.53,
           "base": "str"
         },
         {
           "name": "외눈 노려보기",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.54,
           "effects": [
             {
@@ -3091,7 +3571,7 @@
         {
           "name": "바위 던지기",
           "type": "phys",
-          "cd": 3.6,
+          "cd": 4.7,
           "power": 1.62,
           "base": "str"
         },
@@ -3141,14 +3621,14 @@
         {
           "name": "대지 가르기",
           "type": "phys",
-          "cd": 3.4,
+          "cd": 4.4,
           "power": 1.8,
           "base": "str"
         },
         {
           "name": "외눈 노려보기",
           "type": "magic",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.72,
           "effects": [
             {
@@ -3189,8 +3669,8 @@
         {
           "name": "도끼질",
           "type": "phys",
-          "cd": 2.8,
-          "power": 1.0,
+          "cd": 3.2,
+          "power": 1,
           "base": "str"
         }
       ],
@@ -3222,15 +3702,15 @@
         {
           "name": "도끼질",
           "type": "phys",
-          "cd": 2.6,
-          "power": 1.0,
+          "cd": 3,
+          "power": 1,
           "base": "str"
         },
         {
           "name": "참수",
           "type": "phys",
-          "cd": 5.0,
-          "power": 2.0,
+          "cd": 7.2,
+          "power": 2,
           "base": "str"
         }
       ],
@@ -3265,14 +3745,14 @@
         {
           "name": "도끼질",
           "type": "phys",
-          "cd": 2.4,
+          "cd": 2.8,
           "power": 1.1,
           "base": "str"
         },
         {
           "name": "들이받기",
           "type": "phys",
-          "cd": 4.5,
+          "cd": 5.2,
           "power": 1.4,
           "effects": [
             {
@@ -3285,8 +3765,8 @@
         {
           "name": "참수",
           "type": "phys",
-          "cd": 5.0,
-          "power": 2.0,
+          "cd": 7.2,
+          "power": 2,
           "base": "str"
         }
       ],
@@ -3322,14 +3802,14 @@
         {
           "name": "도끼질",
           "type": "phys",
-          "cd": 2.2,
+          "cd": 2.5,
           "power": 1.2,
           "base": "str"
         },
         {
           "name": "들이받기",
           "type": "phys",
-          "cd": 4.2,
+          "cd": 5.5,
           "power": 1.5,
           "effects": [
             {
@@ -3342,7 +3822,7 @@
         {
           "name": "참수",
           "type": "phys",
-          "cd": 4.6,
+          "cd": 6.7,
           "power": 2.2,
           "base": "str"
         }
@@ -3420,7 +3900,7 @@
         {
           "name": "거미줄",
           "type": "magic",
-          "cd": 6.0,
+          "cd": 6,
           "power": 0.3,
           "effects": [
             {
@@ -3458,7 +3938,7 @@
         {
           "name": "몽둥이 내려치기",
           "type": "phys",
-          "cd": 4.2,
+          "cd": 4.8,
           "power": 1.27,
           "base": "str"
         }
@@ -3490,7 +3970,7 @@
         {
           "name": "몽둥이 내려치기",
           "type": "phys",
-          "cd": 3.9,
+          "cd": 4.5,
           "power": 1.36,
           "base": "str"
         },
@@ -3503,7 +3983,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ]
         }
@@ -3538,20 +4018,20 @@
         {
           "name": "몽둥이 내려치기",
           "type": "phys",
-          "cd": 3.6,
+          "cd": 4.1,
           "power": 1.44,
           "base": "str"
         },
         {
           "name": "짓밟기",
           "type": "phys",
-          "cd": 5.0,
+          "cd": 5,
           "power": 0.77,
           "base": "str",
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ]
         }
@@ -3587,7 +4067,7 @@
         {
           "name": "몽둥이 내려치기",
           "type": "phys",
-          "cd": 3.4,
+          "cd": 4.4,
           "power": 1.61,
           "base": "str"
         },
@@ -3674,7 +4154,7 @@
         {
           "name": "산성 액",
           "type": "magic",
-          "cd": 3.0,
+          "cd": 3,
           "power": 0.81,
           "base": "int",
           "effects": [
@@ -3770,7 +4250,7 @@
         {
           "name": "산성 폭발",
           "type": "magic",
-          "cd": 2.6,
+          "cd": 3,
           "power": 1.08,
           "base": "int",
           "effects": [
@@ -3784,7 +4264,7 @@
         {
           "name": "몸통 박치기",
           "type": "phys",
-          "cd": 4.0,
+          "cd": 4,
           "power": 0.9,
           "base": "str",
           "effects": [
@@ -3851,15 +4331,15 @@
         {
           "name": "분해 광선",
           "type": "magic",
-          "cd": 3.2,
-          "power": 1.0,
+          "cd": 3.7,
+          "power": 1,
           "base": "int",
           "sure": true
         },
         {
           "name": "정신 채찍",
           "type": "magic",
-          "cd": 4.0,
+          "cd": 4,
           "power": 0.6,
           "base": "int",
           "effects": [
@@ -3899,7 +4379,7 @@
         {
           "name": "분해 광선",
           "type": "magic",
-          "cd": 3.0,
+          "cd": 3.4,
           "power": 1.1,
           "base": "int",
           "sure": true
@@ -3913,7 +4393,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.0
+              "dur": 1
             }
           ]
         }
@@ -3948,7 +4428,7 @@
         {
           "name": "분해 광선",
           "type": "magic",
-          "cd": 2.8,
+          "cd": 3.2,
           "power": 1.3,
           "base": "int",
           "sure": true
@@ -3976,6 +4456,4326 @@
         "beholder_eye"
       ],
       "grade": "transcend"
+    },
+    "gnoll_normal": {
+      "name": "놀 사냥꾼",
+      "race": "gnoll",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.3,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gnoll_arm",
+        "gnoll_leg",
+        "gnoll_torso",
+        "gnoll_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "gnoll_elite": {
+      "name": "놀 추격자",
+      "race": "gnoll",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.3,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "웃음소리",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gnoll_arm",
+        "gnoll_leg",
+        "gnoll_torso",
+        "gnoll_heart",
+        "gnoll_head",
+        "gnoll_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "gnoll_chief": {
+      "name": "놀 무리장",
+      "race": "gnoll",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "execution",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.315,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "웃음소리",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.05,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gnoll_arm",
+        "gnoll_leg",
+        "gnoll_torso",
+        "gnoll_heart",
+        "gnoll_head",
+        "gnoll_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "gnoll_transcend": {
+      "name": "하이에나 군주",
+      "race": "gnoll",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "execution",
+        "frenzy",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "웃음소리",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.1,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "gnoll_arm",
+        "gnoll_leg",
+        "gnoll_torso",
+        "gnoll_heart",
+        "gnoll_head",
+        "gnoll_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "sahagin_normal": {
+      "name": "사하긴 창병",
+      "race": "sahagin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "삼지창 찌르기",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2
+        }
+      ],
+      "drops": [
+        "sahagin_arm",
+        "sahagin_leg",
+        "sahagin_torso",
+        "sahagin_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "sahagin_elite": {
+      "name": "사하긴 사냥꾼",
+      "race": "sahagin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "삼지창 찌르기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "날카로운 이빨",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "sahagin_arm",
+        "sahagin_leg",
+        "sahagin_torso",
+        "sahagin_heart",
+        "sahagin_head",
+        "sahagin_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "sahagin_chief": {
+      "name": "사하긴 사제",
+      "race": "sahagin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "삼지창 찌르기",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.378,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "날카로운 이빨",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.05,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.788,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "sahagin_arm",
+        "sahagin_leg",
+        "sahagin_torso",
+        "sahagin_heart",
+        "sahagin_head",
+        "sahagin_brain",
+        "sahagin_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "sahagin_transcend": {
+      "name": "심해의 왕",
+      "race": "sahagin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile",
+        "frenzy",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "삼지창 찌르기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "날카로운 이빨",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 1.1,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.825,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "sahagin_arm",
+        "sahagin_leg",
+        "sahagin_torso",
+        "sahagin_heart",
+        "sahagin_head",
+        "sahagin_brain",
+        "sahagin_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "kobold_normal": {
+      "name": "코볼트 광부",
+      "race": "kobold",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "plunder"
+      ],
+      "skills": [
+        {
+          "name": "곡괭이질",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.66,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "kobold_arm",
+        "kobold_leg",
+        "kobold_torso",
+        "kobold_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "kobold_elite": {
+      "name": "코볼트 함정꾼",
+      "race": "kobold",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "plunder",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "곡괭이질",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.66,
+          "base": "str"
+        },
+        {
+          "name": "함정 신호",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "kobold_arm",
+        "kobold_leg",
+        "kobold_torso",
+        "kobold_heart",
+        "kobold_head",
+        "kobold_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "kobold_chief": {
+      "name": "코볼트 족장",
+      "race": "kobold",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "plunder",
+        "agile",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "곡괭이질",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.693,
+          "base": "str"
+        },
+        {
+          "name": "함정 신호",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.05,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "kobold_arm",
+        "kobold_leg",
+        "kobold_torso",
+        "kobold_heart",
+        "kobold_head",
+        "kobold_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "kobold_transcend": {
+      "name": "용의 사제",
+      "race": "kobold",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "plunder",
+        "agile",
+        "tenacity",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "곡괭이질",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.726,
+          "base": "str"
+        },
+        {
+          "name": "함정 신호",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.1,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "kobold_arm",
+        "kobold_leg",
+        "kobold_torso",
+        "kobold_heart",
+        "kobold_head",
+        "kobold_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "pixie_normal": {
+      "name": "픽시",
+      "race": "pixie",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "요정 마법",
+          "type": "magic",
+          "cd": 2.2,
+          "power": 0.66,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "pixie_arm",
+        "pixie_leg",
+        "pixie_torso",
+        "pixie_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "pixie_elite": {
+      "name": "숲 픽시",
+      "race": "pixie",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "flight"
+      ],
+      "skills": [
+        {
+          "name": "요정 마법",
+          "type": "magic",
+          "cd": 2,
+          "power": 0.66,
+          "base": "int"
+        },
+        {
+          "name": "가루 뿌리기",
+          "type": "magic",
+          "cd": 4.2,
+          "power": 1,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "pixie_arm",
+        "pixie_leg",
+        "pixie_torso",
+        "pixie_heart",
+        "pixie_head",
+        "pixie_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "pixie_chief": {
+      "name": "여왕 픽시",
+      "race": "pixie",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "flight",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "요정 마법",
+          "type": "magic",
+          "cd": 1.9,
+          "power": 0.693,
+          "base": "int"
+        },
+        {
+          "name": "가루 뿌리기",
+          "type": "magic",
+          "cd": 3.9,
+          "power": 1.05,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "pixie_arm",
+        "pixie_leg",
+        "pixie_torso",
+        "pixie_heart",
+        "pixie_head",
+        "pixie_brain",
+        "pixie_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "pixie_transcend": {
+      "name": "달빛 요정왕",
+      "race": "pixie",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "flight",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "요정 마법",
+          "type": "magic",
+          "cd": 1.7,
+          "power": 0.726,
+          "base": "int"
+        },
+        {
+          "name": "가루 뿌리기",
+          "type": "magic",
+          "cd": 3.6,
+          "power": 1.1,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "pixie_arm",
+        "pixie_leg",
+        "pixie_torso",
+        "pixie_heart",
+        "pixie_head",
+        "pixie_brain",
+        "pixie_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "ratman_normal": {
+      "name": "래트맨 병사",
+      "race": "ratman",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "갉아먹기",
+          "type": "phys",
+          "cd": 1.8,
+          "power": 0.27,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ratman_arm",
+        "ratman_leg",
+        "ratman_torso",
+        "ratman_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "ratman_elite": {
+      "name": "래트맨 역병사",
+      "race": "ratman",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "갉아먹기",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.27,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "역병 숨결",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1.1,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ratman_arm",
+        "ratman_leg",
+        "ratman_torso",
+        "ratman_heart",
+        "ratman_head",
+        "ratman_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "ratman_chief": {
+      "name": "래트맨 군주",
+      "race": "ratman",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "갉아먹기",
+          "type": "phys",
+          "cd": 1.5,
+          "power": 0.284,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "역병 숨결",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.155,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "꼬리 채찍",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.788,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "ratman_arm",
+        "ratman_leg",
+        "ratman_torso",
+        "ratman_heart",
+        "ratman_head",
+        "ratman_brain",
+        "ratman_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "ratman_transcend": {
+      "name": "역병의 왕",
+      "race": "ratman",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "venom",
+        "tenacity",
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "갉아먹기",
+          "type": "phys",
+          "cd": 1.4,
+          "power": 0.297,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "역병 숨결",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.21,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "꼬리 채찍",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.825,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "ratman_arm",
+        "ratman_leg",
+        "ratman_torso",
+        "ratman_heart",
+        "ratman_head",
+        "ratman_brain",
+        "ratman_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "merfolk_normal": {
+      "name": "인어",
+      "race": "merfolk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "물대포",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.78,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "merfolk_arm",
+        "merfolk_leg",
+        "merfolk_torso",
+        "merfolk_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "merfolk_elite": {
+      "name": "산호 인어",
+      "race": "merfolk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "물대포",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.78,
+          "base": "int"
+        },
+        {
+          "name": "바다의 노래",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1.2,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "merfolk_arm",
+        "merfolk_leg",
+        "merfolk_torso",
+        "merfolk_heart",
+        "merfolk_head",
+        "merfolk_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "merfolk_chief": {
+      "name": "해구의 노래꾼",
+      "race": "merfolk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "agile",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "물대포",
+          "type": "magic",
+          "cd": 2.2,
+          "power": 0.819,
+          "base": "int"
+        },
+        {
+          "name": "바다의 노래",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.26,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "merfolk_arm",
+        "merfolk_leg",
+        "merfolk_torso",
+        "merfolk_heart",
+        "merfolk_head",
+        "merfolk_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "merfolk_transcend": {
+      "name": "심해의 세이렌",
+      "race": "merfolk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "agile",
+        "lifesteal",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "물대포",
+          "type": "magic",
+          "cd": 2,
+          "power": 0.858,
+          "base": "int"
+        },
+        {
+          "name": "바다의 노래",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.32,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "merfolk_arm",
+        "merfolk_leg",
+        "merfolk_torso",
+        "merfolk_heart",
+        "merfolk_head",
+        "merfolk_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "abomination_normal": {
+      "name": "어보미네이션",
+      "race": "abomination",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "뭉개기",
+          "type": "phys",
+          "cd": 3,
+          "power": 0.9,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "abomination_arm",
+        "abomination_leg",
+        "abomination_torso",
+        "abomination_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "abomination_elite": {
+      "name": "꿰맨 거인",
+      "race": "abomination",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "spiked",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "뭉개기",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.9,
+          "base": "str"
+        },
+        {
+          "name": "비명",
+          "type": "magic",
+          "cd": 5.8,
+          "power": 1.21,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "abomination_arm",
+        "abomination_leg",
+        "abomination_torso",
+        "abomination_heart",
+        "abomination_head",
+        "abomination_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "abomination_chief": {
+      "name": "합성 실패작",
+      "race": "abomination",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "spiked",
+        "hardened",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "뭉개기",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.945,
+          "base": "str"
+        },
+        {
+          "name": "비명",
+          "type": "magic",
+          "cd": 5.4,
+          "power": 1.271,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "abomination_arm",
+        "abomination_leg",
+        "abomination_torso",
+        "abomination_heart",
+        "abomination_head",
+        "abomination_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "abomination_transcend": {
+      "name": "완성되지 못한 신",
+      "race": "abomination",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "spiked",
+        "hardened",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "뭉개기",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.99,
+          "base": "str"
+        },
+        {
+          "name": "비명",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.331,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "abomination_arm",
+        "abomination_leg",
+        "abomination_torso",
+        "abomination_heart",
+        "abomination_head",
+        "abomination_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "wyvern_normal": {
+      "name": "어린 와이번",
+      "race": "wyvern",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2
+        }
+      ],
+      "drops": [
+        "wyvern_arm",
+        "wyvern_leg",
+        "wyvern_torso",
+        "wyvern_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "wyvern_elite": {
+      "name": "와이번",
+      "race": "wyvern",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.8,
+          "power": 1.008,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "wyvern_arm",
+        "wyvern_leg",
+        "wyvern_torso",
+        "wyvern_heart",
+        "wyvern_head",
+        "wyvern_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "wyvern_chief": {
+      "name": "독침 와이번",
+      "race": "wyvern",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "spiked",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.347,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.5,
+          "power": 1.058,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.394,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "wyvern_arm",
+        "wyvern_leg",
+        "wyvern_torso",
+        "wyvern_heart",
+        "wyvern_head",
+        "wyvern_brain",
+        "wyvern_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "wyvern_transcend": {
+      "name": "고룡의 후예",
+      "race": "wyvern",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "spiked",
+        "hardened",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "발톱 할퀴기",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.363,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "물어뜯기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 1.109,
+          "base": "str",
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "독침",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.413,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "wyvern_arm",
+        "wyvern_leg",
+        "wyvern_torso",
+        "wyvern_heart",
+        "wyvern_head",
+        "wyvern_brain",
+        "wyvern_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "griffin_normal": {
+      "name": "어린 그리핀",
+      "race": "griffin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "급강하 발톱",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "griffin_arm",
+        "griffin_leg",
+        "griffin_torso",
+        "griffin_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "griffin_elite": {
+      "name": "그리핀",
+      "race": "griffin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "frenzy",
+        "flight"
+      ],
+      "skills": [
+        {
+          "name": "급강하 발톱",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "부리 찍기",
+          "type": "phys",
+          "cd": 3.1,
+          "power": 0.952,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "griffin_arm",
+        "griffin_leg",
+        "griffin_torso",
+        "griffin_heart",
+        "griffin_head",
+        "griffin_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "griffin_chief": {
+      "name": "왕실 그리핀",
+      "race": "griffin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "frenzy",
+        "flight",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "급강하 발톱",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.378,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "부리 찍기",
+          "type": "phys",
+          "cd": 2.9,
+          "power": 1,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "griffin_arm",
+        "griffin_leg",
+        "griffin_torso",
+        "griffin_heart",
+        "griffin_head",
+        "griffin_brain",
+        "griffin_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "griffin_transcend": {
+      "name": "천공의 군주",
+      "race": "griffin",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "agile",
+        "frenzy",
+        "flight",
+        "lifesteal",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "급강하 발톱",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "부리 찍기",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 1.047,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "griffin_arm",
+        "griffin_leg",
+        "griffin_torso",
+        "griffin_heart",
+        "griffin_head",
+        "griffin_brain",
+        "griffin_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "treant_normal": {
+      "name": "어린 트렌트",
+      "race": "treant",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "가지 휘두르기",
+          "type": "phys",
+          "cd": 3.2,
+          "power": 0.96,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "treant_arm",
+        "treant_leg",
+        "treant_torso",
+        "treant_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "treant_elite": {
+      "name": "트렌트",
+      "race": "treant",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "가지 휘두르기",
+          "type": "phys",
+          "cd": 2.9,
+          "power": 0.96,
+          "base": "str"
+        },
+        {
+          "name": "잎새 폭풍",
+          "type": "magic",
+          "cd": 4.8,
+          "power": 1.08,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "treant_arm",
+        "treant_leg",
+        "treant_torso",
+        "treant_heart",
+        "treant_head",
+        "treant_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "treant_chief": {
+      "name": "고목 수호자",
+      "race": "treant",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "가지 휘두르기",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 1.008,
+          "base": "str"
+        },
+        {
+          "name": "잎새 폭풍",
+          "type": "magic",
+          "cd": 4.4,
+          "power": 1.134,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "treant_arm",
+        "treant_leg",
+        "treant_torso",
+        "treant_heart",
+        "treant_head",
+        "treant_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "treant_transcend": {
+      "name": "숲의 대부",
+      "race": "treant",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "가지 휘두르기",
+          "type": "phys",
+          "cd": 2.5,
+          "power": 1.056,
+          "base": "str"
+        },
+        {
+          "name": "잎새 폭풍",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.188,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "treant_arm",
+        "treant_leg",
+        "treant_torso",
+        "treant_heart",
+        "treant_head",
+        "treant_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "cockatrice_normal": {
+      "name": "코카트리스 새끼",
+      "race": "cockatrice",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "발톱 차기",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2
+        }
+      ],
+      "drops": [
+        "cockatrice_arm",
+        "cockatrice_leg",
+        "cockatrice_torso",
+        "cockatrice_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "cockatrice_elite": {
+      "name": "코카트리스",
+      "race": "cockatrice",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "발톱 차기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "석화의 부리",
+          "type": "phys",
+          "cd": 4.2,
+          "power": 1.04,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cockatrice_arm",
+        "cockatrice_leg",
+        "cockatrice_torso",
+        "cockatrice_heart",
+        "cockatrice_head",
+        "cockatrice_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "cockatrice_chief": {
+      "name": "석화 수탉",
+      "race": "cockatrice",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "frenzy",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "발톱 차기",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.378,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "석화의 부리",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.092,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cockatrice_arm",
+        "cockatrice_leg",
+        "cockatrice_torso",
+        "cockatrice_heart",
+        "cockatrice_head",
+        "cockatrice_brain",
+        "cockatrice_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "cockatrice_transcend": {
+      "name": "바실리스크의 알",
+      "race": "cockatrice",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "frenzy",
+        "execution",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "발톱 차기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "석화의 부리",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 1.144,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "cockatrice_arm",
+        "cockatrice_leg",
+        "cockatrice_torso",
+        "cockatrice_heart",
+        "cockatrice_head",
+        "cockatrice_brain",
+        "cockatrice_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "succubus_normal": {
+      "name": "서큐버스",
+      "race": "succubus",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "생기 흡수",
+          "type": "magic",
+          "cd": 2.8,
+          "power": 0.84,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "succubus_arm",
+        "succubus_leg",
+        "succubus_torso",
+        "succubus_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "succubus_elite": {
+      "name": "매혹의 서큐버스",
+      "race": "succubus",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "생기 흡수",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.84,
+          "base": "int"
+        },
+        {
+          "name": "매혹",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1.2,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "succubus_arm",
+        "succubus_leg",
+        "succubus_torso",
+        "succubus_heart",
+        "succubus_head",
+        "succubus_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "succubus_chief": {
+      "name": "악몽의 여왕",
+      "race": "succubus",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "생기 흡수",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.882,
+          "base": "int"
+        },
+        {
+          "name": "매혹",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.26,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "succubus_arm",
+        "succubus_leg",
+        "succubus_torso",
+        "succubus_heart",
+        "succubus_head",
+        "succubus_brain",
+        "succubus_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "succubus_transcend": {
+      "name": "타락의 군주",
+      "race": "succubus",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "agile",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "생기 흡수",
+          "type": "magic",
+          "cd": 2.2,
+          "power": 0.924,
+          "base": "int"
+        },
+        {
+          "name": "매혹",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.32,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "succubus_arm",
+        "succubus_leg",
+        "succubus_torso",
+        "succubus_heart",
+        "succubus_head",
+        "succubus_brain",
+        "succubus_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "specter_normal": {
+      "name": "스펙터",
+      "race": "specter",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "냉기 손길",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.78,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "specter_arm",
+        "specter_leg",
+        "specter_torso",
+        "specter_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "specter_elite": {
+      "name": "원혼",
+      "race": "specter",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "agile",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "냉기 손길",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.78,
+          "base": "int"
+        },
+        {
+          "name": "공포의 시선",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1.2,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "specter_arm",
+        "specter_leg",
+        "specter_torso",
+        "specter_heart",
+        "specter_head",
+        "specter_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "specter_chief": {
+      "name": "한 맺힌 망령",
+      "race": "specter",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "agile",
+        "venom",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "냉기 손길",
+          "type": "magic",
+          "cd": 2.2,
+          "power": 0.819,
+          "base": "int"
+        },
+        {
+          "name": "공포의 시선",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.26,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "specter_arm",
+        "specter_leg",
+        "specter_torso",
+        "specter_heart",
+        "specter_head",
+        "specter_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "specter_transcend": {
+      "name": "저승의 사자",
+      "race": "specter",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "agile",
+        "venom",
+        "lifesteal",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "냉기 손길",
+          "type": "magic",
+          "cd": 2,
+          "power": 0.858,
+          "base": "int"
+        },
+        {
+          "name": "공포의 시선",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.32,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "specter_arm",
+        "specter_leg",
+        "specter_torso",
+        "specter_heart",
+        "specter_head",
+        "specter_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "scorpion_normal": {
+      "name": "사막 전갈",
+      "race": "scorpion",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "집게 내리치기",
+          "type": "phys",
+          "cd": 3,
+          "power": 0.9,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "scorpion_arm",
+        "scorpion_leg",
+        "scorpion_torso",
+        "scorpion_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "scorpion_elite": {
+      "name": "거대 전갈",
+      "race": "scorpion",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "집게 내리치기",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.9,
+          "base": "str"
+        },
+        {
+          "name": "집게 물기",
+          "type": "phys",
+          "cd": 3.1,
+          "power": 0.952,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "scorpion_arm",
+        "scorpion_leg",
+        "scorpion_torso",
+        "scorpion_heart",
+        "scorpion_head",
+        "scorpion_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "scorpion_chief": {
+      "name": "독침 전갈왕",
+      "race": "scorpion",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "spiked",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "집게 내리치기",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.945,
+          "base": "str"
+        },
+        {
+          "name": "집게 물기",
+          "type": "phys",
+          "cd": 2.9,
+          "power": 1,
+          "base": "str"
+        },
+        {
+          "name": "치명 독침",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 0.42,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "scorpion_arm",
+        "scorpion_leg",
+        "scorpion_torso",
+        "scorpion_heart",
+        "scorpion_head",
+        "scorpion_brain",
+        "scorpion_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "scorpion_transcend": {
+      "name": "모래의 폭군",
+      "race": "scorpion",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "spiked",
+        "execution",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "집게 내리치기",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.99,
+          "base": "str"
+        },
+        {
+          "name": "집게 물기",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 1.047,
+          "base": "str"
+        },
+        {
+          "name": "치명 독침",
+          "type": "phys",
+          "cd": 2.5,
+          "power": 0.44,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "scorpion_arm",
+        "scorpion_leg",
+        "scorpion_torso",
+        "scorpion_heart",
+        "scorpion_head",
+        "scorpion_brain",
+        "scorpion_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "ifrit_normal": {
+      "name": "이프리트",
+      "race": "ifrit",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 채찍",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.39,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "ifrit_arm",
+        "ifrit_leg",
+        "ifrit_torso",
+        "ifrit_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "ifrit_elite": {
+      "name": "불길의 이프리트",
+      "race": "ifrit",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 채찍",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.39,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "화염 숨결",
+          "type": "magic",
+          "cd": 4.8,
+          "power": 1.26,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "ifrit_arm",
+        "ifrit_leg",
+        "ifrit_torso",
+        "ifrit_heart",
+        "ifrit_head",
+        "ifrit_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "ifrit_chief": {
+      "name": "화염 대공",
+      "race": "ifrit",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "venom",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 채찍",
+          "type": "magic",
+          "cd": 2.2,
+          "power": 0.41,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "화염 숨결",
+          "type": "magic",
+          "cd": 4.4,
+          "power": 1.323,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "ifrit_arm",
+        "ifrit_leg",
+        "ifrit_torso",
+        "ifrit_heart",
+        "ifrit_head",
+        "ifrit_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "ifrit_transcend": {
+      "name": "재의 술탄",
+      "race": "ifrit",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "venom",
+        "execution",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 채찍",
+          "type": "magic",
+          "cd": 2,
+          "power": 0.429,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "화염 숨결",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.386,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "ifrit_arm",
+        "ifrit_leg",
+        "ifrit_torso",
+        "ifrit_heart",
+        "ifrit_head",
+        "ifrit_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "shoggoth_normal": {
+      "name": "쇼고스",
+      "race": "shoggoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "촉수 후리기",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.39,
+          "base": "str",
+          "hits": 2
+        }
+      ],
+      "drops": [
+        "shoggoth_arm",
+        "shoggoth_leg",
+        "shoggoth_torso",
+        "shoggoth_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "shoggoth_elite": {
+      "name": "굶주린 쇼고스",
+      "race": "shoggoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "frenzy",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "촉수 후리기",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 0.39,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "정신 오염",
+          "type": "magic",
+          "cd": 5.3,
+          "power": 1.3,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "shoggoth_arm",
+        "shoggoth_leg",
+        "shoggoth_torso",
+        "shoggoth_heart",
+        "shoggoth_head",
+        "shoggoth_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "shoggoth_chief": {
+      "name": "심연의 덩어리",
+      "race": "shoggoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "frenzy",
+        "venom",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "촉수 후리기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.41,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "정신 오염",
+          "type": "magic",
+          "cd": 4.9,
+          "power": 1.365,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "shoggoth_arm",
+        "shoggoth_leg",
+        "shoggoth_torso",
+        "shoggoth_heart",
+        "shoggoth_head",
+        "shoggoth_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "shoggoth_transcend": {
+      "name": "고대의 노예주",
+      "race": "shoggoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "frenzy",
+        "venom",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "촉수 후리기",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.429,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "정신 오염",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.43,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "shoggoth_arm",
+        "shoggoth_leg",
+        "shoggoth_torso",
+        "shoggoth_heart",
+        "shoggoth_head",
+        "shoggoth_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "arachne_normal": {
+      "name": "아라크네",
+      "race": "arachne",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "독 바늘",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "arachne_arm",
+        "arachne_leg",
+        "arachne_torso",
+        "arachne_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "arachne_elite": {
+      "name": "직조하는 아라크네",
+      "race": "arachne",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile"
+      ],
+      "skills": [
+        {
+          "name": "독 바늘",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "실 토하기",
+          "type": "magic",
+          "cd": 4.8,
+          "power": 1.17,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "arachne_arm",
+        "arachne_leg",
+        "arachne_torso",
+        "arachne_heart",
+        "arachne_head",
+        "arachne_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "arachne_chief": {
+      "name": "독거미 여왕",
+      "race": "arachne",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "독 바늘",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.347,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "실 토하기",
+          "type": "magic",
+          "cd": 4.4,
+          "power": 1.229,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "arachne_arm",
+        "arachne_leg",
+        "arachne_torso",
+        "arachne_heart",
+        "arachne_head",
+        "arachne_brain"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "arachne_transcend": {
+      "name": "운명을 짜는 자",
+      "race": "arachne",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "agile",
+        "lifesteal",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "독 바늘",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.363,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "실 토하기",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.287,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "arachne_arm",
+        "arachne_leg",
+        "arachne_torso",
+        "arachne_heart",
+        "arachne_head",
+        "arachne_brain"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "basilisk_normal": {
+      "name": "바실리스크",
+      "race": "basilisk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "독니 물기",
+          "type": "phys",
+          "cd": 3,
+          "power": 0.9,
+          "base": "str",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "basilisk_arm",
+        "basilisk_leg",
+        "basilisk_torso",
+        "basilisk_heart"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "basilisk_elite": {
+      "name": "석화 바실리스크",
+      "race": "basilisk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "독니 물기",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.9,
+          "base": "str",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "석화 시선",
+          "type": "magic",
+          "cd": 6,
+          "power": 1.5,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "basilisk_arm",
+        "basilisk_leg",
+        "basilisk_torso",
+        "basilisk_heart",
+        "basilisk_head",
+        "basilisk_brain"
+      ],
+      "grade": "elite",
+      "gen": true
+    },
+    "basilisk_chief": {
+      "name": "왕뱀",
+      "race": "basilisk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "execution",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "독니 물기",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.945,
+          "base": "str",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "석화 시선",
+          "type": "magic",
+          "cd": 5.5,
+          "power": 1.575,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 2.9,
+          "power": 0.893,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "basilisk_arm",
+        "basilisk_leg",
+        "basilisk_torso",
+        "basilisk_heart",
+        "basilisk_head",
+        "basilisk_brain",
+        "basilisk_sp"
+      ],
+      "grade": "chief",
+      "gen": true
+    },
+    "basilisk_transcend": {
+      "name": "죽음의 시선",
+      "race": "basilisk",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "venom",
+        "hardened",
+        "execution",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "독니 물기",
+          "type": "phys",
+          "cd": 2.3,
+          "power": 0.99,
+          "base": "str",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "석화 시선",
+          "type": "magic",
+          "cd": 5.1,
+          "power": 1.65,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 0.935,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "basilisk_arm",
+        "basilisk_leg",
+        "basilisk_torso",
+        "basilisk_heart",
+        "basilisk_head",
+        "basilisk_brain",
+        "basilisk_sp"
+      ],
+      "grade": "transcend",
+      "gen": true
+    },
+    "behemoth_normal": {
+      "name": "베히모스",
+      "race": "behemoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "대지 강타",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.02,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "뿔 들이받기",
+          "type": "phys",
+          "cd": 5.2,
+          "power": 1.35,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "behemoth_arm",
+        "behemoth_leg",
+        "behemoth_torso",
+        "behemoth_heart",
+        "behemoth_head",
+        "behemoth_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "behemoth_boss": {
+      "name": "대지의 군주 베히모스",
+      "race": "behemoth",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "대지 강타",
+          "type": "phys",
+          "cd": 3,
+          "power": 1.122,
+          "base": "str",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "뿔 들이받기",
+          "type": "phys",
+          "cd": 4.1,
+          "power": 1.485,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "behemoth_arm",
+        "behemoth_leg",
+        "behemoth_torso",
+        "behemoth_heart",
+        "behemoth_head",
+        "behemoth_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "leviathan_normal": {
+      "name": "레비아탄",
+      "race": "leviathan",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "hardened",
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "해류 채찍",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.42,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "해일 포효",
+          "type": "magic",
+          "cd": 6.5,
+          "power": 1.5,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "꼬리 쓸기",
+          "type": "phys",
+          "cd": 3.6,
+          "power": 0.9,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "leviathan_arm",
+        "leviathan_leg",
+        "leviathan_torso",
+        "leviathan_heart",
+        "leviathan_head",
+        "leviathan_brain",
+        "leviathan_sp"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "leviathan_boss": {
+      "name": "심연의 지배자 레비아탄",
+      "race": "leviathan",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "hardened",
+        "regen",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "해류 채찍",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.462,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "해일 포효",
+          "type": "magic",
+          "cd": 5.1,
+          "power": 1.65,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        },
+        {
+          "name": "꼬리 쓸기",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.99,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "leviathan_arm",
+        "leviathan_leg",
+        "leviathan_torso",
+        "leviathan_heart",
+        "leviathan_head",
+        "leviathan_brain",
+        "leviathan_sp"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "phoenix_normal": {
+      "name": "피닉스",
+      "race": "phoenix",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 깃털",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "재의 숨결",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.35,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "phoenix_arm",
+        "phoenix_leg",
+        "phoenix_torso",
+        "phoenix_heart",
+        "phoenix_head",
+        "phoenix_brain",
+        "phoenix_sp"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "phoenix_boss": {
+      "name": "영원의 불꽃 피닉스",
+      "race": "phoenix",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "tenacity",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "불꽃 깃털",
+          "type": "magic",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "재의 숨결",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.485,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "phoenix_arm",
+        "phoenix_leg",
+        "phoenix_torso",
+        "phoenix_heart",
+        "phoenix_head",
+        "phoenix_brain",
+        "phoenix_sp"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "kraken_normal": {
+      "name": "크라켄",
+      "race": "kraken",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "촉수 조이기",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.42,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "먹물 분사",
+          "type": "magic",
+          "cd": 5.8,
+          "power": 1.4,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "kraken_arm",
+        "kraken_leg",
+        "kraken_torso",
+        "kraken_heart",
+        "kraken_head",
+        "kraken_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "kraken_boss": {
+      "name": "난파선의 군주 크라켄",
+      "race": "kraken",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "촉수 조이기",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.462,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "먹물 분사",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.54,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "kraken_arm",
+        "kraken_leg",
+        "kraken_torso",
+        "kraken_heart",
+        "kraken_head",
+        "kraken_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "hydra_normal": {
+      "name": "히드라",
+      "race": "hydra",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "venom"
+      ],
+      "skills": [
+        {
+          "name": "머리 물기",
+          "type": "phys",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "독 브레스",
+          "type": "magic",
+          "cd": 4.6,
+          "power": 1.2,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 3.4,
+          "power": 0.85,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "hydra_arm",
+        "hydra_leg",
+        "hydra_torso",
+        "hydra_heart",
+        "hydra_head",
+        "hydra_brain",
+        "hydra_sp"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "hydra_boss": {
+      "name": "불사의 히드라",
+      "race": "hydra",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "venom",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "머리 물기",
+          "type": "phys",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "독 브레스",
+          "type": "magic",
+          "cd": 3.6,
+          "power": 1.32,
+          "base": "int",
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "꼬리 후려치기",
+          "type": "phys",
+          "cd": 2.7,
+          "power": 0.935,
+          "base": "str"
+        }
+      ],
+      "drops": [
+        "hydra_arm",
+        "hydra_leg",
+        "hydra_torso",
+        "hydra_heart",
+        "hydra_head",
+        "hydra_brain",
+        "hydra_sp"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "asura_normal": {
+      "name": "아수라",
+      "race": "asura",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "execution"
+      ],
+      "skills": [
+        {
+          "name": "육비 난타",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.2,
+          "base": "str",
+          "hits": 3
+        },
+        {
+          "name": "분노의 일갈",
+          "type": "magic",
+          "cd": 5.8,
+          "power": 1.4,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "asura_arm",
+        "asura_leg",
+        "asura_torso",
+        "asura_heart",
+        "asura_head",
+        "asura_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "asura_boss": {
+      "name": "삼면육비 아수라",
+      "race": "asura",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "frenzy",
+        "execution",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "육비 난타",
+          "type": "phys",
+          "cd": 1.6,
+          "power": 0.22,
+          "base": "str",
+          "hits": 3
+        },
+        {
+          "name": "분노의 일갈",
+          "type": "magic",
+          "cd": 4.5,
+          "power": 1.54,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "asura_arm",
+        "asura_leg",
+        "asura_torso",
+        "asura_heart",
+        "asura_head",
+        "asura_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "vampire_normal": {
+      "name": "뱀파이어",
+      "race": "vampire",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "흡혈 손톱",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.33,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "피의 속삭임",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.35,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "vampire_arm",
+        "vampire_leg",
+        "vampire_torso",
+        "vampire_heart",
+        "vampire_head",
+        "vampire_brain",
+        "vampire_sp"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "vampire_boss": {
+      "name": "혈족의 시조 뱀파이어",
+      "race": "vampire",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "lifesteal",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "흡혈 손톱",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.363,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "피의 속삭임",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.485,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "vampire_arm",
+        "vampire_leg",
+        "vampire_torso",
+        "vampire_heart",
+        "vampire_head",
+        "vampire_brain",
+        "vampire_sp"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "illithid_normal": {
+      "name": "일리시드",
+      "race": "illithid",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "tenacity",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "촉수 두뇌 흡입",
+          "type": "magic",
+          "cd": 2.6,
+          "power": 0.39,
+          "base": "int",
+          "hits": 2
+        },
+        {
+          "name": "정신 파쇄",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.35,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "illithid_arm",
+        "illithid_leg",
+        "illithid_torso",
+        "illithid_heart",
+        "illithid_head",
+        "illithid_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "illithid_boss": {
+      "name": "정신을 먹는 자 일리시드",
+      "race": "illithid",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "tenacity",
+        "hardened",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "촉수 두뇌 흡입",
+          "type": "magic",
+          "cd": 2,
+          "power": 0.429,
+          "base": "int",
+          "hits": 2
+        },
+        {
+          "name": "정신 파쇄",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.485,
+          "base": "int",
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "illithid_arm",
+        "illithid_leg",
+        "illithid_torso",
+        "illithid_heart",
+        "illithid_head",
+        "illithid_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "dragon_normal": {
+      "name": "드래곤",
+      "race": "dragon",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "hardened",
+        "spiked"
+      ],
+      "skills": [
+        {
+          "name": "용발톱",
+          "type": "phys",
+          "cd": 2.6,
+          "power": 0.39,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "용의 숨결",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.44,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "dragon_arm",
+        "dragon_leg",
+        "dragon_torso",
+        "dragon_heart",
+        "dragon_head",
+        "dragon_brain",
+        "dragon_sp"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "dragon_boss": {
+      "name": "고대룡",
+      "race": "dragon",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "hardened",
+        "spiked",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "용발톱",
+          "type": "phys",
+          "cd": 2,
+          "power": 0.429,
+          "base": "str",
+          "hits": 2
+        },
+        {
+          "name": "용의 숨결",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.584,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "dragon_arm",
+        "dragon_leg",
+        "dragon_torso",
+        "dragon_heart",
+        "dragon_head",
+        "dragon_brain",
+        "dragon_sp"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "titan_normal": {
+      "name": "타이탄",
+      "race": "titan",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "거인의 주먹",
+          "type": "phys",
+          "cd": 3.9,
+          "power": 1.02,
+          "base": "str"
+        },
+        {
+          "name": "거인의 일갈",
+          "type": "magic",
+          "cd": 6.5,
+          "power": 1.5,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "titan_arm",
+        "titan_leg",
+        "titan_torso",
+        "titan_heart",
+        "titan_head",
+        "titan_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "titan_boss": {
+      "name": "신들의 적 타이탄",
+      "race": "titan",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "거인의 주먹",
+          "type": "phys",
+          "cd": 3,
+          "power": 1.122,
+          "base": "str"
+        },
+        {
+          "name": "거인의 일갈",
+          "type": "magic",
+          "cd": 5.1,
+          "power": 1.65,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "titan_arm",
+        "titan_leg",
+        "titan_torso",
+        "titan_heart",
+        "titan_head",
+        "titan_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "worldtree_normal": {
+      "name": "세계수 화신",
+      "race": "worldtree",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened"
+      ],
+      "skills": [
+        {
+          "name": "뿌리 채찍",
+          "type": "phys",
+          "cd": 2.8,
+          "power": 0.42,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "생명의 빛",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.35,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "worldtree_arm",
+        "worldtree_leg",
+        "worldtree_torso",
+        "worldtree_heart",
+        "worldtree_head",
+        "worldtree_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "worldtree_boss": {
+      "name": "세계수의 의지",
+      "race": "worldtree",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "regen",
+        "hardened",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "뿌리 채찍",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.462,
+          "base": "str",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "생명의 빛",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.485,
+          "base": "int"
+        }
+      ],
+      "drops": [
+        "worldtree_arm",
+        "worldtree_leg",
+        "worldtree_torso",
+        "worldtree_heart",
+        "worldtree_head",
+        "worldtree_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "lich_normal": {
+      "name": "리치",
+      "race": "lich",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "regen"
+      ],
+      "skills": [
+        {
+          "name": "뼈 창",
+          "type": "magic",
+          "cd": 2.4,
+          "power": 0.36,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "죽음의 마법",
+          "type": "magic",
+          "cd": 5.2,
+          "power": 1.44,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "lich_arm",
+        "lich_leg",
+        "lich_torso",
+        "lich_heart",
+        "lich_head",
+        "lich_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "lich_boss": {
+      "name": "영겁의 리치",
+      "race": "lich",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "undead",
+        "regen",
+        "lifesteal"
+      ],
+      "skills": [
+        {
+          "name": "뼈 창",
+          "type": "magic",
+          "cd": 1.9,
+          "power": 0.396,
+          "base": "int",
+          "hits": 2,
+          "effects": [
+            {
+              "type": "poison",
+              "dps": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "name": "죽음의 마법",
+          "type": "magic",
+          "cd": 4.1,
+          "power": 1.584,
+          "base": "int",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "stun",
+              "dur": 1
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "lich_arm",
+        "lich_leg",
+        "lich_torso",
+        "lich_heart",
+        "lich_head",
+        "lich_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
+    },
+    "fenrir_normal": {
+      "name": "펜리르",
+      "race": "fenrir",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "frenzy"
+      ],
+      "skills": [
+        {
+          "name": "사슬 끊는 발톱",
+          "type": "phys",
+          "cd": 2.2,
+          "power": 0.22,
+          "base": "str",
+          "hits": 3,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "신의 아귀",
+          "type": "phys",
+          "cd": 5.2,
+          "power": 1.44,
+          "base": "str",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "fenrir_arm",
+        "fenrir_leg",
+        "fenrir_torso",
+        "fenrir_heart",
+        "fenrir_head",
+        "fenrir_brain"
+      ],
+      "grade": "normal",
+      "gen": true
+    },
+    "fenrir_boss": {
+      "name": "신을 삼키는 늑대",
+      "race": "fenrir",
+      "tier": "normal",
+      "stats": {},
+      "traits": [
+        "lifesteal",
+        "frenzy",
+        "tenacity"
+      ],
+      "skills": [
+        {
+          "name": "사슬 끊는 발톱",
+          "type": "phys",
+          "cd": 1.7,
+          "power": 0.242,
+          "base": "str",
+          "hits": 3,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "name": "신의 아귀",
+          "type": "phys",
+          "cd": 4.1,
+          "power": 1.584,
+          "base": "str",
+          "acc": 80,
+          "effects": [
+            {
+              "type": "bleed",
+              "dps": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ],
+      "drops": [
+        "fenrir_arm",
+        "fenrir_leg",
+        "fenrir_torso",
+        "fenrir_heart",
+        "fenrir_head",
+        "fenrir_brain"
+      ],
+      "grade": "transcend",
+      "gen": true,
+      "bossOnly": true
     }
   },
   "bossRankByFloor": [
@@ -3993,6 +8793,28 @@
       "D",
       "C",
       "B"
+    ],
+    [
+      "C",
+      "B"
+    ],
+    [
+      "C",
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "A",
+      "S"
+    ],
+    [
+      "A",
+      "S"
     ]
   ]
 }

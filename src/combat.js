@@ -58,7 +58,7 @@ export function enemyUnit(D, id, ctx) {
     maxHp: Math.max(1, Math.round(P.maxHp * gm * st.hp * tut * (def.hpMult || 1))),
     atk: P.atk * gm * st.atk * tut, dex: P.dex * gm * st.atk * tut, matk: P.matk * gm * st.atk * tut,
     def: P.def * dm * st.def, mdef: P.mdef * dm * st.def,
-    eva: P.eva, speed: P.speed, acc: P.acc, armAcc: 0,
+    eva: Math.min(D.config.derive.evaCap, P.eva + (D.config.enemyBonus?.eva || 0)), speed: P.speed, acc: P.acc + (D.config.enemyBonus?.acc || 0), armAcc: 0,
   };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
