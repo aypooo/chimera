@@ -98,8 +98,8 @@ export function tuneAll() {
     giantsteps: { cyclops: 6, titan: 3, behemoth: 3, ogre: 3 }, labyrinth: { minotaur: 6, basilisk: 3, cockatrice: 3, hydra: 2 }, ogrecamp: { ogre: 6, orc: 3, gnoll: 3, goblin: 2 }, slimepit: { slime: 6, abomination: 3, shoggoth: 3, mycoid: 2 },
   };
   for (const [id, w] of Object.entries(ENV_RACES)) if (env[id]) { env[id].raceWeights = w; delete env[id].raceBias; delete env[id].bias; }
-  // 광란: 주는 '직접' 피해만 +20%(지속 피해·보호막 제외), 회피 -10, 스킬 시전 시 확률로 충전 중인 다른 스킬 쿨타임 초기화
-  Object.assign(tr.frenzy, { desc: '주는 직접 피해 +{pct}% (중첩당, 독·화상 같은 지속 피해와 보호막은 제외), 회피 -{evaLoss}. 스킬을 쓸 때 {resetPct}% 확률(중첩당, 최대 {resetMax}%)로 충전 중인 다른 스킬의 쿨타임이 처음부터 다시 시작', resetPct: 15, resetMax: 60 });
+  // 광란: 주는 '직접' 피해만 +20%(지속 피해·보호막 제외), 회피 -10, 시전하려는 순간 확률로 시전 실패(그 스킬 쿨타임 다시)
+  Object.assign(tr.frenzy, { desc: '주는 직접 피해 +{pct}% (중첩당, 독·화상 같은 지속 피해와 보호막은 제외), 회피 -{evaLoss}. 스킬을 시전하려는 순간 {resetPct}% 확률(중첩당, 최대 {resetMax}%)로 시전에 실패하고 그 스킬의 쿨타임이 처음부터 다시 돎', resetPct: 15, resetMax: 60 });
   // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });

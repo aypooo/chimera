@@ -89,7 +89,7 @@ export class Battle {
     return s;
   }
   evaOf(u) {
-    let e = u.eva + (this.mods.evaAdd || 0) - (u.traits.frenzy || 0) * this.T.frenzy.evaLoss;
+    let e = u.eva + (this.mods.evaAdd || 0) - (u.side === 'player' ? 0 : (u.traits.frenzy || 0) * this.T.frenzy.evaLoss); // 플레이어의 광란 회피 감소는 능력치(화면 표시)에 이미 들어 있다
     if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
     return Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
   }
@@ -147,10 +147,10 @@ export class Battle {
 
   useSkill(u, s) {
     s.t = 0; s.ready = false;
-    const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 스킬을 쓸 때 확률로 충전 중이던 다른 스킬의 쿨타임이 처음부터 다시 시작
+    const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 시전하려는 순간 확률로 집중이 흐트러져 그 스킬의 쿨타임이 처음부터 다시 돈다(시전 실패)
     if (fz && FZ.resetPct && rnd() * 100 < Math.min(FZ.resetMax ?? 60, fz * FZ.resetPct)) {
-      let n = 0; for (const o of u.skills) if (o !== s && !o.ready && o.t > 0) { o.t = 0; n++; }
-      if (n) { this.say(`${u.name}: 광란! 집중이 흐트러져 다른 스킬 ${n}개의 쿨타임이 처음부터`, 'dim'); this.emit('float', { u, text: '광란 쿨 초기화', cls: 'status' }); }
+      this.say(`${u.name}: 광란! ${s.name} 시전 실패 — 쿨타임 다시`, 'dim'); this.emit('float', { u, text: '시전 실패', cls: 'miss' });
+      return;
     }
     if (s.type === 'buff') {
       u.buffs.push({ dmgMult: s.buff.dmgMult, left: s.buff.dur });

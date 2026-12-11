@@ -607,6 +607,7 @@ export function computePlayer(D, body, opts = {}) {
   const before = { def: c.def, eva: c.eva, speed: c.speed };
   c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva * balance.evaMult + balance.evaAdd));
   c.speed *= balance.speedMult;
+  if (traits.frenzy && D.traits.frenzy) c.eva = Math.max(0, c.eva - traits.frenzy * (D.traits.frenzy.evaLoss || 0)); // 광란: 회피 감소(화면에 표시되는 회피에 반영)
   c.def = Math.round(c.def * balance.defMult);
   // 큰 파츠의 무게 페널티
   let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
