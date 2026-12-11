@@ -1,8 +1,13 @@
 // 사람 플레이 기록 분석. 사용: 게임 메뉴의 '플레이 기록 복사'로 복사한 JSON을 파일로 저장한 뒤
 //   node tools/analyze-runs.mjs runs.json
 import { readFileSync } from 'node:fs';
-const j = JSON.parse(readFileSync(process.argv[2] || 'runs.json', 'utf8'));
-const runs = j.runs || j;
+// 입력: ① '플레이 기록 복사'로 받은 JSON 파일, 또는 ② 친구들이 보낸 'CHIMERA1:...' 코드가 줄마다 들어 있는 텍스트 파일(메신저 대화 내보내기·붙여넣기 모두 가능)
+const raw = readFileSync(process.argv[2] || 'runs.json', 'utf8');
+let runs;
+if (raw.includes('CHIMERA1:')) {
+  runs = [...raw.matchAll(/CHIMERA1:([A-Za-z0-9+/=]+)/g)].map((m) => JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')));
+} else { const j = JSON.parse(raw); runs = j.runs || j; }
+runs = [...new Map(runs.map((r, i) => [r.id || i, r])).values()]; // 같은 판을 두 번 받아도 한 번만 센다
 const n = runs.length;
 if (!n) { console.log('기록이 없습니다.'); process.exit(0); }
 const maxFloor = Math.max(...runs.map((r) => r.floor || 1));

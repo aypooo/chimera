@@ -87,6 +87,23 @@ async function uploadRuns(manual = false) {
   } catch { if (manual) toast('기록을 보내지 못했어요'); }
 }
 function shareText() { const v = shareState(); return v === 'on' ? '🟢 기록 공유 켜짐' : v === 'off' ? '⚪ 기록 공유 꺼짐' : '⚪ 기록 공유(미정)'; }
+// 로그인 없이 보내기: 이번 판 요약을 'CHIMERA1:'로 시작하는 짧은 코드(JSON을 base64로)로 만들어, 폰에서는 공유 창(메신저 선택), 그 밖에는 복사로 보낸다.
+// 받은 코드는 tools/analyze-runs.mjs 로 한꺼번에 분석한다.
+function runCode(run) {
+  const bytes = new TextEncoder().encode(JSON.stringify(run));
+  let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+  return 'CHIMERA1:' + btoa(bin);
+}
+async function sendRun() {
+  const all = loadRuns();
+  const run = all[all.length - 1];
+  if (!run) { toast('아직 보낼 기록이 없어요'); return; }
+  const text = `키메라 테스트 결과\n${runCode(run)}`;
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  Promise.resolve(navigator.clipboard?.writeText(text)).then(() => toast('결과를 복사했어요. 메신저에 붙여넣어 보내 주세요'), () => toast('복사가 막혀 있어요'));
+}
 function copyRuns() {
   const all = loadRuns();
   if (!all.length) { toast('아직 저장된 기록이 없어요. 한 판을 끝내면 쌓여요'); return; }
@@ -2147,7 +2164,8 @@ function renderEnd() {
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
-    ${shareState() === null ? `<div class="hint-card" style="position:static;transform:none;width:auto;margin:10px 0;display:block"><div class="hint-body">플레이 기록(어떤 파츠로 몇 번째 전투에서 쓰러졌는지 등)을 개발자에게 보내 밸런스를 맞추는 데 쓸까요? 이름·이메일은 보내지 않고, 보낸 시각은 개발자가 볼 수 있어요. 메뉴에서 언제든 끌 수 있어요.</div><div style="margin-top:8px"><button class="big" data-act="share-on">보내기 허용</button> <button data-act="share-off">보내지 않기</button></div></div>` : ''}
+    <p class="dim">친구 테스터라면 아래 버튼으로 이번 판 결과를 보내 주세요(이름·계정 정보는 안 담겨요).</p>
+    <button class="big" data-act="send-run">이번 판 결과 보내기</button>
     <button data-act="runs-copy">플레이 기록 복사</button>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
@@ -2337,7 +2355,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
-        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-on': () => setShare('on'), 'share-off': () => setShare('off'), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'runs-copy': copyRuns, 'runs-clear': clearRuns,
+        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-on': () => setShare('on'), 'share-off': () => setShare('off'), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'send-run': sendRun, 'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
