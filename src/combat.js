@@ -147,6 +147,11 @@ export class Battle {
 
   useSkill(u, s) {
     s.t = 0; s.ready = false;
+    const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 스킬을 쓸 때 확률로 충전 중이던 다른 스킬의 쿨타임이 처음부터 다시 시작
+    if (fz && FZ.resetPct && rnd() * 100 < Math.min(FZ.resetMax ?? 60, fz * FZ.resetPct)) {
+      let n = 0; for (const o of u.skills) if (o !== s && !o.ready && o.t > 0) { o.t = 0; n++; }
+      if (n) { this.say(`${u.name}: 광란! 집중이 흐트러져 다른 스킬 ${n}개의 쿨타임이 처음부터`, 'dim'); this.emit('float', { u, text: '광란 쿨 초기화', cls: 'status' }); }
+    }
     if (s.type === 'buff') {
       u.buffs.push({ dmgMult: s.buff.dmgMult, left: s.buff.dur });
       this.say(`${u.name}: ${s.name}! (피해 +${Math.round(s.buff.dmgMult * 100)}%)`, 'buff');

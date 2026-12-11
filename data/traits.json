@@ -20,9 +20,11 @@
   },
   "frenzy": {
     "name": "광란",
-    "desc": "주는 피해 +{pct}% (중첩당), 회피 -{evaLoss}",
+    "desc": "주는 직접 피해 +{pct}% (중첩당, 독·화상 같은 지속 피해와 보호막은 제외), 회피 -{evaLoss}. 스킬을 쓸 때 {resetPct}% 확률(중첩당, 최대 {resetMax}%)로 충전 중인 다른 스킬의 쿨타임이 처음부터 다시 시작",
     "pct": 20,
-    "evaLoss": 10
+    "evaLoss": 10,
+    "resetPct": 15,
+    "resetMax": 60
   },
   "tenacity": {
     "name": "불굴",
