@@ -646,7 +646,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 /* 적 초상: 종족 시작 몸을 작게 */
 .portrait { position: relative; display: inline-block; flex: none; vertical-align: middle; margin-right: 6px; }
-.portrait .pp { position: absolute; display: block; pointer-events: none; }
+.portrait .pp { position: absolute; display: block; pointer-events: none; background: transparent !important; border: 0 !important; }
 .portrait .vart-svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .unit .uportrait { float: right; margin: 0 0 4px 8px; min-height: 8px; opacity: .95; }
 .unit.dead .uportrait { filter: grayscale(1) brightness(.6); }

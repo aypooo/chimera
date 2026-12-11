@@ -1916,7 +1916,17 @@ function racePortrait(race, maxPx = 64) {
     const x0 = Math.min(...items.map((i) => i.q.x)), y0 = Math.min(...items.map((i) => i.q.y));
     const bw = Math.max(...items.map((i) => i.q.x + i.w)) - x0, bh = Math.max(...items.map((i) => i.q.y + i.h)) - y0;
     const cs = Math.max(3, Math.min(9, Math.floor(maxPx / Math.max(bw, bh))));
-    const spans = items.map(({ q, w, h }) => `<span class="pp race-${D.parts[q.id].race}" style="left:${(q.x - x0) * cs}px;top:${(q.y - y0) * cs}px;width:${w * cs}px;height:${h * cs}px">${artSvg(D, q.id, rotOf(q), 'vart-svg', 'xMidYMid meet')}</span>`).join('');
+    // 파츠 그림 가장자리의 빈 여백 때문에 벌어져 보이므로, 몸통 쪽으로 살짝 당겨 겹치고 조금 키운다
+    const torso = items.find((i) => i.q === mainTorso(D, body)) || items[0];
+    const tcx = torso.q.x + torso.w / 2, tcy = torso.q.y + torso.h / 2, pull = cs * 0.4, grow = cs * 0.5;
+    const spans = items.map(({ q, w, h }) => {
+      let dx = 0, dy = 0;
+      if (q !== torso.q) {
+        const ex = tcx - (q.x + w / 2), ey = tcy - (q.y + h / 2);
+        if (Math.abs(ex) * (torso.h + h) >= Math.abs(ey) * (torso.w + w)) dx = Math.sign(ex) * pull; else dy = Math.sign(ey) * pull;
+      }
+      return `<span class="pp race-${D.parts[q.id].race}" style="left:${(q.x - x0) * cs + dx - grow / 2}px;top:${(q.y - y0) * cs + dy - grow / 2}px;width:${w * cs + grow}px;height:${h * cs + grow}px">${artSvg(D, q.id, rotOf(q), 'vart-svg', 'xMidYMid meet')}</span>`;
+    }).join('');
     html = `<span class="portrait" style="width:${bw * cs}px;height:${bh * cs}px">${spans}</span>`;
   } catch (e) { html = ''; }
   return (portraitCache[key] = html);
