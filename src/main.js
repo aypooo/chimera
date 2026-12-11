@@ -382,7 +382,7 @@ function planDrop(g, x, y) {
   if (g === 'body' && D.parts[S.held.id].slot === 'torso') {
     const old = curTorso();
     const onTorso = (q && q === old) || G.cells[y]?.[x]?.zone === 'torso';
-    if (onTorso || !old) {
+    if (onTorso) { // 몸통 칸을 누를 때만 교체·복귀. 다른 곳을 누르면 머리처럼 그 자리에 놓는다(몸통 칸으로 돌아와야 진행)
       const tp = torsoPlan(D, G, S.held, old);
       // 몸통이 커져서 새로 생기는 칸만큼 살점이 든다
       if (tp.opened.length > S.flesh) return { type: 'torso-poor', q: old, tp };
