@@ -201,9 +201,9 @@ export class Battle {
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
-      if (s.bound?.stun) { t.stun = Math.max(t.stun, this.T.stun.dur * (1 - this.resistOf(t, 'steadfast'))); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
+      if (s.bound?.stun) this.stunUnit(t, this.T.stun.dur);
       for (const e of s.effects || []) {
-        if (e.type === 'stun') { t.stun = Math.max(t.stun, e.dur * (1 - this.resistOf(t, 'steadfast'))); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
+        if (e.type === 'stun') this.stunUnit(t, e.dur);
         else this.addDot(t, e.type, e.dps, e.dur);
       }
     }
@@ -216,9 +216,16 @@ export class Battle {
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
   resistOf(u, trait) { return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
+  // 기절: 시간만큼 행동 불가 + 충전 중이던 스킬은 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성이 시간을 줄인다.
+  stunUnit(t, dur) {
+    dur *= 1 - this.resistOf(t, 'steadfast');
+    if (dur <= 0 || t.dead) return;
+    t.stun = Math.max(t.stun, dur);
+    for (const s of t.skills) if (!s.ready) s.t = 0;
+    this.emit('float', { u: t, text: '기절', cls: 'status' });
+  }
   addDot(u, kind, dps, dur) {
     if (u.dead) return;
-    if (kind === 'bleed' && u.traits.hardened) return;
     const res = this.resistOf(u, { poison: 'antidote', bleed: 'clot', burn: 'fireproof' }[kind]);
     if (res >= 1) return;
     dps *= 1 - res;
