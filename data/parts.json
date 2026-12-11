@@ -369,7 +369,7 @@
       "name": "뼈 가시",
       "type": "magic",
       "cd": 2.2,
-      "power": 0.294,
+      "power": 0.353,
       "hits": 2,
       "base": "int"
     },
@@ -402,8 +402,8 @@
     "skill": {
       "name": "저주",
       "type": "magic",
-      "cd": 4.6,
-      "power": 1.3,
+      "cd": 5.2,
+      "power": 1.56,
       "base": "int"
     },
     "grade": "chief",
@@ -694,7 +694,7 @@
       "name": "괴성",
       "type": "magic",
       "cd": 6,
-      "power": 0.3,
+      "power": 0.36,
       "base": "int"
     },
     "grade": "normal",
@@ -1191,7 +1191,7 @@
       "name": "포효",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.2,
+      "power": 1.44,
       "base": "int"
     },
     "sockets": {
@@ -1391,7 +1391,7 @@
       "name": "화염구",
       "type": "magic",
       "cd": 3,
-      "power": 1,
+      "power": 1.2,
       "base": "int"
     },
     "grade": "normal",
@@ -1422,7 +1422,7 @@
       "name": "불씨 저주",
       "type": "magic",
       "cd": 4,
-      "power": 0.8,
+      "power": 0.96,
       "base": "int"
     },
     "grade": "chief",
@@ -1516,8 +1516,8 @@
     "skill": {
       "name": "가시덩굴",
       "type": "magic",
-      "cd": 3,
-      "power": 0.9,
+      "cd": 3.4,
+      "power": 1.08,
       "base": "int"
     },
     "grade": "normal",
@@ -1638,7 +1638,7 @@
       "name": "휘감기",
       "type": "magic",
       "cd": 4.5,
-      "power": 0.6,
+      "power": 0.72,
       "base": "int"
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
@@ -1666,7 +1666,7 @@
       "name": "물의 창",
       "type": "magic",
       "cd": 3.2,
-      "power": 1.2,
+      "power": 1.44,
       "base": "int",
       "acc": 90
     },
@@ -1699,7 +1699,7 @@
       "name": "매혹의 노래",
       "type": "magic",
       "cd": 6,
-      "power": 0.5,
+      "power": 0.6,
       "base": "int"
     },
     "grade": "elite",
@@ -2238,8 +2238,8 @@
     "skill": {
       "name": "석화 파동",
       "type": "magic",
-      "cd": 3.2,
-      "power": 0.9,
+      "cd": 3.7,
+      "power": 1.08,
       "base": "int"
     },
     "grade": "normal",
@@ -2270,7 +2270,7 @@
       "name": "석화의 눈길",
       "type": "magic",
       "cd": 6,
-      "power": 0.4,
+      "power": 0.48,
       "base": "int"
     },
     "grade": "normal",
@@ -2363,7 +2363,7 @@
       "name": "포자 뿜기",
       "type": "magic",
       "cd": 3,
-      "power": 0.7,
+      "power": 0.84,
       "base": "int"
     },
     "grade": "normal",
@@ -2411,7 +2411,7 @@
       "name": "환각 포자",
       "type": "magic",
       "cd": 5,
-      "power": 0.5,
+      "power": 0.6,
       "base": "int"
     },
     "grade": "normal",
@@ -2559,7 +2559,7 @@
       "name": "외눈 노려보기",
       "type": "magic",
       "cd": 6,
-      "power": 0.54,
+      "power": 0.648,
       "base": "int"
     },
     "grade": "chief",
@@ -3026,7 +3026,7 @@
       "name": "분해 광선",
       "type": "magic",
       "cd": 5.9,
-      "power": 1.5,
+      "power": 1.8,
       "base": "int"
     },
     "grade": "chief",
@@ -3068,8 +3068,8 @@
     "skill": {
       "name": "정신 채찍",
       "type": "magic",
-      "cd": 2.8,
-      "power": 0.95,
+      "cd": 3.2,
+      "power": 1.14,
       "base": "int",
       "acc": 90
     },
@@ -3425,7 +3425,7 @@
       "name": "웃음소리",
       "type": "magic",
       "cd": 5.8,
-      "power": 1,
+      "power": 1.2,
       "base": "int"
     },
     "gen": true
@@ -3528,7 +3528,9 @@
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -3552,7 +3554,8 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "coldblood"
     ],
     "grade": "normal",
     "rank": "D",
@@ -3583,7 +3586,9 @@
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -3610,7 +3615,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -3629,7 +3636,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "chief",
     "rank": "D",
     "core": true,
@@ -3735,7 +3744,7 @@
       "name": "함정 신호",
       "type": "magic",
       "cd": 5.8,
-      "power": 1,
+      "power": 1.2,
       "base": "int"
     },
     "gen": true
@@ -3874,7 +3883,7 @@
       "name": "가루 뿌리기",
       "type": "magic",
       "cd": 4.6,
-      "power": 1,
+      "power": 1.2,
       "base": "int"
     },
     "gen": true
@@ -3900,7 +3909,7 @@
       "name": "요정 마법",
       "type": "magic",
       "cd": 2.2,
-      "power": 0.66,
+      "power": 0.792,
       "base": "int"
     },
     "gen": true
@@ -4038,7 +4047,7 @@
       "name": "역병 숨결",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.1,
+      "power": 1.32,
       "base": "int"
     },
     "gen": true
@@ -4212,8 +4221,9 @@
       "name": "바다의 노래",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.2,
-      "base": "int"
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -4238,7 +4248,7 @@
       "name": "물대포",
       "type": "magic",
       "cd": 2.6,
-      "power": 0.78,
+      "power": 0.936,
       "base": "int"
     },
     "gen": true
@@ -4348,8 +4358,9 @@
       "name": "비명",
       "type": "magic",
       "cd": 6.3,
-      "power": 1.21,
-      "base": "int"
+      "power": 1.452,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -4439,16 +4450,18 @@
     "race": "wyvern",
     "slot": "torso",
     "size": [
-      3,
-      2
+      2,
+      4
     ],
     "stats": {
-      "vit": 4,
-      "str": 2,
+      "vit": 5,
+      "str": 3,
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -4472,7 +4485,8 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "fireproof"
     ],
     "grade": "normal",
     "rank": "C",
@@ -4491,26 +4505,36 @@
     "gen": true
   },
   "wyvern_arm": {
-    "name": "와이번 팔",
+    "name": "와이번 앞날개",
     "race": "wyvern",
-    "slot": "arm",
+    "slot": "wing",
     "size": [
-      1,
-      3
+      3,
+      2
     ],
     "stats": {
-      "str": 3,
-      "agi": 2,
+      "str": 4,
+      "agi": 3,
       "int": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "fireproof"
     ],
     "grade": "normal",
     "rank": "C",
     "core": false,
+    "shape": [
+      "XXX",
+      "XX."
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
     "skill": {
-      "name": "발톱 할퀴기",
+      "name": "날개 발톱",
       "type": "phys",
       "cd": 2.2,
       "power": 0.33,
@@ -4532,7 +4556,9 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -4553,7 +4579,8 @@
       "int": -1
     },
     "traits": [
-      "venom"
+      "venom",
+      "fireproof"
     ],
     "grade": "chief",
     "rank": "C",
@@ -4829,7 +4856,7 @@
       "name": "잎새 폭풍",
       "type": "magic",
       "cd": 5.2,
-      "power": 1.08,
+      "power": 1.296,
       "base": "int"
     },
     "gen": true
@@ -4965,7 +4992,7 @@
       "name": "석화의 시선",
       "type": "magic",
       "cd": 4.6,
-      "power": 1.04,
+      "power": 1.248,
       "base": "int"
     },
     "gen": true
@@ -4991,7 +5018,7 @@
       "name": "석화 가루",
       "type": "magic",
       "cd": 2.4,
-      "power": 0.36,
+      "power": 0.432,
       "base": "int",
       "hits": 2
     },
@@ -5132,8 +5159,9 @@
       "name": "매혹",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.2,
-      "base": "int"
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -5159,8 +5187,8 @@
     "skill": {
       "name": "생기 흡수",
       "type": "magic",
-      "cd": 2.8,
-      "power": 0.84,
+      "cd": 3.2,
+      "power": 1.008,
       "base": "int"
     },
     "gen": true
@@ -5300,8 +5328,9 @@
       "name": "공포의 시선",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.2,
-      "base": "int"
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -5326,7 +5355,7 @@
       "name": "냉기 손길",
       "type": "magic",
       "cd": 2.6,
-      "power": 0.78,
+      "power": 0.936,
       "base": "int"
     },
     "gen": true
@@ -5615,9 +5644,10 @@
     "skill": {
       "name": "화염 숨결",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.26,
-      "base": "int"
+      "cd": 5.9,
+      "power": 1.512,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -5644,7 +5674,7 @@
       "name": "불꽃 채찍",
       "type": "magic",
       "cd": 2.6,
-      "power": 0.39,
+      "power": 0.468,
       "base": "int",
       "hits": 2
     },
@@ -5757,9 +5787,10 @@
     "skill": {
       "name": "정신 오염",
       "type": "magic",
-      "cd": 5.8,
-      "power": 1.3,
-      "base": "int"
+      "cd": 6.5,
+      "power": 1.56,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -5898,8 +5929,9 @@
       "name": "실 토하기",
       "type": "magic",
       "cd": 5.2,
-      "power": 1.17,
-      "base": "int"
+      "power": 1.404,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -6039,7 +6071,7 @@
       "name": "석화 시선",
       "type": "magic",
       "cd": 6.5,
-      "power": 1.5,
+      "power": 1.8,
       "base": "int",
       "acc": 80
     },
@@ -6197,12 +6229,12 @@
     "race": "behemoth",
     "slot": "head",
     "size": [
-      2,
-      2
+      3,
+      3
     ],
     "stats": {
-      "str": 7,
-      "dur": 2,
+      "str": 11,
+      "dur": 3,
       "agi": -1
     },
     "traits": [],
@@ -6534,9 +6566,10 @@
     "skill": {
       "name": "재의 숨결",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.35,
-      "base": "int"
+      "cd": 5.9,
+      "power": 1.62,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -6563,7 +6596,7 @@
       "name": "불꽃 깃털",
       "type": "magic",
       "cd": 2.4,
-      "power": 0.36,
+      "power": 0.432,
       "base": "int",
       "hits": 2
     },
@@ -6705,8 +6738,8 @@
     "skill": {
       "name": "먹물 분사",
       "type": "magic",
-      "cd": 5.8,
-      "power": 1.4,
+      "cd": 6.5,
+      "power": 1.68,
       "base": "int",
       "acc": 80
     },
@@ -6849,8 +6882,9 @@
       "name": "독 브레스",
       "type": "magic",
       "cd": 4.6,
-      "power": 1.2,
-      "base": "int"
+      "power": 1.44,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -7203,9 +7237,10 @@
     "skill": {
       "name": "피의 속삭임",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.35,
-      "base": "int"
+      "cd": 5.9,
+      "power": 1.62,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -7373,9 +7408,10 @@
     "skill": {
       "name": "정신 파쇄",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.35,
-      "base": "int"
+      "cd": 5.9,
+      "power": 1.62,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -7402,7 +7438,7 @@
       "name": "촉수 두뇌 흡입",
       "type": "magic",
       "cd": 2.6,
-      "power": 0.39,
+      "power": 0.468,
       "base": "int",
       "hits": 2
     },
@@ -7477,7 +7513,9 @@
       "dur": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7502,7 +7540,8 @@
     },
     "traits": [
       "bleed",
-      "spellpierce"
+      "spellpierce",
+      "fireproof"
     ],
     "grade": "normal",
     "rank": "S",
@@ -7514,8 +7553,8 @@
     "skill": {
       "name": "용의 숨결",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.44,
+      "cd": 5.9,
+      "power": 1.728,
       "base": "int",
       "acc": 80
     },
@@ -7534,7 +7573,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7561,7 +7602,9 @@
       "dur": 4,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7591,7 +7634,9 @@
       "dur": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7622,7 +7667,9 @@
       "dur": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "chief",
     "rank": "S",
     "core": true,
@@ -7726,7 +7773,7 @@
       "name": "거인의 일갈",
       "type": "magic",
       "cd": 6.5,
-      "power": 1.5,
+      "power": 1.8,
       "base": "int",
       "acc": 80
     },
@@ -7867,9 +7914,10 @@
     "skill": {
       "name": "생명의 빛",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.35,
-      "base": "int"
+      "cd": 5.9,
+      "power": 1.62,
+      "base": "int",
+      "acc": 80
     },
     "gen": true
   },
@@ -8011,8 +8059,8 @@
     "skill": {
       "name": "죽음의 마법",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.44,
+      "cd": 5.9,
+      "power": 1.728,
       "base": "int",
       "acc": 80
     },
@@ -8041,7 +8089,7 @@
       "name": "뼈 창",
       "type": "magic",
       "cd": 2.4,
-      "power": 0.36,
+      "power": 0.432,
       "base": "int",
       "hits": 2
     },

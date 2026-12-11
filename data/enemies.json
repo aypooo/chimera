@@ -1009,8 +1009,8 @@
         {
           "name": "뼈 가시",
           "type": "magic",
-          "cd": 2.2,
-          "power": 0.425,
+          "cd": 2.5,
+          "power": 0.51,
           "base": "int",
           "hits": 2
         }
@@ -1043,8 +1043,8 @@
         {
           "name": "뼈 가시",
           "type": "magic",
-          "cd": 2.2,
-          "power": 0.425,
+          "cd": 2.5,
+          "power": 0.51,
           "base": "int",
           "hits": 2
         },
@@ -1052,7 +1052,7 @@
           "name": "저주",
           "type": "magic",
           "cd": 5.2,
-          "power": 1.1,
+          "power": 1.32,
           "effects": [
             {
               "type": "poison",
@@ -1136,7 +1136,7 @@
           "name": "거미줄",
           "type": "magic",
           "cd": 6,
-          "power": 0.4,
+          "power": 0.48,
           "effects": [
             {
               "type": "stun",
@@ -1221,7 +1221,7 @@
           "name": "괴성",
           "type": "magic",
           "cd": 6,
-          "power": 0.4,
+          "power": 0.48,
           "effects": [
             {
               "type": "stun",
@@ -1538,8 +1538,8 @@
         {
           "name": "뼈 가시",
           "type": "magic",
-          "cd": 2.2,
-          "power": 0.425,
+          "cd": 2.5,
+          "power": 0.51,
           "base": "int",
           "hits": 2
         },
@@ -1547,7 +1547,7 @@
           "name": "저주",
           "type": "magic",
           "cd": 5.2,
-          "power": 1.1,
+          "power": 1.32,
           "effects": [
             {
               "type": "poison",
@@ -1984,7 +1984,7 @@
           "name": "포효",
           "type": "magic",
           "cd": 5.8,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int"
         }
       ],
@@ -2029,8 +2029,8 @@
         {
           "name": "포효",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.3,
+          "cd": 5.9,
+          "power": 1.56,
           "base": "int"
         }
       ],
@@ -2066,7 +2066,7 @@
           "name": "화염구",
           "type": "magic",
           "cd": 3,
-          "power": 1,
+          "power": 1.2,
           "base": "int"
         }
       ],
@@ -2099,14 +2099,14 @@
           "name": "화염구",
           "type": "magic",
           "cd": 2.8,
-          "power": 1,
+          "power": 1.2,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
           "cd": 4,
-          "power": 0.8,
+          "power": 0.96,
           "effects": [
             {
               "type": "poison",
@@ -2149,14 +2149,14 @@
           "name": "화염구",
           "type": "magic",
           "cd": 2.5,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
-          "cd": 4,
-          "power": 0.9,
+          "cd": 4.6,
+          "power": 1.08,
           "effects": [
             {
               "type": "poison",
@@ -2198,15 +2198,15 @@
         {
           "name": "지옥불",
           "type": "magic",
-          "cd": 2.3,
-          "power": 1.3,
+          "cd": 2.6,
+          "power": 1.56,
           "base": "int"
         },
         {
           "name": "불씨 저주",
           "type": "magic",
           "cd": 4.1,
-          "power": 1,
+          "power": 1.2,
           "effects": [
             {
               "type": "poison",
@@ -2247,8 +2247,8 @@
         {
           "name": "가시덩굴",
           "type": "magic",
-          "cd": 3,
-          "power": 0.9,
+          "cd": 3.4,
+          "power": 1.08,
           "base": "int"
         }
       ],
@@ -2281,8 +2281,8 @@
         {
           "name": "가시덩굴",
           "type": "magic",
-          "cd": 3,
-          "power": 0.9,
+          "cd": 3.4,
+          "power": 1.08,
           "effects": [
             {
               "type": "bleed",
@@ -2325,7 +2325,7 @@
           "name": "가시덩굴",
           "type": "magic",
           "cd": 3.2,
-          "power": 1,
+          "power": 1.2,
           "effects": [
             {
               "type": "bleed",
@@ -2368,7 +2368,7 @@
           "name": "세계수의 분노",
           "type": "magic",
           "cd": 3,
-          "power": 1.2,
+          "power": 1.44,
           "effects": [
             {
               "type": "bleed",
@@ -2407,14 +2407,14 @@
           "name": "물의 창",
           "type": "magic",
           "cd": 3.2,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int"
         },
         {
           "name": "휘감기",
           "type": "magic",
           "cd": 4.5,
-          "power": 0.6,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",
@@ -2452,14 +2452,14 @@
           "name": "물의 창",
           "type": "magic",
           "cd": 3,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int"
         },
         {
           "name": "매혹의 노래",
           "type": "magic",
           "cd": 6,
-          "power": 0.5,
+          "power": 0.6,
           "effects": [
             {
               "type": "stun",
@@ -2500,14 +2500,14 @@
           "name": "물의 창",
           "type": "magic",
           "cd": 2.8,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int"
         },
         {
           "name": "매혹의 노래",
           "type": "magic",
           "cd": 5.5,
-          "power": 0.6,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",
@@ -2548,15 +2548,15 @@
         {
           "name": "해일",
           "type": "magic",
-          "cd": 2.8,
-          "power": 1.4,
+          "cd": 3.2,
+          "power": 1.68,
           "base": "int"
         },
         {
           "name": "매혹의 노래",
           "type": "magic",
           "cd": 5,
-          "power": 0.7,
+          "power": 0.84,
           "effects": [
             {
               "type": "stun",
@@ -2993,7 +2993,7 @@
           "name": "석화의 눈길",
           "type": "magic",
           "cd": 6,
-          "power": 0.4,
+          "power": 0.48,
           "effects": [
             {
               "type": "stun",
@@ -3042,7 +3042,7 @@
           "name": "석화의 눈길",
           "type": "magic",
           "cd": 5.5,
-          "power": 0.5,
+          "power": 0.6,
           "effects": [
             {
               "type": "stun",
@@ -3092,7 +3092,7 @@
           "name": "석화의 눈길",
           "type": "magic",
           "cd": 5,
-          "power": 0.6,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",
@@ -3142,7 +3142,7 @@
           "name": "괴성",
           "type": "magic",
           "cd": 5,
-          "power": 0.4,
+          "power": 0.48,
           "effects": [
             {
               "type": "stun",
@@ -3235,14 +3235,14 @@
           "name": "뼈 베기",
           "type": "magic",
           "cd": 2.5,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int"
         },
         {
           "name": "저주",
           "type": "magic",
           "cd": 4.6,
-          "power": 1.2,
+          "power": 1.44,
           "effects": [
             {
               "type": "poison",
@@ -3284,7 +3284,7 @@
           "name": "포자 뿜기",
           "type": "magic",
           "cd": 3,
-          "power": 0.7,
+          "power": 0.84,
           "effects": [
             {
               "type": "poison",
@@ -3324,7 +3324,7 @@
           "name": "포자 뿜기",
           "type": "magic",
           "cd": 2.8,
-          "power": 0.8,
+          "power": 0.96,
           "effects": [
             {
               "type": "poison",
@@ -3338,7 +3338,7 @@
           "name": "환각 포자",
           "type": "magic",
           "cd": 5,
-          "power": 0.5,
+          "power": 0.6,
           "effects": [
             {
               "type": "stun",
@@ -3378,8 +3378,8 @@
         {
           "name": "포자 뿜기",
           "type": "magic",
-          "cd": 2.6,
-          "power": 0.9,
+          "cd": 3,
+          "power": 1.08,
           "effects": [
             {
               "type": "poison",
@@ -3393,7 +3393,7 @@
           "name": "환각 포자",
           "type": "magic",
           "cd": 4.6,
-          "power": 0.6,
+          "power": 0.72,
           "effects": [
             {
               "type": "stun",
@@ -3436,7 +3436,7 @@
           "name": "포자 폭풍",
           "type": "magic",
           "cd": 2.8,
-          "power": 1.1,
+          "power": 1.32,
           "effects": [
             {
               "type": "poison",
@@ -3450,7 +3450,7 @@
           "name": "환각 포자",
           "type": "magic",
           "cd": 4.2,
-          "power": 0.7,
+          "power": 0.84,
           "effects": [
             {
               "type": "stun",
@@ -3901,7 +3901,7 @@
           "name": "거미줄",
           "type": "magic",
           "cd": 6,
-          "power": 0.3,
+          "power": 0.36,
           "effects": [
             {
               "type": "stun",
@@ -4115,7 +4115,7 @@
           "name": "산성 액",
           "type": "magic",
           "cd": 3.4,
-          "power": 0.72,
+          "power": 0.864,
           "base": "int",
           "effects": [
             {
@@ -4155,7 +4155,7 @@
           "name": "산성 액",
           "type": "magic",
           "cd": 3,
-          "power": 0.81,
+          "power": 0.972,
           "base": "int",
           "effects": [
             {
@@ -4201,8 +4201,8 @@
         {
           "name": "산성 액",
           "type": "magic",
-          "cd": 2.8,
-          "power": 0.9,
+          "cd": 3.2,
+          "power": 1.08,
           "base": "int",
           "effects": [
             {
@@ -4251,7 +4251,7 @@
           "name": "산성 폭발",
           "type": "magic",
           "cd": 3,
-          "power": 1.08,
+          "power": 1.296,
           "base": "int",
           "effects": [
             {
@@ -4340,7 +4340,7 @@
           "name": "정신 채찍",
           "type": "magic",
           "cd": 4,
-          "power": 0.6,
+          "power": 0.72,
           "base": "int",
           "effects": [
             {
@@ -4388,7 +4388,7 @@
           "name": "정신 채찍",
           "type": "magic",
           "cd": 3.8,
-          "power": 0.7,
+          "power": 0.84,
           "base": "int",
           "effects": [
             {
@@ -4437,7 +4437,7 @@
           "name": "정신 채찍",
           "type": "magic",
           "cd": 3.5,
-          "power": 0.8,
+          "power": 0.96,
           "base": "int",
           "effects": [
             {
@@ -4520,7 +4520,7 @@
           "name": "웃음소리",
           "type": "magic",
           "cd": 5.3,
-          "power": 1,
+          "power": 1.2,
           "base": "int",
           "effects": [
             {
@@ -4571,7 +4571,7 @@
           "name": "웃음소리",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.05,
+          "power": 1.26,
           "base": "int",
           "effects": [
             {
@@ -4623,7 +4623,7 @@
           "name": "웃음소리",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int",
           "effects": [
             {
@@ -4869,7 +4869,7 @@
           "name": "함정 신호",
           "type": "magic",
           "cd": 5.3,
-          "power": 1,
+          "power": 1.2,
           "base": "int"
         }
       ],
@@ -4906,7 +4906,7 @@
           "name": "함정 신호",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.05,
+          "power": 1.26,
           "base": "int"
         }
       ],
@@ -4944,7 +4944,7 @@
           "name": "함정 신호",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int"
         }
       ],
@@ -4973,7 +4973,7 @@
           "name": "요정 마법",
           "type": "magic",
           "cd": 2.2,
-          "power": 0.66,
+          "power": 0.792,
           "base": "int"
         }
       ],
@@ -5001,14 +5001,14 @@
           "name": "요정 마법",
           "type": "magic",
           "cd": 2,
-          "power": 0.66,
+          "power": 0.792,
           "base": "int"
         },
         {
           "name": "가루 뿌리기",
           "type": "magic",
           "cd": 4.2,
-          "power": 1,
+          "power": 1.2,
           "base": "int",
           "effects": [
             {
@@ -5046,14 +5046,14 @@
           "name": "요정 마법",
           "type": "magic",
           "cd": 1.9,
-          "power": 0.693,
+          "power": 0.832,
           "base": "int"
         },
         {
           "name": "가루 뿌리기",
           "type": "magic",
           "cd": 3.9,
-          "power": 1.05,
+          "power": 1.26,
           "base": "int",
           "effects": [
             {
@@ -5093,14 +5093,14 @@
           "name": "요정 마법",
           "type": "magic",
           "cd": 1.7,
-          "power": 0.726,
+          "power": 0.871,
           "base": "int"
         },
         {
           "name": "가루 뿌리기",
           "type": "magic",
           "cd": 3.6,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int",
           "effects": [
             {
@@ -5186,7 +5186,7 @@
           "name": "역병 숨결",
           "type": "magic",
           "cd": 5.3,
-          "power": 1.1,
+          "power": 1.32,
           "base": "int",
           "effects": [
             {
@@ -5238,7 +5238,7 @@
           "name": "역병 숨결",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.155,
+          "power": 1.386,
           "base": "int",
           "effects": [
             {
@@ -5299,7 +5299,7 @@
           "name": "역병 숨결",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.21,
+          "power": 1.452,
           "base": "int",
           "effects": [
             {
@@ -5342,7 +5342,7 @@
           "name": "물대포",
           "type": "magic",
           "cd": 2.6,
-          "power": 0.78,
+          "power": 0.936,
           "base": "int"
         }
       ],
@@ -5369,15 +5369,16 @@
           "name": "물대포",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.78,
+          "power": 0.936,
           "base": "int"
         },
         {
           "name": "바다의 노래",
           "type": "magic",
           "cd": 5.3,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5412,15 +5413,16 @@
           "name": "물대포",
           "type": "magic",
           "cd": 2.2,
-          "power": 0.819,
+          "power": 0.983,
           "base": "int"
         },
         {
           "name": "바다의 노래",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.26,
+          "power": 1.512,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5456,15 +5458,16 @@
           "name": "물대포",
           "type": "magic",
           "cd": 2,
-          "power": 0.858,
+          "power": 1.03,
           "base": "int"
         },
         {
           "name": "바다의 노래",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.32,
+          "power": 1.584,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5533,8 +5536,9 @@
           "name": "비명",
           "type": "magic",
           "cd": 5.8,
-          "power": 1.21,
+          "power": 1.452,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5577,8 +5581,9 @@
           "name": "비명",
           "type": "magic",
           "cd": 5.4,
-          "power": 1.271,
+          "power": 1.525,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5622,8 +5627,9 @@
           "name": "비명",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.331,
+          "power": 1.597,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -5655,7 +5661,7 @@
       ],
       "skills": [
         {
-          "name": "발톱 할퀴기",
+          "name": "날개 발톱",
           "type": "phys",
           "cd": 2.2,
           "power": 0.33,
@@ -5685,7 +5691,7 @@
       ],
       "skills": [
         {
-          "name": "발톱 할퀴기",
+          "name": "날개 발톱",
           "type": "phys",
           "cd": 2,
           "power": 0.33,
@@ -5732,7 +5738,7 @@
       ],
       "skills": [
         {
-          "name": "발톱 할퀴기",
+          "name": "날개 발톱",
           "type": "phys",
           "cd": 1.9,
           "power": 0.347,
@@ -5796,7 +5802,7 @@
       ],
       "skills": [
         {
-          "name": "발톱 할퀴기",
+          "name": "날개 발톱",
           "type": "phys",
           "cd": 1.7,
           "power": 0.363,
@@ -6069,7 +6075,7 @@
           "name": "잎새 폭풍",
           "type": "magic",
           "cd": 4.8,
-          "power": 1.08,
+          "power": 1.296,
           "base": "int"
         }
       ],
@@ -6107,7 +6113,7 @@
           "name": "잎새 폭풍",
           "type": "magic",
           "cd": 4.4,
-          "power": 1.134,
+          "power": 1.361,
           "base": "int"
         }
       ],
@@ -6145,7 +6151,7 @@
           "name": "잎새 폭풍",
           "type": "magic",
           "cd": 4.1,
-          "power": 1.188,
+          "power": 1.426,
           "base": "int"
         }
       ],
@@ -6174,7 +6180,7 @@
           "name": "석화 가루",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.36,
+          "power": 0.432,
           "base": "int",
           "hits": 2
         }
@@ -6203,7 +6209,7 @@
           "name": "석화 가루",
           "type": "magic",
           "cd": 2.2,
-          "power": 0.36,
+          "power": 0.432,
           "base": "int",
           "hits": 2
         },
@@ -6211,7 +6217,7 @@
           "name": "석화의 시선",
           "type": "magic",
           "cd": 4.2,
-          "power": 1.04,
+          "power": 1.248,
           "base": "int",
           "effects": [
             {
@@ -6248,7 +6254,7 @@
           "name": "석화 가루",
           "type": "magic",
           "cd": 2,
-          "power": 0.378,
+          "power": 0.454,
           "base": "int",
           "hits": 2
         },
@@ -6256,7 +6262,7 @@
           "name": "석화의 시선",
           "type": "magic",
           "cd": 3.9,
-          "power": 1.092,
+          "power": 1.31,
           "base": "int",
           "effects": [
             {
@@ -6295,7 +6301,7 @@
           "name": "석화 가루",
           "type": "magic",
           "cd": 1.9,
-          "power": 0.396,
+          "power": 0.475,
           "base": "int",
           "hits": 2
         },
@@ -6303,7 +6309,7 @@
           "name": "석화의 시선",
           "type": "magic",
           "cd": 3.6,
-          "power": 1.144,
+          "power": 1.373,
           "base": "int",
           "effects": [
             {
@@ -6338,8 +6344,8 @@
         {
           "name": "생기 흡수",
           "type": "magic",
-          "cd": 2.8,
-          "power": 0.84,
+          "cd": 3.2,
+          "power": 1.008,
           "base": "int"
         }
       ],
@@ -6366,16 +6372,17 @@
         {
           "name": "생기 흡수",
           "type": "magic",
-          "cd": 2.6,
-          "power": 0.84,
+          "cd": 2.9,
+          "power": 1.008,
           "base": "int"
         },
         {
           "name": "매혹",
           "type": "magic",
           "cd": 5.3,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6410,16 +6417,17 @@
         {
           "name": "생기 흡수",
           "type": "magic",
-          "cd": 2.4,
-          "power": 0.882,
+          "cd": 2.7,
+          "power": 1.058,
           "base": "int"
         },
         {
           "name": "매혹",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.26,
+          "power": 1.512,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6456,16 +6464,17 @@
         {
           "name": "생기 흡수",
           "type": "magic",
-          "cd": 2.2,
-          "power": 0.924,
+          "cd": 2.5,
+          "power": 1.109,
           "base": "int"
         },
         {
           "name": "매혹",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.32,
+          "power": 1.584,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6501,7 +6510,7 @@
           "name": "냉기 손길",
           "type": "magic",
           "cd": 2.6,
-          "power": 0.78,
+          "power": 0.936,
           "base": "int"
         }
       ],
@@ -6530,15 +6539,16 @@
           "name": "냉기 손길",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.78,
+          "power": 0.936,
           "base": "int"
         },
         {
           "name": "공포의 시선",
           "type": "magic",
           "cd": 5.3,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6575,15 +6585,16 @@
           "name": "냉기 손길",
           "type": "magic",
           "cd": 2.2,
-          "power": 0.819,
+          "power": 0.983,
           "base": "int"
         },
         {
           "name": "공포의 시선",
           "type": "magic",
           "cd": 4.9,
-          "power": 1.26,
+          "power": 1.512,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6621,15 +6632,16 @@
           "name": "냉기 손길",
           "type": "magic",
           "cd": 2,
-          "power": 0.858,
+          "power": 1.03,
           "base": "int"
         },
         {
           "name": "공포의 시선",
           "type": "magic",
           "cd": 4.5,
-          "power": 1.32,
+          "power": 1.584,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -6841,7 +6853,7 @@
           "name": "불꽃 채찍",
           "type": "magic",
           "cd": 2.6,
-          "power": 0.39,
+          "power": 0.468,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -6878,7 +6890,7 @@
           "name": "불꽃 채찍",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.39,
+          "power": 0.468,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -6892,9 +6904,10 @@
         {
           "name": "화염 숨결",
           "type": "magic",
-          "cd": 4.8,
-          "power": 1.26,
-          "base": "int"
+          "cd": 5.4,
+          "power": 1.512,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -6925,7 +6938,7 @@
           "name": "불꽃 채찍",
           "type": "magic",
           "cd": 2.2,
-          "power": 0.41,
+          "power": 0.491,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -6939,9 +6952,10 @@
         {
           "name": "화염 숨결",
           "type": "magic",
-          "cd": 4.4,
-          "power": 1.323,
-          "base": "int"
+          "cd": 5,
+          "power": 1.588,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -6973,7 +6987,7 @@
           "name": "불꽃 채찍",
           "type": "magic",
           "cd": 2,
-          "power": 0.429,
+          "power": 0.515,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -6987,9 +7001,10 @@
         {
           "name": "화염 숨결",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.386,
-          "base": "int"
+          "cd": 4.6,
+          "power": 1.663,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -7055,9 +7070,10 @@
         {
           "name": "정신 오염",
           "type": "magic",
-          "cd": 5.3,
-          "power": 1.3,
+          "cd": 6,
+          "power": 1.56,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7101,9 +7117,10 @@
         {
           "name": "정신 오염",
           "type": "magic",
-          "cd": 4.9,
-          "power": 1.365,
+          "cd": 5.5,
+          "power": 1.638,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7148,9 +7165,10 @@
         {
           "name": "정신 오염",
           "type": "magic",
-          "cd": 4.5,
-          "power": 1.43,
+          "cd": 5.1,
+          "power": 1.716,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7235,8 +7253,9 @@
           "name": "실 토하기",
           "type": "magic",
           "cd": 4.8,
-          "power": 1.17,
+          "power": 1.404,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7287,8 +7306,9 @@
           "name": "실 토하기",
           "type": "magic",
           "cd": 4.4,
-          "power": 1.229,
+          "power": 1.474,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7340,8 +7360,9 @@
           "name": "실 토하기",
           "type": "magic",
           "cd": 4.1,
-          "power": 1.287,
+          "power": 1.544,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -7426,7 +7447,7 @@
           "name": "석화 시선",
           "type": "magic",
           "cd": 6,
-          "power": 1.5,
+          "power": 1.8,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -7479,7 +7500,7 @@
           "name": "석화 시선",
           "type": "magic",
           "cd": 5.5,
-          "power": 1.575,
+          "power": 1.89,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -7541,7 +7562,7 @@
           "name": "석화 시선",
           "type": "magic",
           "cd": 5.1,
-          "power": 1.65,
+          "power": 1.98,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -7783,7 +7804,7 @@
           "name": "불꽃 깃털",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.36,
+          "power": 0.432,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -7797,9 +7818,10 @@
         {
           "name": "재의 숨결",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.35,
-          "base": "int"
+          "cd": 5.9,
+          "power": 1.62,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -7831,7 +7853,7 @@
           "name": "불꽃 깃털",
           "type": "magic",
           "cd": 1.9,
-          "power": 0.396,
+          "power": 0.475,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -7845,9 +7867,10 @@
         {
           "name": "재의 숨결",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.485,
-          "base": "int"
+          "cd": 4.6,
+          "power": 1.782,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -7891,8 +7914,8 @@
         {
           "name": "먹물 분사",
           "type": "magic",
-          "cd": 5.8,
-          "power": 1.4,
+          "cd": 6.5,
+          "power": 1.68,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -7943,8 +7966,8 @@
         {
           "name": "먹물 분사",
           "type": "magic",
-          "cd": 4.5,
-          "power": 1.54,
+          "cd": 5.1,
+          "power": 1.848,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -7997,8 +8020,9 @@
           "name": "독 브레스",
           "type": "magic",
           "cd": 4.6,
-          "power": 1.2,
+          "power": 1.44,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "poison",
@@ -8058,8 +8082,9 @@
           "name": "독 브레스",
           "type": "magic",
           "cd": 3.6,
-          "power": 1.32,
+          "power": 1.584,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "poison",
@@ -8218,9 +8243,10 @@
         {
           "name": "피의 속삭임",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.35,
-          "base": "int"
+          "cd": 5.9,
+          "power": 1.62,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -8257,9 +8283,10 @@
         {
           "name": "피의 속삭임",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.485,
-          "base": "int"
+          "cd": 4.6,
+          "power": 1.782,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -8290,16 +8317,17 @@
           "name": "촉수 두뇌 흡입",
           "type": "magic",
           "cd": 2.6,
-          "power": 0.39,
+          "power": 0.468,
           "base": "int",
           "hits": 2
         },
         {
           "name": "정신 파쇄",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.35,
+          "cd": 5.9,
+          "power": 1.62,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -8335,16 +8363,17 @@
           "name": "촉수 두뇌 흡입",
           "type": "magic",
           "cd": 2,
-          "power": 0.429,
+          "power": 0.515,
           "base": "int",
           "hits": 2
         },
         {
           "name": "정신 파쇄",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.485,
+          "cd": 4.6,
+          "power": 1.782,
           "base": "int",
+          "acc": 80,
           "effects": [
             {
               "type": "stun",
@@ -8388,8 +8417,8 @@
         {
           "name": "용의 숨결",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.44,
+          "cd": 5.9,
+          "power": 1.728,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -8437,8 +8466,8 @@
         {
           "name": "용의 숨결",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.584,
+          "cd": 4.6,
+          "power": 1.901,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -8486,7 +8515,7 @@
           "name": "거인의 일갈",
           "type": "magic",
           "cd": 6.5,
-          "power": 1.5,
+          "power": 1.8,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -8532,7 +8561,7 @@
           "name": "거인의 일갈",
           "type": "magic",
           "cd": 5.1,
-          "power": 1.65,
+          "power": 1.98,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -8583,9 +8612,10 @@
         {
           "name": "생명의 빛",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.35,
-          "base": "int"
+          "cd": 5.9,
+          "power": 1.62,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -8628,9 +8658,10 @@
         {
           "name": "생명의 빛",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.485,
-          "base": "int"
+          "cd": 4.6,
+          "power": 1.782,
+          "base": "int",
+          "acc": 80
         }
       ],
       "drops": [
@@ -8662,7 +8693,7 @@
           "name": "뼈 창",
           "type": "magic",
           "cd": 2.4,
-          "power": 0.36,
+          "power": 0.432,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -8676,8 +8707,8 @@
         {
           "name": "죽음의 마법",
           "type": "magic",
-          "cd": 5.2,
-          "power": 1.44,
+          "cd": 5.9,
+          "power": 1.728,
           "base": "int",
           "acc": 80,
           "effects": [
@@ -8717,7 +8748,7 @@
           "name": "뼈 창",
           "type": "magic",
           "cd": 1.9,
-          "power": 0.396,
+          "power": 0.475,
           "base": "int",
           "hits": 2,
           "effects": [
@@ -8731,8 +8762,8 @@
         {
           "name": "죽음의 마법",
           "type": "magic",
-          "cd": 4.1,
-          "power": 1.584,
+          "cd": 4.6,
+          "power": 1.901,
           "base": "int",
           "acc": 80,
           "effects": [

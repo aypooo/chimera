@@ -33,6 +33,8 @@ const TRAIT_ADD = { ifrit_head: ['ignite'], lich_head: ['arcane'], illithid_head
   asura_arm: ['keen'], behemoth_arm: ['pierce'], fenrir_arm: ['hunter'], wyvern_arm: ['keen'], scorpion_arm: ['pierce'], arachne_arm: ['keen'], basilisk_arm: ['hunter'], titan_arm: ['pierce'], hydra_arm: ['hunter'], vampire_arm: ['keen'], worldtree_head: ['quicken'], ifrit_heart: ['fireproof'], phoenix_heart: ['fireproof'], dragon_heart: ['fireproof'], lich_heart: ['coldblood'], specter_heart: ['coldblood'], shoggoth_heart: ['antidote'], hydra_heart: ['antidote'], basilisk_heart: ['antidote'], kraken_heart: ['clot'], behemoth_heart: ['steadfast'], titan_heart: ['steadfast'], worldtree_heart: ['antidote', 'clot'], gnoll_arm: ['keen'], kobold_arm: ['keen'] };
 // 적 종족이 쓰는 신규 특성(적은 스킬 귀속이 없어 종족 특성으로 처리)
 const RACE_TRAIT_ADD = { phoenix: ['ignite', 'arcane'], illithid: ['spellpierce'], specter: ['quicken'], succubus: ['arcane'], pixie: ['quicken'], asura: ['keen'], fenrir: ['hunter'], wyvern: ['keen'], scorpion: ['pierce'], arachne: ['keen'], basilisk: ['hunter'], dragon: ['spellpierce', 'fireproof'], titan: ['pierce', 'steadfast'], shoggoth: ['antidote'], hydra: ['antidote'], behemoth: ['pierce', 'steadfast'], lich: ['arcane', 'spellpierce', 'coldblood'], ifrit: ['ignite', 'fireproof'] };
+// 몸 전체(장기 제외 모든 파츠)에 붙는 특성 — 몸이 완성되면 3중첩 이상이라 사실상 면역
+const ALL_PART_TRAIT = { sahagin: 'coldblood', dragon: 'fireproof', wyvern: 'fireproof' };
 const BONUS = {
   brute: [{ at: 2, atk: 1.1, text: '물리 피해 +10%' }, { at: 4, maxHp: 1.12, text: '최대 체력 +12%' }],
   tank: [{ at: 2, def: 1.12, text: '방어 +12%' }, { at: 4, maxHp: 1.12, mdef: 1.1, text: '최대 체력 +12%, 마방 +10%' }],
@@ -45,7 +47,7 @@ const BONUS = {
 // 스킬 표기: [이름, 'phys'|'magic', 쿨타임, 타수, (계수 f, 기본 0.3)]  power = f×cd/타수
 const skill = (s, f0) => {
   const [name, type, cd, hits = 1, f = f0] = s;
-  const power = Math.round(((f * cd) / hits) * 1000) / 1000;
+  const power = Math.round(((f * cd * (type === 'magic' ? 1.2 : 1)) / hits) * 1000) / 1000; // 마법 스킬 계수 ×1.2(12/11)
   const o = { name, type, cd, power, base: type === 'magic' ? 'int' : 'str' };
   if (hits > 1) o.hits = hits;
   const tot = power * hits;
@@ -76,7 +78,7 @@ export const SPECS = [
   { id: 'abomination', name: '어보미네이션', rank: 'C', ramp: 'flesh', b: 'regen', tr: ['regen', 'spiked'], up: { elite: ['hardened'], chief: ['venom'], transcend: ['tenacity'] },
     nm: ['어보미네이션', '꿰맨 거인', '합성 실패작', '완성되지 못한 신'], t: { s: [3, 3], w: 'vit3 dur2', k: 2 }, h: { w: 'str2 vit1', sk: ['비명', 'magic', 5.5, 1, 0.22], tr: ['stun'] }, a: { s: [1, 4], w: 'str3 vit1', sk: ['뭉개기', 'phys', 3.0, 1] }, l: { s: [1, 3], w: 'vit2 dur1' }, o: ['vit1', 'int1'] },
   { id: 'wyvern', name: '와이번', rank: 'C', ramp: 'moss', b: 'wild', tr: ['venom', 'agile'], up: { elite: ['spiked'], chief: ['hardened'], transcend: ['frenzy'] },
-    nm: ['어린 와이번', '와이번', '독침 와이번', '고룡의 후예'], t: { s: [3, 2], w: 'vit2 str1 agi1', k: 2 }, h: { w: 'str2 agi1', sk: ['물어뜯기', 'phys', 3.6, 1, 0.28], tr: ['bleed'] }, a: { s: [1, 3], w: 'str2 agi2', sk: ['발톱 할퀴기', 'phys', 2.2, 2] }, l: { s: [1, 3], w: 'agi2 vit1' }, x: { k: 'tail', n: '와이번 독침 꼬리', w: 'str2 vit1 agi1', sk: ['독침', 'phys', 3.0, 2], tr: ['venom'] }, o: ['vit1', 'agi1'] },
+    nm: ['어린 와이번', '와이번', '독침 와이번', '고룡의 후예'], t: { s: [2, 4], w: 'vit2 str1 agi1', k: 2 }, h: { w: 'str2 agi1', sk: ['물어뜯기', 'phys', 3.6, 1, 0.28], tr: ['bleed'] }, a: { wing: true, w: 'str2 agi2', sk: ['날개 발톱', 'phys', 2.2, 2] }, l: { s: [1, 3], w: 'agi2 vit1' }, x: { k: 'tail', n: '와이번 독침 꼬리', w: 'str2 vit1 agi1', sk: ['독침', 'phys', 3.0, 2], tr: ['venom'] }, o: ['vit1', 'agi1'] },
   { id: 'griffin', name: '그리핀', rank: 'C', ramp: 'rust', b: 'fast', tr: ['agile', 'frenzy'], up: { elite: ['flight'], chief: ['lifesteal'], transcend: ['tenacity'] },
     nm: ['어린 그리핀', '그리핀', '왕실 그리핀', '천공의 군주'], t: { s: [3, 2], w: 'vit2 agi1 str1', k: 2 }, h: { w: 'str2 agi1', sk: ['부리 찍기', 'phys', 3.4, 1, 0.28] }, a: { s: [1, 3], w: 'str2 agi2', sk: ['급강하 발톱', 'phys', 2.4, 2], tr: ['bleed'] }, l: { s: [1, 3], w: 'agi3 vit1' }, x: { k: 'wing', n: '그리핀 날개', w: 'agi3 vit1 str1' }, o: ['vit1', 'agi1'] },
   { id: 'treant', name: '트렌트', rank: 'C', ramp: 'moss', b: 'tank', tr: ['regen', 'hardened'], up: { elite: ['spiked'], chief: ['tenacity'], transcend: ['regen'] },
@@ -99,7 +101,7 @@ export const SPECS = [
   { id: 'basilisk', name: '바실리스크', rank: 'B', ramp: 'moss', b: 'tank', tr: ['venom', 'hardened'], up: { elite: ['execution'], chief: ['spiked'], transcend: ['tenacity'] },
     nm: ['바실리스크', '석화 바실리스크', '왕뱀', '죽음의 시선'], t: { s: [3, 2], w: 'vit2 dur2 str2', k: 2 }, h: { w: 'str2 int2', sk: ['석화 시선', 'magic', 5.0, 1, 0.3], tr: ['stun'] }, a: { s: [1, 3], w: 'str3 dur1', sk: ['독니 물기', 'phys', 3.0, 1], tr: ['venom'] }, l: { s: [1, 3], w: 'vit2 dur1' }, x: { k: 'tail', n: '바실리스크 꼬리', w: 'str2 dur1 vit1', sk: ['꼬리 후려치기', 'phys', 3.4, 1] }, o: ['vit1', 'dur1'] },
   // ── A (8) : 기획서상 종족 내부 등급 없음(1종 1유닛). 보스용 초월 유닛만 따로 둔다 ──
-  { id: 'behemoth', name: '베히모스', rank: 'A', ramp: 'rust', b: 'mythic', tr: ['frenzy', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['베히모스', null, null, '대지의 군주 베히모스'], t: { s: [3, 3], w: 'vit4 str3 dur2', k: 3 }, h: { w: 'str3 dur1', sk: ['뿔 들이받기', 'phys', 4.5, 1, 0.3] }, a: { s: [2, 3], w: 'str4 dur1', sk: ['대지 강타', 'phys', 3.4, 1], tr: ['stun'] }, l: { s: [1, 3], w: 'vit2 str1' }, o: ['vit1', 'str1'] },
+  { id: 'behemoth', name: '베히모스', rank: 'A', ramp: 'rust', b: 'mythic', tr: ['frenzy', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['베히모스', null, null, '대지의 군주 베히모스'], t: { s: [3, 3], w: 'vit4 str3 dur2', k: 3 }, h: { size: [3, 3], w: 'str3 dur1', sk: ['뿔 들이받기', 'phys', 4.5, 1, 0.3] }, a: { s: [2, 3], w: 'str4 dur1', sk: ['대지 강타', 'phys', 3.4, 1], tr: ['stun'] }, l: { s: [1, 3], w: 'vit2 str1' }, o: ['vit1', 'str1'] },
   { id: 'leviathan', name: '레비아탄', rank: 'A', ramp: 'teal', b: 'mythic', tr: ['hardened', 'regen'], up: { transcend: ['tenacity'] }, nm: ['레비아탄', null, null, '심연의 지배자 레비아탄'], t: { s: [3, 3], w: 'vit4 dur3 int1', k: 3 }, h: { w: 'str3 vit1', sk: ['해일 포효', 'phys', 5.0, 1, 0.3], tr: ['stun'] }, a: { s: [1, 4], w: 'str3 int1', sk: ['해류 채찍', 'phys', 2.8, 2] }, l: { s: [1, 3], w: 'vit2 dur1' }, x: { k: 'tail', n: '레비아탄 꼬리', w: 'str3 vit2', sk: ['꼬리 쓸기', 'phys', 3.6, 1] }, o: ['vit1', 'dur1'] },
   { id: 'phoenix', name: '피닉스', rank: 'A', ramp: 'crimson', b: 'mythic', tr: ['regen', 'tenacity'], up: { transcend: ['frenzy'] }, nm: ['피닉스', null, null, '영원의 불꽃 피닉스'], t: { s: [2, 3], w: 'vit2 int2 agi1' }, h: { w: 'int3 spi1', sk: ['재의 숨결', 'magic', 4.5, 1, 0.3] }, a: { s: [1, 3], w: 'int3 agi1', sk: ['불꽃 깃털', 'magic', 2.4, 2], tr: ['bleed'] }, l: { s: [1, 3], w: 'agi2 vit1' }, x: { k: 'wing', n: '피닉스 불꽃 날개', w: 'agi3 int2' }, o: ['vit1', 'int1'] },
   { id: 'kraken', name: '크라켄', rank: 'A', ramp: 'violet', b: 'mythic', tr: ['regen', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['크라켄', null, null, '난파선의 군주 크라켄'], t: { s: [3, 3], w: 'vit4 str2 dur2', k: 3 }, h: { w: 'str2 int2', sk: ['먹물 분사', 'magic', 5.0, 1, 0.28], tr: ['stun'] }, a: { s: [1, 4], w: 'str3 vit2', sk: ['촉수 조이기', 'phys', 2.8, 2], tr: ['bleed'] }, l: { s: [1, 3], w: 'vit2 str1' }, o: ['vit1', 'int1'] },
@@ -123,7 +125,7 @@ function build() {
   for (const k of Object.keys(en.units)) if (en.units[k]?.gen) delete en.units[k];
   for (const k of Object.keys(en.races)) if (en.races[k]?.gen) delete en.races[k];
   en.bosses = en.bosses.filter((b) => en.units[b]);
-  cfg.wingTop = [...new Set([...(cfg.wingTop || []), 'dragon'])]; cfg.legSide = [...new Set([...(cfg.legSide || []), 'dragon'])];
+  cfg.wingTop = [...new Set([...(cfg.wingTop || []), 'dragon', 'wyvern'])]; cfg.noStartArms = [...new Set([...(cfg.noStartArms || []), 'wyvern'])]; cfg.legSide = [...new Set([...(cfg.legSide || []), 'dragon'])];
   for (const k of cfg.genRaces || []) delete cfg.raceBonus[k];
   const report = [];
   for (const r of SPECS) {
@@ -143,7 +145,7 @@ function build() {
     };
     mk('torso', 'torso', `${r.name} 몸통`, r.t.s, r.t.w, { sock: ['torso', r.t.k || 1], tr: r.t.tr });
     mk('head', 'head', `${r.name} 머리`, r.h.size || [2, 2], r.h.w, { sock: ['head', 1], skill: skill(r.h.sk, 0.22), tr: r.h.tr });
-    mk('arm', 'arm', `${r.name} 팔`, r.a.s, r.a.w, { skill: skill(r.a.sk, 0.3), tr: r.a.tr });
+    mk('arm', r.a.wing ? 'wing' : 'arm', r.a.wing ? `${r.name} 앞날개` : `${r.name} 팔`, r.a.wing ? SH.wing.size : r.a.s, r.a.w, { skill: skill(r.a.sk, 0.3), tr: r.a.tr, shape: r.a.wing ? SH.wing.shape : undefined, attach: r.a.wing ? SH.wing.attach : undefined }); // 와이번처럼 팔 대신 날개를 가진 종족
     if (r.a2) mk('arm2', 'arm', `${r.name} 윗팔`, r.a2.size, r.a2.w, { shape: r.a2.shape, attach: r.a2.attach, skill: skill(r.a2.sk, 0.3), tr: r.a2.tr }); // 팔이 두 쌍인 종족(아수라)
     mk('leg', 'leg', `${r.name} 다리`, r.l.shape ? r.l.size : r.l.s, r.l.w, { tr: r.l.tr, shape: r.l.shape, attach: r.l.attach });
     if (r.y) mk('tail', 'tail', r.y.n, r.y.size, r.y.w, { shape: r.y.shape, attach: r.y.attach });
@@ -193,6 +195,7 @@ function build() {
       en.bosses.push(b);
     }
     en.races[id] = race;
+    for (const d of Object.values(parts)) if (d.race === id && d.slot !== 'organ' && ALL_PART_TRAIT[id]) d.traits = [...new Set([...(d.traits || []), ALL_PART_TRAIT[id]])]; // 몸 전체 특성
     cfg.raceBonus[id] = (RACE_BONUS[id] || BONUS[r.b]).map((x) => ({ ...x }));
     report.push([r.name, r.rank, Object.keys(P).map((k) => `${k}${Object.values(P[k].stats).reduce((a, b) => a + b, 0)}`).join(' ')]);
   }

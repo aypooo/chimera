@@ -893,6 +893,24 @@ function dragonLeg(W, H) {
   return g(s);
 }
 
+// 리치 몸통: 로브 차림. 좁은 어깨 + 허리 띠 + 아래로 펼쳐지는 너덜너덜한 자락, 목깃 안으로 빛나는 갈비뼈가 보인다.
+function lichRobe(W, H) {
+  const cx = W / 2, hw = W * 0.5 - 6, ROBE = '#3b2a5e', ROBE_D = '#271a40', TRIM = '#c8a24a';
+  const hem = H - 12, waist = H * 0.52;
+  const hemPts = Array.from({ length: 8 }, (_, i) => { const x = cx + hw * (1 - (i / 7) * 2); return `L ${x} ${hem + (i % 2 ? -14 : 4)}`; }).join(' ');
+  const body = `M${cx - hw * 0.42} 22 Q ${cx} 10 ${cx + hw * 0.42} 22 L ${cx + hw * 0.62} ${H * 0.26} L ${cx + hw * 0.4} ${waist} L ${cx + hw} ${hem} ${hemPts} L ${cx - hw} ${hem} L ${cx - hw * 0.4} ${waist} L ${cx - hw * 0.62} ${H * 0.26} Z`;
+  let s = `<path d="${body}" fill="${ROBE}"/>`;
+  s += `<path d="M${cx + hw * 0.1} ${waist} L ${cx + hw} ${hem} ${hemPts} L ${cx - hw} ${hem} L ${cx + hw * 0.1} ${waist}" fill="${ROBE_D}" stroke="none" opacity=".55" transform="translate(${hw * 0.32} 0)"/>`; // 오른쪽 그늘
+  s += [-0.55, -0.2, 0.2, 0.55].map((k) => `<path d="M${cx + hw * k * 0.5} ${waist + 8} L ${cx + hw * k * 1.05} ${hem - 6}" stroke="${ROBE_D}" stroke-width="5" fill="none"/>`).join(''); // 주름
+  s += `<path d="M${cx - hw * 0.42} 22 L ${cx} ${H * 0.34} L ${cx + hw * 0.42} 22 Z" fill="#150c20"/>`; // 목깃 안쪽
+  s += [0, 1, 2].map((i) => `<path d="M${cx - hw * 0.2 + i * 0} ${H * 0.13 + i * 12} q ${hw * 0.2} 6 ${hw * 0.4} 0" stroke="#d6b7f0" stroke-width="4" fill="none" opacity="${0.9 - i * 0.2}"/>`).join(''); // 갈비뼈 빛
+  s += `<path d="M${cx - hw * 0.42} 22 L ${cx} ${H * 0.34} L ${cx + hw * 0.42} 22" fill="none" stroke="${TRIM}" stroke-width="6"/>`; // 목깃 금테
+  s += `<path d="M${cx - hw * 0.45} ${waist} L ${cx + hw * 0.45} ${waist}" stroke="${TRIM}" stroke-width="9"/><circle cx="${cx}" cy="${waist}" r="9" fill="${TRIM}"/><path d="M${cx + 6} ${waist + 8} L ${cx + 14} ${hem - 18}" stroke="${TRIM}" stroke-width="6"/>`; // 허리띠와 늘어진 끈
+  s += `<path d="M${cx - hw} ${hem} ${hemPts.replace(/L/g, 'L')} L ${cx - hw} ${hem}" fill="none" stroke="${TRIM}" stroke-width="4" opacity=".7"/>`; // 자락 금테
+  s += [-1, 1].map((sg) => `<ellipse cx="${cx + sg * hw * 0.6}" cy="${H * 0.26}" rx="14" ry="18" fill="${WOUND}"/>`).join(''); // 어깨 절단면(팔이 붙는 자리)
+  return g(s, 'stroke-width="5"');
+}
+
 // ---------- 종족별 그림표 ----------
 const T = (D, id, o) => chain(D, id, o);
 const PH = (o) => (W, H) => profileHead(W, H, o), FH = (k, o) => (W, H) => faceHead(W, H, k, o);
@@ -927,7 +945,7 @@ const RACE_ART = {
   dragon: { head: PH({ snout: 2.0, snoutH: 0.55, horn: 2, frill: true, big: true, eyeColor: '#f2a63a', jaw: 18, scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.52, claw: true, bigClaw: true }, 'scale'), leg: dragonLeg, tail: { width: 40, tail: true }, torso: (W, H) => silTorso(W, H, 'reptile', { spikes: true, spikeLen: 34, belly: 5, bellyColor: '#e2a266' }), wing: dragonWing },
   titan: { head: FH('brute'), arm: (W, H) => rarm(W, H, { thick: 0.66, handR: 46 }), leg: (W, H) => rleg(W, H, { thick: 0.7, footLen: 30 }), torso: (W, H) => silTorso(W, H, 'giant', { deco: 'stone' }) },
   worldtree: { head: FH('tree', { eyeColor: '#94e4e0' }), arm: branchArm, leg: (W, H) => rleg(W, H, { thick: 0.62, footLen: 24 }, 'scale'), torso: (W, H) => silTorso(W, H, 'tree', { spikes: true, spikeColor: '#668a52', deco: 'bark' }) },
-  lich: { head: FH('hood', { skull: true, crown: true, eyeColor: '#c89ce2' }), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: (W, H) => rtorso(W, H, { ribs: true }, 'ribsglow') },
+  lich: { head: FH('hood', { skull: true, crown: true, eyeColor: '#c89ce2' }), arm: (W, H) => boneLimb(W, H, false), leg: (W, H) => boneLimb(W, H, true), torso: lichRobe },
   fenrir: { head: PH({ snout: 1.9, ear: 'point', mane: true, big: true, jaw: 16, eyeColor: '#d02030', scar: true }), arm: (W, H) => rarm(W, H, { thick: 0.46, claw: true, bigClaw: true }, 'fur'), leg: (W, H) => rleg(W, H, { thick: 0.5, footLen: 30, bigClaw: true }, 'fur'), torso: (W, H) => silTorso(W, H, 'beast', { jag: true, spikes: true, spikeColor: '#a4abd2', deco: 'fur' }) },
 };
 // 신규 종족 파츠 id → 그림. 파츠 id = `${race}_${key}`
@@ -937,7 +955,7 @@ function raceArt(D, id, W, H) {
   if (!ra) return null;
   const key = id.slice(d.race.length + 1);
   if (key === 'head') return ra.head(W, H);
-  if (key === 'arm') return ra.arm(W, H, D);
+  if (key === 'arm') return d.slot === 'wing' ? (ra.wing || wing)(W, H) : ra.arm(W, H, D);
   if (key === 'arm2') return chain(D, id, ra.arm2 || { width: 34 });
   if (key === 'leg') return ra.leg(W, H, D);
   if (key === 'torso') return ra.torso(W, H);

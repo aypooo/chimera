@@ -1238,7 +1238,8 @@
   },
   "noStartArms": [
     "harpy",
-    "slime"
+    "slime",
+    "wyvern"
   ],
   "noStartLegs": [
     "slime"
@@ -1571,9 +1572,11 @@
     "eva": 15
   },
   "wingTop": [
-    "dragon"
+    "dragon",
+    "wyvern"
   ],
   "legSide": [
     "dragon"
-  ]
+  ],
+  "magicPowerScaled": 1.2
 }
