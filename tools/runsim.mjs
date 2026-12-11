@@ -8,8 +8,9 @@ import { botRun, botSummary, BOT_STYLES } from '../src/bot.js';
 const load = (f) => { const j = JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))); delete j._comment; return j; };
 const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
 if (process.env.OVR) Object.assign(D.config, JSON.parse(process.env.OVR));
-if (process.env.ESC) { const [a, b, c] = process.env.ESC.split(',').map(Number); Object.assign(D.config.enemyStage, { scale: a, ease: b, easeDef: c ?? 0 }); } // ESC=scale,ease,easeDef
-if (process.env.HPM) D.config.enemyStage.hpMult = process.env.HPM.split(',').map(Number); // HPM=층별 체력 배수 목록
+if (process.env.HPM) { const a = process.env.HPM.split(',').map(Number); D.config.difficulty.floors.forEach((f, i) => { const m = a[Math.min(a.length - 1, i)]; f.hp = f.hp.map((v) => v * m); }); } // HPM=층별 체력 추가 배수(곱)
+if (process.env.ATKM) { const a = process.env.ATKM.split(',').map(Number); D.config.difficulty.floors.forEach((f, i) => { const m = a[Math.min(a.length - 1, i)]; f.atk = f.atk.map((v) => v * m); }); } // ATKM=층별 공격 추가 배수(곱)
+if (process.env.ATKSHARE) D.config.difficulty.early.atkShare = Number(process.env.ATKSHARE);
 const N = Number(process.argv[2] || 300);
 const arg = process.argv[3] || 'random';
 const keys = arg === 'all' ? Object.keys(BOT_STYLES) : [arg];

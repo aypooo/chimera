@@ -143,6 +143,11 @@ export function buildPlan(D) {
 }
 export const isEvent = (k) => typeof k === 'string' && k.startsWith('event:');
 
+// 살점을 얻을 확률(건너뛰기 'skip' 또는 이긴 적의 등급): 이번 런에 살점을 얻은 수(got)가 늘수록 fleshDecay^got로 줄어든다
+export function fleshChance(D, floor, got, kind) {
+  const c = D.config, base = kind === 'skip' ? skipChance(D, floor) : (c.winFleshChance?.[kind] ?? 0);
+  return base * Math.pow(c.fleshDecay ?? 1, got || 0);
+}
 // 보상을 안 고를 때 살점을 얻을 확률: 층별 표(skipFleshChanceByFloor), 없으면 옛 공식
 export function skipChance(D, floor) {
   const c = D.config, a = c.skipFleshChanceByFloor;

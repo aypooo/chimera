@@ -24,7 +24,7 @@ export function playerUnit(D, profile, hp, manualSet) {
 }
 
 // 적 = 그 종족의 시작 몸을 플레이어 규칙(파츠 합계·체력 100+건강×2.5·비대화·소형화·파츠 회피·속도 보정·종족 보너스)으로 계산한 값
-// × 등급 배수 × 단계 보정 배수(config.enemyStage: 층별 시작→끝, 전투 번호로 보간). 스킬·특성은 유닛 정의를 그대로 쓴다.
+// × 등급 배수 × 단계 보정 배수(config.difficulty: 층별 시작→끝, 전투 번호로 보간). 스킬·특성은 유닛 정의를 그대로 쓴다.
 const raceProfiles = new WeakMap();
 function raceProfile(D, race) {
   let m = raceProfiles.get(D);
@@ -33,26 +33,20 @@ function raceProfile(D, race) {
   return m[race];
 }
 export function stageMult(D, ctx) {
-  const T = D.config.enemyStage, n = T.fightsPerFloor;
+  // 단일 조정점: config.difficulty.floors (층별 hp·atk·def 배수, 층 안에서 첫→마지막 전투로 보간) + early(런 초반 완화)
+  const T = D.config.difficulty, n = T.fightsPerFloor;
   const fl = Math.max(1, Math.min(T.floors.length, ctx.floor || 1)), row = T.floors[fl - 1];
   const t = Math.max(0, Math.min(1, ((ctx.fight || 0) - ((ctx.floor || 1) - 1) * n) / (n - 1)));
   const lerp = (a) => a[0] + (a[1] - a[0]) * t;
   const E = T.early, f0 = ctx.fight || 0;
   let em = 1; // 초반 완화: 1~easyFights번째 ×easy 고정, 이후 rampUntil번째까지 easy→1
   if (E) {
-    const n = f0 + 1;
-    if (n <= E.easyFights) em = E.easy;
-    else if (n < E.rampUntil) em = E.easy + (1 - E.easy) * ((n - E.easyFights) / (E.rampUntil - E.easyFights));
+    const k = f0 + 1;
+    if (k <= E.easyFights) em = E.easy;
+    else if (k < E.rampUntil) em = E.easy + (1 - E.easy) * ((k - E.easyFights) / (E.rampUntil - E.easyFights));
   }
-  const sc = T.scale ?? 1; // 적 체력·공격 전체 배율(약화는 0.7 = -30%)
-  // 후반 완화: 층이 올라갈수록 체력·공격을 (1 - ease×진행률)배로 낮춰, 몸 성장이 따라갈 수 있는 곡선으로 편다. 방어는 easeDef 별도.
-  const prog = T.floors.length > 1 ? (fl - 1 + t) / (T.floors.length - 1) : 0;
-  const le = 1 - (T.ease ?? 0) * prog, ld = 1 - (T.easeDef ?? 0) * prog;
-  let hm = T.hpMult ? T.hpMult[Math.min(T.hpMult.length - 1, fl - 1)] : 1;
-  if (ctx.boss) hm = 1 + (hm - 1) * (T.bossHpMultShare ?? 1); // 보스는 체력 배수를 일부만 받는다(보스는 bossMult가 따로 있다) // 체력만 따로 올리는 층별 배수(공격·방어는 그대로)
-  const am = (T.atkMult ? T.atkMult[Math.min(T.atkMult.length - 1, fl - 1)] : 1) * (ctx.boss ? 1 : 1); // 공격만 따로 올리는 층별 배수
-  const ema = 1 + (em - 1) * (E?.atkShare ?? 1); // 초반 완화를 공격에는 일부만(atkShare 0이면 공격은 완화 없음)
-  return { hp: lerp(row.hp) * em * sc * le * hm, atk: lerp(row.atk) * ema * sc * le * am, def: lerp(row.def) * ld };
+  const ema = 1 + (em - 1) * (E?.atkShare ?? 1); // 공격에는 완화를 일부만
+  return { hp: lerp(row.hp) * em * (ctx.boss ? (row.bossHpRel ?? 1) : 1), atk: lerp(row.atk) * ema, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
@@ -69,7 +63,7 @@ export function enemyUnit(D, id, ctx) {
   };
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
-  if (ctx.boss && D.config.bossMult) { const B = D.config.bossMult, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
+  if (ctx.boss && D.config.difficulty.boss) { const B = D.config.difficulty.boss, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
   return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
 }
 

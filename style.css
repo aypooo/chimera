@@ -670,3 +670,4 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .cmp-up { color: #7ce3a0; } .cmp-down { color: #ff8f8f; }
 
 .build-ver { font-size: 11px; text-align: center; margin-top: 6px; opacity: .7; }
+.fleshgain { color: #e8a0a0; margin: 4px 0; }

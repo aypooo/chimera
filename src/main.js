@@ -8,7 +8,7 @@ import {
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
-import { generateDoors, generateRewards, buildPlan, isEvent, skipChance } from './map.js';
+import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance } from './map.js';
 import { artSvg, bakePixelArt } from './art.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
@@ -63,7 +63,7 @@ function ev(...a) {
   if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
   (runLog.ev ||= []).push([a[0], S.fightIndex, ...a.slice(1)]);
 }
-const fleshEv = (delta, why) => { if (delta) ev('f', delta, why); };
+const fleshEv = (delta, why) => { if (delta) { ev('f', delta, why); if (delta > 0 && S && !S.tutRun) S.fleshGot = (S.fleshGot || 0) + delta; } };
 function logFight(win) {
   if (S.tutRun) return;
   if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
@@ -137,6 +137,7 @@ function newRun() {
     manual: new Set(),
     unlockMode: false,
     flesh: 0, // 아직 붙이지 않은 살점
+    fleshGot: 0, // 이번 런에 얻은 살점 수(많이 얻을수록 확률 보상이 줄어든다)
     levelPick: false,
     rewards: null,
     startedAt: Date.now(),
@@ -272,6 +273,8 @@ function endBattle() {
   const plunder = Math.min(2, p.traits.plunder || 0);
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0);
   S.rewards = generateRewards(D, S.door.enemyIds, 0, allowedRaces());
+  S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
+  if (!S.tutRun && S.door.grade && S.door.grade !== 'normal' && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade)) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
   S.phase = 'reward';
   S.battle = null;
@@ -737,7 +740,7 @@ function rerollRewards() {
 
 // 보상을 건너뛸 때 살점을 얻을 확률: 층이 오를수록 낮아진다
 function skipFleshChance() {
-  return skipChance(D, S.floor);
+  return fleshChance(D, S.floor, S.fleshGot, 'skip');
 }
 
 function confirmReward() {
@@ -1427,7 +1430,7 @@ function simPanelHtml() {
     </div>
     <button class="small" data-act="sim-run">시뮬레이션 실행</button>
     <div id="sim-out" class="dim">종족을 고르고 실행하세요. 적 등급에 유닛이 없으면 일반으로 대신해요.</div>
-    <p class="dim">양쪽 모두 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적도 그 종족의 시작 몸을 같은 규칙으로 계산하고, 등급 배수와 층·전투 번호별 단계 배수(config.enemyStage)를 곱해요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p>
+    <p class="dim">양쪽 모두 비대화·소형화·종족 보너스·파츠 회피·체력 100+건강×2.5가 적용되고, 적도 그 종족의 시작 몸을 같은 규칙으로 계산하고, 등급 배수와 층·전투 번호별 단계 배수(config.difficulty)를 곱해요. 전투는 실시간이라 턴 대신 전투 시간(초)으로 보여요.</p>
     <hr>
     <b>성향 시뮬레이션 (1런 자동 플레이)</b>
     <div class="simgrid">
@@ -2049,10 +2052,10 @@ function renderRewards() {
     const state = taken ? `<div class="rstate">꺼냄 · 다시 누르면 되돌리기</div>` : '';
     return `<button class="reward${taken ? ' taken' : ''}${ro && !taken ? ' other' : ''}" data-reward="${i}">${inner}${state}</button>`;
   }).join('');
-  const skipTxt = D.config.skipRewardFlesh ? `${Math.round(skipFleshChance() * 100)}% 확률로 살점 +${D.config.skipRewardFlesh}` : '';
+  const skipTxt = D.config.skipRewardFlesh ? '살점을 얻을 수도 있어요' : '';
   const skipTile = `<button class="reward skip${ro ? ' other' : ''}" data-act="confirm" ${S.held || ro ? 'disabled' : ''}><div class="pcard"><div class="pc-title">선택 안 함</div><div class="dim">아무것도 고르지 않고 넘어가요${skipTxt ? `<br>${skipTxt}` : ''}</div></div></button>`;
   const loose = looseParts().length;
-  return `<h2>승리 · 전리품</h2>${hpStrip(true)}
+  return `<h2>승리 · 전리품</h2>${hpStrip(true)}${S.winFlesh ? '<p class="fleshgain">강한 적을 쓰러뜨려 <b>살점 +1</b>을 얻었어요.</p>' : ''}
 
     <p class="dim">전투에서 승리하여 전리품을 얻었다. 전리품은 적의 살점이다.</p>
     <div class="rewards">${cards}${skipTile}</div>

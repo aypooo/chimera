@@ -1,6 +1,6 @@
 // 파일 하나로 묶기: 서버 없이 더블클릭으로 열 수 있는 chimera-play.html을 만든다.
 // 사용: node tools/bundle.mjs [출력 경로]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -20,3 +20,6 @@ const html = read('index.html')
 const out = process.argv[2] || new URL('chimera-play.html', root).pathname;
 writeFileSync(out, html);
 console.log('wrote', out, html.length, 'bytes');
+
+// 참고 문서(docs/)도 같이 다시 만든다. 프로젝트 공유 폴더가 있으면 거기에도 복사한다.
+try { execSync(`node ${new URL('./gen-docs.mjs', import.meta.url).pathname}`, { stdio: 'ignore' }); const ref = '/mnt/project-files/prototype/ref/'; if (existsSync('/mnt/project-files/prototype/')) { mkdirSync(ref, { recursive: true }); for (const f of readdirSync(new URL('../docs/', import.meta.url))) copyFileSync(new URL(`../docs/${f}`, import.meta.url), ref + f); } } catch (e) { console.log('docs 생성 건너뜀', e.message); }
