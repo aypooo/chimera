@@ -48,18 +48,8 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
   for (let i = 0; i < cfg.floor.doorsPerStep; i++) {
     const envId = envIds[i % envIds.length];
     const env = D.environments[envId];
-    // 종족 고르기: 층별 랭크 가중치(floorRankWeights)로 랭크를 먼저 뽑고 그 랭크 종족 중에서 고른다. 환경 편향은 그 랭크의 가중치 비율만큼만 통과
-    const frw = G?.floorRankWeights;
-    const rkOf = (rc) => D.enemies.races[rc].rank || 'D';
-    const rw = (rk) => { if (!frw) return 1; const row = fl(frw.rows); const i = frw.ranks.indexOf(rk); return i < 0 ? 0 : row[i]; };
-    const avail = [...new Set(races.map(rkOf))];
-    const wmax = Math.max(1, ...avail.map(rw));
-    let race = env.raceBias && ok(env.raceBias) && Math.random() < env.bias && Math.random() < rw(rkOf(env.raceBias)) / wmax ? env.raceBias : null;
-    if (!race) {
-      let tot = avail.reduce((a, rk) => a + rw(rk), 0), r = Math.random() * tot, rk = avail[0];
-      if (tot <= 0) rk = pick(avail); else for (const k of avail) { r -= rw(k); if (r < 0) { rk = k; break; } }
-      race = pick(races.filter((rc) => rkOf(rc) === rk));
-    }
+    // 종족 고르기: 층별 랭크 가중치로 랭크 몫을 정하고, 그 몫을 같은 랭크 종족에 나눈 뒤 환경이 편든 종족(raceWeights)에 배수를 곱한다
+    const race = pickRace(D, env, floor, races);
     const main = unitOf(race, rollGrade());
     const enemyIds = [main.id];
     // 일반 조우는 갈수록 둘이 나올 확률이 오르고, 높은 등급은 가끔 일반 부하를 데려온다
@@ -68,6 +58,24 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
     doors.push({ envId, tier: main.grade === 'normal' ? 'normal' : 'elite', grade: main.grade, race, enemyIds });
   }
   return doors;
+}
+
+// 환경·층별 종족 출현 확률. 종족 무게 = (그 랭크의 층별 가중치 ÷ 그 랭크 종족 수) × 환경 배수(env.raceWeights, 없으면 1). 게임과 문서가 같은 식을 쓴다.
+export function raceChances(D, env, floor, races = Object.keys(D.enemies.races)) {
+  const frw = D.config.grades?.floorRankWeights;
+  const rkOf = (rc) => D.enemies.races[rc].rank || 'D';
+  const fl = (arr) => arr[Math.min(arr.length - 1, floor - 1)];
+  const rw = (rk) => { if (!frw) return 1; const i = frw.ranks.indexOf(rk); return i < 0 ? 0 : fl(frw.rows)[i]; };
+  const cnt = {}; for (const rc of races) cnt[rkOf(rc)] = (cnt[rkOf(rc)] || 0) + 1;
+  const w = races.map((rc) => [rc, (rw(rkOf(rc)) / cnt[rkOf(rc)]) * (env?.raceWeights?.[rc] ?? 1)]);
+  const tot = w.reduce((a, [, x]) => a + x, 0);
+  return tot > 0 ? w.map(([rc, x]) => [rc, x / tot]) : w.map(([rc]) => [rc, 1 / w.length]);
+}
+function pickRace(D, env, floor, races) {
+  let r = Math.random();
+  const list = raceChances(D, env, floor, races);
+  for (const [rc, p] of list) { r -= p; if (r < 0) return rc; }
+  return list[list.length - 1][0];
 }
 
 // 보상 후보: 처치한 적들의 드랍 + 물약 (살점은 보상과 별개로 지급)

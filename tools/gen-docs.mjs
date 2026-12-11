@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { enemyUnit } from '../src/combat.js';
+import { raceChances } from '../src/map.js';
 
 const root = new URL('../', import.meta.url).pathname;
 const out = process.argv[2] || `${root}docs/`;
@@ -73,10 +74,22 @@ const skillText = (s) => s ? `${s.name} (${s.type === 'magic' ? '마법' : s.typ
   s += `\n## 보스 후보\n\n${(D.enemies.bosses || []).map((b) => D.enemies.units[b]?.name || b).join(', ')}\n\n층별 보스 랭크: ${JSON.stringify(D.enemies.bossRankByFloor)}\n`;
   write('enemies.md', s);
 }
-// 6. 환경
+// 6. 환경: 방 설명문, 종족 출현 확률표
 {
-  let s = head('환경(갈림길 태그)');
-  s += tbl(['id', '이름', '설명', '효과', '자주 나오는 종족', '효과 수치'], Object.entries(D.environments).filter(([k]) => !k.startsWith('_')).map(([id, e]) => [id, e.name, e.text, e.effectText, e.raceBias ? `${raceName(e.raceBias)} (${e.bias})` : '', JSON.stringify(e.mods || {})]));
+  const envs = Object.entries(D.environments).filter(([k]) => !k.startsWith('_'));
+  let s = head('환경(갈림길 방)과 종족 출현', '문 3개의 환경은 환경 22종 중 무작위로 뽑는다(같은 환경이 겹치지 않음). 종족은 환경별 배수(raceWeights)와 층별 랭크 가중치로 정해진다.');
+  s += '## 방 카드에 보이는 문구\n\n문 카드는 위에서부터 **환경 이름 → "기분 문구"(따옴표) → 효과 문구 → 적 정보**를 보여 준다. 적 정보는 정찰 파츠가 없으면 `??? (정찰 파츠가 있으면 누군지 보임)`이고, 정예 이상이면 `위험한 기운이 느껴진다`가 붙는다. 전투 화면 위 줄에는 `환경 이름 · 효과 문구`가 보인다.\n\n';
+  s += tbl(['id', '이름', '기분 문구', '효과 문구', '실제 효과 수치'], envs.map(([id, e]) => [id, e.name, `"${e.text}"`, e.effectText, JSON.stringify(e.mods || {})]));
+  s += '\n## 환경별 종족 출현 확률\n\n층별(1·3·5·7·9층) 상위 종족과 확률. 배수는 `종족×배수`로 적었다.\n\n';
+  const names = (id) => D.enemies.races[id]?.name || id;
+  for (const [id, e] of envs) {
+    s += `### ${e.name} (${id})\n\n편드는 종족: ${Object.entries(e.raceWeights || {}).map(([r, w]) => `${names(r)}×${w}`).join(', ') || '없음'}\n\n`;
+    const floors = [1, 3, 5, 7, 9];
+    const rows = floors.map((f) => [`${f}층`, raceChances(D, e, f).filter(([, p]) => p >= 0.02).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([r, p]) => `${names(r)} ${(p * 100).toFixed(0)}%`).join(', ')]);
+    s += tbl(['층', '상위 종족(2% 이상, 최대 6개)'], rows) + '\n';
+  }
+  s += '## 환경이 없을 때(기준) 층별 종족 분포\n\n';
+  s += tbl(['층', '상위 종족'], [1, 3, 5, 7, 9].map((f) => [`${f}층`, raceChances(D, null, f).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([r, p]) => `${names(r)} ${(p * 100).toFixed(1)}%`).join(', ')]));
   write('environments.md', s);
 }
 // 7. 진행·확률·계산 규칙

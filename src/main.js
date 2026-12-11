@@ -767,8 +767,13 @@ function skipFleshChance() {
 
 function confirmReward() {
   if (!headGuard()) return;
-  if (S.held && S.rewardOut?.uid === S.held.uid) { revertReward(true); toast('붙이지 않은 보상은 고르지 않은 것으로 처리했어요'); } // 보상 파츠를 들기만 하고 확정 = 선택 안 함
+  let unpicked = false; // 보상을 꺼냈지만 몸에 붙이지 않고 확정 = 미선택
+  if (S.held && S.rewardOut?.uid === S.held.uid) { revertReward(true); unpicked = true; } // 보상 파츠를 들기만 하고 확정
   if (S.held) { toast('손에 든 파츠를 먼저 놓거나 몸 밖 바닥에 내려놓으세요'); return; }
+  if (S.rewardOut?.kind === 'part') { // 몸 옆(바닥)에 미적용 상태로 둔 보상 파츠도 미선택으로 본다
+    const rp = S.body.parts.find((q) => q.uid === S.rewardOut.uid);
+    if (rp && !attachedSet(D, S.body).has(rp)) { removePart(S.body, rp); S.rewardOut = null; unpicked = true; }
+  }
   if (!looseGuard()) return;
   { // 이번 보상: 나온 선택지·고른 것·되돌린 횟수·다시 뽑은 횟수
     const opts = S.rewards.map((r) => (r.kind === 'part' ? r.id + (r.level > 1 ? ':L' + r.level : '') : r.kind));
@@ -778,8 +783,9 @@ function confirmReward() {
   }
   // 아무 보상도 안 고르면 살점
   if (!S.rewardOut && D.config.skipRewardFlesh) {
-    if (Math.random() < skipFleshChance()) { S.flesh += D.config.skipRewardFlesh; fleshEv(D.config.skipRewardFlesh, 'skip'); toast(`살점 +${D.config.skipRewardFlesh}`); }
-    else toast('살점은 얻지 못했어요');
+    const pre = unpicked ? '미선택 처리: 보상을 몸에 붙이지 않았어요. ' : '';
+    if (Math.random() < skipFleshChance()) { S.flesh += D.config.skipRewardFlesh; fleshEv(D.config.skipRewardFlesh, 'skip'); toast(`${pre}살점 +${D.config.skipRewardFlesh}`); }
+    else toast(`${pre}살점은 얻지 못했어요`);
   }
   S.unlockMode = false;
   commitLoose();
@@ -1862,7 +1868,8 @@ function infoBarHtml(p) {
   const bal = balanceHtml(p);
   return `<div class="infobar">
     <div class="irow">${stat}</div>
-    <div class="irow"><span class="dim">종족</span>${race || '<span class="dim">없음</span>'}<span class="dim sepl">특성</span>${traits || '<span class="dim">없음</span>'}<details class="balsum"><summary>체형·패널티 ▾</summary><div class="balbody">${bal}${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요.</div>` : ''}</div></details></div>
+    ${penaltyRow(p)}
+    <div class="irow"><span class="dim">종족</span>${race || '<span class="dim">없음</span>'}<span class="dim sepl">특성</span>${traits || '<span class="dim">없음</span>'}<details class="balsum"><summary>체형·패널티 규칙 ▾</summary><div class="balbody">${bal}${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요.</div>` : ''}</div></details></div>
     <div class="irow"><span class="dim">스킬</span>${skills || '<span class="dim">없음 (팔이나 머리를 다세요)</span>'}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
   </div>`;
 }
@@ -1890,6 +1897,27 @@ function balanceHtml(p) {
   return `<div class="balance">${heavy}${ogLine}${smallLine}${flawLine}${legLine}</div>`;
 }
 
+// 걸린 패널티(와 소형화 보너스)를 이름표로 보여 준다. 이름을 누르면 어떻게 적용 중인지 펼친다.
+function penaltyList(p) {
+  const out = [];
+  const o = D.config.overgrowth, F = D.config.structFlaw, hv = p.balance.heavy;
+  if (p.overgrowth) out.push({ k: 'og', name: `비대화 ${p.overgrowth}단계`, d: `장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}(장기·몸통 제외, ${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계). 효과: ${overgrowthText(p.overgrowth)}, 충전 속도 ×${Math.pow(0.8, p.overgrowth).toFixed(2)} 안팎. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.` });
+  if (p.structFlaw) { const e = structFlawEffect(D, p.structFlaw); out.push({ k: 'flaw', name: `구조적 결함 ${p.structFlaw}단계`, d: `작동 파츠 ${p.partCount}/${F.max}개(장기 제외)로 한도를 넘었어요. 효과: 내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}. 안 쓰는 파츠를 떼면 풀려요.` }); }
+  if (!p.hasLegs) out.push({ k: 'immobile', name: '이동불가', d: traitDesc('immobile') });
+  if ((p.armPow ?? 0) > 0 || (p.armAcc ?? 0) > 0) out.push({ k: 'tangle', name: '손꼬임', d: `팔이 너무 많아요. 팔 스킬 명중 -${Math.round(p.armAcc || 0)}%p, 스킬 위력 -${Math.round((p.armPow || 0) * 100)}%. 팔을 줄이면 풀려요.` });
+  if (p.takenBonus) out.push({ k: 'taken', name: `받는 피해 +${Math.round(p.takenBonus * 100)}%`, d: `원인: ${[p.overgrowth ? `비대화 ${Math.round((overgrowthEffect(D, p.overgrowth).taken || 0) * 100)}%` : '', hv && hv.taken ? `큰 파츠 ${Math.round(hv.taken * 100)}%` : ''].filter(Boolean).join(', ') || '파츠·종족 효과'}.` });
+  if (p.detached) out.push({ k: 'detached', name: `미연결 파츠 ${p.detached}개`, d: '몸통에 직접 닿지 않은 파츠는 작동하지 않아요. 몸통에 닿게 옮기세요.' });
+  const bad = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0);
+  if (bad.length) out.push({ k: 'dmg', name: `손상 ${bad.length}개`, d: bad.map((q) => `${D.parts[q.id].name} ${isBroken(D, q) ? '파손(기능 정지)' : `${dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}칸`}`).join(' · ') + '. 살점 1개로 전부 수리해요.' });
+  if (p.smallDeficit) out.push({ k: 'small', good: true, name: `소형화 ${smallStacks(D, p.smallDeficit)}단계`, d: `파츠가 적어 가벼워졌어요(보너스): ${smallEffect(D, smallStacks(D, p.smallDeficit)).agi ? `민첩 +${smallEffect(D, smallStacks(D, p.smallDeficit)).agi}, ` : ''}회피 +${smallEffect(D, smallStacks(D, p.smallDeficit)).eva}%.` });
+  return out;
+}
+function penaltyRow(p) {
+  const list = penaltyList(p);
+  S.penOpen ??= {};
+  const open = list.filter((x) => S.penOpen[x.k]);
+  return `<div class="irow penrow"><span class="dim">패널티</span>${list.length ? list.map((x) => `<span class="pen${x.good ? ' good' : ''}${S.penOpen[x.k] ? ' on' : ''}" data-act="pen-toggle" data-k="${x.k}" title="누르면 적용 내용을 펼쳐요">${x.good ? '✚' : '⚠'} ${x.name}</span>`).join('') : '<span class="dim">없음</span>'}</div>${open.map((x) => `<div class="pendetail${x.good ? ' good' : ''}"><b>${x.name}</b> — ${x.d}</div>`).join('')}`;
+}
 function overgrowthText(n) {
   const e = overgrowthEffect(D, n);
   return `민첩 -${e.agi}${e.spi ? `, 정신 -${e.spi}` : ''}, 받는 피해 +${Math.round(e.taken * 100)}%`;
@@ -2477,6 +2505,7 @@ function bindEvents() {
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
+        'pen-toggle': () => { S.penOpen ??= {}; const k = actEl.dataset.k; S.penOpen[k] = !S.penOpen[k]; renderBody(); },
         'unlock-flesh': unlockFleshCarry,
         'vault-add': () => addVaultCell(Number(actEl.dataset.x), Number(actEl.dataset.y)),
         'unlock-close': () => { document.getElementById('codebox')?.remove(); if (document.getElementById('title')) { document.getElementById('title').remove(); showTitle(); } },

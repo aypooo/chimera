@@ -9,7 +9,7 @@ const STUN_DROP_RACES = new Set(['insect', 'harpy', 'lizard', 'naga', 'mycoid', 
 const TRAIT_CAP = 2;
 
 export function tuneAll() {
-  const parts = J('parts.json'), en = J('enemies.json'), cfg = J('config.json'), tr = J('traits.json');
+  const parts = J('parts.json'), en = J('enemies.json'), cfg = J('config.json'), tr = J('traits.json'), env = J('environments.json');
   const log = [];
 
   // ---- 설정 ----
@@ -87,12 +87,23 @@ export function tuneAll() {
       if (s.effects && drop) { const n = s.effects.length; s.effects = s.effects.filter((e) => e.type !== 'stun'); if (s.effects.length !== n) log.push(`stun 제거 ${uid}/${s.name}`); if (!s.effects.length) delete s.effects; }
     }
   }
+  // ---- 12/12 환경별 종족 출현: 환경마다 어울리는 종족 몇 개에 배수(raceWeights). 랭크별 층 가중치가 먼저 걸리므로 높은 랭크 종족은 낮은 층에서 여전히 드물다 ----
+  const ENV_RACES = {
+    cramped: { goblin: 6, kobold: 5, ratman: 5, insect: 3 }, mud: { orc: 6, ogre: 4, slime: 3, sahagin: 3 }, plague: { skeleton: 6, ghoul: 5, abomination: 3, specter: 3, vampire: 2, lich: 2 },
+    nest: { insect: 6, arachne: 5, scorpion: 4 }, cliff: { harpy: 6, wyvern: 4, griffin: 4, phoenix: 2 }, swamp: { lizard: 6, naga: 3, sahagin: 4, hydra: 3, merfolk: 3 },
+    bloody: { vampire: 5, gnoll: 4, minotaur: 3, asura: 3, orc: 2 }, dark: { beholder: 5, illithid: 4, specter: 4, shoggoth: 3 }, moonforest: { wolf: 6, fenrir: 4, dryad: 2 },
+    quarry: { golem: 6, gargoyle: 3, kobold: 2, titan: 2 }, wasteland: { manticore: 6, scorpion: 3, basilisk: 3, wyvern: 2 }, volcano: { imp: 6, ifrit: 5, phoenix: 3, dragon: 3 },
+    oldgrove: { dryad: 6, treant: 5, pixie: 4, worldtree: 3, wolf: 2 }, sunkentemple: { naga: 6, merfolk: 4, kraken: 3, leviathan: 3, sahagin: 3 }, crypt: { ghoul: 6, skeleton: 3, vampire: 3, lich: 3, specter: 2 },
+    bridge: { troll: 6, ogre: 2, gnoll: 2 }, cathedral: { gargoyle: 6, succubus: 3, specter: 3, vampire: 2 }, sporecave: { mycoid: 6, shoggoth: 3, abomination: 3, insect: 2 },
+    giantsteps: { cyclops: 6, titan: 3, behemoth: 3, ogre: 3 }, labyrinth: { minotaur: 6, basilisk: 3, cockatrice: 3, hydra: 2 }, ogrecamp: { ogre: 6, orc: 3, gnoll: 3, goblin: 2 }, slimepit: { slime: 6, abomination: 3, shoggoth: 3, mycoid: 2 },
+  };
+  for (const [id, w] of Object.entries(ENV_RACES)) if (env[id]) { env[id].raceWeights = w; delete env[id].raceBias; delete env[id].bias; }
   // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
   // 손상: 체력이 35% 이하면 파츠 1개, 10% 이하면 2개, 부활(불굴·라이프 베슬) 때 3개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
   cfg.partDamage = { thresholds: [{ hp: 0.35, parts: 1 }, { hp: 0.10, parts: 2 }], reviveParts: 3, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
-  W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr);
+  W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
 if (process.argv[1] && process.argv[1].endsWith('tune.mjs')) { const l = tuneAll(); console.log(l.join('\n')); console.log(`(${l.length}건 변경)`); }

@@ -683,3 +683,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .hurttag { white-space: nowrap; }
 .cell.debt { outline: 2px dashed #ff5a68; outline-offset: -2px; background-image: repeating-linear-gradient(45deg, rgba(255,90,104,.28) 0 4px, transparent 4px 8px); }
 .part.preview.poor { outline: 2px dashed #ff5a68; }
+
+.pen { display: inline-block; padding: 1px 7px; margin: 1px 3px 1px 0; border-radius: 10px; font-size: 12px; background: #4a2228; color: #ffb4bc; border: 1px solid #8a3a44; cursor: pointer; }
+.pen.good { background: #1f3a2c; color: #a8e6c0; border-color: #3f7a58; }
+.pen.on { box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.pendetail { margin: 2px 0 4px; padding: 5px 8px; border-left: 3px solid #8a3a44; background: rgba(74,34,40,.35); font-size: 12px; line-height: 1.5; }
+.pendetail.good { border-left-color: #3f7a58; background: rgba(31,58,44,.35); }
