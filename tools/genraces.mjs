@@ -3,6 +3,7 @@
 // 파츠 스탯 규칙(기존과 동일): 스탯 합 = 칸 수 + (핵심 파츠 +1) + 랭크 보정(C+1·B+2·A+4·S+6, 12/11 사용자 지정).
 import fs from 'node:fs';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
+import RACE_BONUS from './racebonus.mjs';
 const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
 const RB = { D: 0, C: 1, B: 2, A: 4, S: 6 };
 const KO = { str: '힘', agi: '민첩', vit: '건강', int: '지능', spi: '정신', dur: '내구' };
@@ -186,13 +187,14 @@ function build() {
       en.bosses.push(b);
     }
     en.races[id] = race;
-    cfg.raceBonus[id] = BONUS[r.b].map((x) => ({ ...x }));
+    cfg.raceBonus[id] = (RACE_BONUS[id] || BONUS[r.b]).map((x) => ({ ...x }));
     report.push([r.name, r.rank, Object.keys(P).map((k) => `${k}${Object.values(P[k].stats).reduce((a, b) => a + b, 0)}`).join(' ')]);
   }
   // raceBonus 배열에는 gen 표시를 못 붙이므로 만든 종족 id 목록을 따로 둔다
   cfg.genRaces = SPECS.map((s) => s.id);
   cfg.meta.startRaces = [...new Set([...cfg.meta.startRaces, ...SPECS.map((x) => x.id)])]; // 신규 종족도 처음부터 선택 가능(12/11 요청)
   cfg.meta.raceCost = { D: 10, C: 20, B: 40, A: 70, S: 120 };
+  for (const [id, tiers] of Object.entries(RACE_BONUS)) cfg.raceBonus[id] = tiers.map((x) => ({ ...x })); // 12/11: 전 종족 보너스 표 적용
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg);
   return report;
 }
