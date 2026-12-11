@@ -66,27 +66,21 @@ function logEnd(result) {
   if (S.tutRun || !runLog || runLog.result) return;
   runLog.result = result; runLog.floor = S.floor; runLog.fightsWon = S.fightsWon; runLog.minutes = +((Date.now() - runLog.t0) / 60000).toFixed(1);
   runLog.finalParts = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`);
-  const all = loadRuns(); all.push(runLog); saveRuns(all); runLog = null;
-  uploadRuns();
+  const all = loadRuns(); all.push(runLog); saveRuns(all); autoSend(runLog); runLog = null;
 }
-// 기록 공유: 사용자가 허용한 경우에만, 판이 끝날 때 본인 기록(최근 판)을 아티팩트 DB의 runs/<내 아이디>에 올린다. 이름·이메일은 보내지 않는다.
-// 허용 여부는 처음 판이 끝났을 때 한 번 묻고, 메뉴에서 언제든 바꾼다. DB를 못 쓰는 환경(로그인 안 됨 등)이면 조용히 건너뛴다.
+// 자동 전송: 판이 끝나면 요약 코드를 구글 폼(응답은 시트에 쌓임)으로 보낸다. 로그인 없이, 이름·계정 정보는 담지 않는다.
+// 끝 화면에 안내가 뜨고 메뉴에서 끌 수 있다(꺼짐이 저장되면 보내지 않음). FORM_ENTRY가 비어 있으면 전송 기능은 꺼져 있다.
 const SHARE_KEY = 'chimera.share.v1';
-const shareState = () => { try { const v = localStorage.getItem(SHARE_KEY); return v === 'on' ? 'on' : v === 'off' ? 'off' : null; } catch { return null; } };
-function setShare(v) { try { localStorage.setItem(SHARE_KEY, v); } catch { /* 저장소 없음 */ } if (v === 'on') uploadRuns(true); render(); }
-async function uploadRuns(manual = false) {
-  if (shareState() !== 'on') return;
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '';
+const shareState = () => { try { return localStorage.getItem(SHARE_KEY) === 'off' ? 'off' : 'on'; } catch { return 'on'; } };
+function setShare(v) { try { localStorage.setItem(SHARE_KEY, v); } catch { /* 저장소 없음 */ } render(); }
+function autoSend(run) {
+  if (!FORM_ENTRY || shareState() !== 'on' || !run || S.tutRun) return;
   try {
-    const db = await globalThis.claude?.use?.('db'), user = await globalThis.claude?.use?.('user');
-    if (!db || !user) { if (manual) toast('이 화면에서는 기록을 보낼 수 없어요(로그인 필요)'); return; }
-    const id = await user.id();
-    let runs = loadRuns().slice(-15);
-    while (runs.length > 1 && JSON.stringify(runs).length > 90000) runs = runs.slice(1);
-    await db.doc('runs/' + id).set({ ver: RUN_LOG_VER, updated: Date.now(), n: runs.length, runs });
-    if (manual) toast('기록을 보냈어요. 고마워요!');
-  } catch { if (manual) toast('기록을 보내지 못했어요'); }
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ['entry.' + FORM_ENTRY]: runCode(run) }) }).catch(() => {});
+  } catch { /* 전송 실패는 무시: 기록은 이 기기에 남아 있다 */ }
 }
-function shareText() { const v = shareState(); return v === 'on' ? '🟢 기록 공유 켜짐' : v === 'off' ? '⚪ 기록 공유 꺼짐' : '⚪ 기록 공유(미정)'; }
+function shareText() { return shareState() === 'on' ? '🟢 익명 기록 전송 켜짐' : '⚪ 익명 기록 전송 꺼짐'; }
 // 로그인 없이 보내기: 이번 판 요약을 'CHIMERA1:'로 시작하는 짧은 코드(JSON을 base64로)로 만들어, 폰에서는 공유 창(메신저 선택), 그 밖에는 복사로 보낸다.
 // 받은 코드는 tools/analyze-runs.mjs 로 한꺼번에 분석한다.
 function runCode(run) {
@@ -2164,8 +2158,8 @@ function renderEnd() {
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
-    <p class="dim">친구 테스터라면 아래 버튼으로 이번 판 결과를 보내 주세요(이름·계정 정보는 안 담겨요).</p>
-    <button class="big" data-act="send-run">이번 판 결과 보내기</button>
+    ${FORM_ENTRY ? `<p class="dim">${shareState() === 'on' ? '이번 판 기록이 개발자에게 익명으로 자동 전송돼요(이름·계정 정보 없음). 메뉴에서 끌 수 있어요.' : '기록 전송이 꺼져 있어요.'}</p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과를 보내 주세요(이름·계정 정보는 안 담겨요).</p>`}
+    <button ${FORM_ENTRY ? '' : 'class="big" '}data-act="send-run">이번 판 결과 보내기</button>
     <button data-act="runs-copy">플레이 기록 복사</button>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
@@ -2355,7 +2349,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
-        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-on': () => setShare('on'), 'share-off': () => setShare('off'), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'send-run': sendRun, 'runs-copy': copyRuns, 'runs-clear': clearRuns,
+        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'send-run': sendRun, 'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
