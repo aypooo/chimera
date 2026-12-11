@@ -668,3 +668,5 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .repairs button { margin: 2px 4px 2px 0; }
 .cmpbox { margin: 4px 0 6px; padding: 5px 7px; border: 1px solid #3c4658; border-radius: 6px; background: #1a2030; font-size: 12px; }
 .cmp-up { color: #7ce3a0; } .cmp-down { color: #ff8f8f; }
+
+.build-ver { font-size: 11px; text-align: center; margin-top: 6px; opacity: .7; }

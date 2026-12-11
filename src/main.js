@@ -46,6 +46,7 @@ let hoverSock = null; // 장기를 든 채 가리키는 소켓 { uid, i } (비�
 
 // ---------- 플레이 기록(사람 플레이 데이터) ----------
 // 한 판마다 전투별 결과와 그때의 빌드 요약을 localStorage에 쌓고, 메뉴의 '플레이 기록 복사'로 JSON을 내보낸다.
+const buildLabel = () => { const B = globalThis.CHIMERA_BUILD; return B ? `v${B.n}${B.dirty || ''} · ${B.sha} · ${B.at} KST` : '개발 빌드'; };
 const RUNS_KEY = 'chimera.runs.v1', RUN_LOG_VER = '2026-12-12';
 let runLog = null;
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY) || '[]'); } catch { return []; } }
@@ -59,13 +60,13 @@ function buildSummary(p) {
 // 판 기록에 짧은 이벤트를 덧붙인다. 'f'=살점 증감[n,+/-양,이유], 'r'=보상[n,선택지,고른 것,되돌린 횟수,다시뽑기], 'a'=제단[n,행동,상세...]
 function ev(...a) {
   if (S.tutRun) return;
-  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, race: S.startRace || startRace || 'human', fights: [], result: null };
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
   (runLog.ev ||= []).push([a[0], S.fightIndex, ...a.slice(1)]);
 }
 const fleshEv = (delta, why) => { if (delta) ev('f', delta, why); };
 function logFight(win) {
   if (S.tutRun) return;
-  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, race: S.startRace || startRace || 'human', fights: [], result: null };
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
   const b = S.battle, p = profile();
   runLog.fights.push({ n: S.fightIndex + 1, floor: S.floor, tier: S.door?.tier, grade: S.door?.grade, enemies: S.door?.enemyIds, win, hpLeft: Math.round(Math.max(0, b.player.hp)), hpMax: p.maxHp, sec: Math.round(b.time), build: buildSummary(p) });
 }
@@ -1510,6 +1511,7 @@ function showTitle() {
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
     </div>
     <div class="title-btns"><button class="small" data-act="bgm-toggle">${bgmLabel()}</button><button class="small" data-act="bgm-down">볼륨 −</button><button class="small" data-act="bgm-up">볼륨 +</button></div>
+    <div class="dim build-ver">${buildLabel()}</div>
     <div class="title-btns"><button class="small" data-act="code-import">저장 코드 불러오기</button>
       <span class="tab-normal"><button class="small" data-act="meta-open">🔓 해금 (${meta.points}P)</button></span></div>
     <p class="dim savestat">${saveModeText()}</p>
@@ -1619,6 +1621,7 @@ function renderHeader() {
       <button data-act="savecode">저장 코드</button>
       <button data-act="bgm-toggle">${bgmLabel()}</button>
       <button data-act="bgm-down">볼륨 −</button><button data-act="bgm-up">볼륨 +</button>
+      <div class="dim build-ver">${buildLabel()}</div>
       <button data-act="runs-copy">플레이 기록 복사 (${loadRuns().length}판)</button>
       <button data-act="runs-clear">기록 지우기</button>
       <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>

@@ -23,6 +23,9 @@ export function tuneAll() {
   cfg.enemyStage.hpMult = [2.0, 1.8, 1.7, 1.5, 1.4, 1.4, 1.25, 1.2, 1.1]; cfg.enemyStage.bossHpMultShare = 0.4; cfg.enemyStage.early.rampUntil = 5; // 체력만 층별 보정(12/11 사용자 플레이 의견)
   cfg.bossMult = { hp: 1.5, atk: 1.25, def: 1.15, rampFloors: 5 }; // 보스(층 마지막 전투) 특별 보정
   cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
+  // 12/11 피해·체력 단위 확대: 전역 피해 보정 0.35를 1로 두고 체력 쪽을 ×(1/0.35)로 키워 비율은 같게 유지(반올림에 초반 피해가 1로 뭉개지는 문제 해소)
+  cfg.globalDamageMult = 1; cfg.derive.hpBase = 286; cfg.derive.hpPerVit = 7.1; cfg.derive.enemyHpPerVit = 28.6;
+  cfg.enemyStage.atkMult = [1.5, 1.3, 1.2, 1.1, 1, 1, 1, 1, 1]; cfg.enemyStage.early.atkShare = 0; // 적 공격만 층별 배수·초반 완화 비율(12/12 초반 긴장감)
   cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
   cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
   cfg.partDamage = { chancePerHit: 0.02, maxPerBattle: 2, statLoss: 0.35, skillLoss: 0.25, repairFlesh: 1 }; // 전투 중 피격마다 낮은 확률로 파츠 손상

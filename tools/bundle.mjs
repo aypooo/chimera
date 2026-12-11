@@ -8,9 +8,15 @@ const data = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies',
 const js = ['data', 'body', 'combat', 'map', 'bot', 'art', 'audio', 'main']
   .map((m) => read(`src/${m}.js`).replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '').replace(/^export\s+/gm, ''))
   .join('\n');
+// 빌드 정보: 커밋 수(=버전 번호)·짧은 커밋·빌드 시각(KST). 커밋 안 한 변경이 있으면 '+'가 붙는다.
+import { execSync } from 'node:child_process';
+const sh = (c) => { try { return execSync(c, { cwd: new URL('../', import.meta.url).pathname, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+const dirty = sh('git status --porcelain -- src data style.css index.html') ? '+' : '';
+const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
+const build = { n: Number(sh('git rev-list --count HEAD')) || 0, sha: sh('git rev-parse --short HEAD') || 'local', at: kst, dirty };
 const html = read('index.html')
   .replace('<link rel="stylesheet" href="style.css">', `<style>\n${read('style.css')}\n</style>`)
-  .replace('<script type="module" src="src/main.js"></script>', () => `<script>globalThis.CHIMERA_DATA = ${JSON.stringify(data)};</script>\n<script type="module">\n${js}\n</script>`);
+  .replace('<script type="module" src="src/main.js"></script>', () => `<script>globalThis.CHIMERA_DATA = ${JSON.stringify(data)}; globalThis.CHIMERA_BUILD = ${JSON.stringify(build)};</script>\n<script type="module">\n${js}\n</script>`);
 const out = process.argv[2] || new URL('chimera-play.html', root).pathname;
 writeFileSync(out, html);
 console.log('wrote', out, html.length, 'bytes');

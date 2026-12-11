@@ -50,7 +50,9 @@ export function stageMult(D, ctx) {
   const le = 1 - (T.ease ?? 0) * prog, ld = 1 - (T.easeDef ?? 0) * prog;
   let hm = T.hpMult ? T.hpMult[Math.min(T.hpMult.length - 1, fl - 1)] : 1;
   if (ctx.boss) hm = 1 + (hm - 1) * (T.bossHpMultShare ?? 1); // 보스는 체력 배수를 일부만 받는다(보스는 bossMult가 따로 있다) // 체력만 따로 올리는 층별 배수(공격·방어는 그대로)
-  return { hp: lerp(row.hp) * em * sc * le * hm, atk: lerp(row.atk) * em * sc * le, def: lerp(row.def) * ld };
+  const am = (T.atkMult ? T.atkMult[Math.min(T.atkMult.length - 1, fl - 1)] : 1) * (ctx.boss ? 1 : 1); // 공격만 따로 올리는 층별 배수
+  const ema = 1 + (em - 1) * (E?.atkShare ?? 1); // 초반 완화를 공격에는 일부만(atkShare 0이면 공격은 완화 없음)
+  return { hp: lerp(row.hp) * em * sc * le * hm, atk: lerp(row.atk) * ema * sc * le * am, def: lerp(row.def) * ld };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {

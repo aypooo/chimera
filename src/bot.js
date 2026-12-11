@@ -135,6 +135,7 @@ export function botRun(D, styleKey = 'random', ro = {}) {
       const door = botPick(generateDoors(D, kind, fight, floor));
       const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor, boss: kind === 'boss', diff: ro.startFloor && floor < ro.startFloor ? (ro.easy ?? 0.3) : 1 })), D.environments[door.envId]);
       while (!b.result && b.time < 180) b.update(0.05);
+      ro.onFight?.({ floor, fight, boss: kind === 'boss', win: b.result === 'win', lost: p.maxHp - Math.round(Math.max(0, b.player.hp)), maxHp: p.maxHp, sec: b.time });
       if (b.result !== 'win') return { won: false, fight, flesh };
       wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
       fight++;

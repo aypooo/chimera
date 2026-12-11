@@ -10,7 +10,7 @@
   },
   "derive": {
     "atkPerStr": 2,
-    "hpPerVit": 2.5,
+    "hpPerVit": 7.1,
     "defPerDur": 2,
     "matkPerInt": 2,
     "mdefPerSpi": 1,
@@ -18,15 +18,15 @@
     "evaPerAgi": 1,
     "evaCap": 90,
     "speedPerAgi": 0.02,
-    "hpBase": 100,
-    "enemyHpPerVit": 10,
+    "hpBase": 286,
+    "enemyHpPerVit": 28.6,
     "accPerAgi": 2,
     "accRefAgi": 4
   },
   "defConstant": 100,
   "critChance": 0.05,
   "critMult": 1.5,
-  "globalDamageMult": 0.35,
+  "globalDamageMult": 1,
   "battleSpeed": 1,
   "overgrowth": {
     "cellsPerStack": 3,
@@ -1419,7 +1419,8 @@
       "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
       "easyFights": 3,
       "easy": 0.6,
-      "rampUntil": 5
+      "rampUntil": 5,
+      "atkShare": 0
     },
     "scale": 0.3,
     "ease": 0.35,
@@ -1435,7 +1436,18 @@
       1.2,
       1.1
     ],
-    "bossHpMultShare": 0.4
+    "bossHpMultShare": 0.4,
+    "atkMult": [
+      1.5,
+      1.3,
+      1.2,
+      1.1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
   },
   "quality": {
     "_comment": "파츠 품질: 보상 파츠가 나올 때마다 -2~+2 보정을 주 스탯에 더한다(시작 몸·적 몸은 0 고정). chance는 각 보정의 확률(나머지가 0).",
