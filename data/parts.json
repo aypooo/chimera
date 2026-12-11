@@ -8113,7 +8113,7 @@
     "gen": true
   },
   "lich_heart": {
-    "name": "리치 심장",
+    "name": "리치 라이프 베슬",
     "race": "lich",
     "slot": "organ",
     "size": [
@@ -8124,11 +8124,11 @@
       "spi": 7
     },
     "traits": [
-      "coldblood"
+      "lifevessel"
     ],
     "grade": "normal",
     "rank": "S",
-    "core": false,
+    "core": true,
     "socket": "torso",
     "gen": true
   },

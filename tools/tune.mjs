@@ -28,7 +28,6 @@ export function tuneAll() {
   cfg.fleshDecay = 0.95; cfg.winFleshChance = { elite: 0.25, chief: 0.45, transcend: 0.65 }; // 살점: 얻은 수가 늘수록 확률 ×0.95^얻은수, 정예 이상 승리 시 보상과 별개로 확률 지급
   cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
   cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
-  cfg.partDamage = { chancePerHit: 0.02, maxPerBattle: 2, statLoss: 0.35, skillLoss: 0.25, repairFlesh: 1 }; // 전투 중 피격마다 낮은 확률로 파츠 손상
   cfg.levelFlatBonus = 0.5;
   cfg.sacrifice.fixedFlesh = 1; // 제단: 요구한 크기의 파츠를 바치면 살점 1개
 
@@ -88,6 +87,11 @@ export function tuneAll() {
       if (s.effects && drop) { const n = s.effects.length; s.effects = s.effects.filter((e) => e.type !== 'stun'); if (s.effects.length !== n) log.push(`stun 제거 ${uid}/${s.name}`); if (!s.effects.length) delete s.effects; }
     }
   }
+  // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----
+  tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
+  if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
+  // 손상: 체력이 35% 이하면 파츠 1개, 10% 이하면 2개, 부활(불굴·라이프 베슬) 때 3개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
+  cfg.partDamage = { thresholds: [{ hp: 0.35, parts: 1 }, { hp: 0.10, parts: 2 }], reviveParts: 3, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr);
   return log;
 }

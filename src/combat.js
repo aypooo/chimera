@@ -274,11 +274,22 @@ export class Battle {
     u.hp -= amt;
     if (u.side === 'player' && cls !== 'dot' && cls !== 'reflect') u.hitsTaken = (u.hitsTaken || 0) + 1; // 파츠 손상 굴림용
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
+    if (u.side === 'player' && u.hp > 0) this.lowHp(u); // 체력이 임계 아래로 처음 내려가면 파츠 손상 기록
     if (u.hp <= 0) {
       if (u.traits.tenacity && !u.tenacityUsed) {
         u.tenacityUsed = true; u.hp = 1;
         this.say(`${u.name}: 불굴! 체력 1로 버팀`, 'big');
         this.emit('float', { u, text: '불굴', cls: 'status' });
+        this.reviveNote(u);
+        return;
+      }
+      const LV = this.T.lifevessel;
+      if (LV && (u.traits.lifevessel || 0) > (u.vesselUsed || 0)) { // 라이프 베슬: 죽을 때 이 전투 동안 전투력 +pct%, 체력 hp%로 부활(파츠는 파손)
+        u.vesselUsed = (u.vesselUsed || 0) + 1; u.hp = Math.round(u.maxHp * LV.hp / 100);
+        u.buffs.push({ dmgMult: LV.pct / 100, left: 1e9 });
+        this.say(`${u.name}: 라이프 베슬! 체력 ${LV.hp}%로 부활, 전투력 +${LV.pct}%`, 'big');
+        this.emit('float', { u, text: '라이프 베슬', cls: 'status' });
+        this.reviveNote(u);
         return;
       }
       u.hp = 0; u.dead = true;
@@ -286,6 +297,14 @@ export class Battle {
       this.checkEnd();
     }
   }
+
+  // 파츠 손상 기록: 체력이 dmgAt[i] 비율 이하로 처음 내려가면 그 칸에 해당하는 수만큼 파츠에 손상을 준다(전투 뒤 적용). 부활하면 reviveParts개.
+  lowHp(u) {
+    const C = this.cfg.partDamage; if (!C) return;
+    u.lowFlags ??= {}; u.lowEvents ??= [];
+    for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp && !u.lowFlags[th.hp]) { u.lowFlags[th.hp] = 1; u.lowEvents.push(th.parts); }
+  }
+  reviveNote(u) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; u.lowEvents.push(C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
 
   tickStatus(u, dt) {
     if (u.shield > 0 && (u.shieldLeft -= dt) <= 0) { u.shield = 0; u.shieldLeft = 0; }

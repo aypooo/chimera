@@ -671,3 +671,14 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 
 .build-ver { font-size: 11px; text-align: center; margin-top: 6px; opacity: .7; }
 .fleshgain { color: #e8a0a0; margin: 4px 0; }
+/* A·S 랭크 배지: S는 움직이는 금빛 무지개 + 빛, A는 붉은 금색 */
+.grade.g-A { background: linear-gradient(135deg, #b0262f, #e0703a); color: #fff3d8; box-shadow: 0 0 6px rgba(224,112,58,.7); font-weight: 700; }
+.grade.g-S { background: linear-gradient(110deg, #ffd34d, #ff6fb1, #7ad7ff, #ffd34d, #ff6fb1); background-size: 300% 100%; color: #2a1200; font-weight: 800; text-shadow: 0 0 3px rgba(255,255,255,.7);
+  box-shadow: 0 0 8px 2px rgba(255,211,77,.8), 0 0 16px rgba(255,111,177,.5); animation: srank 3s linear infinite; }
+@keyframes srank { to { background-position: 300% 0; } }
+.pcard.rank-S, .part.rank-S { box-shadow: 0 0 10px rgba(255,211,77,.7); }
+.tier.rk-S { background: linear-gradient(110deg, #ffd34d, #ff6fb1, #7ad7ff, #ffd34d, #ff6fb1); background-size: 300% 100%; color: #2a1200; font-weight: 800; box-shadow: 0 0 8px rgba(255,211,77,.8); animation: srank 3s linear infinite; }
+.tier.rk-A { background: linear-gradient(135deg, #b0262f, #e0703a); box-shadow: 0 0 6px rgba(224,112,58,.7); }
+.part.broken, .sock.broken { filter: grayscale(1) brightness(.6); outline: 2px dashed #ff5a68; }
+.hurttag { white-space: nowrap; }
+.cell.debt { outline: 2px dashed #ff5a68; outline-offset: -2px; background-image: repeating-linear-gradient(45deg, rgba(255,90,104,.28) 0 4px, transparent 4px 8px); }

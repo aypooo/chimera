@@ -146,8 +146,14 @@ export function resizeTorso(D, body, newT, oldT) {
   for (const p of movers) removePart(body, p);
   // 3) 옛 몸통 칸은 자유 칸으로, 새 몸통 자리를 만든다. 그 자리에 남아 있던 파츠는 밀려난다.
   const oldCells = oldT ? partCells(D, oldT).map(([dx, dy]) => [oldT.x + dx, oldT.y + dy]) : [];
+  const fp0 = new Set(ns.cells.map(([dx, dy]) => `${ax + dx},${ay + dy}`));
   if (oldT) {
-    for (const [dx, dy] of partCells(D, oldT)) { const c = body.cells[oldT.y + dy][oldT.x + dx]; if (c) c.zone = 'open'; }
+    for (const [dx, dy] of partCells(D, oldT)) {
+      const cx = oldT.x + dx, cy = oldT.y + dy, c = body.cells[cy][cx];
+      if (!c) continue;
+      if (c.debt && !fp0.has(`${cx},${cy}`)) body.cells[cy][cx] = null; // 아직 값을 치르지 않은 칸은 새 몸통이 안 쓰면 사라진다
+      else c.zone = 'open';
+    }
     removePart(body, oldT);
   }
   const opened0 = [];
@@ -281,7 +287,7 @@ export function canPlace(D, body, p, x, y, occ0 = null) {
     if (occ[cy][cx]) return false;
     const c = body.cells[cy][cx];
     if (!c) continue;
-    if (c.zone === 'torso' ? !torso : torso) return false;
+    if (c.zone === 'torso' ? !torso : (torso && c.zone !== 'open')) return false; // 몸통 파츠도 머리처럼 열린 칸으로 옮길 수 있다(몸통 칸 위로 돌아와야 작동·진행)
   }
   return true;
 }
@@ -454,6 +460,10 @@ export function deriveCombat(D, stats, enemy = false) {
 }
 
 // 그리드 파츠 + 그 소켓에 든 장기 전부
+// 파츠 손상: 내구 칸(dmg 0~maxDur). 칸마다 능력치·스킬이 일정 비율 줄고, maxDur칸이면 파손 = 기능 정지. (옛 저장의 hurt=true는 1칸으로 본다)
+export const dmgOf = (p) => (p?.dmg ?? (p?.hurt ? 1 : 0));
+export const isBroken = (D, p) => dmgOf(p) >= (D.config.partDamage?.maxDur ?? 3);
+export function activeParts(D, body) { return equippedAll(D, body).filter((p) => !isBroken(D, p)); }
 export function equippedAll(D, body) {
   const live = connectedSet(D, body);
   return body.parts.filter((p) => live.has(p)).flatMap((p) => [p, ...p.organs]);
@@ -474,7 +484,7 @@ export function partStats(D, p) {
   const pos = Object.keys(def.stats).filter((k) => def.stats[k] > 0).sort(), add = {};
   const seed = String(p.uid ?? p.id);
   for (let i = 1; i <= up && pos.length; i++) { let h = 2166136261; for (const ch of `${seed}:${i}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; const k = pos[h % pos.length]; add[k] = (add[k] || 0) + (cfg.levelFlatBonus ?? 0.5); }
-  const hurt = p.hurt ? 1 - (cfg.partDamage?.statLoss ?? 0) : 1; // 손상된 파츠는 양수 스탯이 줄어든다
+  const hurt = Math.max(0, 1 - (cfg.partDamage?.statLossPerStep ?? 0) * dmgOf(p)); // 손상 칸마다 양수 스탯이 줄어든다
   for (const [k, v] of Object.entries(def.stats)) {
     out[k] = v > 0 ? (Math.round(v * gm * (1 + (cfg.levelStatBonus || 0) * up)) + (add[k] || 0)) * hurt : v;
   }
@@ -558,7 +568,7 @@ export function computePlayer(D, body, opts = {}) {
   const traits = {};
   const skills = [];
   let hasLegs = false, scout = false, arms = 0, legs = 0, mobile = 0;
-  for (const p of equippedAll(D, body)) {
+  for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
     for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t)) traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
@@ -567,7 +577,7 @@ export function computePlayer(D, body, opts = {}) {
     if (def.slot === 'arm') arms++;
     if (def.scout) scout = true;
     if (def.skill) {
-      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * (p.hurt ? 1 - (cfg.partDamage?.skillLoss ?? 0) : 1);
+      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p));
       skills.push({ ...def.skill, power, partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
     }
   }
@@ -575,7 +585,7 @@ export function computePlayer(D, body, opts = {}) {
   for (const host of body.parts.filter((h) => connectedSet(D, body).has(h))) {
     const sk = skills.find((x) => x.partUid === host.uid); if (!sk) continue;
     const bound = {};
-    for (const q of [host, ...host.organs]) for (const t of partTraits(D, q)) if (SKILL_TRAITS.includes(t)) bound[t] = (bound[t] || 0) + 1;
+    for (const q of [host, ...host.organs].filter((x) => !isBroken(D, x))) for (const t of partTraits(D, q)) if (SKILL_TRAITS.includes(t)) bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
   const NP = !!(opts.noPenalties || opts.noOvergrowth); // 적: 플레이어 전용 패널티(비대화·손꼬임·구조 결함·큰 파츠·이동불가)를 받지 않는다
@@ -589,9 +599,9 @@ export function computePlayer(D, body, opts = {}) {
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   const c = deriveCombat(D, stats);
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
-  const torsoDef = equippedAll(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
+  const torsoDef = activeParts(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
-  const mods = equippedAll(D, body).flatMap((p) => [D.parts[p.id].mods, ...partTraits(D, p).map((t) => D.traits[t]?.mods)]).filter(Boolean); // 특수 효과는 특성의 mods(옛 파츠 mods도 호환)
+  const mods = activeParts(D, body).flatMap((p) => [D.parts[p.id].mods, ...partTraits(D, p).map((t) => D.traits[t]?.mods)]).filter(Boolean); // 특수 효과는 특성의 mods(옛 파츠 mods도 호환)
   const relief = Math.max(0, ...mods.map((m) => m.penaltyRelief || 0));
   const balance = bodyBalance(D, arms, legs, torsoDef?.balanceBase || raceBase(D, torsoDef?.race), relief, mobile);
   const before = { def: c.def, eva: c.eva, speed: c.speed };
@@ -600,7 +610,7 @@ export function computePlayer(D, body, opts = {}) {
   c.def = Math.round(c.def * balance.defMult);
   // 큰 파츠의 무게 페널티
   let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
-  for (const p of equippedAll(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
+  for (const p of activeParts(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
   if (NP) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; }
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
