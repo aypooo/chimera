@@ -682,3 +682,4 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .part.broken, .sock.broken { filter: grayscale(1) brightness(.6); outline: 2px dashed #ff5a68; }
 .hurttag { white-space: nowrap; }
 .cell.debt { outline: 2px dashed #ff5a68; outline-offset: -2px; background-image: repeating-linear-gradient(45deg, rgba(255,90,104,.28) 0 4px, transparent 4px 8px); }
+.part.preview.poor { outline: 2px dashed #ff5a68; }

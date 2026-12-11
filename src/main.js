@@ -1768,11 +1768,15 @@ function gridHtml(g) {
     return `<div class="part lifted race-${D.parts[hf.id].race}" style="left:${(hf.x - V.x0) * CELL + 2}px;top:${(hf.y - V.y0) * CELL + 2}px;width:${sh.w * CELL - 4}px;height:${sh.h * CELL - 4}px">${artSvg(D, hf.id, hf.rot)}<span class="pname">들어 올림</span></div>`;
   })() : '';
   // 놓을 자리 미리보기: 첫 탭(마우스는 올려 둘 때)에 반투명한 파츠 그림이 그 자리에 보이고, 바로 아래에 회전·반전 버튼이 붙는다. 같은 곳을 한 번 더 누르면 확정.
-  const pv = plan?.fit && g === 'body' && S.held && !holdingOrgan ? (() => {
+  const pvT = (plan?.type === 'torso' || plan?.type === 'torso-poor') && g === 'body' && S.held && !holdingOrgan ? (() => { // 몸통 교체·복귀 미리보기: 새 몸통이 놓일 자리에 반투명하게
+    const sh = partShape(D, S.held.id, 0);
+    return `<div class="part preview race-${D.parts[S.held.id].race}${plan.type === 'torso-poor' ? ' poor' : ''}" style="left:${(plan.tp.x - V.x0) * CELL + 2}px;top:${(plan.tp.y - V.y0) * CELL + 2}px;width:${sh.w * CELL - 4}px;height:${sh.h * CELL - 4}px">${artSvg(D, S.held.id, 0)}</div>`;
+  })() : '';
+  const pv = pvT || (plan?.fit && g === 'body' && S.held && !holdingOrgan ? (() => {
     const sh = partShape(D, S.held.id, plan.fit.rot), left = (plan.fit.x - V.x0) * CELL + 2, top = (plan.fit.y - V.y0) * CELL + 2;
     const w = sh.w * CELL - 4, h = sh.h * CELL - 4, onTop = top + h + 38 > V.h * CELL; // 아래 공간이 없으면 위에
     return `<div class="part preview race-${D.parts[S.held.id].race}" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px">${artSvg(D, S.held.id, plan.fit.rot)}</div>`;
-  })() : '';
+  })() : '');
   return `<div class="gridwrap" data-grid="${g}" style="width:${V.w * CELL}px;height:${V.h * CELL}px">
       <div class="grid" style="grid-template-columns:repeat(${V.w},${CELL}px);grid-auto-rows:${CELL}px">${cells}</div>
       ${lifted}${parts}${pv}
