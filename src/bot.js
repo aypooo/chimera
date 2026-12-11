@@ -63,7 +63,8 @@ function botGrow(body, n) {
 export const BOT_STYLES = {
   random: { name: '무작위' },
   attack: { name: '공격형', w: { dps: 3, hp: 0.5, def: 0.5, eva: 0.3, speed: 1 }, traits: { lifesteal: 0.3, execution: 0.2, frenzy: 0.3, venom: 0.15, bleed: 0.15, stun: 0.1, keen: 0.25, hunter: 0.2, pierce: 0.25 } },
-  magic: { name: '마법형', w: { dps: 3, hp: 0.6, def: 0.3, eva: 0.5, speed: 1.2 }, traits: { arcane: 0.35, spellpierce: 0.3, ignite: 0.25, quicken: 0.3, venom: 0.1 } },
+  magic: { name: '마법형', build: 'magic', w: { dps: 3, hp: 0.6, def: 0.3, eva: 0.5, speed: 1.2 }, traits: { arcane: 0.35, spellpierce: 0.3, ignite: 0.25, quicken: 0.3, venom: 0.1 } },
+  phys: { name: '물리형', build: 'phys', w: { dps: 3, hp: 0.6, def: 0.5, eva: 0.4, speed: 1 }, traits: { keen: 0.3, hunter: 0.25, pierce: 0.3, execution: 0.2, frenzy: 0.2, bleed: 0.1 } },
   defense: { name: '방어형', w: { dps: 1, hp: 2, def: 2, eva: 0.5, speed: 0.3 }, traits: { hardened: 0.3, regen: 0.3, spiked: 0.2, tenacity: 0.2, antidote: 0.15, clot: 0.15, fireproof: 0.15, coldblood: 0.15, steadfast: 0.15 } },
   evasion: { name: '회피형', w: { dps: 1, hp: 0.7, def: 0.3, eva: 3, speed: 1.5 }, traits: { light: 0.2, flight: 0.2, agile: 0.3 } },
   balanced: { name: '균형형', w: { dps: 1.5, hp: 1, def: 1, eva: 1, speed: 1 }, traits: {} },
@@ -71,16 +72,17 @@ export const BOT_STYLES = {
 };
 const BOT_EPS = 0.15; // 성향 없이 무작위로 고를 확률(현실 플레이어의 실수·변덕)
 
-function botMetrics(D, body) {
+function botMetrics(D, body, st = {}) {
   const p = computePlayer(D, body);
   const sb = D.config.skillBase || {};
-  const dps = p.skills.reduce((a, s) => a + ((s.type === 'magic' ? p.matk : p.atk) * s.power * (s.hits || 1) * (s.type === 'magic' ? (sb.int?.mult ?? 1) : (sb.str?.mult ?? 1))) / s.cd, 0);
+  const off = st.offBuild ?? 0.25; // 빌드 성향: 선택한 계열(마법/물리) 스킬만 온전히 쳐주고 다른 계열은 offBuild 비율만 쳐준다
+  const dps = p.skills.reduce((a, s) => a + ((s.type === 'magic' ? p.matk : p.atk) * s.power * (s.hits || 1) * (s.type === 'magic' ? (sb.int?.mult ?? 1) : (sb.str?.mult ?? 1)) * (st.build ? (s.type === (st.build === 'magic' ? 'magic' : 'phys') ? 1 : off) : 1)) / s.cd, 0);
   const tc = { ...p.traits };
   for (const s of p.skills) for (const [t, n] of Object.entries(s.bound || {})) tc[t] = (tc[t] || 0) + n;
   return { p, dps, hp: p.maxHp, def: p.def + p.mdef, eva: p.eva + 10, speed: p.speed, tc, core: body.parts.filter((q) => D.parts[q.id].core).length };
 }
 function botValue(D, body, st, ref) {
-  const m = botMetrics(D, body), w = st.w;
+  const m = botMetrics(D, body, st), w = st.w;
   let v = w.dps * (m.dps / (ref.dps || 1)) + w.hp * (m.hp / ref.hp) + w.def * (m.def / (ref.def || 1)) + w.eva * (m.eva / ref.eva) + w.speed * (m.speed / ref.speed);
   for (const [t, x] of Object.entries(st.traits || {})) v += x * (m.tc[t] || 0);
   if (st.coreBonus) v += st.coreBonus * m.core;
@@ -104,7 +106,7 @@ function botBestEquip(D, body, r, st, ref, trials = 2) {
 export function botRun(D, styleKey = 'random') {
   const st = BOT_STYLES[styleKey] || BOT_STYLES.random, rnd = styleKey === 'random';
   let body = createBody(D);
-  const ref0 = botMetrics(D, body), ref = { dps: ref0.dps, hp: ref0.hp, def: ref0.def, eva: ref0.eva, speed: ref0.speed };
+  const ref0 = botMetrics(D, body, st), ref = { dps: ref0.dps, hp: ref0.hp, def: ref0.def, eva: ref0.eva, speed: ref0.speed };
   let wounds = 0, fight = 0, flesh = 0;
   const floors = D.config.floorCount ?? 1;
   for (let floor = 1; floor <= floors; floor++) {

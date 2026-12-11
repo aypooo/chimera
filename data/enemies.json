@@ -974,7 +974,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "str"
@@ -1140,7 +1140,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "int"
@@ -1225,7 +1225,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ],
           "base": "int"
@@ -1308,7 +1308,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.2
+              "dur": 0.9
             }
           ],
           "base": "str"
@@ -1357,7 +1357,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "str"
@@ -1502,7 +1502,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "str"
@@ -2418,7 +2418,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ],
           "base": "str"
@@ -2463,7 +2463,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "int"
@@ -2511,7 +2511,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "int"
@@ -2560,7 +2560,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.8
+              "dur": 2.1
             }
           ],
           "base": "int"
@@ -2866,7 +2866,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ],
           "base": "str"
@@ -2916,7 +2916,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "str"
@@ -2997,7 +2997,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 3
+              "dur": 2.25
             }
           ],
           "base": "int"
@@ -3046,7 +3046,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 3
+              "dur": 2.25
             }
           ],
           "base": "int"
@@ -3096,7 +3096,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 3.6
+              "dur": 2.7
             }
           ],
           "base": "int"
@@ -3146,7 +3146,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "int"
@@ -3342,7 +3342,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "int"
@@ -3397,7 +3397,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ],
           "base": "int"
@@ -3454,7 +3454,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "int"
@@ -3534,7 +3534,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "int",
@@ -3583,7 +3583,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ],
           "base": "int",
@@ -3633,7 +3633,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.8
+              "dur": 2.1
             }
           ],
           "base": "int",
@@ -3757,7 +3757,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.2
+              "dur": 0.9
             }
           ],
           "base": "str"
@@ -3814,7 +3814,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ],
           "base": "str"
@@ -3905,7 +3905,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ],
           "base": "int"
@@ -3983,7 +3983,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -4031,7 +4031,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -4080,7 +4080,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ]
         }
@@ -4270,7 +4270,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ]
         }
@@ -4345,7 +4345,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 1.6
+              "dur": 1.2
             }
           ]
         }
@@ -4393,7 +4393,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -4442,7 +4442,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2.4
+              "dur": 1.8
             }
           ]
         }
@@ -4525,7 +4525,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -4576,7 +4576,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -4628,7 +4628,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5381,7 +5381,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5424,7 +5424,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5468,7 +5468,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5538,7 +5538,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5582,7 +5582,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -5627,7 +5627,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6216,7 +6216,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6261,7 +6261,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6308,7 +6308,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6379,7 +6379,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6423,7 +6423,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6469,7 +6469,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6542,7 +6542,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6587,7 +6587,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -6633,7 +6633,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7061,7 +7061,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7107,7 +7107,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7154,7 +7154,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7240,7 +7240,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7292,7 +7292,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7345,7 +7345,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7432,7 +7432,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7485,7 +7485,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7547,7 +7547,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7592,7 +7592,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7637,7 +7637,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7689,7 +7689,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7742,7 +7742,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         },
@@ -7898,7 +7898,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -7950,7 +7950,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8118,7 +8118,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8164,7 +8164,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8287,7 +8287,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8332,7 +8332,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8476,7 +8476,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8522,7 +8522,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8667,7 +8667,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
@@ -8722,7 +8722,7 @@
           "effects": [
             {
               "type": "stun",
-              "dur": 2
+              "dur": 1.5
             }
           ]
         }
