@@ -67,7 +67,26 @@ function logEnd(result) {
   runLog.result = result; runLog.floor = S.floor; runLog.fightsWon = S.fightsWon; runLog.minutes = +((Date.now() - runLog.t0) / 60000).toFixed(1);
   runLog.finalParts = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`);
   const all = loadRuns(); all.push(runLog); saveRuns(all); runLog = null;
+  uploadRuns();
 }
+// 기록 공유: 사용자가 허용한 경우에만, 판이 끝날 때 본인 기록(최근 판)을 아티팩트 DB의 runs/<내 아이디>에 올린다. 이름·이메일은 보내지 않는다.
+// 허용 여부는 처음 판이 끝났을 때 한 번 묻고, 메뉴에서 언제든 바꾼다. DB를 못 쓰는 환경(로그인 안 됨 등)이면 조용히 건너뛴다.
+const SHARE_KEY = 'chimera.share.v1';
+const shareState = () => { try { const v = localStorage.getItem(SHARE_KEY); return v === 'on' ? 'on' : v === 'off' ? 'off' : null; } catch { return null; } };
+function setShare(v) { try { localStorage.setItem(SHARE_KEY, v); } catch { /* 저장소 없음 */ } if (v === 'on') uploadRuns(true); render(); }
+async function uploadRuns(manual = false) {
+  if (shareState() !== 'on') return;
+  try {
+    const db = await globalThis.claude?.use?.('db'), user = await globalThis.claude?.use?.('user');
+    if (!db || !user) { if (manual) toast('이 화면에서는 기록을 보낼 수 없어요(로그인 필요)'); return; }
+    const id = await user.id();
+    let runs = loadRuns().slice(-15);
+    while (runs.length > 1 && JSON.stringify(runs).length > 90000) runs = runs.slice(1);
+    await db.doc('runs/' + id).set({ ver: RUN_LOG_VER, updated: Date.now(), n: runs.length, runs });
+    if (manual) toast('기록을 보냈어요. 고마워요!');
+  } catch { if (manual) toast('기록을 보내지 못했어요'); }
+}
+function shareText() { const v = shareState(); return v === 'on' ? '🟢 기록 공유 켜짐' : v === 'off' ? '⚪ 기록 공유 꺼짐' : '⚪ 기록 공유(미정)'; }
 function copyRuns() {
   const all = loadRuns();
   if (!all.length) { toast('아직 저장된 기록이 없어요. 한 판을 끝내면 쌓여요'); return; }
@@ -1530,6 +1549,7 @@ function renderHeader() {
       <button data-act="savecode">저장 코드</button>
       <button data-act="bgm-toggle">${bgmLabel()}</button>
       <button data-act="bgm-down">볼륨 −</button><button data-act="bgm-up">볼륨 +</button>
+      <button data-act="share-toggle">${shareText()}</button>
       <button data-act="runs-copy">플레이 기록 복사 (${loadRuns().length}판)</button>
       <button data-act="runs-clear">기록 지우기</button>
       <div class="dim savestat" style="font-size:11px;flex-basis:100%">${saveModeText()}</div>
@@ -2127,6 +2147,7 @@ function renderEnd() {
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
+    ${shareState() === null ? `<div class="hint-card" style="position:static;transform:none;width:auto;margin:10px 0;display:block"><div class="hint-body">플레이 기록(어떤 파츠로 몇 번째 전투에서 쓰러졌는지 등)을 개발자에게 보내 밸런스를 맞추는 데 쓸까요? 이름·이메일은 보내지 않고, 보낸 시각은 개발자가 볼 수 있어요. 메뉴에서 언제든 끌 수 있어요.</div><div style="margin-top:8px"><button class="big" data-act="share-on">보내기 허용</button> <button data-act="share-off">보내지 않기</button></div></div>` : ''}
     <button data-act="runs-copy">플레이 기록 복사</button>
     <button data-act="restart" class="big">다시 시작</button>
   </div>`;
@@ -2249,7 +2270,7 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     const t = e.target;
     // 메뉴: 토글 버튼이 아닌 곳을 누르면(메뉴 안 버튼 포함) 닫는다
-    if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat') && !t.closest('[data-act^=bgm-]')) { S.menuOpen = false; renderHeader(); }
+    if (S.menuOpen && !t.closest('[data-act=menu-toggle]') && !t.closest('.savestat') && !t.closest('[data-act^=bgm-]') && !t.closest('[data-act=share-toggle]')) { S.menuOpen = false; renderHeader(); }
     // 특성 이름을 누르면 설명
     const st = t.closest('[data-stat]');
     if (st) { e.stopPropagation(); e.preventDefault(); showTextTip(statDesc(st.dataset.stat), e); return; }
@@ -2316,7 +2337,7 @@ function bindEvents() {
           autoSave(); showTitle();
         },
         'menu-toggle': () => { S.menuOpen = !S.menuOpen; renderHeader(); },
-        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'runs-copy': copyRuns, 'runs-clear': clearRuns,
+        'bgm-toggle': bgmBtn, 'bgm-down': () => bgmStep(-0.1), 'bgm-up': () => bgmStep(0.1), 'share-on': () => setShare('on'), 'share-off': () => setShare('off'), 'share-toggle': () => setShare(shareState() === 'on' ? 'off' : 'on'), 'runs-copy': copyRuns, 'runs-clear': clearRuns,
         'reward-back': () => { if (S.rewardOut) revertReward(); },
         'stats-toggle': () => { S.statsOpen = !S.statsOpen; renderBody(); },
         'race-more': () => { S.raceOpen = !S.raceOpen; renderBody(); },
