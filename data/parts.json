@@ -7411,11 +7411,11 @@
     "race": "dragon",
     "slot": "leg",
     "size": [
-      3,
+      2,
       3
     ],
     "stats": {
-      "vit": 8,
+      "vit": 7,
       "dur": 4,
       "agi": -1
     },
@@ -7424,14 +7424,14 @@
     "rank": "S",
     "core": false,
     "shape": [
-      "X..",
-      "XXX",
-      "..X"
+      "XX",
+      ".X",
+      ".X"
     ],
     "attach": [
       0,
       0,
-      "up"
+      "left"
     ],
     "gen": true
   },
@@ -7454,12 +7454,12 @@
     "rank": "S",
     "core": true,
     "shape": [
-      "XXXX",
-      ".XXX"
+      ".XXX",
+      "XXXX"
     ],
     "attach": [
       0,
-      0,
+      1,
       "left"
     ],
     "gen": true

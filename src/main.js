@@ -1757,8 +1757,8 @@ function renderDoors() {
   const doors = S.doors.map((d, i) => {
     const env = D.environments[d.envId];
     let intel;
-    if (d.tier === 'boss') intel = `<div class="enemy boss">👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
-    else if (p.scout) intel = `<div class="enemy ${d.tier}">👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
+    if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
+    else if (p.scout) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
     else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
     return `<button class="door" data-door="${i}" ${busy() ? 'disabled' : ''}>
       <div class="env">${env.name}</div>
@@ -1903,6 +1903,24 @@ function compareText(id) {
   return `<div class="cmp dim">현재: ${same.map((q) => D.parts[q.id].name + (q.level > 1 ? ` Lv${q.level}` : '')).join(', ')}${absorb ? ' · <b>흡수 가능</b>' : ''}</div>`;
 }
 
+// 적 초상: 종족의 시작 몸(몸통·머리·팔·다리·날개)을 작게 그린다. 정찰이나 전투에서 누구인지 한눈에 보이게
+const portraitCache = {};
+function racePortrait(race, maxPx = 64) {
+  if (!race) return '';
+  const key = `${race}:${maxPx}`;
+  if (portraitCache[key]) return portraitCache[key];
+  let html = '';
+  try {
+    const body = createRaceBody(D, race);
+    const items = body.parts.map((q) => { const [w, h] = partSize(D, q); return { q, w, h }; });
+    const x0 = Math.min(...items.map((i) => i.q.x)), y0 = Math.min(...items.map((i) => i.q.y));
+    const bw = Math.max(...items.map((i) => i.q.x + i.w)) - x0, bh = Math.max(...items.map((i) => i.q.y + i.h)) - y0;
+    const cs = Math.max(3, Math.min(9, Math.floor(maxPx / Math.max(bw, bh))));
+    const spans = items.map(({ q, w, h }) => `<span class="pp race-${D.parts[q.id].race}" style="left:${(q.x - x0) * cs}px;top:${(q.y - y0) * cs}px;width:${w * cs}px;height:${h * cs}px">${artSvg(D, q.id, rotOf(q), 'vart-svg', 'xMidYMid meet')}</span>`).join('');
+    html = `<span class="portrait" style="width:${bw * cs}px;height:${bh * cs}px">${spans}</span>`;
+  } catch (e) { html = ''; }
+  return (portraitCache[key] = html);
+}
 function unitHtml(u, i) {
   const sk = u.skills.map((s, j) => `
     <div class="skill ${u.side === 'player' && s.manual ? 'manual' : ''}" data-skill="${u.side === 'player' ? j : ''}" id="sk-${u.side}-${i}-${j}">
@@ -1910,7 +1928,7 @@ function unitHtml(u, i) {
       <div class="bar small"><div class="fill cd"></div></div>
     </div>`).join('');
   return `<div class="unit ${u.side} ${u.tier || ''}" id="u-${u.side}-${i}" data-target="${u.side === 'enemy' ? i : ''}">
-    <div class="uname">${u.name}${u.grade && (u.grade !== 'normal' || u.rank !== 'D') ? ` <span class="tier">${u.rank !== 'D' ? `${u.rank}급 ` : ''}${gradeName(u.grade)}</span>` : u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}</div>
+    ${u.side === 'enemy' ? `<div class="uportrait">${racePortrait(u.race, 72)}</div>` : ''}<div class="uname">${u.name}${u.grade && (u.grade !== 'normal' || u.rank !== 'D') ? ` <span class="tier">${u.rank !== 'D' ? `${u.rank}급 ` : ''}${gradeName(u.grade)}</span>` : u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}</div>
     <div class="bar"><div class="fill hp"></div><span class="hptext"></span></div>
     <div class="status"></div>
     <div class="skills">${sk || '<span class="dim">스킬 없음</span>'}</div>

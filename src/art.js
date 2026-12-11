@@ -863,7 +863,7 @@ function fireWing(W, H) {
   s += `<path d="M14 34 Q ${W * 0.5} 6 ${W - 10} 30" fill="none" stroke="#6e1638" stroke-width="10"/><ellipse cx="14" cy="38" rx="14" ry="16" fill="${WOUND}"/>`;
   return g(s);
 }
-// 드래곤 날개: 접합 1칸(어깨) + 뒤쪽 2×3 막. 기준 모양 XXXX / .XXX, 어깨는 왼쪽 위 칸. 위팔뼈가 손목까지 뻗고 손가락뼈 4대가 막을 펼친다.
+// 드래곤 날개: 접합 1칸(어깨) + 뒤쪽 2×3 막. 기준 모양 .XXX / XXXX, 어깨는 왼쪽 아래 칸(몸통 첫 줄에 붙고 막은 위로 올라간다). 위팔뼈가 손목까지 뻗고 손가락뼈 4대가 막을 펼친다.
 function dragonWing(W, H) {
   const u = W / 4, root = [u * 0.5, u * 0.52], wrist = [u * 1.9, u * 0.3];
   const tips = [[W - 10, u * 0.18], [W - u * 0.35, u * 1.05], [u * 2.7, H - 10], [u * 1.45, H - 14]];
@@ -875,20 +875,20 @@ function dragonWing(W, H) {
   s += `<path d="M${root[0]} ${root[1]} Q ${u} ${u * 0.14} ${wrist[0]} ${wrist[1]}" fill="none" stroke="${INK}" stroke-width="17"/><path d="M${root[0]} ${root[1]} Q ${u} ${u * 0.14} ${wrist[0]} ${wrist[1]}" fill="none" stroke="${BONE}" stroke-width="9"/>`;
   s += `<path d="M${wrist[0]} ${wrist[1]} l8 -16" stroke="${BONE}" stroke-width="7"/>`; // 손목 발톱
   s += `<ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.34}" ry="${u * 0.36}" fill="${WOUND}"/><ellipse cx="${root[0]}" cy="${root[1]}" rx="${u * 0.14}" ry="${u * 0.15}" fill="${BONE}"/>`; // 어깨 접합부
-  return g(s);
+  return g(`<g transform="translate(0 ${H}) scale(1 -1)">${s}</g>`); // 접합부가 아랫줄(왼쪽 아래 칸)에 오도록 위아래로 뒤집는다
 }
 
-// 드래곤 다리: 꺾인 3×3(X.. / XXX / ..X). 허벅지가 몸통에서 아래로, 가로로 무릎, 정강이가 다시 아래로 내려가 발톱 발로 끝난다.
+// 드래곤 다리: 한 번 꺾인 4칸(XX / .X / .X). 허벅지가 몸통 옆에서 바깥으로 나가고 무릎에서 아래로 꺾여 발톱 발로 끝난다.
 function dragonLeg(W, H) {
-  const u = W / 3, t = u * 0.62;
-  const P = `M${u * 0.5} 10 L ${u * 0.5} ${u * 1.5} L ${u * 2.5} ${u * 1.5} L ${u * 2.5} ${H - u * 0.5}`;
+  const u = W / 2, v = H / 3, t = Math.min(u, v) * 0.62;
+  const P = `M8 ${v * 0.5} L ${u * 1.5} ${v * 0.5} L ${u * 1.5} ${H - v * 0.45}`;
   let s = `<path d="${P}" fill="none" stroke="${INK}" stroke-width="${t + 10}" stroke-linejoin="round"/><path d="${P}" fill="none" stroke="${BODY}" stroke-width="${t}" stroke-linejoin="round"/>`;
-  s += `<path d="M${u * 0.5 - t * 0.2} 24 L ${u * 0.5 - t * 0.2} ${u * 1.3} M${u * 0.9} ${u * 1.5 - t * 0.2} L ${u * 2.3} ${u * 1.5 - t * 0.2}" stroke="${LIGHT}" stroke-width="5" fill="none"/>`;
-  s += `<path d="M${u * 2.5 + t * 0.2} ${u * 1.8} L ${u * 2.5 + t * 0.2} ${H - u * 0.8}" stroke="${SHADE}" stroke-width="8" fill="none"/>`;
-  s += `<path d="M${u * 0.5} ${u * 1.5} m${-t * 0.35} ${-t * 0.2} l${t * 0.7} ${t * 0.4}" stroke="${BONE}" stroke-width="5"/><ellipse cx="${u * 0.5}" cy="${u * 1.5}" rx="${t * 0.28}" ry="${t * 0.22}" fill="${BONE}"/>`; // 무릎 뼈
-  s += `<path d="M${u * 2.5 - t * 0.8} ${H - u * 0.5} L ${u * 2.5 + t * 0.8} ${H - u * 0.5} L ${u * 2.5 + t * 1.1} ${H - 12} L ${u * 2.5 - t * 1.1} ${H - 12} Z" fill="${BODY}"/>`; // 발
-  s += `<g stroke="${INK}" stroke-width="3">${bigClaws(u * 2.5, H + 6, 3, 22)}</g>`;
-  s += stump(u * 0.5, 14, t);
+  s += `<path d="M24 ${v * 0.5 - t * 0.2} L ${u * 1.5 - t * 0.2} ${v * 0.5 - t * 0.2} L ${u * 1.5 - t * 0.2} ${v * 1.3}" stroke="${LIGHT}" stroke-width="5" fill="none"/>`;
+  s += `<path d="M${u * 1.5 + t * 0.22} ${v * 0.9} L ${u * 1.5 + t * 0.22} ${H - v * 0.8}" stroke="${SHADE}" stroke-width="8" fill="none"/>`;
+  s += `<ellipse cx="${u * 1.5}" cy="${v * 0.5}" rx="${t * 0.26}" ry="${t * 0.3}" fill="${BONE}"/>`; // 무릎 뼈
+  s += `<path d="M${u * 1.5 - t * 0.85} ${H - v * 0.45} L ${u * 1.5 + t * 0.85} ${H - v * 0.45} L ${u * 1.5 + t * 1.1} ${H - 12} L ${u * 1.5 - t * 1.1} ${H - 12} Z" fill="${BODY}"/>`; // 발
+  s += `<g stroke="${INK}" stroke-width="3">${bigClaws(u * 1.5, H + 6, 3, 22)}</g>`;
+  s += `<ellipse cx="10" cy="${v * 0.5}" rx="9" ry="${t * 0.5}" fill="${WOUND}"/><path d="M16 ${v * 0.5 - t * 0.3} L16 ${v * 0.5 + t * 0.3}" stroke="${STITCH}" stroke-width="3"/>`; // 몸통 쪽 잘린 단면
   return g(s);
 }
 
