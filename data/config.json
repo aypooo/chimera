@@ -1578,5 +1578,6 @@
   "legSide": [
     "dragon"
   ],
-  "magicPowerScaled": 1.2
+  "magicPowerScaled": 1.2,
+  "barrierCapPct": 0.6
 }

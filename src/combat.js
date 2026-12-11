@@ -151,6 +151,15 @@ export class Battle {
       this.emit('skill', { u, s });
       return;
     }
+    if (s.barrier) { // 베리어: 자신에게 보호막. 양 = 마공 × 위력, 일정 시간 뒤 사라진다(독·출혈 같은 지속 피해는 막지 못한다)
+      const amt = Math.round(u.matk * s.power * (u.side === 'player' ? (this.cfg.skillBase?.int?.mult ?? 1) : 1) * this.cfg.globalDamageMult);
+      const cap = Math.round(u.maxHp * (this.cfg.barrierCapPct ?? 0.6));
+      u.shield = Math.min(cap, Math.max(u.shield || 0, 0) + amt); u.shieldLeft = s.barrier;
+      this.say(`${u.name}: ${s.name}! (보호막 ${u.shield})`, 'buff');
+      this.emit('float', { u, text: `보호막 ${amt}`, cls: 'status' });
+      this.emit('skill', { u, s });
+      return;
+    }
     const target = u.side === 'player' ? this.currentTarget() : this.player;
     if (!target) return;
     this.emit('skill', { u, s });
@@ -251,6 +260,13 @@ export class Battle {
 
   damage(u, amt, src, cls = '', noFloat = false) {
     if (u.dead) return;
+    if (u.shield > 0 && cls !== 'dot') { // 보호막이 먼저 막는다
+      const ab = Math.min(u.shield, amt);
+      u.shield -= ab; amt -= ab;
+      if (ab > 0 && !noFloat) this.emit('float', { u, text: `막음 ${Math.round(ab)}`, cls: 'status' });
+      if (u.shield <= 0) u.shield = 0;
+      if (amt <= 0) return;
+    }
     u.hp -= amt;
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
     if (u.hp <= 0) {
@@ -267,6 +283,7 @@ export class Battle {
   }
 
   tickStatus(u, dt) {
+    if (u.shield > 0 && (u.shieldLeft -= dt) <= 0) { u.shield = 0; u.shieldLeft = 0; }
     for (const b of u.buffs) b.left -= dt;
     u.buffs = u.buffs.filter((b) => b.left > 0);
     let dot = 0;

@@ -1625,7 +1625,7 @@ function renderBody() {
   const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
-  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(D.config.accuracy.max ?? 100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
+  const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.barrier ? `마법 보호막(${s.barrier}초)` : s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(D.config.accuracy.max ?? 100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
 
   panel.classList.toggle('bodyonly', !!S.view);
   panel.innerHTML = `
@@ -1709,7 +1709,7 @@ function partCard(q, extraCls = '') {
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) : 0;
   const tc = {}; for (const t of [...defTraits(D, q.id ?? q), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
   const traits = Object.entries(tc).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
-  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
+  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)} ${qv > 0 ? '+' : ''}${qv}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? D.body.socketNames[d.socket] : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
@@ -1979,6 +1979,7 @@ function updateBattleDom() {
     el.classList.toggle('targeted', u === tgt);
     const st = [];
     if (u.stun > 0) st.push('<span class="st stun">기절</span>');
+    if (u.shield > 0) st.push(`<span class="st buff">보호막 ${Math.ceil(u.shield)}</span>`);
     const poison = u.dots.filter((d) => d.kind === 'poison').length;
     const bleed = u.dots.filter((d) => d.kind === 'bleed').length;
     if (poison) st.push(`<span class="st poison">독×${poison}</span>`);
@@ -2105,6 +2106,7 @@ function showTip(uid, e) {
 // 능력치를 누르면 보이는 설명(수치는 config.derive에서)
 function skillDesc(s) {
   const d = D.config.derive, p = profile(), g = D.config.globalDamageMult;
+  if (s.barrier) return `<b>${s.name}</b><br>자신에게 보호막: 마공 ${Math.round(p.matk)} × 위력 ${Math.round(s.power * 100)}% ≈ <b>${Math.round(p.matk * s.power * (D.config.skillBase?.int?.mult ?? 1) * g)}</b><br>${s.barrier}초 동안 직접 피해를 먼저 막아요(독·출혈 같은 지속 피해는 못 막음). 최대 체력의 ${Math.round((D.config.barrierCapPct ?? 0.6) * 100)}%까지 쌓여요.`;
   const base = s.base || (s.type === 'magic' ? 'int' : 'str');
   const mult = D.config.skillBase?.[base]?.mult ?? 1;
   const sa = p.stats, bonus = (v, raw) => (raw > 0 && Math.abs(v / raw - 1) > 0.005 ? ` × 종족 보너스 ${(v / raw).toFixed(2)}` : '');

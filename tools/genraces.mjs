@@ -46,10 +46,11 @@ const BONUS = {
 };
 // 스킬 표기: [이름, 'phys'|'magic', 쿨타임, 타수, (계수 f, 기본 0.3)]  power = f×cd/타수
 const skill = (s, f0) => {
-  const [name, type, cd, hits = 1, f = f0] = s;
+  const [name, type, cd, hits = 1, f = f0, barrier] = s; // barrier: 보호막 지속 시간(초). 있으면 피해가 아니라 보호막 스킬
   const power = Math.round(((f * cd * (type === 'magic' ? 1.2 : 1)) / hits) * 1000) / 1000; // 마법 스킬 계수 ×1.2(12/11)
   const o = { name, type, cd, power, base: type === 'magic' ? 'int' : 'str' };
   if (hits > 1) o.hits = hits;
+  if (barrier) { o.barrier = barrier; return o; }
   const tot = power * hits;
   if (tot >= 1.9) o.acc = 70; else if (tot >= 1.4) o.acc = 80;
   // 위력이 큰 스킬은 쿨타임을 늘린다(12/11 규칙, config.cdScaleApplied)
@@ -112,7 +113,7 @@ export const SPECS = [
   // ── S (5) ──
   { id: 'dragon', name: '드래곤', rank: 'S', ramp: 'crimson', b: 'mythic', tr: ['hardened', 'spiked'], up: { transcend: ['tenacity'] }, nm: ['드래곤', null, null, '고대룡'], t: { s: [2, 4], w: 'vit3 str3 dur3', k: 4 }, h: { size: [2, 3], w: 'str2 int2', sk: ['용의 숨결', 'magic', 4.5, 1, 0.32], tr: ['bleed'] }, a: { s: [1, 3], w: 'str4 dur1', sk: ['용발톱', 'phys', 2.6, 2] }, l: { shape: ['XX', '.X', '.X'], size: [2, 3], attach: [0, 0, 'left'], w: 'vit2 dur1' }, x: { k: 'dwing', n: '드래곤 날개', w: 'agi2 str2 dur1' }, y: { n: '드래곤 꼬리', size: [2, 4], shape: ['X.', 'XX', '.X', '.X'], attach: [0, 0, 'up'], w: 'str2 agi1 dur1' }, o: ['vit1', 'str1'] },
   { id: 'titan', name: '타이탄', rank: 'S', ramp: 'bone', b: 'mythic', tr: ['regen', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['타이탄', null, null, '신들의 적 타이탄'], t: { s: [4, 4], w: 'vit4 str3 dur3', k: 4 }, h: { size: [3, 3], w: 'str3 spi2', sk: ['거인의 일갈', 'magic', 5.0, 1, 0.3], tr: ['stun'] }, a: { s: [2, 4], w: 'str5 dur1', sk: ['거인의 주먹', 'phys', 3.4, 1] }, l: { s: [2, 4], w: 'vit2 str1' }, o: ['vit1', 'str1'] },
-  { id: 'worldtree', name: '세계수 화신', rank: 'S', ramp: 'moss', b: 'mythic', tr: ['regen', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['세계수 화신', null, null, '세계수의 의지'], t: { s: [4, 4], w: 'vit4 spi3 dur3', k: 4 }, h: { size: [3, 3], w: 'spi3 int2', sk: ['생명의 빛', 'magic', 4.5, 1, 0.3] }, a: { s: [2, 4], w: 'spi3 str2', sk: ['뿌리 채찍', 'phys', 2.8, 2], tr: ['bleed'] }, l: { s: [2, 4], w: 'vit2 dur2' }, o: ['vit1', 'spi1'] },
+  { id: 'worldtree', name: '세계수 화신', rank: 'S', ramp: 'moss', b: 'mythic', tr: ['regen', 'hardened'], up: { transcend: ['tenacity'] }, nm: ['세계수 화신', null, null, '세계수의 의지'], t: { s: [4, 4], w: 'vit4 spi3 dur3', k: 4 }, h: { size: [3, 3], w: 'spi3 int2', sk: ['생명의 장막', 'magic', 9.0, 1, 0.2, 8] }, a: { s: [2, 4], w: 'spi3 str2', sk: ['뿌리 채찍', 'phys', 2.8, 2], tr: ['bleed'] }, l: { s: [2, 4], w: 'vit2 dur2' }, o: ['vit1', 'spi1'] },
   { id: 'lich', name: '리치', rank: 'S', ramp: 'slate', b: 'mythic', tr: ['undead', 'regen'], up: { transcend: ['lifesteal'] }, nm: ['리치', null, null, '영겁의 리치'], t: { s: [2, 3], w: 'int3 spi3 vit1' }, h: { w: 'int4 spi2', sk: ['죽음의 마법', 'magic', 4.5, 1, 0.32], tr: ['stun'] }, a: { s: [1, 4], w: 'int4 spi1', sk: ['뼈 창', 'magic', 2.4, 2], tr: ['venom'] }, l: { s: [1, 3], w: 'vit2 spi1' }, o: ['spi1', 'int1'] },
   { id: 'fenrir', name: '펜리르', rank: 'S', ramp: 'slate', b: 'mythic', tr: ['lifesteal', 'frenzy'], up: { transcend: ['tenacity'] }, nm: ['펜리르', null, null, '신을 삼키는 늑대'], t: { s: [3, 3], w: 'vit3 str3 agi2', k: 3 }, h: { w: 'str3 agi1', sk: ['신의 아귀', 'phys', 4.5, 1, 0.32], tr: ['bleed'] }, a: { s: [1, 4], w: 'str4 agi2', sk: ['사슬 끊는 발톱', 'phys', 2.2, 3], tr: ['bleed'] }, l: { s: [1, 3], w: 'agi3 vit1' }, o: ['vit1', 'agi1'] },
 ];
@@ -169,6 +170,7 @@ function build() {
       const o = { name: s.name, type: s.type, cd: Math.round(s.cd * cdMul * 10) / 10, power: Math.round(s.power * powMul * 1000) / 1000, base: s.base };
       if (s.hits) o.hits = s.hits;
       if (s.acc) o.acc = s.acc;
+      if (s.barrier) o.barrier = s.barrier;
       for (const t of P[part].traits || []) if (EFF[t]) o.effects = [{ ...EFF[t] }];
       return o;
     };

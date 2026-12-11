@@ -1545,7 +1545,15 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "skill": {
+      "name": "수호 결계",
+      "type": "magic",
+      "cd": 8,
+      "power": 2.4,
+      "base": "int",
+      "barrier": 6
+    }
   },
   "dryad_torso": {
     "traits": [
@@ -7912,12 +7920,12 @@
       "count": 1
     },
     "skill": {
-      "name": "생명의 빛",
+      "name": "생명의 장막",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.62,
+      "cd": 9,
+      "power": 2.16,
       "base": "int",
-      "acc": 80
+      "barrier": 8
     },
     "gen": true
   },

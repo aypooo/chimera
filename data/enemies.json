@@ -2291,6 +2291,14 @@
             }
           ],
           "base": "int"
+        },
+        {
+          "name": "수호 결계",
+          "type": "magic",
+          "cd": 8,
+          "power": 2.4,
+          "base": "int",
+          "barrier": 6
         }
       ],
       "drops": [
@@ -2334,6 +2342,14 @@
             }
           ],
           "base": "int"
+        },
+        {
+          "name": "수호 결계",
+          "type": "magic",
+          "cd": 8,
+          "power": 2.4,
+          "base": "int",
+          "barrier": 6
         }
       ],
       "drops": [
@@ -2377,6 +2393,14 @@
             }
           ],
           "base": "int"
+        },
+        {
+          "name": "수호 결계",
+          "type": "magic",
+          "cd": 8,
+          "power": 2.4,
+          "base": "int",
+          "barrier": 6
         }
       ],
       "drops": [
@@ -8610,12 +8634,12 @@
           ]
         },
         {
-          "name": "생명의 빛",
+          "name": "생명의 장막",
           "type": "magic",
-          "cd": 5.9,
-          "power": 1.62,
+          "cd": 9,
+          "power": 2.16,
           "base": "int",
-          "acc": 80
+          "barrier": 8
         }
       ],
       "drops": [
@@ -8656,12 +8680,12 @@
           ]
         },
         {
-          "name": "생명의 빛",
+          "name": "생명의 장막",
           "type": "magic",
-          "cd": 4.6,
-          "power": 1.782,
+          "cd": 7,
+          "power": 2.376,
           "base": "int",
-          "acc": 80
+          "barrier": 8
         }
       ],
       "drops": [
