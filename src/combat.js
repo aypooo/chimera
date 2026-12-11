@@ -123,7 +123,7 @@ export class Battle {
       const sp = this.speedOf(u);
       for (const s of u.skills) {
         if (s.ready) continue;
-        s.t += dt * sp;
+        s.t += dt * sp * (s.type === 'magic' ? 1 + ((u.traits.quicken || 0) * this.T.quicken.pct) / 100 : 1); // 주문 가속: 마법 스킬만
         if (s.t >= s.cd) {
           s.t = s.cd;
           if (s.manual) { s.ready = true; this.emit('ready', { u, s }); }
@@ -176,11 +176,15 @@ export class Battle {
     const magic = s.type === 'magic';
     const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘·민첩·지능
     const stat = base === 'int' ? a.matk : a.atk; // 물리는 힘 기반(민첩은 회피·명중·속도)
+    const nb = (k) => (s.bound ? (s.bound[k] || 0) : (a.traits[k] || 0)); // 스킬에 귀속된 특성(플레이어는 낸 파츠의 것만)
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a);
-    const crit = rnd() < this.cfg.critChance;
+    if (magic && a.traits.arcane) dmg *= 1 + (a.traits.arcane * this.T.arcane.pct) / 100; // 비전 증폭: 마법 전용
+    if (a.traits.hunter && t.hp / t.maxHp <= this.T.hunter.hp / 100) dmg *= 1 + (a.traits.hunter * this.T.hunter.pct) / 100; // 사냥꾼: 약해진 적에게
+    const crit = rnd() < Math.min(0.75, this.cfg.critChance + ((a.traits.keen || 0) * this.T.keen.pct) / 100);
     if (crit) dmg *= this.cfg.critMult;
     const C = this.cfg.defConstant;
-    dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - (s.pierce || 0))); // pierce: 스킬이 무시하는 방어 비율(산성 등)
+    const ign = Math.min(0.6, (s.pierce || 0) + (magic ? Math.min(nb('spellpierce'), this.T.spellpierce.max) * this.T.spellpierce.pct : Math.min(nb('pierce'), this.T.pierce.max) * this.T.pierce.pct) / 100);
+    dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
     dmg = Math.max(1, Math.round(dmg));
     this.damage(t, dmg, a, crit ? 'crit' : '');
@@ -195,6 +199,7 @@ export class Battle {
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
       if (s.bound?.stun) { t.stun = Math.max(t.stun, this.T.stun.dur); this.emit('float', { u: t, text: '기절', cls: 'status' }); }
       for (const e of s.effects || []) {

@@ -28,6 +28,11 @@ function dist(total, w, pen) {
 const cellsOf = (size, shape) => (shape ? shape.join('').split('X').length - 1 : size[0] * size[1]);
 const SH = { dwing: { shape: ['.XXX', 'XXXX'], size: [4, 2], attach: [0, 1, 'left'] }, wing: { shape: ['XXX', 'XX.'], size: [3, 2], attach: [0, 0, 'left'] }, swing: { shape: ['XX', 'X.'], size: [2, 2], attach: [0, 0, 'left'] }, tail: { shape: ['X.', 'XX', '.X'], size: [2, 3], attach: [0, 0, 'up'] }, stail: { shape: ['X', 'X'], size: [1, 2], attach: [0, 0, 'up'] } };
 const EFF = { venom: { type: 'poison', dps: 2, dur: 4 }, bleed: { type: 'bleed', dps: 2, dur: 3 }, stun: { type: 'stun', dur: 1.0 } };
+// 12/11 신규 특성(예리함·사냥꾼·관통 / 마법 전용: 비전 증폭·마력 관통·점화·주문 가속) 배치: 부품 id → 특성
+const TRAIT_ADD = { ifrit_head: ['ignite'], lich_head: ['arcane'], illithid_head: ['spellpierce'], phoenix_head: ['ignite'], specter_head: ['quicken'], succubus_head: ['arcane'], pixie_head: ['quicken'], dragon_head: ['spellpierce'], leviathan_head: ['arcane'], kraken_head: ['spellpierce'],
+  asura_arm: ['keen'], behemoth_arm: ['pierce'], fenrir_arm: ['hunter'], wyvern_arm: ['keen'], scorpion_arm: ['pierce'], arachne_arm: ['keen'], basilisk_arm: ['hunter'], titan_arm: ['pierce'], hydra_arm: ['hunter'], vampire_arm: ['keen'], worldtree_head: ['quicken'], gnoll_arm: ['keen'], kobold_arm: ['keen'] };
+// 적 종족이 쓰는 신규 특성(적은 스킬 귀속이 없어 종족 특성으로 처리)
+const RACE_TRAIT_ADD = { ifrit: ['ignite'], phoenix: ['ignite', 'arcane'], lich: ['arcane', 'spellpierce'], illithid: ['spellpierce'], specter: ['quicken'], succubus: ['arcane'], pixie: ['quicken'], asura: ['keen'], behemoth: ['pierce'], fenrir: ['hunter'], wyvern: ['keen'], scorpion: ['pierce'], arachne: ['keen'], basilisk: ['hunter'], dragon: ['spellpierce'], titan: ['pierce'] };
 const BONUS = {
   brute: [{ at: 2, atk: 1.1, text: '물리 피해 +10%' }, { at: 4, maxHp: 1.12, text: '최대 체력 +12%' }],
   tank: [{ at: 2, def: 1.12, text: '방어 +12%' }, { at: 4, maxHp: 1.12, mdef: 1.1, text: '최대 체력 +12%, 마방 +10%' }],
@@ -127,7 +132,7 @@ function build() {
       const shape = o.shape, cells = cellsOf(size, shape), core = !!o.core;
       const total = cells + (core ? 1 : 0) + rb + (o.add || 0);
       const stats = dist(total, w, o.pen);
-      const d = { name, race: id, slot, size, stats, traits: o.tr || [], grade: o.grade || 'normal', rank: r.rank, core };
+      const d = { name, race: id, slot, size, stats, traits: [...new Set([...(o.tr || []), ...(TRAIT_ADD[`${id}_${key}`] || [])])], grade: o.grade || 'normal', rank: r.rank, core };
       if (shape) { d.shape = shape; d.attach = o.attach; }
       if (o.sock) d.sockets = { type: o.sock[0], count: o.sock[1] };
       if (o.socket) d.socket = o.socket;
@@ -168,7 +173,7 @@ function build() {
     const ids = {};
     const addUnit = (uid, name, g, boss) => {
       const gi = GI[g];
-      const traits = [...r.tr, ...['elite', 'chief', 'transcend'].filter((x) => GI[x] <= gi).flatMap((x) => r.up[x] || [])];
+      const traits = [...r.tr, ...(RACE_TRAIT_ADD[id] || []), ...['elite', 'chief', 'transcend'].filter((x) => GI[x] <= gi).flatMap((x) => r.up[x] || [])];
       const cdMul = [1, 0.92, 0.85, 0.78][gi], powMul = [1, 1, 1.05, 1.1][gi];
       const skills = [mkSkill('arm', cdMul, powMul)];
       if (gi >= 1 || !hasTiers) skills.push(mkSkill('head', cdMul, powMul));

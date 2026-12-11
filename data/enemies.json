@@ -4965,7 +4965,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "agile"
+        "agile",
+        "quicken"
       ],
       "skills": [
         {
@@ -4992,6 +4993,7 @@
       "stats": {},
       "traits": [
         "agile",
+        "quicken",
         "flight"
       ],
       "skills": [
@@ -5035,6 +5037,7 @@
       "stats": {},
       "traits": [
         "agile",
+        "quicken",
         "flight",
         "venom"
       ],
@@ -5080,6 +5083,7 @@
       "stats": {},
       "traits": [
         "agile",
+        "quicken",
         "flight",
         "venom",
         "tenacity"
@@ -5646,7 +5650,8 @@
       "stats": {},
       "traits": [
         "venom",
-        "agile"
+        "agile",
+        "keen"
       ],
       "skills": [
         {
@@ -5675,6 +5680,7 @@
       "traits": [
         "venom",
         "agile",
+        "keen",
         "spiked"
       ],
       "skills": [
@@ -5720,6 +5726,7 @@
       "traits": [
         "venom",
         "agile",
+        "keen",
         "spiked",
         "hardened"
       ],
@@ -5782,6 +5789,7 @@
       "traits": [
         "venom",
         "agile",
+        "keen",
         "spiked",
         "hardened",
         "frenzy"
@@ -6323,7 +6331,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal"
+        "lifesteal",
+        "arcane"
       ],
       "skills": [
         {
@@ -6350,6 +6359,7 @@
       "stats": {},
       "traits": [
         "lifesteal",
+        "arcane",
         "agile"
       ],
       "skills": [
@@ -6392,6 +6402,7 @@
       "stats": {},
       "traits": [
         "lifesteal",
+        "arcane",
         "agile",
         "venom"
       ],
@@ -6436,6 +6447,7 @@
       "stats": {},
       "traits": [
         "lifesteal",
+        "arcane",
         "agile",
         "venom",
         "tenacity"
@@ -6481,7 +6493,8 @@
       "stats": {},
       "traits": [
         "undead",
-        "agile"
+        "agile",
+        "quicken"
       ],
       "skills": [
         {
@@ -6509,6 +6522,7 @@
       "traits": [
         "undead",
         "agile",
+        "quicken",
         "venom"
       ],
       "skills": [
@@ -6552,6 +6566,7 @@
       "traits": [
         "undead",
         "agile",
+        "quicken",
         "venom",
         "lifesteal"
       ],
@@ -6596,6 +6611,7 @@
       "traits": [
         "undead",
         "agile",
+        "quicken",
         "venom",
         "lifesteal",
         "tenacity"
@@ -6640,7 +6656,8 @@
       "stats": {},
       "traits": [
         "venom",
-        "hardened"
+        "hardened",
+        "pierce"
       ],
       "skills": [
         {
@@ -6668,6 +6685,7 @@
       "traits": [
         "venom",
         "hardened",
+        "pierce",
         "spiked"
       ],
       "skills": [
@@ -6705,6 +6723,7 @@
       "traits": [
         "venom",
         "hardened",
+        "pierce",
         "spiked",
         "execution"
       ],
@@ -6759,6 +6778,7 @@
       "traits": [
         "venom",
         "hardened",
+        "pierce",
         "spiked",
         "execution",
         "tenacity"
@@ -6812,7 +6832,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "frenzy"
+        "frenzy",
+        "ignite"
       ],
       "skills": [
         {
@@ -6847,6 +6868,7 @@
       "stats": {},
       "traits": [
         "frenzy",
+        "ignite",
         "venom"
       ],
       "skills": [
@@ -6891,6 +6913,7 @@
       "stats": {},
       "traits": [
         "frenzy",
+        "ignite",
         "venom",
         "execution"
       ],
@@ -6936,6 +6959,7 @@
       "stats": {},
       "traits": [
         "frenzy",
+        "ignite",
         "venom",
         "execution",
         "tenacity"
@@ -7144,7 +7168,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "venom"
+        "venom",
+        "keen"
       ],
       "skills": [
         {
@@ -7179,6 +7204,7 @@
       "stats": {},
       "traits": [
         "venom",
+        "keen",
         "agile"
       ],
       "skills": [
@@ -7229,6 +7255,7 @@
       "stats": {},
       "traits": [
         "venom",
+        "keen",
         "agile",
         "lifesteal"
       ],
@@ -7280,6 +7307,7 @@
       "stats": {},
       "traits": [
         "venom",
+        "keen",
         "agile",
         "lifesteal",
         "tenacity"
@@ -7332,7 +7360,8 @@
       "stats": {},
       "traits": [
         "venom",
-        "hardened"
+        "hardened",
+        "hunter"
       ],
       "skills": [
         {
@@ -7367,6 +7396,7 @@
       "traits": [
         "venom",
         "hardened",
+        "hunter",
         "execution"
       ],
       "skills": [
@@ -7418,6 +7448,7 @@
       "traits": [
         "venom",
         "hardened",
+        "hunter",
         "execution",
         "spiked"
       ],
@@ -7478,6 +7509,7 @@
       "traits": [
         "venom",
         "hardened",
+        "hunter",
         "execution",
         "spiked",
         "tenacity"
@@ -7538,7 +7570,8 @@
       "stats": {},
       "traits": [
         "frenzy",
-        "hardened"
+        "hardened",
+        "pierce"
       ],
       "skills": [
         {
@@ -7581,6 +7614,7 @@
       "traits": [
         "frenzy",
         "hardened",
+        "pierce",
         "tenacity"
       ],
       "skills": [
@@ -7730,7 +7764,9 @@
       "stats": {},
       "traits": [
         "regen",
-        "tenacity"
+        "tenacity",
+        "ignite",
+        "arcane"
       ],
       "skills": [
         {
@@ -7776,6 +7812,8 @@
       "traits": [
         "regen",
         "tenacity",
+        "ignite",
+        "arcane",
         "frenzy"
       ],
       "skills": [
@@ -8046,7 +8084,8 @@
       "stats": {},
       "traits": [
         "frenzy",
-        "execution"
+        "execution",
+        "keen"
       ],
       "skills": [
         {
@@ -8091,6 +8130,7 @@
       "traits": [
         "frenzy",
         "execution",
+        "keen",
         "tenacity"
       ],
       "skills": [
@@ -8214,7 +8254,8 @@
       "stats": {},
       "traits": [
         "tenacity",
-        "hardened"
+        "hardened",
+        "spellpierce"
       ],
       "skills": [
         {
@@ -8258,6 +8299,7 @@
       "traits": [
         "tenacity",
         "hardened",
+        "spellpierce",
         "lifesteal"
       ],
       "skills": [
@@ -8302,7 +8344,8 @@
       "stats": {},
       "traits": [
         "hardened",
-        "spiked"
+        "spiked",
+        "spellpierce"
       ],
       "skills": [
         {
@@ -8349,6 +8392,7 @@
       "traits": [
         "hardened",
         "spiked",
+        "spellpierce",
         "tenacity"
       ],
       "skills": [
@@ -8396,7 +8440,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "pierce"
       ],
       "skills": [
         {
@@ -8440,6 +8485,7 @@
       "traits": [
         "regen",
         "hardened",
+        "pierce",
         "tenacity"
       ],
       "skills": [
@@ -8574,7 +8620,9 @@
       "stats": {},
       "traits": [
         "undead",
-        "regen"
+        "regen",
+        "arcane",
+        "spellpierce"
       ],
       "skills": [
         {
@@ -8626,6 +8674,8 @@
       "traits": [
         "undead",
         "regen",
+        "arcane",
+        "spellpierce",
         "lifesteal"
       ],
       "skills": [
@@ -8678,7 +8728,8 @@
       "stats": {},
       "traits": [
         "lifesteal",
-        "frenzy"
+        "frenzy",
+        "hunter"
       ],
       "skills": [
         {
@@ -8731,6 +8782,7 @@
       "traits": [
         "lifesteal",
         "frenzy",
+        "hunter",
         "tenacity"
       ],
       "skills": [

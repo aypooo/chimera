@@ -432,7 +432,7 @@ export function autoTraitsOf(D, id) {
 }
 export const defTraits = (D, id) => [...D.parts[id].traits, ...autoTraitsOf(D, id)];
 // 스킬에 귀속되는 특성(그 파츠와 소켓 장기의 스킬에만 적용)
-export const SKILL_TRAITS = ['lifesteal', 'venom', 'bleed', 'stun', 'sure'];
+export const SKILL_TRAITS = ['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite'];
 export function partTraits(D, p) {
   return [...defTraits(D, p.id), ...p.extraTraits];
 }

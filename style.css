@@ -651,3 +651,5 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .unit .uportrait { float: right; margin: 0 0 4px 8px; min-height: 8px; opacity: .95; }
 .unit.dead .uportrait { filter: grayscale(1) brightness(.6); }
 .door .enemy .portrait { display: block; margin: 4px auto 6px; }
+
+.st.burn { background: #5a2410; color: #ffb070; }

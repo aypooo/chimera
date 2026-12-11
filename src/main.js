@@ -1736,9 +1736,10 @@ function sizeText(id) {
   if (b.heavy && b.taken) t.push(`<span class="warnc">큰 파츠: 받는 피해 +${Math.round(b.taken * 100)}%</span>`);
   return `<div class="dim">${t.join(' · ')}</div>`;
 }
+const DOT_NAME = { poison: '독', bleed: '출혈', burn: '화상' };
 function effText(e) {
   if (e.type === 'stun') return ` · 기절 ${e.dur}s`;
-  return ` · ${e.type === 'poison' ? '독' : '출혈'} ${e.dps}/s ${e.dur}s`;
+  return ` · ${DOT_NAME[e.type] || '출혈'} ${e.dps}/s ${e.dur}s`;
 }
 
 function renderStage() {
@@ -1982,6 +1983,8 @@ function updateBattleDom() {
     const bleed = u.dots.filter((d) => d.kind === 'bleed').length;
     if (poison) st.push(`<span class="st poison">독×${poison}</span>`);
     if (bleed) st.push(`<span class="st bleed">출혈×${bleed}</span>`);
+    const burn = u.dots.filter((d) => d.kind === 'burn').length;
+    if (burn) st.push(`<span class="st burn">화상×${burn}</span>`);
     if (u.buffs.length) st.push('<span class="st buff">강화</span>');
     if (u.tenacityUsed && u.traits.tenacity) st.push('<span class="st dim">불굴 소진</span>');
     el.querySelector('.status').innerHTML = st.join('');
@@ -2117,13 +2120,16 @@ function skillDesc(s) {
   const P = profile(), A = D.config.accuracy;
   const hit = Math.max(A.min, Math.min(A.max ?? 100, (s.acc ?? 100) + (P.acc || 0) - (s.fromArm ? P.armAcc || 0 : 0)));
   const sure = s.bound?.sure;
-  const effLines = (s.effects || []).map((e) => e.type === 'stun' ? `기절 ${e.dur}초` : `${e.type === 'poison' ? '독' : '출혈'} 초당 ${e.dps} · ${e.dur}초`);
+  const effLines = (s.effects || []).map((e) => e.type === 'stun' ? `기절 ${e.dur}초` : `${DOT_NAME[e.type] || '출혈'} 초당 ${e.dps} · ${e.dur}초`);
   const bl = Object.entries(s.bound || {}).filter(([t]) => t !== 'sure').map(([t, n]) => {
     const T = D.traits[t];
     if (t === 'lifesteal') return `흡혈${n > 1 ? '×' + n : ''}: 준 피해의 ${Math.min(n, T.max || 99) * T.pct}% 회복`;
     if (t === 'venom') return `맹독: 초당 ${T.dps} · ${T.dur}초 독 부여`;
     if (t === 'bleed') return `출혈: 초당 ${T.dps} · ${T.dur}초 출혈 부여`;
     if (t === 'stun') return `기절: ${T.dur}초 기절`;
+    if (t === 'ignite') return `점화(마법 전용): 초당 ${T.dps} · ${T.dur}초 화상 부여`;
+    if (t === 'pierce') return `관통${n > 1 ? '×' + n : ''}: 방어 ${Math.min(n, T.max) * T.pct}% 무시`;
+    if (t === 'spellpierce') return `마력 관통(마법 전용)${n > 1 ? '×' + n : ''}: 마방 ${Math.min(n, T.max) * T.pct}% 무시`;
     return `${T.name}${n > 1 ? '×' + n : ''}`;
   });
   const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${s.fromArm && P.armPow ? `<br>손꼬임: 위력 −${Math.round(P.armPow * 100)}% (이미 반영된 값)` : ''}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;

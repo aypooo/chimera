@@ -62,7 +62,8 @@ function botGrow(body, n) {
 // 성향: dps(스킬 초당 피해)·체력·방어(방어+마방)·회피·속도에 둔 가중치와 특성 보너스. 값은 "그 성향이 현실 플레이어가 할 법한 선택"을 단순화한 것.
 export const BOT_STYLES = {
   random: { name: '무작위' },
-  attack: { name: '공격형', w: { dps: 3, hp: 0.5, def: 0.5, eva: 0.3, speed: 1 }, traits: { lifesteal: 0.3, execution: 0.2, frenzy: 0.3, venom: 0.15, bleed: 0.15, stun: 0.1 } },
+  attack: { name: '공격형', w: { dps: 3, hp: 0.5, def: 0.5, eva: 0.3, speed: 1 }, traits: { lifesteal: 0.3, execution: 0.2, frenzy: 0.3, venom: 0.15, bleed: 0.15, stun: 0.1, keen: 0.25, hunter: 0.2, pierce: 0.25 } },
+  magic: { name: '마법형', w: { dps: 3, hp: 0.6, def: 0.3, eva: 0.5, speed: 1.2 }, traits: { arcane: 0.35, spellpierce: 0.3, ignite: 0.25, quicken: 0.3, venom: 0.1 } },
   defense: { name: '방어형', w: { dps: 1, hp: 2, def: 2, eva: 0.5, speed: 0.3 }, traits: { hardened: 0.3, regen: 0.3, spiked: 0.2, tenacity: 0.2 } },
   evasion: { name: '회피형', w: { dps: 1, hp: 0.7, def: 0.3, eva: 3, speed: 1.5 }, traits: { light: 0.2, flight: 0.2, agile: 0.3 } },
   balanced: { name: '균형형', w: { dps: 1.5, hp: 1, def: 1, eva: 1, speed: 1 }, traits: {} },
