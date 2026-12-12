@@ -212,6 +212,27 @@ export function tuneAll() {
       sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
     }
     P('harpy_wing', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'flight'); }); // 비행은 날개 부위 자동 특성(autoTraits)으로 이미 붙어서 중복 제거(12/13)
+    // 꺾인 팔·다리·날개·꼬리: 연결점(몸통에 닿는 칸)이 한 칸짜리 끝에 오도록 모양을 고친다(12/13). 원래 모양은 _shape0에 보관해 되풀이 실행해도 같은 결과.
+    // 위로 붙는 파츠는 맨 윗줄이 한 칸, 왼쪽으로 붙는 날개는 맨 왼쪽 줄이 한 칸. 자동으로 상하·좌우를 뒤집어 맞추고, 안 되는 모양(3칸 폭 등)은 아래 손모양을 쓴다.
+    const NARROW = { golem_leg: ['X.', 'XX', 'XX'], troll_arm: ['X.', 'XX', 'XX'], behemoth_arm: ['X.', 'XX', 'XX'], troll_leg: ['.X', 'XX', 'XX'], shoggoth_arm: ['X.', 'XX', 'X.'], asura_arm: ['X.', 'XX', '.X'] };
+    const cellsOf = (sh) => sh.flatMap((r, y) => [...r].map((c, x) => (c === 'X' ? [x, y] : null)).filter(Boolean));
+    for (const [id, d] of Object.entries(parts)) {
+      if (!d || !d.shape || !['arm', 'leg', 'wing', 'tail'].includes(d.slot)) continue;
+      if (id === 'asura_arm2') continue; // 오른쪽으로 붙는 한 칸 끝이라 이미 맞음
+      if (!d._shape0) d._shape0 = { shape: [...d.shape], attach: d.attach ? [...d.attach] : null };
+      const s0 = d._shape0.shape, dir = d._shape0.attach?.[2] || 'up';
+      let sh = NARROW[id] || s0, at;
+      const width = (shp, ay0) => { const c = cellsOf(shp); return dir === 'left' ? c.filter((q) => q[0] === 0).length : c.filter((q) => q[1] === 0).length; };
+      if (!NARROW[id]) {
+        const flip = dir === 'left' ? s0.map((r) => [...r].reverse().join('')) : [...s0].reverse();
+        sh = width(s0) === 1 ? s0 : width(flip) === 1 ? flip : s0;
+      }
+      const cs = cellsOf(sh), line = dir === 'left' ? cs.filter((q) => q[0] === 0) : cs.filter((q) => q[1] === 0);
+      if (line.length !== 1) { log.push(`접합부 한 칸 실패: ${id}`); continue; }
+      d.shape = sh; at = line[0];
+      d.attach = d._shape0.attach ? [at[0], at[1], d._shape0.attach[2]] : [at[0], at[1]];
+      d.size = [Math.max(...sh.map((r) => r.length)), sh.length];
+    }
     P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)

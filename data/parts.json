@@ -273,7 +273,14 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    }
   },
   "orc_head": {
     "name": "오크 머리",
@@ -351,7 +358,14 @@
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    }
   },
   "orc_heart": {
     "name": "오크 심장",
@@ -484,7 +498,14 @@
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    }
   },
   "bone_marrow": {
     "name": "검은 골수",
@@ -535,7 +556,19 @@
     ],
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "spider_head": {
     "name": "거미 머리",
@@ -618,7 +651,19 @@
     ],
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X..",
+        "XXX",
+        "..X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "spider_torso": {
     "name": "거미 몸통",
@@ -664,7 +709,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "agi": 3,
@@ -676,7 +721,18 @@
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "harpy_talon": {
     "name": "하피 발톱다리",
@@ -717,7 +773,18 @@
     "traits": [
       "bleed",
       "hardened"
-    ]
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -818,7 +885,19 @@
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "lizard_arm": {
     "name": "리자드맨 팔",
@@ -947,6 +1026,17 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
       "X.",
       "XX"
@@ -1029,9 +1119,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "wolf_leg": {
@@ -1064,7 +1165,19 @@
     ],
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "wolf_head": {
     "name": "늑대인간 머리",
@@ -1200,8 +1313,8 @@
     "race": "golem",
     "slot": "leg",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "dur": 4,
@@ -1221,9 +1334,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "golem_core": {
@@ -1287,7 +1412,19 @@
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
     "grade": "chief",
     "rank": "B",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "manticore_wing": {
     "name": "맨티코어 날개",
@@ -1304,7 +1441,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "agi": 5,
@@ -1314,7 +1451,18 @@
     "traits": [],
     "grade": "elite",
     "rank": "B",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "manticore_head": {
     "name": "맨티코어 머리",
@@ -1621,7 +1769,7 @@
     ],
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "stats": {
       "agi": 1,
@@ -1632,7 +1780,18 @@
     "_note": "작은 날개: 회피 +3, 속도 +3%",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "imp_heart": {
     "traits": [
@@ -1769,9 +1928,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "dryad_seed": {
@@ -1836,7 +2006,20 @@
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "naga_arm": {
     "traits": [
@@ -2287,8 +2470,8 @@
     "race": "troll",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 6,
@@ -2316,9 +2499,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "troll_leg": {
@@ -2345,9 +2540,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
+      ".X",
       "XX",
-      "X.",
       "XX"
     ]
   },
@@ -2466,7 +2673,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "dur": 4,
@@ -2477,7 +2684,18 @@
     "_note": "돌날개: 회피 +2, 방어 +10%",
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "gargoyle_arm": {
     "traits": [
@@ -2988,9 +3206,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "minotaur_leg": {
@@ -3462,9 +3691,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "beholder_leg": {
@@ -3694,6 +3934,17 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
       "X.",
       "XX"
@@ -3896,9 +4147,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "gnoll_leg": {
@@ -3925,9 +4187,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "gnoll_heart": {
@@ -4130,7 +4403,18 @@
         "cd": 3
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "sahagin_heart": {
     "name": "사하긴 심장",
@@ -4461,14 +4745,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "pixie_heart": {
     "name": "픽시 심장",
@@ -4666,7 +4961,18 @@
         "cd": 3
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "ratman_heart": {
     "name": "래트맨 심장",
@@ -4826,6 +5132,19 @@
     "rank": "D",
     "core": false,
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    },
     "shape": [
       "X",
       "X",
@@ -5130,7 +5449,7 @@
     "core": false,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
@@ -5149,7 +5468,18 @@
         "cd": 2.2
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "wyvern_leg": {
     "name": "와이번 다리",
@@ -5220,7 +5550,19 @@
         "cd": 3
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "wyvern_heart": {
     "name": "와이번 심장",
@@ -5357,6 +5699,17 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
       "X.",
       "XX"
@@ -5387,9 +5740,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "griffin_sp": {
@@ -5412,14 +5776,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "griffin_heart": {
     "name": "그리핀 심장",
@@ -5559,10 +5934,22 @@
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "treant_leg": {
@@ -5589,9 +5976,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "treant_heart": {
@@ -5727,9 +6125,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "cockatrice_leg": {
@@ -5756,9 +6165,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "cockatrice_sp": {
@@ -5780,14 +6200,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "cockatrice_heart": {
     "name": "코카트리스 심장",
@@ -5976,14 +6407,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "succubus_heart": {
     "name": "서큐버스 심장",
@@ -6355,7 +6797,19 @@
         "cd": 3.2
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "scorpion_heart": {
     "name": "자이언트 스콜피온 심장",
@@ -6635,8 +7089,8 @@
     "race": "shoggoth",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 4,
@@ -6664,9 +7118,21 @@
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "X.."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "X.."
+      "X.",
+      "XX",
+      "X."
     ]
   },
   "shoggoth_leg": {
@@ -6693,9 +7159,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "shoggoth_heart": {
@@ -6999,9 +7476,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "basilisk_leg": {
@@ -7028,9 +7516,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "basilisk_sp": {
@@ -7072,7 +7571,19 @@
         "cd": 3.4
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "basilisk_heart": {
     "name": "바실리스크 심장",
@@ -7179,8 +7690,8 @@
     "race": "behemoth",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 9,
@@ -7210,9 +7721,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "behemoth_leg": {
@@ -7238,6 +7761,17 @@
     "rectSize": [
       1,
       3
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
     ],
     "shape": [
       "X.",
@@ -7446,7 +7980,19 @@
         "cd": 3.6
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "leviathan_heart": {
     "name": "레비아탄 심장",
@@ -7633,14 +8179,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "phoenix_heart": {
     "name": "피닉스 심장",
@@ -8006,7 +8563,19 @@
         "cd": 3.4
       }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "hydra_heart": {
     "name": "히드라 심장",
@@ -8123,8 +8692,8 @@
     "race": "asura",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 7,
@@ -8155,9 +8724,21 @@
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
+      "X.",
       "XX",
-      ".XX"
+      ".X"
     ]
   },
   "asura_arm2": {
@@ -8403,14 +8984,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "vampire_heart": {
     "name": "뱀파이어 심장",
@@ -8552,10 +9144,22 @@
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "illithid_leg": {
@@ -8583,9 +9187,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "illithid_heart": {
@@ -8724,9 +9339,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "dragon_leg": {
@@ -8758,7 +9384,19 @@
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "dragon_tail": {
     "name": "드래곤 꼬리",
@@ -8791,7 +9429,20 @@
       0,
       "up"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "dragon_sp": {
     "name": "드래곤 날개",
@@ -8822,7 +9473,18 @@
       1,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        ".XXX",
+        "XXXX"
+      ],
+      "attach": [
+        0,
+        1,
+        "left"
+      ]
+    }
   },
   "dragon_heart": {
     "name": "드래곤 하트",
@@ -9425,13 +10087,24 @@
       }
     },
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "X.."
+      ],
+      "attach": [
+        0,
+        1,
+        "left"
+      ]
+    },
     "shape": [
       "XXX",
-      "X.."
+      "..X"
     ],
     "attach": [
       0,
-      1,
+      0,
       "left"
     ]
   },
@@ -9456,10 +10129,22 @@
     "rank": "S",
     "core": false,
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
+    ],
+    "attach": [
+      1,
+      0
     ]
   },
   "fenrir_heart": {
