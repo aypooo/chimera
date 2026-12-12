@@ -36,6 +36,7 @@ export function partShape(D, id, rot) {
   }
   // 연결점 칸: 이 칸들 중 하나가 어느 방향으로든 몸통에 닿으면 작동한다
   let at = attachOf(def, w, h);
+  if (def.shape && !def.attach && at) { const ok = new Set(cells.map((c) => c.join(','))); const f = at.filter(([x, y]) => ok.has(x + ',' + y)); at = f.length ? f : [cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])[0]]; } // 모양 파츠의 연결점은 실제 칸 위에
   if (rot & 4) { // 좌우 반전
     cells = cells.map(([x, y]) => [w - 1 - x, y]);
     if (at) at = at.map(([x, y]) => [w - 1 - x, y]);

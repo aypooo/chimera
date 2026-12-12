@@ -124,6 +124,27 @@ export function tuneAll() {
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
   // 손상: 체력이 35% 이하면 파츠 1개, 10% 이하면 2개, 부활(불굴·라이프 베슬) 때 3개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
   cfg.partDamage = { thresholds: [{ hp: 0.35, parts: 1 }, { hp: 0.10, parts: 2 }], reviveParts: 3, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
+  // ---- 12/12 파츠 모양 다양화(테트리스): 직사각형 팔·다리·머리를 같은 칸 수의 L·J·S·T 모양으로 바꾼다. 칸 수가 같아 능력치 균형은 그대로. 시작 인간 파츠(normal)는 직사각형 유지. 이미 shape가 있으면 건드리지 않음.
+  {
+    const SH = { // 칸 수 → 후보 모양(위쪽 줄이 몸통 쪽). null = 직사각형 유지
+      'arm3': [null, ['XX', 'X.'], ['XX', '.X'], ['X.', 'XX']], 'leg3': [null, ['XX', 'X.'], ['XX', '.X'], ['X.', 'XX']],
+      'arm4': [null, ['X.', 'X.', 'XX'], ['XX', '.X', '.X'], ['XXX', '.X.'], ['XX', '.XX'], ['XXX', 'X..']], 'leg4': [null, ['X.', 'X.', 'XX'], ['XX', '.X', '.X'], ['XX', '.XX'], ['XXX', '.X.']],
+      'arm6': [null, ['XX', 'XX', 'X.'], ['XXX', 'XX.'], ['XXX', '.XX']], 'leg6': [null, ['XX', 'XX', '.X'], ['XXX', 'XX.'], ['XX', 'X.', 'XX']],
+      'head4': [null, ['X.', 'X.', 'XX'], ['.X', '.X', 'XX'], ['XXX', '.X.'], ['.XX', 'XX.']], 'head6': [null, ['XXX', 'XX.'], ['XX', 'XX', 'X.']],
+    };
+    const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let n = 0;
+    for (const [id, p] of Object.entries(parts)) {
+      if (id.startsWith('_') || p.shape || !p.size || !['arm', 'leg', 'head'].includes(p.slot)) continue;
+      if (p.race === 'human' && p.grade === 'normal') continue;
+      const cells = p.size[0] * p.size[1], opts = SH[p.slot + cells];
+      if (!opts) continue;
+      const pick = opts[hash(id) % opts.length];
+      if (!pick) continue;
+      p.shape = pick; p.size = [Math.max(...pick.map((r) => r.length)), pick.length]; n++;
+    }
+    if (n) log.push(`직사각형 → 테트리스 모양: ${n}개`);
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
