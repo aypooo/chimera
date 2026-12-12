@@ -199,9 +199,9 @@
   "nimble": {
     "name": "날렵함",
     "desc": "회피 +{eva}%p (중첩당). 몸놀림이 가벼워 공격을 피하기 쉽다",
-    "eva": 4,
+    "eva": 3,
     "mods": {
-      "evaAdd": 4
+      "evaAdd": 3
     }
   }
 }

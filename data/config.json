@@ -15,7 +15,7 @@
     "matkPerInt": 2,
     "mdefPerSpi": 1,
     "dexPerAgi": 2,
-    "evaPerAgi": 1,
+    "evaPerAgi": 0.7,
     "evaCap": 80,
     "speedPerAgi": 0.02,
     "hpBase": 286,
@@ -1659,5 +1659,5 @@
     0.9,
     0.9
   ],
-  "evaSoft": 0.8
+  "evaSoft": 0
 }
