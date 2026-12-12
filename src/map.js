@@ -127,10 +127,13 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   const torsos = pool.filter(isTorso);
   // 몸통은 시작 종족에 고정(12/12 혈통 규칙): 전리품에 나오지 않는다
   const others = pool.filter((id) => !isTorso(id));
-  const base = others.length ? others : pool.filter((id) => !isTorso(id));
+  const base0 = others.length ? others : pool.filter((id) => !isTorso(id));
+  // 잡은 적 등급보다 높은 등급 파츠는 나오지 않는다(일반→일반, 정예→정예까지, 우두머리→영웅까지, 보스→전부). 후보가 모자라면 제한을 푼다.
+  const capped = base0.filter((id) => gi(id) <= topIdx);
+  const base = capped.length >= n ? capped : [...capped, ...base0.filter((id) => gi(id) > topIdx).sort((x, y) => gi(x) - gi(y))].slice(0, Math.max(n, capped.length)); // 모자라면 가장 낮은 위 등급부터 채운다
   const used = new Set(out.map((r) => r.id));
   // 보장: 적 등급에 걸맞은 파츠 하나
-  if (topIdx >= 1 && base.length) {
+  if (topIdx >= 1 && base.length && Math.random() < (cfg.rewardGradeChance?.[topGrade] ?? 1)) { // 항상이 아니라 확률로(config.rewardGradeChance)
     const maxG = Math.max(...base.map(gi)), want = Math.min(topIdx, maxG);
     const cand = base.filter((id) => gi(id) === want && !used.has(id));
     if (cand.length) { const id = pick(cand); out.push(mk(id)); used.add(id); }

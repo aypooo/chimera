@@ -84,11 +84,11 @@
   "healPerVit": 0.005,
   "lifestealMin": 0,
   "rewardLevelBonus": {
-    "_comment": "잡은 적 최고 등급별 보상 파츠(정예 이상 등급) 추가 레벨",
+    "_comment": "잡은 적 최고 등급별 보상 파츠 추가 레벨(12/13: 전부 0 = Lv1 통일)",
     "normal": 0,
     "elite": 0,
-    "chief": 1,
-    "transcend": 2
+    "chief": 0,
+    "transcend": 0
   },
   "rewardGradeWeight": {
     "normal": 1,
@@ -1711,5 +1711,11 @@
     "specter",
     "vampire",
     "lich"
-  ]
+  ],
+  "rewardGradeChance": {
+    "_comment": "정예 이상 적을 잡았을 때 그 등급(정예=정예 파츠, 우두머리=영웅 파츠, 보스=초월) 파츠가 보상에 끼는 확률. 못 끼면 평범하게 뽑힘",
+    "elite": 0.5,
+    "chief": 0.5,
+    "transcend": 0.5
+  }
 }
