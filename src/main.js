@@ -2499,6 +2499,14 @@ function skillDesc(s) {
     return `${T.name}${n > 1 ? '×' + n : ''}`;
   });
   const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${s.fromArm && P.armPow ? `<br>손꼬임: 위력 −${Math.round(P.armPow * 100)}% (이미 반영된 값)` : ''}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
+  // 지속 피해(독·출혈·화상) 설명: 맞을 때마다 걸리는 양과 규칙
+  const dots = [];
+  const addD = (name, dps, dur, tick) => dots.push(`${name} 초당 ${dps} × ${dur}초 = <b>${Math.round(dps * dur * g * 10) / 10}</b> (${tick}초마다 합쳐서 적용)`);
+  for (const e of s.effects || []) if (e.type !== 'stun') addD(DOT_NAME[e.type] || '출혈', e.dps, e.dur, D.traits.venom?.tick ?? 2);
+  if (s.bound?.venom) addD('독', D.traits.venom.dps, D.traits.venom.dur, D.traits.venom.tick ?? 2);
+  if (s.bound?.bleed) addD('출혈', D.traits.bleed.dps, D.traits.bleed.dur, D.traits.bleed.tick ?? 2);
+  if (s.type === 'magic' && s.bound?.ignite) addD('화상', D.traits.ignite.dps, D.traits.ignite.dur, D.traits.ignite.tick ?? 2);
+  const dotNote = dots.length ? `<br><b>지속 피해</b> (맞힐 때마다 한 번 걸림): ${dots.join(' · ')}<br><span class="dim">고정 수치예요. 공격력·위력·치명타를 타지 않고 방어·보호막도 무시해요. 같은 종류는 맞힐 때마다 따로 쌓여 최대 ${D.traits.maxDotStacks ?? 5}중첩이고, 가득 차면 남은 시간이 가장 짧은 것의 시간만 갱신돼요. 해독(독)·응혈(출혈)·방염(화상) 저항이 있으면 줄고, 3중첩이면 면역이에요. 시간이 끝날 때 못 채운 마지막 간격의 피해는 사라져요.</span>` : '';
   const hostQ = equippedAll(D, S.body).find((q) => q.uid === s.partUid), bs = hostQ && D.parts[hostQ.id].skill;
   let cmp = '';
   if (bs) {
@@ -2511,7 +2519,7 @@ function skillDesc(s) {
       + (sure ? '' : line('명중', bs.acc ?? 100, hit, (v) => `${Math.round(v)}%`))
       + `</div>`;
   }
-  return `<b>${s.name}</b>${cmp}<br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
+  return `<b>${s.name}</b>${cmp}<br>${stat[0]} = <b>${stat[1]}</b><br>× 위력 ${Math.round(s.power * 100)}% × ${skBase(s)} 보정 ${mult} × 전체 피해 ${g}<br>= 타당 약 <b>${per}</b>${s.hits > 1 ? ` × ${s.hits}타` : ''}${extra}${dotNote}<br><span class="dim">${s.type === 'magic' ? '마방' : '방어'}${s.pierce ? `의 ${Math.round((1 - s.pierce) * 100)}%만큼(산성: ${Math.round(s.pierce * 100)}% 무시)` : '만큼'} 줄고, 치명타·상태 보정은 별도예요. 쿨타임 ${s.cd}s.</span>`;
 }
 const critPctOf = (p) => Math.round(Math.min(0.75, D.config.critChance + ((p.traits.keen || 0) * D.traits.keen.pct) / 100) * 100);
 // 적 스킬 정보: 종류·위력·쿨타임·명중·부가 효과, 지금 이 적이 주는 대략적인 피해
