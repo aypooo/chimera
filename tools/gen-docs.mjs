@@ -1,0 +1,113 @@
+// 게임 데이터(data/*.json)와 계산 코드(src/combat.js)에서 참고 문서를 만든다. 손으로 고친 문서는 낡으므로 항상 이 스크립트로 다시 만든다.
+// 사용: node tools/gen-docs.mjs [출력 폴더(기본 docs/)]   ·   번들(tools/bundle.mjs) 때 함께 실행된다.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { enemyUnit } from '../src/combat.js';
+import { raceChances, envFeasible } from '../src/map.js';
+
+const root = new URL('../', import.meta.url).pathname;
+const out = process.argv[2] || `${root}docs/`;
+mkdirSync(out, { recursive: true });
+const load = (f) => { const j = JSON.parse(readFileSync(`${root}data/${f}.json`)); delete j._comment; return j; };
+const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, load(f)]));
+const sh = (c) => { try { return execSync(c, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+const dirty = sh('git status --porcelain -- src data') ? ' (+커밋 안 한 변경 포함)' : '';
+const head = (title, note = '') => `# ${title}\n\n> 자동 생성 문서 — 직접 고치지 마세요. 생성: ${kst} KST · 커밋 ${sh('git rev-parse --short HEAD') || 'local'} (v${sh('git rev-list --count HEAD') || '?'})${dirty}\n> 다시 만들기: \`node tools/gen-docs.mjs\`${note ? `\n> ${note}` : ''}\n\n`;
+const write = (f, s) => writeFileSync(`${out}${f}`, s);
+const tbl = (cols, rows) => `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map((c) => String(c ?? '').replace(/\|/g, '/')).join(' | ')} |`).join('\n')}\n`;
+const pct = (x) => `${Math.round(x * 100)}%`;
+const SLOT = { arm: '팔', leg: '다리', head: '머리', torso: '몸통', organ: '장기', wing: '날개', tail: '꼬리' };
+const GRADE = D.config.grades.names;
+const raceName = (id) => D.enemies.races[id]?.name || id;
+const stats = (s) => Object.entries(s || {}).map(([k, v]) => `${{ str: '힘', agi: '민첩', vit: '건강', int: '지능', dur: '내구', spi: '정신' }[k] || k}${v > 0 ? '+' : ''}${v}`).join(' ');
+const traitName = (t) => D.traits[t]?.name || t;
+const traitDesc = (id) => { const t = D.traits[id]; if (!t) return ''; return String(t.desc || '').replace(/\{(\w+)\}/g, (_, k) => t[k] ?? `{${k}}`); };
+
+const parts = Object.entries(D.parts).filter(([k]) => !k.startsWith('_'));
+const skillText = (s) => s ? `${s.name} (${s.type === 'magic' ? '마법' : s.type === 'phys' ? '물리' : s.type}${s.base ? `·${{ str: '힘', int: '지능', agi: '민첩' }[s.base] || s.base}` : ''}) 쿨 ${s.cd}s · 위력 ${s.power}${s.hits > 1 ? `×${s.hits}` : ''}${s.acc ? ` · 명중 ${s.acc}` : ''}${s.sure ? ' · 필중' : ''}${s.desc ? ` — ${s.desc}` : ''}` : '';
+
+// 1. 종족
+{
+  let s = head('종족 정보');
+  const rows = Object.entries(D.enemies.races).map(([id, r]) => {
+    const own = parts.filter(([, p]) => p.race === id);
+    return [r.name, id, r.rank || '', [...(r.normal || []), ...(r.elite || [])].map((u) => D.enemies.units[u]?.name || u).join(', '), (r.chief || []).map((u) => D.enemies.units[u]?.name || u).join(', '), (r.transcend || []).map((u) => D.enemies.units[u]?.name || u).join(', '), own.length];
+  });
+  s += tbl(['종족', 'id', '랭크', '일반·정예', '영웅', '초월', '파츠 수'], rows);
+  s += `\n## 종족 보너스 (작동 파츠+장기 수 단계)\n\n\`\`\`json\n${JSON.stringify(D.config.raceBonus, null, 1).slice(0, 6000)}\n\`\`\`\n`;
+  write('races.md', s);
+}
+// 2. 파츠
+{
+  let s = head('파츠 목록', `총 ${parts.length}개. 칸 수 = 모양 크기.`);
+  const byRace = {};
+  for (const [id, p] of parts) (byRace[p.race || '-'] ??= []).push([id, p]);
+  for (const [race, list] of Object.entries(byRace)) {
+    s += `\n## ${raceName(race)} (${list.length})\n\n` + tbl(['id', '이름', '부위', '크기', '등급', '랭크', '핵심', '능력치', '특성', '스킬'],
+      list.map(([id, p]) => [id, p.name, SLOT[p.slot] || p.slot, p.shape ? `${p.shape.length}칸(꺾임)` : (p.size || []).join('×'), GRADE[p.grade] || p.grade, p.rank, p.core ? '●' : '', stats(p.stats), (p.traits || []).map(traitName).join(', '), skillText(p.skill)]));
+  }
+  write('parts.md', s);
+}
+// 3. 스킬(파츠·적 공통)
+{
+  let s = head('스킬 목록', '파츠 스킬은 파츠 기준 값(등급 위력 배수·레벨 보너스 적용 전).');
+  const rows = parts.filter(([, p]) => p.skill).map(([id, p]) => ['파츠', p.name, raceName(p.race), p.skill.name, p.skill.type, p.skill.base || '', p.skill.cd, p.skill.power, p.skill.hits || 1, p.skill.acc ?? 100, p.skill.sure ? '필중' : '', p.skill.desc || '']);
+  for (const [id, u] of Object.entries(D.enemies.units)) for (const k of u.skills || []) rows.push(['적', u.name, raceName(u.race), k.name, k.type, k.base || '', k.cd, k.power, k.hits || 1, k.acc ?? 100, k.sure ? '필중' : '', k.desc || '']);
+  s += tbl(['출처', '이름', '종족', '스킬', '속성', '바탕', '쿨(초)', '위력', '타수', '명중', '', '설명'], rows);
+  write('skills.md', s);
+}
+// 4. 특성
+{
+  let s = head('특성 목록');
+  s += tbl(['id', '이름', '설명', '수치'], Object.entries(D.traits).filter(([k]) => !k.startsWith('_') && typeof D.traits[k] === 'object').map(([id, t]) => [id, t.name, traitDesc(id), Object.entries(t).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `${k}=${v}`).join(' ')]));
+  write('traits.md', s);
+}
+// 5. 적 (층별 실제 체력·공격)
+{
+  let s = head('적 유닛', '체력·공격은 enemyUnit()으로 계산한 실제값(해당 층 첫 전투 / 마지막 일반 전투 기준, 보스는 보스 보정 포함).');
+  const rows = Object.entries(D.enemies.units).map(([id, u]) => {
+    const f = (floor, fight, boss) => { try { const e = enemyUnit(D, id, { fight, floor, boss, diff: 1 }); return `${e.maxHp}/${Math.round(e.atk)}`; } catch { return '-'; } };
+    return [u.name, raceName(u.race), GRADE[u.grade] || u.grade, stats(u.stats), (u.traits || []).map(traitName).join(', '), (u.skills || []).map((k) => k.name).join(', '), f(1, 0), f(1, 9), f(5, 44), f(9, 88), f(9, 98, true)];
+  });
+  s += tbl(['이름', '종족', '등급', '기본 능력치', '특성', '스킬', '1층 첫 전투 체력/공격', '1층 10전', '5층 중반', '9층 중반', '9층 보스'], rows);
+  s += `\n## 보스 후보\n\n${(D.enemies.bosses || []).map((b) => D.enemies.units[b]?.name || b).join(', ')}\n\n층별 보스 랭크: ${JSON.stringify(D.enemies.bossRankByFloor)}\n`;
+  write('enemies.md', s);
+}
+// 6. 환경: 방 설명문, 종족 출현 확률표
+{
+  const envs = Object.entries(D.environments).filter(([k]) => !k.startsWith('_'));
+  let s = head('환경(갈림길 방)과 종족 출현', '문 3개의 환경은 환경 22종 중 그 층에 어울리는 것(후보 종족의 랭크가 층 랭크 가중치의 envMinRankMass% 이상)에서 뽑는다(같은 환경이 겹치지 않음). **환경 목록(raceWeights)에 없는 종족은 그 환경에서 나오지 않는다.** 종족은 환경 배수와 층별 랭크 가중치로 정해진다.');
+  s += '## 방 카드에 보이는 문구\n\n문 카드는 위에서부터 **환경 이름 → "기분 문구"(따옴표) → 효과 문구 → 적 정보**를 보여 준다. 적 정보는 정찰 파츠가 없으면 `??? (정찰 파츠가 있으면 누군지 보임)`이고, 정예 이상이면 `위험한 기운이 느껴진다`가 붙는다. 전투 화면 위 줄에는 `환경 이름 · 효과 문구`가 보인다.\n\n';
+  s += tbl(['id', '이름', '기분 문구', '효과 문구', '실제 효과 수치'], envs.map(([id, e]) => [id, e.name, `"${e.text}"`, e.effectText, JSON.stringify(e.mods || {})]));
+  s += '\n## 환경별 종족 출현 확률\n\n층별(1·3·5·7·9층) 상위 종족과 확률. 배수는 `종족×배수`로 적었다.\n\n';
+  const names = (id) => D.enemies.races[id]?.name || id;
+  for (const [id, e] of envs) {
+    s += `### ${e.name} (${id})\n\n편드는 종족: ${Object.entries(e.raceWeights || {}).map(([r, w]) => `${names(r)}×${w}`).join(', ') || '없음'}\n\n`;
+    const floors = [1, 3, 5, 7, 9];
+    const rows = floors.map((f) => [`${f}층`, raceChances(D, e, f).filter(([, p]) => p >= 0.02).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([r, p]) => `${names(r)} ${(p * 100).toFixed(0)}%`).join(', ')]);
+    s += tbl(['층', '상위 종족(2% 이상, 최대 6개)'], rows) + '\n';
+  }
+  { const nm = (id) => D.enemies.races[id]?.name || id; const rk = (r) => D.enemies.races[r].rank;
+    const rows = envs.map(([id, e]) => { const rs = Object.keys(e.raceWeights || {}); const c = {}; rs.forEach((r) => (c[rk(r)] = (c[rk(r)] || 0) + 1)); const feas = [1,2,3,4,5,6,7,8,9].filter((f) => envFeasible(D, e, f, Object.keys(D.enemies.races))); return [e.name, rs.length, ['D','C','B','A','S'].map((k) => `${k}${c[k] || 0}`).join(' '), feas.length === 9 ? '전 층' : feas.join(',') + '층', rs.length < 5 ? '⚠ 종족 적음(반복)' : '']; });
+    s += '\n## 환경별 관련 종족 수 점검\n\n' + tbl(['환경', '관련 종족 수', '랭크별', '나오는 층', '비고'], rows) + '\n'; }
+  s += '## 환경이 없을 때(기준) 층별 종족 분포\n\n';
+  s += tbl(['층', '상위 종족'], [1, 3, 5, 7, 9].map((f) => [`${f}층`, raceChances(D, null, f).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([r, p]) => `${names(r)} ${(p * 100).toFixed(1)}%`).join(', ')]));
+  write('environments.md', s);
+}
+// 7. 진행·확률·계산 규칙
+{
+  const C = D.config, G = C.grades, DF = C.difficulty;
+  let s = head('층 구조·확률·계산 규칙');
+  s += `## 층 구조\n\n- 층 수: ${C.floorCount}, 한 층 = 전투 ${C.floor.steps.filter((x) => x === 'fight').length}회 + 보스, 이벤트(성소·제물) ${C.floor.events.min}~${C.floor.events.max}회 (가중치 ${JSON.stringify(C.floor.events.kinds)})\n- 갈림길 문 수: ${C.floor.doorsPerStep}, 보상 선택지 ${C.rewardChoices}개, 리롤 살점 ${C.rerollCost}\n- 전투 후 회복 ${pct(C.postBattleHealPct)}, 물약 ${pct(C.potionHealPct)}, 건강당 회복 +${(C.healPerVit * 100).toFixed(1)}%p\n\n`;
+  s += `## 살점\n\n- 보상 건너뛰기 시 살점 +${C.skipRewardFlesh} (확률, 층별): ${tbl(['층', ...C.skipFleshChanceByFloor.map((_, i) => i + 1)], [['확률', ...C.skipFleshChanceByFloor.map(pct)]])}\n- 제단 살점 ${C.altarFlesh}, 층 돌파 살점 ${C.floorClearFlesh}, 제물 제단 ${JSON.stringify(C.sacrifice)}\n\n`;
+  s += `## 등급(일반·정예·영웅·초월) 출현 가중치와 랭크 확률\n\n${tbl(['층', '일반', '정예', '영웅', '초월'], G.floorWeights.map((w, i) => [i + 1, ...w]))}\n배수(적 능력치): 등급 ${JSON.stringify(G.enemyMult)} · 랭크 ${JSON.stringify(G.rankMult)}\n\n`;
+  if (G.floorRankWeights) s += `층별 랭크 가중치(floorRankWeights):\n\n\`\`\`json\n${JSON.stringify(G.floorRankWeights)}\n\`\`\`\n\n`;
+  s += `## 적 난이도 — 단일 조정점 config.difficulty\n\n적 능력치 = 종족 스탯 규칙 × 등급·랭크 배수 × 아래 층별 표. 난이도를 바꿀 때는 이 표(data/config.json difficulty)만 고친다.\n\n${tbl(['층', '체력 시작→끝', '공격 시작→끝', '방어 시작→끝', '보스 체력 상대배수'], DF.floors.map((f, i) => [i + 1, f.hp.join(' → '), f.atk.join(' → '), f.def.join(' → '), f.bossHpRel]))}\n- 초반 완화 early: ${JSON.stringify({ ...DF.early, _comment: undefined })}\n- 보스 보정 boss: ${JSON.stringify(DF.boss)}\n- 적 명중/회피 보너스: ${JSON.stringify(C.enemyBonus)}\n\n`;
+  s += `## 피해 공식 (src/combat.js hit())\n\n\`피해 = 스탯(공격=힘×${C.derive.atkPerStr}, 마법=지능×${C.derive.matkPerInt}) × 스킬 위력 × (1+버프) × 전역 보정 ${C.globalDamageMult} × ${C.defConstant}/(${C.defConstant}+방어(내구×${C.derive.defPerDur} 등)) × 치명(${pct(C.critChance)}, ×${C.critMult})\` — 최소 1.\n\n`;
+  s += `- 체력: 기본 ${C.derive.hpBase} + 건강×${C.derive.hpPerVit} (적은 건강×${C.derive.enemyHpPerVit})\n- 파츠 손상: ${JSON.stringify(C.partDamage)}\n- 등급별 스킬 위력 배수: ${JSON.stringify(C.gradeSkillPow)}\n- 기절 쿨타임 배수: ${C.stunCdMult}\n- 비대화·체형·크기 보너스는 config.overgrowth / bodyBalance / sizeBonus 참고\n\n`;
+  s += `## 수동 항목(코드에서 읽어 오지 못함)\n\n- 파츠 레벨 보너스의 정확한 분배(파츠 uid 해시로 정해짐): src/body.js partStats\n- 환경·특성의 세부 처리 순서: src/combat.js\n- 아트·연출·튜토리얼 문구\n`;
+  write('rules.md', s);
+}
+write('README.md', head('키메라 참고 문서 (자동 생성)') + ['races', 'parts', 'skills', 'traits', 'enemies', 'environments', 'rules'].map((n) => `- [${n}.md](${n}.md)`).join('\n') + '\n\n게임 데이터(data/*.json)나 계산 코드를 바꾼 뒤에는 `node tools/gen-docs.mjs` (번들할 때 자동 실행).\n');
+console.log('docs →', out);

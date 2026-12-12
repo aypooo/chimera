@@ -1,0 +1,1663 @@
+{
+  "_comment": "밸런스 수치. 게임 안의 '수치 조절' 패널에서도 바꿀 수 있고, 바꾼 값은 브라우저에 저장된다.",
+  "statBase": {
+    "str": 4,
+    "agi": 4,
+    "vit": 4,
+    "int": 4,
+    "spi": 4,
+    "dur": 4
+  },
+  "derive": {
+    "atkPerStr": 2,
+    "hpPerVit": 7.1,
+    "defPerDur": 2,
+    "matkPerInt": 2,
+    "mdefPerSpi": 1,
+    "dexPerAgi": 2,
+    "evaPerAgi": 1,
+    "evaCap": 80,
+    "speedPerAgi": 0.02,
+    "hpBase": 286,
+    "enemyHpPerVit": 28.6,
+    "accPerAgi": 2,
+    "accRefAgi": 4
+  },
+  "defConstant": 100,
+  "critChance": 0.05,
+  "critMult": 1.5,
+  "globalDamageMult": 1,
+  "battleSpeed": 1,
+  "overgrowth": {
+    "cellsPerStack": 3,
+    "baseCells": 28,
+    "evaZeroAt": 99,
+    "slowAt": 99,
+    "slowMult": 0.8,
+    "bigTargetAt": 99,
+    "dmgTakenAdd": 0.3,
+    "_comment": "비대화: 장기를 뺀 모든 파츠(몸통 포함)의 칸 합이 baseCells를 넘으면 넘은 칸 cellsPerStack개마다 1단계. stepTable은 각 단계에서 새로 더해지는 값(증분)이고 총 효과는 1단계부터 그 단계까지의 합. 5단계부터는 마지막 증분에 stepExtra를 단계마다 더해 간다. (evaZeroAt·slowAt·bigTargetAt은 쓰지 않음=99) raceBaseCells: 몸이 원래 큰 거인 종족(S랭크 드래곤·타이탄·세계수)은 비대화 기준 칸이 따로 있다(12/11 파츠 크기를 늘리면서 시작 몸이 비대화로 무력해지는 것을 막음).",
+    "stepTable": [
+      {
+        "agi": 2,
+        "spi": 0,
+        "taken": 0.05
+      },
+      {
+        "agi": 3,
+        "spi": 1,
+        "taken": 0.1
+      },
+      {
+        "agi": 4,
+        "spi": 2,
+        "taken": 0.2
+      },
+      {
+        "agi": 5,
+        "spi": 3,
+        "taken": 0.3
+      }
+    ],
+    "stepExtra": {
+      "agi": 1,
+      "spi": 1,
+      "taken": 0.1
+    },
+    "raceBaseCells": {
+      "dragon": 56,
+      "titan": 62,
+      "worldtree": 62
+    }
+  },
+  "levelFlatBonus": 0.5,
+  "levelStatBonus": 0,
+  "levelSkillBonus": 0.15,
+  "maxPartLevel": 5,
+  "eliteChance": 0.25,
+  "stageSize": [
+    4,
+    5
+  ],
+  "sutureHealPct": 0.4,
+  "postBattleHealPct": 0,
+  "healPerVit": 0.005,
+  "lifestealMin": 0,
+  "rewardLevelBonus": {
+    "_comment": "잡은 적 최고 등급별 보상 파츠(정예 이상 등급) 추가 레벨",
+    "normal": 0,
+    "elite": 0,
+    "chief": 1,
+    "transcend": 2
+  },
+  "rewardGradeWeight": {
+    "normal": 1,
+    "elite": 3,
+    "chief": 6,
+    "transcend": 10
+  },
+  "skillBase": {
+    "_comment": "플레이어 스킬 피해 배수(바탕 능력치별). 힘은 한 방이 세고 민첩은 낮은 대신 다단 히트",
+    "str": {
+      "mult": 1.3
+    },
+    "agi": {
+      "mult": 1.3
+    },
+    "hybrid": {
+      "mult": 1.1
+    },
+    "int": {
+      "mult": 1
+    }
+  },
+  "potionHealPct": 0.3,
+  "rewardChoices": 3,
+  "rerollCost": 1,
+  "pixelArt": true,
+  "grades": {
+    "_comment": "기획서의 종족 랭크(D~S)와 종족 내부 등급(일반·정예·영웅·초월). 적 능력치 = stats × rankMult × enemyMult. 파츠의 양수 스탯 = stats × partRankMult × partMult(반올림). floorWeights는 층별 [일반, 정예, 영웅, 초월] 등장 가중치(마지막 줄이 이후 층에도 쓰임), rankChance는 층별로 B랭크 유닛이 나올 수 있는 확률. (12/10: 파츠 능력치는 칸수+랭크·핵심 가산으로 직접 정하므로 partMult·partRankMult는 모두 1)",
+    "names": {
+      "normal": "일반",
+      "elite": "정예",
+      "chief": "영웅",
+      "transcend": "초월"
+    },
+    "enemyMult": {
+      "normal": 1,
+      "elite": 1.45,
+      "chief": 1.9,
+      "transcend": 2.6
+    },
+    "rankMult": {
+      "D": 1,
+      "C": 2,
+      "B": 3,
+      "A": 4.5,
+      "S": 6.5
+    },
+    "partMult": {
+      "normal": 1,
+      "elite": 1,
+      "chief": 1,
+      "transcend": 1
+    },
+    "partRankMult": {
+      "D": 1,
+      "C": 1,
+      "B": 1,
+      "A": 1,
+      "S": 1
+    },
+    "floorWeights": [
+      [
+        84,
+        15,
+        1,
+        0
+      ],
+      [
+        62,
+        28,
+        9,
+        1
+      ],
+      [
+        46,
+        32,
+        17,
+        5
+      ],
+      [
+        34,
+        32,
+        23,
+        11
+      ],
+      [
+        20,
+        30,
+        30,
+        20
+      ],
+      [
+        16,
+        28,
+        32,
+        24
+      ],
+      [
+        12,
+        26,
+        34,
+        28
+      ],
+      [
+        10,
+        24,
+        34,
+        32
+      ],
+      [
+        8,
+        22,
+        34,
+        36
+      ]
+    ],
+    "rankChance": {
+      "C": [
+        0.08,
+        0.15,
+        0.25,
+        0.35
+      ],
+      "B": [
+        0.01,
+        0.03,
+        0.05,
+        0.08
+      ]
+    },
+    "enemyRankMult": {
+      "_comment": "랭크 가산을 파츠 스탯(C+1·B+2)으로 되돌렸으므로 적 랭크 배수는 쓰지 않는다",
+      "D": 1,
+      "C": 1,
+      "B": 1
+    },
+    "floorRankWeights": {
+      "_comment": "층별 종족 랭크 출현 가중치 [D,C,B,A,S]. 아래층은 낮은 랭크가 흔하고 위로 갈수록 높은 랭크 쪽으로 이동. 그 랭크의 종족이 없으면 있는 랭크끼리만 다시 비율을 낸다.",
+      "ranks": [
+        "D",
+        "C",
+        "B",
+        "A",
+        "S"
+      ],
+      "rows": [
+        [
+          96.7,
+          3,
+          0.3,
+          0,
+          0
+        ],
+        [
+          82,
+          16,
+          2,
+          0,
+          0
+        ],
+        [
+          64,
+          30,
+          6,
+          0,
+          0
+        ],
+        [
+          46,
+          38,
+          14,
+          2,
+          0
+        ],
+        [
+          24,
+          34,
+          28,
+          12,
+          2
+        ],
+        [
+          14,
+          28,
+          32,
+          20,
+          6
+        ],
+        [
+          8,
+          20,
+          32,
+          28,
+          12
+        ],
+        [
+          0.5,
+          1,
+          14,
+          45,
+          39.5
+        ],
+        [
+          0,
+          0.5,
+          9,
+          45,
+          45.5
+        ]
+      ]
+    },
+    "envMinRankMass": 10
+  },
+  "skipRewardFlesh": 1,
+  "skipFleshChance": 0.3,
+  "skipFleshChanceDropPerFloor": 0.1,
+  "skipFleshChanceMin": 0.1,
+  "altarFlesh": 1,
+  "potionChance": 0.25,
+  "raceBonus": {
+    "_comment": "몸에서 작동 중인 같은 종족 파츠(장기 포함) 수가 at 이상이면 켜짐. atk/matk/def/mdef/maxHp/speed는 배수, eva는 더하기, heal은 전투 후 회복 %p",
+    "human": [
+      {
+        "at": 3,
+        "heal": 0.1,
+        "text": "전투 후 회복 +10%p"
+      },
+      {
+        "at": 6,
+        "def": 1.1,
+        "mdef": 1.1,
+        "text": "방어 +10%, 마방 +10%"
+      }
+    ],
+    "goblin": [
+      {
+        "at": 2,
+        "eva": 5,
+        "text": "회피 +5"
+      },
+      {
+        "at": 4,
+        "speed": 1.08,
+        "atk": 1.06,
+        "text": "속도 +8%, 물리 피해 +6%"
+      }
+    ],
+    "orc": [
+      {
+        "at": 2,
+        "atk": 1.1,
+        "text": "물리 피해 +10%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "def": 1.05,
+        "text": "최대 체력 +15%, 방어 +5%"
+      }
+    ],
+    "skeleton": [
+      {
+        "at": 2,
+        "def": 1.12,
+        "text": "방어 +12%"
+      },
+      {
+        "at": 4,
+        "matk": 1.08,
+        "mdef": 1.12,
+        "text": "마법 피해 +8%, 마방 +12%"
+      }
+    ],
+    "insect": [
+      {
+        "at": 2,
+        "speed": 1.06,
+        "eva": 2,
+        "text": "속도 +6%, 회피 +2"
+      },
+      {
+        "at": 4,
+        "atk": 1.1,
+        "eva": 3,
+        "text": "물리 피해 +10%, 회피 +3"
+      }
+    ],
+    "harpy": [
+      {
+        "at": 2,
+        "speed": 1.06,
+        "eva": 3,
+        "text": "속도 +6%, 회피 +3"
+      },
+      {
+        "at": 4,
+        "eva": 4,
+        "atk": 1.06,
+        "text": "회피 +4, 물리 피해 +6%"
+      }
+    ],
+    "lizard": [
+      {
+        "at": 2,
+        "heal": 0.05,
+        "text": "전투 후 회복 +5%p"
+      },
+      {
+        "at": 4,
+        "def": 1.08,
+        "maxHp": 1.08,
+        "text": "방어 +8%, 최대 체력 +8%"
+      }
+    ],
+    "wolf": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "text": "물리 피해 +8%"
+      },
+      {
+        "at": 4,
+        "speed": 1.08,
+        "atk": 1.06,
+        "text": "속도 +8%, 물리 피해 +6%"
+      }
+    ],
+    "golem": [
+      {
+        "at": 2,
+        "def": 1.15,
+        "text": "방어 +15%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "mdef": 1.08,
+        "text": "최대 체력 +15%, 마방 +8%"
+      }
+    ],
+    "manticore": [
+      {
+        "at": 2,
+        "atk": 1.06,
+        "matk": 1.06,
+        "text": "물리 피해 +6%, 마법 피해 +6%"
+      },
+      {
+        "at": 4,
+        "eva": 4,
+        "speed": 1.05,
+        "text": "회피 +4, 속도 +5%"
+      }
+    ],
+    "imp": [
+      {
+        "at": 2,
+        "matk": 1.08,
+        "text": "마법 피해 +8%"
+      },
+      {
+        "at": 4,
+        "matk": 1.06,
+        "speed": 1.08,
+        "text": "마법 피해 +6%, 속도 +8%"
+      }
+    ],
+    "dryad": [
+      {
+        "at": 2,
+        "heal": 0.06,
+        "text": "전투 후 회복 +6%p"
+      },
+      {
+        "at": 4,
+        "mdef": 1.12,
+        "matk": 1.06,
+        "text": "마방 +12%, 마법 피해 +6%"
+      }
+    ],
+    "naga": [
+      {
+        "at": 2,
+        "matk": 1.1,
+        "text": "마법 피해 +10%"
+      },
+      {
+        "at": 4,
+        "mdef": 1.15,
+        "eva": 3,
+        "text": "마방 +15%, 회피 +3"
+      }
+    ],
+    "ghoul": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "text": "물리 피해 +8%"
+      },
+      {
+        "at": 4,
+        "heal": 0.06,
+        "maxHp": 1.08,
+        "text": "전투 후 회복 +6%p, 최대 체력 +8%"
+      }
+    ],
+    "troll": [
+      {
+        "at": 2,
+        "maxHp": 1.1,
+        "text": "최대 체력 +10%"
+      },
+      {
+        "at": 4,
+        "heal": 0.08,
+        "atk": 1.06,
+        "text": "전투 후 회복 +8%p, 물리 피해 +6%"
+      }
+    ],
+    "gargoyle": [
+      {
+        "at": 2,
+        "def": 1.12,
+        "mdef": 1.08,
+        "text": "방어 +12%, 마방 +8%"
+      },
+      {
+        "at": 4,
+        "def": 1.06,
+        "maxHp": 1.12,
+        "text": "방어 +6%, 최대 체력 +12%"
+      }
+    ],
+    "mycoid": [
+      {
+        "at": 2,
+        "heal": 0.04,
+        "mdef": 1.06,
+        "text": "전투 후 회복 +4%p, 마방 +6%"
+      },
+      {
+        "at": 4,
+        "matk": 1.1,
+        "maxHp": 1.08,
+        "text": "마법 피해 +10%, 최대 체력 +8%"
+      }
+    ],
+    "cyclops": [
+      {
+        "at": 2,
+        "atk": 1.12,
+        "text": "물리 피해 +12%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.1,
+        "def": 1.06,
+        "text": "최대 체력 +10%, 방어 +6%"
+      }
+    ],
+    "minotaur": [
+      {
+        "at": 2,
+        "atk": 1.12,
+        "text": "물리 피해 +12%"
+      },
+      {
+        "at": 4,
+        "def": 1.08,
+        "speed": 1.05,
+        "text": "방어 +8%, 속도 +5%"
+      }
+    ],
+    "ogre": [
+      {
+        "at": 2,
+        "atk": 1.1,
+        "text": "물리 피해 +10%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "atk": 1.04,
+        "text": "최대 체력 +15%, 물리 피해 +4%"
+      }
+    ],
+    "slime": [
+      {
+        "at": 2,
+        "heal": 0.05,
+        "text": "전투 후 회복 +5%p"
+      },
+      {
+        "at": 4,
+        "mdef": 1.15,
+        "maxHp": 1.1,
+        "text": "마방 +15%, 최대 체력 +10%"
+      }
+    ],
+    "beholder": [
+      {
+        "at": 2,
+        "matk": 1.12,
+        "text": "마법 피해 +12%"
+      },
+      {
+        "at": 4,
+        "mdef": 1.15,
+        "eva": 4,
+        "text": "마방 +15%, 회피 +4"
+      }
+    ],
+    "gnoll": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "text": "물리 피해 +8%"
+      },
+      {
+        "at": 4,
+        "atk": 1.04,
+        "speed": 1.06,
+        "text": "물리 피해 +4%, 속도 +6%"
+      }
+    ],
+    "sahagin": [
+      {
+        "at": 2,
+        "speed": 1.06,
+        "text": "속도 +6%"
+      },
+      {
+        "at": 4,
+        "eva": 5,
+        "atk": 1.06,
+        "text": "회피 +5, 물리 피해 +6%"
+      }
+    ],
+    "kobold": [
+      {
+        "at": 2,
+        "eva": 6,
+        "text": "회피 +6"
+      },
+      {
+        "at": 4,
+        "eva": 3,
+        "speed": 1.08,
+        "text": "회피 +3, 속도 +8%"
+      }
+    ],
+    "pixie": [
+      {
+        "at": 2,
+        "matk": 1.08,
+        "eva": 3,
+        "text": "마법 피해 +8%, 회피 +3"
+      },
+      {
+        "at": 4,
+        "matk": 1.08,
+        "mdef": 1.1,
+        "text": "마법 피해 +8%, 마방 +10%"
+      }
+    ],
+    "ratman": [
+      {
+        "at": 2,
+        "speed": 1.06,
+        "text": "속도 +6%"
+      },
+      {
+        "at": 4,
+        "atk": 1.06,
+        "heal": 0.04,
+        "text": "물리 피해 +6%, 전투 후 회복 +4%p"
+      }
+    ],
+    "merfolk": [
+      {
+        "at": 2,
+        "mdef": 1.1,
+        "text": "마방 +10%"
+      },
+      {
+        "at": 4,
+        "heal": 0.05,
+        "matk": 1.08,
+        "text": "전투 후 회복 +5%p, 마법 피해 +8%"
+      }
+    ],
+    "abomination": [
+      {
+        "at": 2,
+        "maxHp": 1.1,
+        "text": "최대 체력 +10%"
+      },
+      {
+        "at": 4,
+        "atk": 1.1,
+        "heal": 0.05,
+        "text": "물리 피해 +10%, 전투 후 회복 +5%p"
+      }
+    ],
+    "wyvern": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "speed": 1.04,
+        "text": "물리 피해 +8%, 속도 +4%"
+      },
+      {
+        "at": 4,
+        "atk": 1.08,
+        "eva": 4,
+        "text": "물리 피해 +8%, 회피 +4"
+      }
+    ],
+    "griffin": [
+      {
+        "at": 2,
+        "speed": 1.08,
+        "text": "속도 +8%"
+      },
+      {
+        "at": 4,
+        "eva": 5,
+        "atk": 1.08,
+        "text": "회피 +5, 물리 피해 +8%"
+      }
+    ],
+    "treant": [
+      {
+        "at": 2,
+        "def": 1.12,
+        "text": "방어 +12%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.12,
+        "heal": 0.04,
+        "text": "최대 체력 +12%, 전투 후 회복 +4%p"
+      }
+    ],
+    "cockatrice": [
+      {
+        "at": 2,
+        "matk": 1.08,
+        "eva": 2,
+        "text": "마법 피해 +8%, 회피 +2"
+      },
+      {
+        "at": 4,
+        "speed": 1.06,
+        "matk": 1.08,
+        "text": "속도 +6%, 마법 피해 +8%"
+      }
+    ],
+    "succubus": [
+      {
+        "at": 2,
+        "matk": 1.1,
+        "text": "마법 피해 +10%"
+      },
+      {
+        "at": 4,
+        "matk": 1.06,
+        "heal": 0.04,
+        "eva": 3,
+        "text": "마법 피해 +6%, 전투 후 회복 +4%p, 회피 +3"
+      }
+    ],
+    "specter": [
+      {
+        "at": 2,
+        "eva": 5,
+        "text": "회피 +5"
+      },
+      {
+        "at": 4,
+        "matk": 1.1,
+        "mdef": 1.12,
+        "text": "마법 피해 +10%, 마방 +12%"
+      }
+    ],
+    "scorpion": [
+      {
+        "at": 2,
+        "def": 1.1,
+        "text": "방어 +10%"
+      },
+      {
+        "at": 4,
+        "atk": 1.1,
+        "speed": 1.04,
+        "text": "물리 피해 +10%, 속도 +4%"
+      }
+    ],
+    "ifrit": [
+      {
+        "at": 2,
+        "matk": 1.12,
+        "text": "마법 피해 +12%"
+      },
+      {
+        "at": 4,
+        "matk": 1.06,
+        "speed": 1.06,
+        "text": "마법 피해 +6%, 속도 +6%"
+      }
+    ],
+    "shoggoth": [
+      {
+        "at": 2,
+        "heal": 0.06,
+        "text": "전투 후 회복 +6%p"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "mdef": 1.1,
+        "text": "최대 체력 +15%, 마방 +10%"
+      }
+    ],
+    "arachne": [
+      {
+        "at": 2,
+        "speed": 1.06,
+        "atk": 1.06,
+        "text": "속도 +6%, 물리 피해 +6%"
+      },
+      {
+        "at": 4,
+        "atk": 1.08,
+        "eva": 5,
+        "text": "물리 피해 +8%, 회피 +5"
+      }
+    ],
+    "basilisk": [
+      {
+        "at": 2,
+        "def": 1.12,
+        "text": "방어 +12%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.12,
+        "atk": 1.08,
+        "text": "최대 체력 +12%, 물리 피해 +8%"
+      }
+    ],
+    "behemoth": [
+      {
+        "at": 2,
+        "atk": 1.12,
+        "maxHp": 1.08,
+        "text": "물리 피해 +12%, 최대 체력 +8%"
+      },
+      {
+        "at": 4,
+        "def": 1.15,
+        "maxHp": 1.1,
+        "text": "방어 +15%, 최대 체력 +10%"
+      }
+    ],
+    "leviathan": [
+      {
+        "at": 2,
+        "atk": 1.1,
+        "maxHp": 1.08,
+        "text": "물리 피해 +10%, 최대 체력 +8%"
+      },
+      {
+        "at": 4,
+        "def": 1.15,
+        "heal": 0.06,
+        "text": "방어 +15%, 전투 후 회복 +6%p"
+      }
+    ],
+    "phoenix": [
+      {
+        "at": 2,
+        "matk": 1.1,
+        "heal": 0.05,
+        "text": "마법 피해 +10%, 전투 후 회복 +5%p"
+      },
+      {
+        "at": 4,
+        "speed": 1.08,
+        "eva": 5,
+        "text": "속도 +8%, 회피 +5"
+      }
+    ],
+    "kraken": [
+      {
+        "at": 2,
+        "atk": 1.12,
+        "def": 1.06,
+        "text": "물리 피해 +12%, 방어 +6%"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "mdef": 1.1,
+        "text": "최대 체력 +15%, 마방 +10%"
+      }
+    ],
+    "hydra": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "heal": 0.06,
+        "text": "물리 피해 +8%, 전투 후 회복 +6%p"
+      },
+      {
+        "at": 4,
+        "maxHp": 1.15,
+        "atk": 1.06,
+        "text": "최대 체력 +15%, 물리 피해 +6%"
+      }
+    ],
+    "asura": [
+      {
+        "at": 2,
+        "atk": 1.14,
+        "text": "물리 피해 +14%"
+      },
+      {
+        "at": 4,
+        "speed": 1.1,
+        "atk": 1.06,
+        "text": "속도 +10%, 물리 피해 +6%"
+      }
+    ],
+    "vampire": [
+      {
+        "at": 2,
+        "atk": 1.08,
+        "heal": 0.06,
+        "text": "물리 피해 +8%, 전투 후 회복 +6%p"
+      },
+      {
+        "at": 4,
+        "matk": 1.1,
+        "speed": 1.05,
+        "heal": 0.04,
+        "text": "마법 피해 +10%, 속도 +5%, 전투 후 회복 +4%p"
+      }
+    ],
+    "illithid": [
+      {
+        "at": 2,
+        "matk": 1.14,
+        "text": "마법 피해 +14%"
+      },
+      {
+        "at": 4,
+        "mdef": 1.15,
+        "speed": 1.08,
+        "text": "마방 +15%, 속도 +8%"
+      }
+    ],
+    "dragon": [
+      {
+        "at": 2,
+        "atk": 1.14,
+        "matk": 1.14,
+        "text": "물리 피해 +14%, 마법 피해 +14%"
+      },
+      {
+        "at": 4,
+        "def": 1.15,
+        "mdef": 1.15,
+        "maxHp": 1.15,
+        "text": "방어 +15%, 마방 +15%, 최대 체력 +15%"
+      }
+    ],
+    "titan": [
+      {
+        "at": 2,
+        "atk": 1.16,
+        "maxHp": 1.1,
+        "text": "물리 피해 +16%, 최대 체력 +10%"
+      },
+      {
+        "at": 4,
+        "def": 1.18,
+        "maxHp": 1.12,
+        "text": "방어 +18%, 최대 체력 +12%"
+      }
+    ],
+    "worldtree": [
+      {
+        "at": 2,
+        "heal": 0.08,
+        "maxHp": 1.12,
+        "text": "전투 후 회복 +8%p, 최대 체력 +12%"
+      },
+      {
+        "at": 4,
+        "def": 1.12,
+        "mdef": 1.12,
+        "matk": 1.1,
+        "text": "방어 +12%, 마방 +12%, 마법 피해 +10%"
+      }
+    ],
+    "lich": [
+      {
+        "at": 2,
+        "matk": 1.16,
+        "mdef": 1.1,
+        "text": "마법 피해 +16%, 마방 +10%"
+      },
+      {
+        "at": 4,
+        "matk": 1.08,
+        "heal": 0.06,
+        "speed": 1.06,
+        "text": "마법 피해 +8%, 전투 후 회복 +6%p, 속도 +6%"
+      }
+    ],
+    "fenrir": [
+      {
+        "at": 2,
+        "atk": 1.14,
+        "speed": 1.08,
+        "text": "물리 피해 +14%, 속도 +8%"
+      },
+      {
+        "at": 4,
+        "speed": 1.08,
+        "atk": 1.1,
+        "eva": 5,
+        "text": "속도 +8%, 물리 피해 +10%, 회피 +5"
+      }
+    ]
+  },
+  "floorCount": 9,
+  "floorClearHealPct": 1,
+  "floorClearFlesh": 0,
+  "eliteChancePerFloor": 0.1,
+  "sizeBonus": {
+    "_comment": "크기 보너스는 없앴다(statPerCell=0). 크기 페널티만: 칸 수가 heavyBands 구간에 들면 받는 피해 증가(4~5칸 3%, 6~8칸 6%, 9~12칸 12%, 12칸 초과 칸당 heavyBeyond). 기준 칸은 팔·다리·날개·꼬리 heavyFrom(4), 머리 headHeavyFrom(5), 몸통 torsoHeavyFrom(7) — 머리 4칸·몸통 6칸은 면제, 초과(머리 5칸·몸통 7칸)부터 첫 구간(3%)",
+    "statPerCell": 0,
+    "heavyFrom": 4,
+    "heavySpeedPerCell": 0,
+    "heavyEvaPerCell": 0,
+    "heavyDmgPerCell": 0,
+    "heavyStatPerCell": 0,
+    "heavyBands": [
+      [
+        4,
+        0.03
+      ],
+      [
+        6,
+        0.06
+      ],
+      [
+        9,
+        0.12
+      ]
+    ],
+    "heavyBeyond": 0.03,
+    "headHeavyFrom": 5,
+    "torsoHeavyFrom": 7
+  },
+  "floor": {
+    "steps": [
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "fight",
+      "boss"
+    ],
+    "doorsPerStep": 3,
+    "events": {
+      "_comment": "전투 사이에 끼어드는 무작위 이벤트. 한 층에 min~max번, 몇 번째 전투 뒤인지는 무작위. 다음 칸이 전투인지 이벤트인지는 도착하기 전까지 모름.",
+      "min": 2,
+      "max": 3,
+      "minAfterFight": 2,
+      "kinds": {
+        "sanctuary": 3,
+        "sacrifice": 2
+      }
+    }
+  },
+  "torsoRewardChance": 0.15,
+  "noLifestealTargetRaces": [
+    "skeleton"
+  ],
+  "sacrifice": {
+    "_comment": "제물의 제단: 몸에 붙은 파츠를 바쳐 살점이나 체력을 얻는다. 크기·레벨·등급이 클수록 많이 준다.",
+    "fleshPerCell": 0.5,
+    "fleshPerLevel": 1,
+    "healPctBase": 0.08,
+    "healPctPerCell": 0.04,
+    "healPctPerLevel": 0.06,
+    "gradeMult": {
+      "normal": 1,
+      "elite": 1.3,
+      "chief": 1.6,
+      "transcend": 2
+    },
+    "fixedFlesh": 1
+  },
+  "meta": {
+    "_comment": "로그라이트 메타 해금. 업적·도달 층수·전투 승리로 포인트를 모으고, 포인트로 (1) 시작 종족 (2) 보관 소켓 크기를 해금한다. 보관 소켓은 파츠 하나만 넣을 수 있고 런이 끝나도 남지만, 다음 런에서 꺼내면 그 층이 끝날 때 썩어 사라진다.",
+    "achievements": [
+      {
+        "id": "f1",
+        "name": "첫 돌파",
+        "desc": "1층 보스를 쓰러뜨린다",
+        "points": 5
+      },
+      {
+        "id": "f2",
+        "name": "두 번째 문",
+        "desc": "2층을 돌파한다",
+        "points": 8
+      },
+      {
+        "id": "f4",
+        "name": "탑의 정상",
+        "desc": "마지막 층까지 돌파해 런을 완주한다",
+        "points": 20
+      },
+      {
+        "id": "lv5",
+        "name": "완성된 부위",
+        "desc": "파츠나 장기 하나를 최대 레벨로 키운다",
+        "points": 6
+      },
+      {
+        "id": "race4",
+        "name": "순혈",
+        "desc": "인간이 아닌 같은 종족 파츠 4개의 보너스를 켠다",
+        "points": 6
+      },
+      {
+        "id": "transcend",
+        "name": "초월을 베다",
+        "desc": "초월 등급 적을 쓰러뜨린다",
+        "points": 10
+      }
+    ],
+    "vaultBox": 4,
+    "fleshCarryCosts": [
+      10,
+      20,
+      30
+    ],
+    "rotAfterFloors": 1,
+    "points": {
+      "perFloorCleared": 3,
+      "fightsPerPoint": 5
+    },
+    "_startRacesNote": "여기에 적힌 종족만 처음부터 해금. 새 종족을 추가하면 이 목록에 넣기 전까지는 미해금(포인트로 해금)이다.",
+    "startRaces": [
+      "human",
+      "goblin",
+      "orc",
+      "skeleton",
+      "insect",
+      "harpy",
+      "lizard",
+      "wolf",
+      "golem",
+      "manticore",
+      "imp",
+      "dryad",
+      "naga",
+      "ghoul",
+      "troll",
+      "gargoyle",
+      "mycoid",
+      "cyclops",
+      "minotaur",
+      "ogre",
+      "slime",
+      "beholder",
+      "gnoll",
+      "sahagin",
+      "kobold",
+      "pixie",
+      "ratman",
+      "merfolk",
+      "abomination",
+      "wyvern",
+      "griffin",
+      "treant",
+      "cockatrice",
+      "succubus",
+      "specter",
+      "scorpion",
+      "ifrit",
+      "shoggoth",
+      "arachne",
+      "basilisk",
+      "behemoth",
+      "leviathan",
+      "phoenix",
+      "kraken",
+      "hydra",
+      "asura",
+      "vampire",
+      "illithid",
+      "dragon",
+      "titan",
+      "worldtree",
+      "lich",
+      "fenrir"
+    ],
+    "raceCost": {
+      "D": 10,
+      "C": 20,
+      "B": 40,
+      "A": 70,
+      "S": 120
+    },
+    "capacityCosts": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36
+    ],
+    "unlockedStartOrgans": 1
+  },
+  "noStartArms": [
+    "harpy",
+    "slime",
+    "wyvern"
+  ],
+  "noStartLegs": [
+    "slime"
+  ],
+  "noStartHeads": [
+    "slime"
+  ],
+  "startOrgans": {
+    "slime": {
+      "torso": [
+        "slime_acid",
+        "slime_tooth",
+        "slime_mucus",
+        "slime_mucus",
+        "slime_mucus",
+        "slime_mucus"
+      ]
+    }
+  },
+  "smallBonus": {
+    "below": 22,
+    "stepCells": 3,
+    "stepTable": [
+      {
+        "agi": 3,
+        "eva": 2
+      },
+      {
+        "agi": 5,
+        "eva": 4
+      },
+      {
+        "agi": 7,
+        "eva": 6
+      }
+    ],
+    "stepExtra": {
+      "agi": 2,
+      "eva": 2
+    },
+    "_comment": "소형화: 장기를 뺀 칸 합이 below(22) 미만이면 모자란 칸 stepCells개마다 1단계(모자라는 칸이 stepCells 미만이면 0단계=효과 없음). 단계별 누적 효과는 stepTable(1·2·3단계의 민첩 증가·회피 증가), 4단계부터는 단계마다 stepExtra를 더한다."
+  },
+  "quality": {
+    "_comment": "파츠 품질: 보상 파츠가 나올 때마다 -2~+2 보정을 주 스탯에 더한다(시작 몸·적 몸은 0 고정). chance는 각 보정의 확률(나머지가 0).",
+    "chance": {
+      "1": 0.1,
+      "2": 0.01,
+      "-2": 0.05,
+      "-1": 0.1
+    },
+    "names": {
+      "1": "정예",
+      "2": "영웅",
+      "-2": "폐품",
+      "-1": "저열"
+    }
+  },
+  "structFlaw": {
+    "_comment": "구조적 결함: 몸통에 닿아 작동하는 그리드 파츠(장기 제외) 개수가 max를 넘으면, 넘은 개수만큼 단계가 쌓여 내구·정신이 깎인다(들고 빼는 순서와 무관하게 총 개수로 판정). stepTable은 단계별 증분(총 효과는 합), 표 밖 단계는 마지막 증분에 stepExtra를 더해 간다.",
+    "max": 8,
+    "stepTable": [
+      {
+        "dur": 1,
+        "spi": 1
+      }
+    ],
+    "stepExtra": {
+      "dur": 0,
+      "spi": 0
+    }
+  },
+  "autoTraits": [
+    {
+      "trait": "light",
+      "slots": [
+        "arm",
+        "leg"
+      ],
+      "maxCells": 2
+    },
+    {
+      "trait": "light",
+      "slots": [
+        "torso"
+      ],
+      "maxCells": 4
+    },
+    {
+      "trait": "bulky",
+      "slots": [
+        "arm",
+        "leg"
+      ],
+      "minCells": 6
+    },
+    {
+      "trait": "bulky",
+      "slots": [
+        "torso"
+      ],
+      "minCells": 12
+    },
+    {
+      "trait": "flight",
+      "slots": [
+        "wing"
+      ]
+    }
+  ],
+  "autoTraits_comment": "자동 특성: 파츠의 부위(slots)와 칸 수(minCells~maxCells)가 맞으면 parts.json에 적지 않아도 그 특성이 붙는다.",
+  "accuracy": {
+    "_comment": "명중: 스킬 명중(acc, 기본 100; sure=필중은 명중·회피 판정 없음) + (민첩-accRefAgi)×accPerAgi - 손꼬임을 [min,max]로 제한. 손꼬임: 팔이 armFree개를 넘은 개수(n)마다 단계표(armPenaltySteps 명중 -%p, armPowerSteps 팔 스킬 위력 -%, 표 밖은 단계당 Beyond만큼 더)가 누적 적용. 명중 판정 후 회피 판정. 마법도 동일.",
+    "min": 40,
+    "armFree": 3,
+    "armPenalty": 15,
+    "max": 95,
+    "armPenaltySteps": [
+      15,
+      35,
+      60,
+      90
+    ],
+    "armPowerSteps": [
+      0.1,
+      0.25,
+      0.4,
+      0.55
+    ],
+    "armPenaltyBeyond": 30,
+    "armPowerBeyond": 0.15
+  },
+  "escortFreeFights": 5,
+  "genRaces": [
+    "gnoll",
+    "sahagin",
+    "kobold",
+    "pixie",
+    "ratman",
+    "merfolk",
+    "abomination",
+    "wyvern",
+    "griffin",
+    "treant",
+    "cockatrice",
+    "succubus",
+    "specter",
+    "scorpion",
+    "ifrit",
+    "shoggoth",
+    "arachne",
+    "basilisk",
+    "behemoth",
+    "leviathan",
+    "phoenix",
+    "kraken",
+    "hydra",
+    "asura",
+    "vampire",
+    "illithid",
+    "dragon",
+    "titan",
+    "worldtree",
+    "lich",
+    "fenrir"
+  ],
+  "cdScaleApplied": {
+    "_comment": "12/11: 한 번에 주는 위력(power×타수)이 1.0 이상이면 쿨타임 ×1.15, 1.5 이상 ×1.3, 2.0 이상 ×1.45. 이미 적용했으니 다시 곱하지 말 것.",
+    "thresholds": [
+      [
+        1,
+        1.15
+      ],
+      [
+        1.5,
+        1.3
+      ],
+      [
+        2,
+        1.45
+      ]
+    ]
+  },
+  "enemyBonus": {
+    "_comment": "적 전용 보정(12/11): 명중 +acc %p, 회피 +eva %p (회피는 derive.evaCap까지)",
+    "acc": 30,
+    "eva": 15
+  },
+  "wingTop": [
+    "dragon",
+    "wyvern"
+  ],
+  "legSide": [
+    "dragon"
+  ],
+  "magicPowerScaled": 1.2,
+  "barrierCapPct": 0.6,
+  "skipFleshChanceByFloor": [
+    0.4,
+    0.35,
+    0.28,
+    0.2,
+    0.16,
+    0.12,
+    0.1,
+    0.08,
+    0.08
+  ],
+  "stunCdMult": 1.3,
+  "gradeSkillPow": {
+    "normal": 1,
+    "elite": 1.08,
+    "chief": 1.16,
+    "transcend": 1.25
+  },
+  "partDamage": {
+    "thresholds": [
+      {
+        "hp": 0.4,
+        "parts": 1
+      }
+    ],
+    "reviveParts": 2,
+    "maxDur": 3,
+    "statLossPerStep": 0.15,
+    "skillLossPerStep": 0.12,
+    "repairFlesh": 1
+  },
+  "enemyMinHit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fleshDecay": 0.95,
+  "winFleshChance": {
+    "elite": 0.22,
+    "chief": 0.38,
+    "transcend": 0.55
+  },
+  "difficulty": {
+    "_comment": "적 난이도의 단일 조정점. 적 능력치 = 종족 스탯 규칙(raceProfile) × 등급·랭크 배수(grades) × 이 표. floors[i]는 i+1층 첫 전투→마지막 전투 값으로 전투 번호에 따라 직선 보간(hp·atk·def 배수). bossHpRel: 보스 체력에만 곱하는 상대 배수(보스 보정 boss.hp는 별도). early: 런 첫 전투들의 완화(체력은 easy, 공격은 atkShare만큼만). boss: 층 마지막 보스 추가 보정(층이 rampFloors에 오를 때까지 서서히). 이 값만 고치면 난이도가 바뀌고, 다른 곳(tools/tune.mjs 등)은 건드리지 않는다.",
+    "fightsPerFloor": 11,
+    "floors": [
+      {
+        "hp": [
+          0.306,
+          0.374
+        ],
+        "atk": [
+          0.165,
+          0.203
+        ],
+        "def": [
+          0.5,
+          0.626
+        ],
+        "bossHpRel": 0.733
+      },
+      {
+        "hp": [
+          0.303,
+          0.351
+        ],
+        "atk": [
+          0.154,
+          0.179
+        ],
+        "def": [
+          0.667,
+          0.792
+        ],
+        "bossHpRel": 0.829
+      },
+      {
+        "hp": [
+          0.319,
+          0.357
+        ],
+        "atk": [
+          0.167,
+          0.186
+        ],
+        "def": [
+          0.802,
+          0.921
+        ],
+        "bossHpRel": 0.862
+      },
+      {
+        "hp": [
+          0.333,
+          0.363
+        ],
+        "atk": [
+          0.171,
+          0.186
+        ],
+        "def": [
+          0.93,
+          1.042
+        ],
+        "bossHpRel": 0.9
+      },
+      {
+        "hp": [
+          0.324,
+          0.348
+        ],
+        "atk": [
+          0.187,
+          0.199
+        ],
+        "def": [
+          1.051,
+          1.156
+        ],
+        "bossHpRel": 0.945
+      },
+      {
+        "hp": [
+          0.323,
+          0.341
+        ],
+        "atk": [
+          0.194,
+          0.206
+        ],
+        "def": [
+          1.164,
+          1.262
+        ],
+        "bossHpRel": 0.945
+      },
+      {
+        "hp": [
+          0.303,
+          0.32
+        ],
+        "atk": [
+          0.202,
+          0.213
+        ],
+        "def": [
+          1.272,
+          1.362
+        ],
+        "bossHpRel": 1
+      },
+      {
+        "hp": [
+          0.314,
+          0.328
+        ],
+        "atk": [
+          0.213,
+          0.221
+        ],
+        "def": [
+          1.371,
+          1.455
+        ],
+        "bossHpRel": 1
+      },
+      {
+        "hp": [
+          0.314,
+          0.327
+        ],
+        "atk": [
+          0.217,
+          0.224
+        ],
+        "def": [
+          1.464,
+          1.549
+        ],
+        "bossHpRel": 1
+      }
+    ],
+    "early": {
+      "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
+      "easyFights": 3,
+      "easy": 0.6,
+      "rampUntil": 5,
+      "atkShare": 0
+    },
+    "boss": {
+      "hp": 1.5,
+      "atk": 1.25,
+      "def": 1.15,
+      "rampFloors": 5
+    }
+  },
+  "normalWinFleshByFloor": [
+    0.2,
+    0.18,
+    0.12,
+    0.08,
+    0.04,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fleshDecayMin": 0.4,
+  "fleshFloorMult": [
+    1.35,
+    1.3,
+    1.25,
+    0.85,
+    0.85,
+    0.85,
+    0.9,
+    0.9,
+    0.9
+  ],
+  "evaSoft": 0.8
+}
