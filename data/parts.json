@@ -159,7 +159,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 5,
@@ -176,10 +176,9 @@
     "grade": "elite",
     "rank": "D",
     "core": true,
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "goblin_eye": {
@@ -262,9 +261,13 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "XX",
-      ".X"
+      "X.",
+      "XX"
     ]
   },
   "orc_head": {
@@ -272,7 +275,7 @@
     "race": "orc",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -296,9 +299,9 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "orc_torso": {
@@ -330,8 +333,8 @@
     "race": "orc",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 3
@@ -339,7 +342,15 @@
     "traits": [],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "orc_heart": {
     "name": "오크 심장",
@@ -396,7 +407,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "spi": 3,
@@ -421,10 +432,9 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "bone_ribcage": {
@@ -471,9 +481,13 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      ".X"
+      "X."
     ]
   },
   "bone_marrow": {
@@ -704,7 +718,7 @@
     "race": "harpy",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -727,7 +741,15 @@
       "type": "head",
       "count": 1
     },
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "harpy_heart": {
     "name": "하피 심장",
@@ -815,8 +837,8 @@
     "race": "lizard",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -839,9 +861,14 @@
       "count": 1
     },
     "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".XX",
-      "XX."
+      ".X",
+      ".X",
+      "XX"
     ]
   },
   "lizard_heart": {
@@ -892,6 +919,10 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "X.",
       "XX"
@@ -903,7 +934,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "unique": true,
     "stats": {
@@ -930,10 +961,9 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "wolf_claw": {
@@ -963,6 +993,10 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
       "X."
@@ -1004,8 +1038,8 @@
     "race": "wolf",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 5,
@@ -1029,9 +1063,14 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "XXX",
-      ".X."
+      ".X",
+      ".X",
+      "XX"
     ]
   },
   "wolf_heart": {
@@ -1058,8 +1097,8 @@
     "race": "golem",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 6,
@@ -1083,9 +1122,9 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shape": [
-      "XXX",
-      "XX."
+    "rectSize": [
+      2,
+      3
     ]
   },
   "golem_torso": {
@@ -1119,8 +1158,8 @@
     "race": "golem",
     "slot": "leg",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "dur": 4,
@@ -1132,7 +1171,15 @@
     "traits": [],
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      3
+    ],
+    "shape": [
+      "XXX",
+      "XX."
+    ]
   },
   "golem_core": {
     "name": "골렘 핵",
@@ -1225,7 +1272,7 @@
     "race": "manticore",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -1249,7 +1296,15 @@
     },
     "grade": "normal",
     "rank": "B",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "manticore_heart": {
     "name": "맨티코어 심장",
@@ -1458,7 +1513,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "spi": 3,
@@ -1478,7 +1533,16 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "imp_wing": {
     "traits": [],
@@ -1642,6 +1706,10 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
       ".X"
@@ -1714,8 +1782,8 @@
     "race": "naga",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 4,
@@ -1733,9 +1801,9 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "naga_head": {
@@ -1747,8 +1815,8 @@
     "race": "naga",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "spi": 4,
@@ -1769,9 +1837,14 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "XXX",
-      ".X."
+      "X.",
+      "X.",
+      "XX"
     ]
   },
   "naga_heart": {
@@ -2010,8 +2083,8 @@
     "race": "ghoul",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "dur": 3
@@ -2019,9 +2092,9 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "ghoul_head": {
@@ -2054,9 +2127,13 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".XX",
-      "XX."
+      "XXX",
+      ".X."
     ]
   },
   "ghoul_torso": {
@@ -2149,9 +2226,13 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
+    "rectSize": [
+      2,
+      3
+    ],
     "shape": [
       "XXX",
-      ".XX"
+      "XX."
     ]
   },
   "troll_leg": {
@@ -2172,10 +2253,14 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
+    "rectSize": [
+      2,
+      3
+    ],
     "shape": [
       "XX",
-      "XX",
-      ".X"
+      "X.",
+      "XX"
     ]
   },
   "troll_head": {
@@ -2186,8 +2271,8 @@
     "race": "troll",
     "slot": "head",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "vit": 3,
@@ -2200,10 +2285,13 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".X",
-      ".X",
-      "XX"
+      "XXX",
+      ".X."
     ]
   },
   "troll_torso": {
@@ -2309,8 +2397,8 @@
     "race": "gargoyle",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 3,
@@ -2326,9 +2414,9 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "gargoyle_head": {
@@ -2340,7 +2428,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 3,
@@ -2361,10 +2449,9 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "gargoyle_torso": {
@@ -2505,6 +2592,10 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
       "XXX",
       ".X."
@@ -2603,10 +2694,9 @@
     "traits": [
       "pierce"
     ],
-    "shape": [
-      "XX",
-      "XX",
-      "X."
+    "rectSize": [
+      2,
+      3
     ]
   },
   "cyclops_leg": {
@@ -2628,10 +2718,9 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "shape": [
-      "XX",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      3
     ]
   },
   "cyclops_head": {
@@ -2643,8 +2732,8 @@
     "race": "cyclops",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "int": 5,
@@ -2667,9 +2756,14 @@
     "grade": "chief",
     "rank": "B",
     "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "XXX",
-      ".X."
+      "X.",
+      "X.",
+      "XX"
     ]
   },
   "cyclops_torso": {
@@ -2767,9 +2861,13 @@
     "grade": "chief",
     "rank": "C",
     "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      ".X"
+      "X."
     ]
   },
   "minotaur_leg": {
@@ -2778,8 +2876,8 @@
     "race": "minotaur",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -2789,9 +2887,9 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "minotaur_head": {
@@ -2802,7 +2900,7 @@
     "race": "minotaur",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -2825,9 +2923,9 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "minotaur_torso": {
@@ -2901,8 +2999,8 @@
     "race": "insect",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -2923,9 +3021,9 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "web_gland": {
@@ -2956,8 +3054,8 @@
     "race": "ogre",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 6,
@@ -2977,9 +3075,9 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shape": [
-      "XXX",
-      ".XX"
+    "rectSize": [
+      2,
+      3
     ]
   },
   "ogre_leg": {
@@ -2999,10 +3097,9 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shape": [
-      "XX",
-      "XX",
-      ".X"
+    "rectSize": [
+      2,
+      3
     ]
   },
   "ogre_heart": {
@@ -3208,9 +3305,13 @@
     "traits": [
       "spellpierce"
     ],
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "X.",
-      "XX"
+      "XX",
+      "X."
     ]
   },
   "beholder_leg": {
@@ -3331,8 +3432,8 @@
     "race": "manticore",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -3342,9 +3443,9 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "dryad_sap": {
@@ -3421,9 +3522,13 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "lizard_leg": {
@@ -3547,7 +3652,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 3,
@@ -3572,10 +3677,9 @@
       "base": "int"
     },
     "gen": true,
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "gnoll_arm": {
@@ -3607,9 +3711,13 @@
       "hits": 2
     },
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      ".X"
+      "X."
     ]
   },
   "gnoll_leg": {
@@ -3617,8 +3725,8 @@
     "race": "gnoll",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "agi": 3,
@@ -3629,7 +3737,15 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "gnoll_heart": {
     "name": "놀 심장",
@@ -3697,7 +3813,7 @@
     "race": "sahagin",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -3724,9 +3840,9 @@
       "base": "str"
     },
     "gen": true,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "sahagin_arm": {
@@ -3734,8 +3850,8 @@
     "race": "sahagin",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 2,
@@ -3757,9 +3873,9 @@
       "hits": 2
     },
     "gen": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "sahagin_leg": {
@@ -3884,7 +4000,7 @@
     "race": "kobold",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -3908,9 +4024,9 @@
       "base": "int"
     },
     "gen": true,
-    "shape": [
-      ".XX",
-      "XX."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "kobold_arm": {
@@ -4051,9 +4167,13 @@
       "base": "int"
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".X",
-      ".X",
+      "X.",
+      "X.",
       "XX"
     ]
   },
@@ -4194,7 +4314,7 @@
     "race": "ratman",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -4220,9 +4340,9 @@
       "base": "int"
     },
     "gen": true,
-    "shape": [
-      ".XX",
-      "XX."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "ratman_arm": {
@@ -4230,8 +4350,8 @@
     "race": "ratman",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 2,
@@ -4253,9 +4373,9 @@
       "hits": 2
     },
     "gen": true,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "ratman_leg": {
@@ -4403,6 +4523,10 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
       ".XX",
       "XX."
@@ -4439,8 +4563,8 @@
     "race": "merfolk",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -4452,9 +4576,9 @@
     "rank": "D",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "merfolk_heart": {
@@ -4521,7 +4645,7 @@
     "race": "abomination",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -4547,15 +4671,23 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "abomination_arm": {
     "name": "어보미네이션 팔",
     "race": "abomination",
     "slot": "arm",
     "size": [
-      3,
-      2
+      1,
+      4
     ],
     "stats": {
       "str": 5,
@@ -4574,9 +4706,9 @@
       "base": "str"
     },
     "gen": true,
-    "shape": [
-      "XXX",
-      "X.."
+    "rectSize": [
+      1,
+      4
     ]
   },
   "abomination_leg": {
@@ -4584,8 +4716,8 @@
     "race": "abomination",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 3,
@@ -4597,9 +4729,9 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "abomination_heart": {
@@ -4669,8 +4801,8 @@
     "race": "wyvern",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 4,
@@ -4696,9 +4828,14 @@
       "base": "str"
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".XX",
-      "XX."
+      "X.",
+      "X.",
+      "XX"
     ]
   },
   "wyvern_arm": {
@@ -4745,8 +4882,8 @@
     "race": "wyvern",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -4760,9 +4897,9 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "wyvern_sp": {
@@ -4872,7 +5009,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 4,
@@ -4895,10 +5032,9 @@
       "base": "str"
     },
     "gen": true,
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "griffin_arm": {
@@ -4929,9 +5065,13 @@
       "hits": 2
     },
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "griffin_leg": {
@@ -4952,9 +5092,13 @@
     "rank": "C",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "X.",
-      "XX"
+      "XX",
+      "X."
     ]
   },
   "griffin_sp": {
@@ -5074,9 +5218,13 @@
       "base": "int"
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "XXX",
-      ".X."
+      ".XX",
+      "XX."
     ]
   },
   "treant_arm": {
@@ -5084,8 +5232,8 @@
     "race": "treant",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 5,
@@ -5104,9 +5252,14 @@
       "base": "str"
     },
     "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
     "shape": [
       "XX",
-      ".XX"
+      ".X",
+      ".X"
     ]
   },
   "treant_leg": {
@@ -5127,6 +5280,10 @@
     "rank": "C",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
       ".X"
@@ -5197,7 +5354,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 4,
@@ -5222,10 +5379,9 @@
       "base": "int"
     },
     "gen": true,
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "cockatrice_arm": {
@@ -5233,8 +5389,8 @@
     "race": "cockatrice",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "int": 3,
@@ -5253,7 +5409,15 @@
       "base": "int",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "cockatrice_leg": {
     "name": "코카트리스 다리",
@@ -5273,6 +5437,10 @@
     "rank": "C",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
       ".X"
@@ -5399,6 +5567,10 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
       "X.",
       "X.",
@@ -5410,8 +5582,8 @@
     "race": "succubus",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 3,
@@ -5432,9 +5604,9 @@
       "base": "int"
     },
     "gen": true,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "succubus_leg": {
@@ -5442,8 +5614,8 @@
     "race": "succubus",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -5455,9 +5627,9 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "succubus_sp": {
@@ -5553,7 +5725,7 @@
     "race": "specter",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -5580,7 +5752,15 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "specter_arm": {
     "name": "스펙터 팔",
@@ -5613,8 +5793,8 @@
     "race": "specter",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -5626,9 +5806,9 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "specter_heart": {
@@ -5722,6 +5902,10 @@
       "base": "str"
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
       "XXX",
       ".X."
@@ -5732,8 +5916,8 @@
     "race": "scorpion",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 4,
@@ -5754,9 +5938,9 @@
       "base": "str"
     },
     "gen": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "scorpion_leg": {
@@ -5764,8 +5948,8 @@
     "race": "scorpion",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -5777,9 +5961,9 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "scorpion_sp": {
@@ -5888,7 +6072,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 5,
@@ -5914,10 +6098,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "ifrit_arm": {
@@ -5925,8 +6108,8 @@
     "race": "ifrit",
     "slot": "arm",
     "size": [
-      3,
-      2
+      1,
+      4
     ],
     "stats": {
       "int": 5,
@@ -5948,9 +6131,9 @@
       "hits": 2
     },
     "gen": true,
-    "shape": [
-      "XX",
-      ".XX"
+    "rectSize": [
+      1,
+      4
     ]
   },
   "ifrit_leg": {
@@ -6066,6 +6249,10 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
       "X.",
       "X.",
@@ -6098,9 +6285,13 @@
       "hits": 2
     },
     "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
     "shape": [
       "XXX",
-      ".X."
+      "X.."
     ]
   },
   "shoggoth_leg": {
@@ -6121,9 +6312,13 @@
     "rank": "B",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "X.",
-      "XX"
+      "XX",
+      "X."
     ]
   },
   "shoggoth_heart": {
@@ -6226,8 +6421,8 @@
     "race": "arachne",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 4,
@@ -6250,9 +6445,9 @@
       "hits": 2
     },
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "arachne_leg": {
@@ -6339,7 +6534,7 @@
     "race": "basilisk",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -6366,9 +6561,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "basilisk_arm": {
@@ -6399,9 +6594,13 @@
       "base": "str"
     },
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      ".X"
+      "X."
     ]
   },
   "basilisk_leg": {
@@ -6409,8 +6608,8 @@
     "race": "basilisk",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 4,
@@ -6421,7 +6620,15 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "basilisk_sp": {
     "name": "바실리스크 꼬리",
@@ -6580,6 +6787,10 @@
       "base": "str"
     },
     "gen": true,
+    "rectSize": [
+      2,
+      3
+    ],
     "shape": [
       "XXX",
       "XX."
@@ -6590,8 +6801,8 @@
     "race": "behemoth",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 5,
@@ -6602,7 +6813,15 @@
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "X.",
+      "XX"
+    ]
   },
   "behemoth_heart": {
     "name": "베히모스 심장",
@@ -6672,7 +6891,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 7,
@@ -6699,10 +6918,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "leviathan_arm": {
@@ -6737,8 +6955,8 @@
     "race": "leviathan",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 5,
@@ -6750,9 +6968,9 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "leviathan_sp": {
@@ -6856,8 +7074,8 @@
     "race": "phoenix",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "int": 7,
@@ -6883,9 +7101,14 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      ".XX",
-      "XX."
+      "X.",
+      "X.",
+      "XX"
     ]
   },
   "phoenix_arm": {
@@ -6893,8 +7116,8 @@
     "race": "phoenix",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 6,
@@ -6916,9 +7139,9 @@
       "hits": 2
     },
     "gen": true,
-    "shape": [
-      "XX",
-      "X."
+    "rectSize": [
+      1,
+      3
     ]
   },
   "phoenix_leg": {
@@ -6926,8 +7149,8 @@
     "race": "phoenix",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -6939,9 +7162,9 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shape": [
-      "X.",
-      "XX"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "phoenix_sp": {
@@ -7039,8 +7262,8 @@
     "race": "kraken",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 5,
@@ -7067,9 +7290,14 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "XXX",
-      ".X."
+      ".X",
+      ".X",
+      "XX"
     ]
   },
   "kraken_arm": {
@@ -7188,7 +7416,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 7,
@@ -7214,10 +7442,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
+    "rectSize": [
+      2,
+      2
     ]
   },
   "hydra_arm": {
@@ -7255,8 +7482,8 @@
     "race": "hydra",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 5,
@@ -7268,9 +7495,9 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "hydra_sp": {
@@ -7376,7 +7603,7 @@
     "race": "asura",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -7402,15 +7629,23 @@
       "base": "str",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "asura_arm": {
     "name": "아수라 팔",
     "race": "asura",
     "slot": "arm",
     "size": [
-      3,
-      2
+      1,
+      4
     ],
     "stats": {
       "str": 7,
@@ -7432,9 +7667,9 @@
       "hits": 3
     },
     "gen": true,
-    "shape": [
-      "XX",
-      ".XX"
+    "rectSize": [
+      1,
+      4
     ]
   },
   "asura_arm2": {
@@ -7477,8 +7712,8 @@
     "race": "asura",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -7490,9 +7725,9 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "asura_heart": {
@@ -7560,7 +7795,7 @@
     "race": "vampire",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -7587,9 +7822,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      ".XX",
-      "XX."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "vampire_arm": {
@@ -7627,8 +7862,8 @@
     "race": "vampire",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 5,
@@ -7640,9 +7875,9 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shape": [
-      "XX",
-      ".X"
+    "rectSize": [
+      1,
+      3
     ]
   },
   "vampire_sp": {
@@ -7738,7 +7973,7 @@
     "race": "illithid",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -7766,9 +8001,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "illithid_arm": {
@@ -7799,10 +8034,14 @@
       "hits": 2
     },
     "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
     "shape": [
-      "X.",
-      "X.",
-      "XX"
+      "XX",
+      ".X",
+      ".X"
     ]
   },
   "illithid_leg": {
@@ -7823,9 +8062,13 @@
     "rank": "A",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      "X."
+      ".X"
     ]
   },
   "illithid_heart": {
@@ -7953,9 +8196,13 @@
       "hits": 2
     },
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
-      "X.",
-      "XX"
+      "XX",
+      "X."
     ]
   },
   "dragon_leg": {
@@ -8406,7 +8653,7 @@
     "race": "lich",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -8434,9 +8681,9 @@
       "acc": 80
     },
     "gen": true,
-    "shape": [
-      "XXX",
-      ".X."
+    "rectSize": [
+      2,
+      2
     ]
   },
   "lich_arm": {
@@ -8554,8 +8801,8 @@
     "race": "fenrir",
     "slot": "head",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "str": 8,
@@ -8581,10 +8828,13 @@
       "acc": 80
     },
     "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
     "shape": [
-      "X.",
-      "X.",
-      "XX"
+      ".XX",
+      "XX."
     ]
   },
   "fenrir_arm": {
@@ -8592,8 +8842,8 @@
     "race": "fenrir",
     "slot": "arm",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "str": 7,
@@ -8616,10 +8866,13 @@
       "hits": 3
     },
     "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
     "shape": [
-      "XX",
-      ".X",
-      ".X"
+      "XXX",
+      "X.."
     ]
   },
   "fenrir_leg": {
@@ -8640,9 +8893,13 @@
     "rank": "S",
     "core": false,
     "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
     "shape": [
       "XX",
-      ".X"
+      "X."
     ]
   },
   "fenrir_heart": {

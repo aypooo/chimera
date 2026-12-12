@@ -133,15 +133,24 @@ export function tuneAll() {
       'head4': [null, ['X.', 'X.', 'XX'], ['.X', '.X', 'XX'], ['XXX', '.X.'], ['.XX', 'XX.']], 'head6': [null, ['XXX', 'XX.'], ['XX', 'XX', 'X.']],
     };
     const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-    let n = 0;
+    const KEEP = { head: 0.5, arm: 0.6, leg: 0.6 }; // 부위·칸 수 묶음마다 이 비율은 직사각형(직선)으로 남긴다(해시 순서 고정)
+    for (const p of Object.values(parts)) if (p.rectSize) { delete p.shape; p.size = p.rectSize; } // 다시 계산하려고 자동 모양 되돌림(rectSize = 원래 직사각형)
+    const groups = {};
     for (const [id, p] of Object.entries(parts)) {
       if (id.startsWith('_') || p.shape || !p.size || !['arm', 'leg', 'head'].includes(p.slot)) continue;
       if (p.race === 'human' && p.grade === 'normal') continue;
-      const cells = p.size[0] * p.size[1], opts = SH[p.slot + cells];
-      if (!opts) continue;
-      const pick = opts[hash(id) % opts.length];
-      if (!pick) continue;
-      p.shape = pick; p.size = [Math.max(...pick.map((r) => r.length)), pick.length]; n++;
+      const key = p.slot + p.size[0] * p.size[1];
+      if (SH[key]) (groups[key] ||= []).push(id);
+    }
+    let n = 0;
+    for (const [key, ids] of Object.entries(groups)) {
+      ids.sort((a, b) => hash(a) - hash(b) || (a < b ? -1 : 1));
+      const keep = Math.round(ids.length * KEEP[key.replace(/\d+$/, '')]);
+      const opts = SH[key].filter(Boolean);
+      ids.slice(keep).forEach((id) => {
+        const p = parts[id], pick = opts[hash(id + 's') % opts.length];
+        p.rectSize = p.size; p.shape = pick; p.size = [Math.max(...pick.map((r) => r.length)), pick.length]; n++;
+      });
     }
     if (n) log.push(`직사각형 → 테트리스 모양: ${n}개`);
   }
