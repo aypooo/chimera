@@ -265,10 +265,47 @@ function repairHtml() {
   if (!list.length) return '';
   return `<div class="repairs"><b>⚠ 손상된 파츠</b> ${list.map((q) => `${D.parts[q.id].name} ${dmgOf(q) >= max ? '<b>파손</b>' : `${dmgOf(q)}/${max}`}`).join(' · ')} <button data-act="repair" ${S.flesh < cost ? 'disabled' : ''}>🛠 모두 수리 (살점 ${cost})</button>${S.flesh < cost ? ' <span class="dim">살점이 모자라요</span>' : ''}</div>`;
 }
+// ---------- 전투 결산(전투 기록) ----------
+function reportHtml(r) {
+  if (!r) return '<p class="dim">아직 끝난 전투가 없어요.</p>';
+  const n = (x) => Math.round(x).toLocaleString();
+  const dotName = { poison: '독', bleed: '출혈', burn: '화상' };
+  const dotTxt = (o) => Object.entries(o).filter(([, v]) => v >= 1).map(([k, v]) => `${dotName[k] || k} ${n(v)}`).join(' · ') || '없음';
+  const tbl = (side) => {
+    const rows = r.skills.filter((s) => s.side === side).sort((a, b) => (b.dmg + b.dot) - (a.dmg + a.dot) || b.uses - a.uses);
+    if (!rows.length) return '<p class="dim">기록 없음</p>';
+    const tot = rows.reduce((a, s) => a + s.dmg + s.dot, 0) || 1;
+    return `<div class="rpt-wrap"><table class="rpt-t"><thead><tr><th>스킬</th><th>사용</th><th>적중</th><th>피해</th><th>평균</th><th>치명</th><th>지속</th><th>몫</th></tr></thead><tbody>${rows.map((s) => {
+      const tried = s.hits + s.miss + s.eva, extra = [s.miss ? `빗나감 ${s.miss}` : '', s.eva ? `회피 ${s.eva}` : '', s.fail ? `시전실패 ${s.fail}` : ''].filter(Boolean).join(' · ');
+      const dmgCell = s.shield ? `보호막 ${n(s.shield)}` : s.type === 'buff' ? '버프' : n(s.dmg);
+      return `<tr><td>${side === 'player' ? '' : `<span class="dim">${s.unit}</span> `}<b>${s.name}</b>${extra ? `<div class="dim sm">${extra}</div>` : ''}</td><td>${s.uses}</td><td>${tried ? `${s.hits}/${tried}` : '-'}</td><td>${dmgCell}</td><td>${s.hits ? n(s.dmg / s.hits) : '-'}</td><td>${s.hits ? `${s.crit} (${Math.round(s.crit / s.hits * 100)}%)` : '-'}</td><td>${s.dot >= 1 ? n(s.dot) : '-'}</td><td>${s.dmg + s.dot > 0 ? Math.round((s.dmg + s.dot) / tot * 100) + '%' : '-'}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+  };
+  return `<h3>${r.result === 'win' ? '승리' : '패배'} · 전투 기록 <span class="dim">(${r.time}초)</span></h3>
+    <div class="rpt-sum">
+      <div><span class="dim">입힌 피해</span><b>${n(r.dealt)}</b></div>
+      <div><span class="dim">받은 피해</span><b>${n(r.taken)}</b></div>
+      <div><span class="dim">전투 중 회복</span><b>${n(r.heal.steal + r.heal.regen)}</b></div>
+      <div><span class="dim">막은 피해</span><b>${n(r.blocked)}</b></div>
+    </div>
+    <p class="dim sm">회복: 흡혈 ${n(r.heal.steal)} · 재생 등 ${n(r.heal.regen)} | 반사로 입힌 ${n(r.reflectDealt)} · 반사로 받은 ${n(r.reflectTaken)} | 끝날 때 체력 ${r.hpEnd}/${r.maxHp}</p>
+    <p class="dim sm">내가 건 지속 피해: ${dotTxt(r.dots.enemy)} | 내가 받은 지속 피해: ${dotTxt(r.dots.player)}${r.enemyHeal >= 1 ? ` | 적 회복 ${n(r.enemyHeal)}` : ''}</p>
+    ${r.events.length ? `<p class="sm">⚡ ${r.events.map((e) => `${e.t}초 ${e.text}`).join(' · ')}</p>` : ''}
+    <h4>내 스킬</h4>${tbl('player')}
+    <h4>적 스킬 <span class="dim sm">(${r.enemies.map((e) => e.name).join(', ')})</span></h4>${tbl('enemy')}
+    <p class="dim sm">피해 = 방어·치명타 계산 뒤 한 번에 들어간 수치(보호막·남은 체력 초과분 포함). 입힌/받은 피해 합계는 실제로 깎인 체력(보호막·초과분 제외)이라 스킬 피해 합과 조금 달라요. 몫은 직접+지속 피해 비율이에요.</p>`;
+}
+function openReport() {
+  let el = $('#rpt');
+  if (!el) { el = document.createElement('div'); el.id = 'rpt'; el.className = 'rpt'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="rpt-card"><button class="rpt-x" data-act="report-close" aria-label="닫기">✕</button>${reportHtml(S.report)}</div>`;
+  el.hidden = false;
+}
 function endBattle() {
   const b = S.battle;
   const p = profile();
   logFight(b.result === 'win');
+  S.report = b.report();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
   const hpEnd = Math.max(1, Math.round(b.player.hp));
   S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
@@ -2107,7 +2144,7 @@ function renderRewards() {
   const skipTxt = D.config.skipRewardFlesh ? '살점을 얻을 수도 있어요' : '';
   const skipTile = `<button class="reward skip${ro ? ' other' : ''}" data-act="confirm" ${S.held || ro ? 'disabled' : ''}><div class="pcard"><div class="pc-title">선택 안 함</div><div class="dim">아무것도 고르지 않고 넘어가요${skipTxt ? `<br>${skipTxt}` : ''}</div></div></button>`;
   const loose = looseParts().length;
-  return `<h2>승리 · 전리품</h2>${hpStrip(true)}${S.winFlesh ? '<p class="fleshgain">강한 적을 쓰러뜨려 <b>살점 +1</b>을 얻었어요.</p>' : ''}
+  return `<h2>승리 · 전리품 <button class="rptbtn" data-act="report">📊 전투 기록</button></h2>${hpStrip(true)}${S.winFlesh ? '<p class="fleshgain">강한 적을 쓰러뜨려 <b>살점 +1</b>을 얻었어요.</p>' : ''}
 
     <p class="dim">전투에서 승리하여 전리품을 얻었다. 전리품은 적의 살점이다.</p>
     <div class="rewards">${cards}${skipTile}</div>
@@ -2279,6 +2316,7 @@ function renderEnd() {
     <p class="dim">플레이 시간 ${mins}분 · 승리한 전투 ${S.fightsWon}회</p>
     ${S.pointsEarned != null ? `<p>획득 포인트 <b>+${S.pointsEarned}</b> · 보유 ${meta.points}P <span class="dim">(시작 화면의 해금 창에서 사용)</span></p>` : ''}
     <p class="dim">최종 신체: ${body}</p>
+    ${S.report ? '<button data-act="report" class="big">📊 마지막 전투 기록 보기</button>' : ''}
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
     ${AUTO_OK && shareOn() ? `<p class="dim">${S.sendState === 'fail' ? '⚠ 전송에 실패했어요. 아래 버튼으로 복사해 메신저로 보내 주세요.' : '이번 판 기록을 개발자에게 익명으로 자동 전송했어요(이름·계정 정보 없음).'} <button class="small" data-act="share-off2">전송 끄기</button></p>` : AUTO_OK ? `<p class="dim">기록 전송이 꺼져 있어요. <button class="small" data-act="share-on2">켜기</button></p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과 코드를 복사해 메신저로 보내 주세요(이름·계정 정보는 안 담겨요). 이 화면에서는 자동 전송이 막혀 있어요.</p>`}
     <button class="big" data-act="send-run">이번 판 결과 복사</button>
@@ -2444,6 +2482,7 @@ function bindEvents() {
     const tr = t.closest('[data-trait]');
     if (tr) { e.stopPropagation(); e.preventDefault(); const tk = tr.dataset.trait, hosts = traitHosts(tk); showTextTip(`<b>${D.traits[tk].name}</b><br>${traitDesc(tk)}${hosts ? `<br><span class="dim">작동 파츠: ${hosts}</span>` : ''}`, e); return; }
     if (!t.closest('#tip')) { const tip = $('#tip'); if (tip?.dataset.text) hideTip(); }
+    if (t.id === 'rpt') { t.hidden = true; return; }
     const actEl = t.closest('[data-act]');
     const act = actEl?.dataset.act;
     if (act) {
@@ -2461,6 +2500,8 @@ function bindEvents() {
         suture: doSuture,
         sac: () => doSacrifice(Number(actEl.dataset.uid)),
         repair: () => repairPart(),
+        report: () => openReport(),
+        'report-close': () => { const el = $('#rpt'); if (el) el.hidden = true; },
         'event-leave': leaveEvent,
         reroll: rerollRewards,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (!looseGuard()) return; S.levelPick = true; render(); },

@@ -697,3 +697,17 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .door { border-left: 4px solid var(--ec, transparent) !important; }
 .door .env { display: flex; align-items: center; gap: 6px; }
 @media (max-width: 900px) { .door .env { gap: 4px; } .door .env .envicon { width: 30px !important; height: 30px !important; } .door .env .envicon svg { width: 22px; height: 22px; } }
+
+/* 전투 결산 */
+.rptbtn { font-size: 12px; margin-left: 8px; padding: 3px 8px; vertical-align: middle; }
+.rpt { position: fixed; inset: 0; z-index: 60; background: rgba(8, 5, 12, .78); display: flex; align-items: center; justify-content: center; padding: 10px; }
+.rpt[hidden] { display: none; }
+.rpt-card { position: relative; background: #1d1824; border: 1px solid #3a2f44; border-radius: 12px; padding: 14px 14px 12px; width: min(760px, 100%); max-height: 92vh; overflow-y: auto; }
+.rpt-card h3 { margin: 0 28px 8px 0; } .rpt-card h4 { margin: 12px 0 4px; }
+.rpt-x { position: absolute; top: 8px; right: 8px; padding: 2px 8px; }
+.rpt-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+.rpt-sum > div { background: #241e28; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; } .rpt-sum b { font-size: 18px; }
+.rpt-wrap { overflow-x: auto; } .rpt-t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.rpt-t th, .rpt-t td { padding: 4px 6px; text-align: right; border-bottom: 1px solid #2c2434; white-space: nowrap; } .rpt-t th:first-child, .rpt-t td:first-child { text-align: left; white-space: normal; }
+.sm { font-size: 11.5px; }
+@media (max-width: 600px) { .rpt-sum { grid-template-columns: repeat(2, 1fr); } .rpt-t { font-size: 11.5px; } .rpt-t th, .rpt-t td { padding: 3px 4px; } }

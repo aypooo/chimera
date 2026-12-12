@@ -75,10 +75,28 @@ export class Battle {
     this.onEvent = onEvent || (() => {});
     this.time = 0; this.result = null; this.target = 0;
     this.log = [];
+    this.stats = { skills: {}, dots: { player: {}, enemy: {} }, heal: { player: { steal: 0, regen: 0 }, enemy: { steal: 0, regen: 0 } }, dealt: 0, taken: 0, blocked: 0, reflectTaken: 0, reflectDealt: 0, events: [] }; // 전투 결산용 집계
     if (this.mods.startBleed) for (const u of this.all()) this.addDot(u, 'bleed', this.mods.startBleed.dps, this.mods.startBleed.dur);
   }
 
   all() { return [this.player, ...this.enemies]; }
+  // 전투 결산: 스킬 한 줄 기록(쓴 쪽·유닛·스킬 이름별)
+  sk(u, s) {
+    const key = `${u.side}|${u.name}|${s.name}`;
+    return this.stats.skills[key] ??= { side: u.side, unit: u.name, name: s.name, type: s.type, uses: 0, fail: 0, hits: 0, miss: 0, eva: 0, dmg: 0, crit: 0, max: 0, dot: 0, shield: 0 };
+  }
+  note(text) { this.stats.events.push({ t: Math.round(this.time * 10) / 10, text }); }
+  report() {
+    const st = this.stats, P = this.player;
+    return {
+      result: this.result, time: Math.round(this.time * 10) / 10, hpEnd: Math.max(0, Math.round(P.hp)), maxHp: P.maxHp,
+      dealt: Math.round(st.dealt), taken: Math.round(st.taken), blocked: Math.round(st.blocked), reflectTaken: Math.round(st.reflectTaken), reflectDealt: Math.round(st.reflectDealt),
+      heal: { steal: Math.round(st.heal.player.steal), regen: Math.round(st.heal.player.regen) }, enemyHeal: Math.round(st.heal.enemy.steal + st.heal.enemy.regen),
+      dots: { player: { ...st.dots.player }, enemy: { ...st.dots.enemy } }, events: st.events.slice(),
+      enemies: this.enemies.map((e) => ({ name: e.name, maxHp: e.maxHp, dead: !!e.dead })),
+      skills: Object.values(st.skills).map((r) => ({ ...r, dot: Math.round(r.dot) })),
+    };
+  }
   emit(type, data) { this.onEvent(type, data); }
   say(msg, cls = '') { this.log.push({ t: this.time, msg, cls }); if (this.log.length > 80) this.log.shift(); this.emit('log'); }
 
@@ -149,9 +167,11 @@ export class Battle {
     s.t = 0; s.ready = false;
     const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 시전하려는 순간 확률로 집중이 흐트러져 그 스킬의 쿨타임이 처음부터 다시 돈다(시전 실패)
     if (fz && FZ.resetPct && rnd() * 100 < Math.min(FZ.resetMax ?? 60, fz * FZ.resetPct)) {
+      this.sk(u, s).fail++;
       this.say(`${u.name}: 광란! ${s.name} 시전 실패 — 쿨타임 다시`, 'dim'); this.emit('float', { u, text: '시전 실패', cls: 'miss' });
       return;
     }
+    const R = this.sk(u, s); R.uses++;
     if (s.type === 'buff') {
       u.buffs.push({ dmgMult: s.buff.dmgMult, left: s.buff.dur });
       this.say(`${u.name}: ${s.name}! (피해 +${Math.round(s.buff.dmgMult * 100)}%)`, 'buff');
@@ -161,6 +181,7 @@ export class Battle {
     if (s.barrier) { // 베리어: 자신에게 보호막. 양 = 마공 × 위력, 일정 시간 뒤 사라진다(독·출혈 같은 지속 피해는 막지 못한다)
       const amt = Math.round(u.matk * s.power * (u.side === 'player' ? (this.cfg.skillBase?.int?.mult ?? 1) : 1) * this.cfg.globalDamageMult);
       const cap = Math.round(u.maxHp * (this.cfg.barrierCapPct ?? 0.6));
+      R.shield += amt;
       u.shield = Math.min(cap, Math.max(u.shield || 0, 0) + amt); u.shieldLeft = s.barrier;
       this.say(`${u.name}: ${s.name}! (보호막 ${u.shield})`, 'buff');
       this.emit('float', { u, text: `보호막 ${amt}`, cls: 'status' });
@@ -180,11 +201,13 @@ export class Battle {
     const A = this.cfg.accuracy || { min: 0 };
     const hitCh = Math.max(A.min ?? 0, Math.min(A.max ?? 100, (s.acc ?? 100) + (a.acc || 0) - (s.fromArm ? (a.armAcc || 0) : 0)));
     if (!sure && rnd() * 100 >= hitCh) {
+      this.sk(a, s).miss++;
       this.emit('float', { u: t, text: '빗나감', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 빗나감`, 'dim');
       return;
     }
     if (!sure && rnd() * 100 < this.evaOf(t)) {
+      this.sk(a, s).eva++;
       this.emit('float', { u: t, text: '회피', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 회피`, 'dim');
       return;
@@ -205,6 +228,7 @@ export class Battle {
     if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
     if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
     dmg = Math.max(1, Math.round(dmg));
+    { const R = this.sk(a, s); R.hits++; R.dmg += dmg; if (crit) R.crit++; if (dmg > R.max) R.max = dmg; }
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
@@ -216,17 +240,19 @@ export class Battle {
     }
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
-      if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur);
-      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur); // 점화: 마법 전용 화상
-      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur);
+      const RR = this.sk(a, s);
+      if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur, RR);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur, RR); // 점화: 마법 전용 화상
+      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);
-        else this.addDot(t, e.type, e.dps, e.dur);
+        else this.addDot(t, e.type, e.dps, e.dur, RR);
       }
     }
     if (a.traits.execution && !t.dead && t.hp / t.maxHp <= this.T.execution.pct / 100) {
       t.tenacityUsed = true;
+      this.note(`${a.name}이(가) ${t.name} 처형`);
       this.say(`${a.name}이(가) ${t.name}을(를) 처형!`, 'big');
       this.damage(t, t.hp, a, 'crit', true);
     }
@@ -242,14 +268,14 @@ export class Battle {
     for (const s of t.skills) if (!s.ready && s.t > 0) { s.t = 0; any = true; }
     this.emit('float', { u: t, text: any ? '쿨 초기화' : '기절', cls: 'status' });
   }
-  addDot(u, kind, dps, dur) {
+  addDot(u, kind, dps, dur, R = null) {
     if (u.dead) return;
     const res = this.resistOf(u, { poison: 'antidote', bleed: 'clot', burn: 'fireproof' }[kind]);
     if (res >= 1) return;
     dps *= 1 - res;
     const same = u.dots.filter((d) => d.kind === kind);
     if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
-    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur });
+    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R });
   }
 
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
@@ -259,6 +285,7 @@ export class Battle {
     const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
     u.hp += gain;
     if (gain <= 0) return;
+    this.stats.heal[u.side === 'player' ? 'player' : 'enemy'][kind === 'steal' ? 'steal' : 'regen'] += gain;
     if (kind === 'steal') {
       this.emit('float', { u, text: `+${gain < 1 ? gain.toFixed(1) : Math.round(gain)}`, cls: 'heal' });
     } else {
@@ -272,10 +299,12 @@ export class Battle {
     if (u.shield > 0 && cls !== 'dot') { // 보호막이 먼저 막는다
       const ab = Math.min(u.shield, amt);
       u.shield -= ab; amt -= ab;
+      if (u.side === 'player') this.stats.blocked += ab;
       if (ab > 0 && !noFloat) this.emit('float', { u, text: `막음 ${Math.round(ab)}`, cls: 'status' });
       if (u.shield <= 0) u.shield = 0;
       if (amt <= 0) return;
     }
+    { const real = Math.min(amt, Math.max(0, u.hp)); if (u.side === 'player') { this.stats.taken += real; if (cls === 'reflect') this.stats.reflectTaken += real; } else { this.stats.dealt += real; if (cls === 'reflect') this.stats.reflectDealt += real; } }
     u.hp -= amt;
     if (u.side === 'player' && cls !== 'dot' && cls !== 'reflect') u.hitsTaken = (u.hitsTaken || 0) + 1; // 파츠 손상 굴림용
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
@@ -283,6 +312,7 @@ export class Battle {
     if (u.hp <= 0) {
       if (u.traits.tenacity && !u.tenacityUsed) {
         u.tenacityUsed = true; u.hp = 1;
+        this.note(`${u.name} 불굴 발동`);
         this.say(`${u.name}: 불굴! 체력 1로 버팀`, 'big');
         this.emit('float', { u, text: '불굴', cls: 'status' });
         this.reviveNote(u);
@@ -292,6 +322,7 @@ export class Battle {
       if (LV && (u.traits.lifevessel || 0) > (u.vesselUsed || 0)) { // 라이프 베슬: 죽을 때 이 전투 동안 전투력 +pct%, 체력 hp%로 부활(파츠는 파손)
         u.vesselUsed = (u.vesselUsed || 0) + 1; u.hp = Math.round(u.maxHp * LV.hp / 100);
         u.buffs.push({ dmgMult: LV.pct / 100, left: 1e9 });
+        this.note(`${u.name} 라이프 베슬로 부활`);
         this.say(`${u.name}: 라이프 베슬! 체력 ${LV.hp}%로 부활, 전투력 +${LV.pct}%`, 'big');
         this.emit('float', { u, text: '라이프 베슬', cls: 'status' });
         this.reviveNote(u);
@@ -318,7 +349,8 @@ export class Battle {
     let dot = 0;
     for (const d of u.dots) {
       const step = Math.min(dt, d.left);
-      dot += d.dps * step;
+      dot += d.dps * step; if (d.R) d.R.dot += d.dps * step;
+      { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.dps * step; }
       d.left -= dt;
     }
     u.dots = u.dots.filter((d) => d.left > 0);
