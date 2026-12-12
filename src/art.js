@@ -6,6 +6,7 @@
 import { partShape } from './body.js';
 import { organSprite, uiIcon, EMOJI_ICON } from './sprites.js';
 import { partPixelSvg } from './pixelparts.js';
+import { handSprite } from './handparts.js';
 export { uiIcon, EMOJI_ICON }; // main.js가 art.js에서 가져다 쓰도록 다시 내보냄
 
 export const ART_IMAGES = {
@@ -1067,7 +1068,8 @@ export async function bakePixelArt(D, raceColor, px = PIXEL_PER_CELL) {
   const jobs = Object.keys(D.parts).filter((id) => !id.startsWith('_') && !ART_IMAGES[id]).map(async (id) => {
     // 손 도트(장기)와 도트 해상도로 바로 찍은 팔·다리·몸통·날개·꼬리는 굽지 않고 그대로 쓴다(config.handPixel=false면 예전 자동 도트)
     const rp = RAMPS[RACE_RAMP[D.parts[id].race] || 'flesh'];
-    const hand = organSprite(D, id, rp) || (D.config.handPixel !== false ? partPixelSvg(D, id, rp) : null);
+    // 직접 찍은 도트(handparts) → 장기 도트 → (config.procPixel=true일 때만) 절차 그리기 → 자동 도트 순
+    const hand = handSprite(id, rp) || organSprite(D, id, rp) || (D.config.procPixel === true ? partPixelSvg(D, id, rp) : null);
     if (hand) { PIXEL[id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(hand); return; }
     const base = partShape(D, id, 0);
     const W = base.w * 100, H = base.h * 100;
