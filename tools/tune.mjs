@@ -16,7 +16,7 @@ export function tuneAll() {
   cfg.floor.steps = [...Array(10).fill('fight'), 'boss']; // 한 층 = 전투 10회 + 보스(마지막) = 11칸
   cfg.floorClearFlesh = 0; // 층 돌파 살점 없음
   cfg.altarFlesh = 1;
-  cfg.skipFleshChanceByFloor = [0.4, 0.35, 0.28, 0.2, 0.16, 0.12, 0.1, 0.08, 0.08]; cfg.normalWinFleshByFloor = [0.2, 0.18, 0.12, 0.08, 0.04, 0, 0, 0, 0]; cfg.fleshDecayMin = 0.4; // 보상을 안 고를 때 살점 확률(층별)
+  cfg.skipFleshChanceByFloor = [0.4, 0.35, 0.28, 0.2, 0.16, 0.12, 0.1, 0.08, 0.08]; cfg.normalWinFleshByFloor = [0.2, 0.18, 0.12, 0.08, 0.04, 0, 0, 0, 0]; cfg.fleshDecayMin = 0.4; cfg.fleshFloorMult = [1.35, 1.3, 1.25, 0.85, 0.85, 0.85, 0.9, 0.9, 0.9]; // 층별 배수(1~3층 상향, 4층부터 하향): 모든 살점 확률에 곱한다(한 곳 조정) // 보상을 안 고를 때 살점 확률(층별)
   cfg.grades.floorRankWeights.rows[7] = [0.5, 1, 14, 45, 39.5]; // 8층: B 미만은 거의 안 나온다
   cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
   cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
