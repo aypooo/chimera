@@ -13,7 +13,7 @@
     "dps": 2,
     "dur": 4,
     "tick": 2,
-    "maxStack": 3
+    "maxStack": 4
   },
   "hardened": {
     "name": "경질화",
@@ -112,7 +112,7 @@
     "dps": 2,
     "dur": 3,
     "tick": 2,
-    "maxStack": 3
+    "maxStack": 4
   },
   "stun": {
     "name": "기절",
@@ -152,7 +152,7 @@
     "dps": 3,
     "dur": 3,
     "tick": 2,
-    "maxStack": 3
+    "maxStack": 4
   },
   "quicken": {
     "name": "주문 가속",
