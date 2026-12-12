@@ -211,7 +211,8 @@
       "dur": 2
     },
     "traits": [
-      "agile"
+      "agile",
+      "hardened"
     ],
     "grade": "normal",
     "rank": "D",
@@ -339,7 +340,9 @@
     "stats": {
       "vit": 3
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -532,7 +535,9 @@
       "str": -1,
       "dur": 3
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "chief",
     "rank": "C",
     "core": true
@@ -609,7 +614,8 @@
       "vit": 2
     },
     "traits": [
-      "agile"
+      "agile",
+      "hardened"
     ],
     "grade": "chief",
     "rank": "C",
@@ -708,7 +714,8 @@
     "rank": "D",
     "core": true,
     "traits": [
-      "bleed"
+      "bleed",
+      "hardened"
     ]
   },
   "harpy_head": {
@@ -1023,7 +1030,8 @@
       "str": 2
     },
     "traits": [
-      "frenzy"
+      "frenzy",
+      "clot"
     ],
     "grade": "chief",
     "rank": "D",
@@ -1690,7 +1698,9 @@
     "core": true
   },
   "dryad_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "드라이어드 뿌리다리",
     "race": "dryad",
     "slot": "leg",
@@ -2078,7 +2088,9 @@
     "core": true
   },
   "ghoul_leg": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "구울 다리",
     "race": "ghoul",
     "slot": "leg",
@@ -2551,7 +2563,9 @@
     "core": false
   },
   "mycoid_leg": {
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "name": "마이코니드 다리",
     "race": "mycoid",
     "slot": "leg",
@@ -2705,7 +2719,8 @@
   },
   "cyclops_leg": {
     "traits": [
-      "arcane"
+      "arcane",
+      "tenacity"
     ],
     "name": "사이클롭스 다리",
     "race": "cyclops",
@@ -2875,7 +2890,9 @@
     ]
   },
   "minotaur_leg": {
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "name": "미노타우로스 발굽 다리",
     "race": "minotaur",
     "slot": "leg",
@@ -3085,7 +3102,9 @@
     ]
   },
   "ogre_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "오우거 다리",
     "race": "ogre",
     "slot": "leg",
@@ -3321,7 +3340,9 @@
     ]
   },
   "beholder_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "다리 촉수",
     "race": "beholder",
     "slot": "leg",
@@ -3433,7 +3454,9 @@
     "core": true
   },
   "manticore_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "맨티코어 뒷다리",
     "race": "manticore",
     "slot": "leg",
@@ -3475,7 +3498,9 @@
     "core": true
   },
   "imp_leg": {
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "name": "임프 짧은 다리",
     "race": "imp",
     "slot": "leg",
@@ -3510,7 +3535,9 @@
     "core": false
   },
   "spider_shortleg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "거미 뒷다리",
     "race": "insect",
     "slot": "leg",
@@ -3538,7 +3565,9 @@
     ]
   },
   "lizard_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "리자드맨 짧은 다리",
     "race": "lizard",
     "slot": "leg",
@@ -3741,7 +3770,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4078,7 +4109,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4224,7 +4257,9 @@
       "int": 1,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4397,7 +4432,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4579,7 +4616,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4732,7 +4771,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5095,7 +5136,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5287,7 +5330,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5444,7 +5489,9 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5634,7 +5681,9 @@
       "int": 2,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5813,7 +5862,9 @@
       "spi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5968,7 +6019,9 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6161,7 +6214,9 @@
       "int": 2,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6322,7 +6377,9 @@
       "str": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6479,7 +6536,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6635,7 +6694,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6990,7 +7051,9 @@
       "dur": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7184,7 +7247,9 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7369,7 +7434,9 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7754,7 +7821,9 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7904,7 +7973,9 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8094,7 +8165,8 @@
       "int": -1
     },
     "traits": [
-      "spellpierce"
+      "spellpierce",
+      "hardened"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8620,7 +8692,9 @@
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8767,7 +8841,9 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8927,7 +9003,9 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,

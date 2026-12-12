@@ -209,6 +209,26 @@ export function tuneAll() {
       if (L.some((x) => (x.traits || []).includes(tr))) continue;
       const p = L.find((x) => (x.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr];
     } }
+  // 12/12 다리 방어형 특성 몰아주기: 다리에는 스킬이 없으니 스킬 귀속이 아닌 방어 특성을 붙인다. 종족이 이미 가진 방어 특성을 우선(컨셉 유지), 없으면 경질화. 컨셉 규칙(종류 5개 이내·흡혈 종족은 혈액 차단 제외·가시는 가시 종족만)을 지킨다.
+  {
+    const DEF = ['hardened', 'clot', 'antidote', 'fireproof', 'steadfast', 'spiked', 'tenacity', 'coldblood'];
+    for (const race of Object.keys(en.races)) {
+      const P = Object.values(parts).filter((d) => d.race === race), legs = P.filter((d) => d.slot === 'leg');
+      if (!legs.length) continue;
+      const kinds = new Set(P.filter((d) => d.slot !== 'organ').flatMap((d) => d.traits || []));
+      const have = new Set(P.flatMap((d) => d.traits || []));
+      const lifesteal = have.has('lifesteal');
+      const ok = (x) => !(x === 'coldblood' && lifesteal) && !(x === 'spiked' && !['treant', 'skeleton', 'golem', 'gargoyle', 'abomination', 'dragon'].includes(race));
+      for (const leg of legs) {
+        if ((leg.traits || []).some((x) => DEF.includes(x))) continue;
+        if ((leg.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length >= TRAIT_CAP) continue;
+        const room = (x) => kinds.has(x) || kinds.size < 5; // 새 종류를 늘려 5개를 넘기지 않게
+        let pick = DEF.find((x) => ok(x) && have.has(x) && room(x) && !(leg.traits || []).includes(x)); // 종족이 이미 가진 방어 특성
+        if (!pick && room('hardened')) pick = 'hardened';
+        if (pick) { leg.traits = [...(leg.traits || []), pick]; kinds.add(pick); }
+      }
+    }
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
