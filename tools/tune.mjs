@@ -247,6 +247,8 @@ export function tuneAll() {
   // 12/12 인간 파츠를 D랭크 일반 규칙(몸통 양수 합 약 5.5, 다리 약 3)에 맞춤: 몸통 체력 4→3, 다리 체력 1 제거. 주먹(팔 스킬)은 시작 공격 감을 위해 유지.
   if (parts.human_torso) parts.human_torso.stats = { dur: 2, vit: 3, str: 1, agi: -1 };
   if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
+  // 12/12 회피를 모으기 어렵게: 소프트캡(evaSoft) 적용, 표시 회피 상한 90→80, 명중 최소치 30→40(명중이 너무 낮아져 아무것도 못 맞히는 것 방지). 필중 스킬은 그대로 회피를 무시한다.
+  cfg.evaSoft = 0.8; cfg.derive.evaCap = 80; cfg.accuracy.min = 40;
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

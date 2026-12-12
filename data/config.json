@@ -16,7 +16,7 @@
     "mdefPerSpi": 1,
     "dexPerAgi": 2,
     "evaPerAgi": 1,
-    "evaCap": 90,
+    "evaCap": 80,
     "speedPerAgi": 0.02,
     "hpBase": 286,
     "enemyHpPerVit": 28.6,
@@ -1350,7 +1350,7 @@
   "autoTraits_comment": "자동 특성: 파츠의 부위(slots)와 칸 수(minCells~maxCells)가 맞으면 parts.json에 적지 않아도 그 특성이 붙는다.",
   "accuracy": {
     "_comment": "명중: 스킬 명중(acc, 기본 100; sure=필중은 명중·회피 판정 없음) + (민첩-accRefAgi)×accPerAgi - 손꼬임을 [min,max]로 제한. 손꼬임: 팔이 armFree개를 넘은 개수(n)마다 단계표(armPenaltySteps 명중 -%p, armPowerSteps 팔 스킬 위력 -%, 표 밖은 단계당 Beyond만큼 더)가 누적 적용. 명중 판정 후 회피 판정. 마법도 동일.",
-    "min": 30,
+    "min": 40,
     "armFree": 3,
     "armPenalty": 15,
     "max": 95,
@@ -1658,5 +1658,6 @@
     0.9,
     0.9,
     0.9
-  ]
+  ],
+  "evaSoft": 0.8
 }

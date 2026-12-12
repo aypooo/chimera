@@ -5,6 +5,7 @@ import {
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
+  evaEffective,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
@@ -2448,7 +2449,7 @@ function statDesc(k) {
     crit: `<b>치명타 ${critPctOf(p)}%</b><br>스킬이 치명타가 될 확률이에요. 기본 ${Math.round(D.config.critChance * 100)}% + 예리 특성(중첩당 ${D.traits.keen.pct}%p, 최대 75%). 치명타는 피해 ×${D.config.critMult}.`,
     def: `<b>방어 ${p.def}</b><br>받는 물리 피해 × ${C}/(${C}+방어). 지금 물리 피해 ${red(p.def)}% 감소.`,
     mdef: `<b>마방 ${p.mdef}</b><br>정신 × ${d.mdefPerSpi}. 받는 마법 피해 × ${C}/(${C}+마방). 지금 마법 피해 ${red(p.mdef)}% 감소.`,
-    eva: `<b>회피 ${Math.round(p.eva)}%</b><br>공격을 통째로 피할 확률. 민첩·소형화·경량 파츠·날개로 오르고, 비대화로 내려가요. 최대 ${d.evaCap}%.`,
+    eva: `<b>회피 ${Math.round(p.eva)}% → 실효 ${Math.round(evaEffective(D.config, p.eva))}%</b><br>공격을 통째로 피할 확률. 민첩·소형화·경량·날렵함·날개로 오르고, 비대화로 내려가요. 회피가 높을수록 효율이 줄어서(소프트캡) 올려도 덜 올라요. 표시 최대 ${d.evaCap}%.`,
     speed: `<b>속도 ×${p.speed.toFixed(2)}</b><br>스킬 쿨타임이 차는 속도. ×1.2면 쿨타임이 약 17% 짧아져요. 민첩·날개로 오르고 이동 부위 없음·중량 파츠·비대화로 내려가요.`,
   })[k] || '';
 }

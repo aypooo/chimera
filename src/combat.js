@@ -1,5 +1,5 @@
 // 쿨타임 기반 실시간 자동 전투. 스킬마다 충전 게이지가 차면 자동 발동(수동 지정 스킬은 클릭 대기).
-import { createRaceBody, computePlayer } from './body.js';
+import { createRaceBody, computePlayer, evaEffective } from './body.js';
 
 const rnd = Math.random;
 
@@ -111,7 +111,8 @@ export class Battle {
   evaOf(u) {
     let e = u.eva + (this.mods.evaAdd || 0) - (u.side === 'player' ? 0 : (u.traits.frenzy || 0) * this.T.frenzy.evaLoss); // 플레이어의 광란 회피 감소는 능력치(화면 표시)에 이미 들어 있다
     if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
-    return Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
+    e = Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
+    return evaEffective(this.cfg, e); // 소프트캡: 회피가 높을수록 올려도 덜 오른다
   }
   dmgMultOf(u) {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;

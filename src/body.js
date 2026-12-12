@@ -746,3 +746,6 @@ export function createRaceBody(D, race, opts = {}) {
   for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && c.extra && !occ[y][x]) body.cells[y][x] = null; }
   return body;
 }
+
+// 회피 소프트캡: 표시된 회피 e%의 실제 효율 = e×100/(100+e×evaSoft). 낮은 회피는 거의 그대로, 높은 회피일수록 덜 쌓인다(config.evaSoft, 0이면 끔).
+export function evaEffective(cfg, e) { const s = cfg.evaSoft || 0; return s ? (e * 100) / (100 + e * s) : e; }
