@@ -5179,7 +5179,9 @@
       "dur": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5240,7 +5242,9 @@
       "dur": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5275,7 +5279,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,

@@ -5922,7 +5922,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "spiked"
       ],
       "skills": [
         {
@@ -5950,6 +5951,7 @@
       "traits": [
         "regen",
         "hardened",
+        "spiked",
         "spiked"
       ],
       "skills": [
@@ -5988,6 +5990,7 @@
         "regen",
         "hardened",
         "spiked",
+        "spiked",
         "tenacity"
       ],
       "skills": [
@@ -6025,6 +6028,8 @@
       "traits": [
         "regen",
         "hardened",
+        "spiked",
+        "spiked",
         "spiked",
         "tenacity"
       ],
