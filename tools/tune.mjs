@@ -192,6 +192,7 @@ export function tuneAll() {
     P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
     P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
+    P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
     cfg.undeadRaces = [...UND];

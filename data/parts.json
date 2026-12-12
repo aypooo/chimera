@@ -1881,7 +1881,7 @@
     },
     "sockets": {
       "type": "torso",
-      "count": 1
+      "count": 2
     },
     "grade": "normal",
     "rank": "D",

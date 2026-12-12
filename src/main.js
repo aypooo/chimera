@@ -504,6 +504,7 @@ function cellClick(g, x, y) {
       render(); return;
     }
   }
+  if (q && D.parts[q.id].slot === 'torso' && g === 'body') { toast('몸통은 시작 종족에 고정돼요. 옮기거나 바꿀 수 없어요'); return; } // 혈통 규칙: 몸통 고정
   if (q) { S.heldFrom = { uid: q.uid, id: q.id, rot: rotOf(q), x: q.x, y: q.y }; removePart(G, q); S.held = q; hover = { g, x: S.heldFrom.x, y: S.heldFrom.y }; render(); }
 }
 
