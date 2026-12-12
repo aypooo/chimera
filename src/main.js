@@ -81,12 +81,19 @@ function logEnd(result) {
 // 그래서 '이번 판 결과 보내기'로 코드를 복사해 메신저에 붙여넣는 방식만 쓴다. 복사가 막힌 환경에서는 코드를 상자에 띄워 직접 복사하게 한다.
 // 자동 전송은 이 화면의 보안 정책이 허용하는 곳(예: github.io 같은 일반 웹 호스팅)에서만 켠다. 아티팩트에서는 시도하지 않는다.
 const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '1974839743';
-const AUTO_OK = /(^|\.)github\.io$/.test(location.hostname);
+const IS_PAGES = /(^|\.)github\.io$/.test(location.hostname); // GitHub Pages: 구글 폼으로 전송
+let runsCol = null; // 아티팩트: 공유 저장소의 runs 컬렉션(주인만 읽음, 누구나 씀). initStore에서 채운다
+const autoOk = () => IS_PAGES || !!runsCol;
 const SHARE_KEY = 'chimera.share.v1';
 const shareOn = () => { try { return localStorage.getItem(SHARE_KEY) !== 'off'; } catch { return true; } };
 function setShareOn(v) { try { localStorage.setItem(SHARE_KEY, v ? 'on' : 'off'); } catch { /* 저장소 없음 */ } render(); }
 function autoSend(run) {
-  if (!AUTO_OK || !shareOn() || !run || S.tutRun) return;
+  if (!autoOk() || !shareOn() || !run || S.tutRun) return;
+  if (!IS_PAGES) { // 아티팩트: 저장소에 기록 한 건을 새 문서로 쓴다(판마다 문서 하나)
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    runsCol.doc(id).set({ code: runCode(run), t: Date.now(), v: RUN_LOG_VER }).then(() => { S.sendState = 'sent'; render(); }, () => { S.sendState = 'fail'; render(); });
+    return;
+  }
   fetch(FORM_POST, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ['entry.' + FORM_ENTRY]: runCode(run) }) })
     .then(() => { S.sendState = 'sent'; render(); }, () => { S.sendState = 'fail'; render(); }); // no-cors는 성공 여부를 못 읽으므로 '네트워크 오류'만 실패로 안다
 }
@@ -1221,6 +1228,7 @@ async function initStore() {
       const id = db && user ? await withTimeout(user.id(), 8000) : null;
       if (db && id) {
         dbDoc = db.collection(`data/users/${id}`).doc('chimera-save');
+        runsCol = db.collection('runs');
         const snap = await withTimeout(dbDoc.get(), 8000);
         const txt = snap && snap.exists ? snap.data().text : null;
         saveCache = newer(saveCache, txt ? parseSave(txt) : null);
@@ -2408,7 +2416,7 @@ function renderEnd() {
     <p class="dim">최종 신체: ${body}</p>
     ${S.report ? '<button data-act="report" class="big">📊 마지막 전투 기록 보기</button>' : ''}
     <p class="dim">이 판의 기록이 저장됐어요(${loadRuns().length}판). 메뉴의 ‘플레이 기록 복사’로 내보낼 수 있어요.</p>
-    ${AUTO_OK && shareOn() ? `<p class="dim">${S.sendState === 'fail' ? '⚠ 전송에 실패했어요. 아래 버튼으로 복사해 메신저로 보내 주세요.' : '이번 판 기록을 개발자에게 익명으로 자동 전송했어요(이름·계정 정보 없음).'} <button class="small" data-act="share-off2">전송 끄기</button></p>` : AUTO_OK ? `<p class="dim">기록 전송이 꺼져 있어요. <button class="small" data-act="share-on2">켜기</button></p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과 코드를 복사해 메신저로 보내 주세요(이름·계정 정보는 안 담겨요). 이 화면에서는 자동 전송이 막혀 있어요.</p>`}
+    ${autoOk() && shareOn() ? `<p class="dim">${S.sendState === 'fail' ? '⚠ 전송에 실패했어요. 아래 버튼으로 복사해 메신저로 보내 주세요.' : '이번 판 기록을 개발자에게 자동 전송했어요(이름·메일은 안 담겨요).'} <button class="small" data-act="share-off2">전송 끄기</button></p>` : autoOk() ? `<p class="dim">기록 전송이 꺼져 있어요. <button class="small" data-act="share-on2">켜기</button></p>` : `<p class="dim">테스터라면 아래 버튼으로 이번 판 결과 코드를 복사해 메신저로 보내 주세요(이름·계정 정보는 안 담겨요). 이 화면에서는 자동 전송이 막혀 있어요.</p>`}
     <button class="big" data-act="send-run">이번 판 결과 복사</button>
     <div id="send-fallback" hidden><p class="warn">복사가 막혀 있어요. 아래 글자를 전체 선택해 복사하세요.</p><textarea readonly rows="4" style="width:100%"></textarea></div>
     <p class="dim" style="font-size:11px">메신저가 어렵다면 복사한 뒤 <a href="${FORM_VIEW}" target="_blank" rel="noopener">구글 폼</a>의 '기록' 칸에 붙여넣어 제출해도 돼요.</p>
@@ -2850,6 +2858,7 @@ function confirmRestart() {
   try {
     D = await loadData();
     // 파츠 그림을 도트로 굽는다(실패하면 벡터 그림 그대로)
+    globalThis.__chimeraSend = (r) => autoSend(r); // 디버그: 기록 전송 확인용
     globalThis.__chimeraArt = { D, artSvg, partShape }; // 디버그·그림 확인용
     const css = getComputedStyle(document.documentElement);
     try { await bakePixelArt(D, (race) => css.getPropertyValue(`--${race}`).trim() || '#999'); } catch { /* 벡터로 */ }
