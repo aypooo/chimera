@@ -57,7 +57,7 @@
     ],
     "stats": {
       "dur": 2,
-      "vit": 4,
+      "vit": 3,
       "str": 1,
       "agi": -1
     },
@@ -81,7 +81,6 @@
     "stats": {
       "dur": 1,
       "agi": 2,
-      "vit": 1,
       "str": -1
     },
     "traits": [],

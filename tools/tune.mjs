@@ -244,6 +244,9 @@ export function tuneAll() {
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes('nimble')) u.traits = [...(u.traits || []), 'nimble'];
     }
   }
+  // 12/12 인간 파츠를 D랭크 일반 규칙(몸통 양수 합 약 5.5, 다리 약 3)에 맞춤: 몸통 체력 4→3, 다리 체력 1 제거. 주먹(팔 스킬)은 시작 공격 감을 위해 유지.
+  if (parts.human_torso) parts.human_torso.stats = { dur: 2, vit: 3, str: 1, agi: -1 };
+  if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
