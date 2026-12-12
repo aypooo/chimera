@@ -200,8 +200,12 @@ HANDS.gargoyle_torso = (() => {
 // 근육 덩어리 방식으로 다시 그린 것이 위의 거울 통짜(인간~가고일, 스켈레톤 제외)보다 우선한다
 Object.assign(HANDS, MUSCLE, GAUNT, BONES); // 마르고 휘어진 괴물 스타일(gauntpaint)이 다시 그 위
 
-export const HAND_IDS = Object.keys(HANDS);
+// 12/12 사용자 결정: 스켈레톤(뼈) 손 도트만 쓰고 나머지 파츠는 원본 그림 그대로 둔다.
+// 다른 종족 손 도트(HANDS 나머지)는 보관만 하고, 다시 켤 때는 HAND_ENABLED에 접두를 추가한다.
+const HAND_ENABLED = ['bone_'];
+const handOn = (id) => HAND_ENABLED.some((p) => id.startsWith(p));
+export const HAND_IDS = Object.keys(HANDS).filter(handOn);
 export function handSprite(id, ramp) {
-  const rows = HANDS[id];
+  const rows = handOn(id) ? HANDS[id] : null;
   return rows ? gridSvg(rows, ramp) : null;
 }
