@@ -50,6 +50,10 @@ let hoverSock = null; // 장기를 든 채 가리키는 소켓 { uid, i } (비�
 const buildLabel = () => { const B = globalThis.CHIMERA_BUILD; return B ? `v${B.n}${B.dirty || ''} · ${B.sha} · ${B.at} KST` : '개발 빌드'; };
 const RUNS_KEY = 'chimera.runs.v1', RUN_LOG_VER = '2026-12-12';
 let runLog = null;
+const RUNLOG_KEY = 'chimera.runlog.cur';
+// 진행 중인 판의 기록은 이어하기 때도 이어 붙이도록 따로 저장한다(예전엔 이어할 때마다 기록이 새로 시작돼 앞부분이 사라졌다)
+function stashRunLog() { try { if (runLog) localStorage.setItem(RUNLOG_KEY, JSON.stringify(runLog)); else localStorage.removeItem(RUNLOG_KEY); } catch { /* 저장 불가 */ } }
+function readRunLog() { try { const r = JSON.parse(localStorage.getItem(RUNLOG_KEY) || 'null'); return r && Array.isArray(r.fights) && !r.result ? r : null; } catch { return null; } }
 function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY) || '[]'); } catch { return []; } }
 function saveRuns(list) { try { localStorage.setItem(RUNS_KEY, JSON.stringify(list.slice(-60))); } catch { /* 저장소가 막혀 있어도 게임은 계속 */ } }
 function buildSummary(p) {
@@ -61,13 +65,13 @@ function buildSummary(p) {
 // 판 기록에 짧은 이벤트를 덧붙인다. 'f'=살점 증감[n,+/-양,이유], 'r'=보상[n,선택지,고른 것,되돌린 횟수,다시뽑기], 'a'=제단[n,행동,상세...]
 function ev(...a) {
   if (S.tutRun) return;
-  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || S.race || startRace || 'human', fights: [], result: null }; S.runLogId = runLog.id;
   (runLog.ev ||= []).push([a[0], S.fightIndex, ...a.slice(1)]);
 }
 const fleshEv = (delta, why) => { if (delta) { ev('f', delta, why); if (delta > 0 && S && !S.tutRun) S.fleshGot = (S.fleshGot || 0) + delta; } };
 function logFight(win) {
   if (S.tutRun) return;
-  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || startRace || 'human', fights: [], result: null };
+  if (!runLog) runLog = { id: Date.now().toString(36), t0: Date.now(), ver: RUN_LOG_VER, build: globalThis.CHIMERA_BUILD ? globalThis.CHIMERA_BUILD.n : 0, race: S.startRace || S.race || startRace || 'human', fights: [], result: null }; S.runLogId = runLog.id;
   const b = S.battle, p = profile();
   runLog.fights.push({ n: S.fightIndex + 1, floor: S.floor, tier: S.door?.tier, grade: S.door?.grade, enemies: S.door?.enemyIds, win, hpLeft: Math.round(Math.max(0, b.player.hp)), hpMax: p.maxHp, sec: Math.round(b.time), build: buildSummary(p) });
 }
@@ -75,7 +79,7 @@ function logEnd(result) {
   if (S.tutRun || !runLog || runLog.result) return;
   runLog.result = result; runLog.floor = S.floor; runLog.fightsWon = S.fightsWon; runLog.minutes = +((Date.now() - runLog.t0) / 60000).toFixed(1);
   runLog.finalParts = S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`);
-  const all = loadRuns(); all.push(runLog); saveRuns(all); autoSend(runLog); runLog = null;
+  const all = loadRuns(); all.push(runLog); saveRuns(all); autoSend(runLog); runLog = null; stashRunLog();
 }
 // 자동 전송은 불가능하다: 아티팩트 화면은 외부 주소로 보내는 요청(fetch·폼·이미지·iframe)을 보안 정책으로 막는다(구글 폼 전송 시험도 실패).
 // 그래서 '이번 판 결과 보내기'로 코드를 복사해 메신저에 붙여넣는 방식만 쓴다. 복사가 막힌 환경에서는 코드를 상자에 띄워 직접 복사하게 한다.
@@ -1271,6 +1275,7 @@ function autoSave() {
   if (!saveOn || !S || S.tutRun || document.getElementById('title')) return;
   if (S.phase === 'gameover' || S.phase === 'victory') { if (lastSaved !== 'x') { clearSave(); lastSaved = 'x'; } return; }
   if (S.phase === 'battle') return;
+  stashRunLog();
   const t = snapshotRun();
   if (t === lastSaved) return;
   lastSaved = t;
@@ -1285,9 +1290,11 @@ function manualSave() {
   toast(`저장했어요 · ${saveModeText().replace('저장: ', '').replace(' (자동)', '')}`);
 }
 function applySave(d) {
+  const prevLog = readRunLog();
   newRun();
   const r = structuredClone(d.run);
   Object.assign(S, r, { manual: new Set(r.manual || []), battle: null, paused: false });
+  runLog = prevLog && r.runLogId && prevLog.id === r.runLogId ? prevLog : null; // 같은 판의 기록일 때만 이어 붙인다
   if (!('race' in r)) S.race = null; // 혈통 도입 전 저장은 혈통 없이 이어한다
   S.looseArmed = 0;
   hover = null; hoverSock = null;
