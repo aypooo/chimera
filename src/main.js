@@ -876,6 +876,37 @@ function render() {
 
 // 들고 있는 파츠를 지금 가리키는 자리에 놓았을 때 몸 전체 능력치가 어떻게 바뀌는지(복제 몸으로 미리 계산)
 const CMP_ROWS = [['str', '힘', 0], ['agi', '민첩', 0], ['vit', '건강', 0], ['int', '지능', 0], ['spi', '정신', 0], ['dur', '내구', 0], ['maxHp', '체력', 0], ['def', '방어', 1], ['mdef', '마방', 1], ['eva', '회피', 0, '%'], ['speed', '속도', 2, '', '×']];
+
+// 교체 미리보기: 빠지는 파츠와 들어오는 파츠를 줄 맞춰 비교(능력치·스킬·특성·칸 수)
+function swapDiffHtml(oldQ, newQ) {
+  const info = (q) => {
+    const d = D.parts[q.id], lv = q.level || 1;
+    const ps = partStats(D, { id: q.id, level: lv, q: q.q || 0, uid: q.uid, dmg: dmgOf(q) });
+    const sk = d.skill ? { name: d.skill.name, pow: Math.round(d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) * (D.config.gradeSkillPow?.[d.grade || 'normal'] ?? 1) * 100), cd: d.skill.cd, magic: d.skill.type === 'magic', barrier: d.skill.barrier } : null;
+    const tc = {}; for (const t of [...defTraits(D, q.id), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
+    return { d, lv, ps, sk, tc, cells: partCells(D, q).length };
+  };
+  const o = info(oldQ), n = info(newQ), f1 = (v) => Math.round(v * 10) / 10;
+  const cls = (a, b) => (b > a ? 'up' : b < a ? 'dn' : '');
+  const sign = (v) => (v > 0 ? '+' : '') + f1(v);
+  const rows = [];
+  for (const k of Object.keys(STAT_NAMES)) {
+    const a = o.ps[k] || 0, b = n.ps[k] || 0;
+    if (!a && !b) continue;
+    rows.push(`<tr class="${cls(a, b)}"><th>${STAT_NAMES[k]}</th><td>${sign(a)}</td><td class="ar">→</td><td>${sign(b)}</td></tr>`);
+  }
+  const skTxt = (s) => (s ? `${s.name} <span class="dim">${s.barrier ? '보호막' : s.magic ? '마법' : '물리'} ${s.pow}% · ${s.cd}초</span>` : '<span class="dim">없음</span>');
+  if (o.sk || n.sk) rows.push(`<tr class="sk ${o.sk && n.sk ? cls(o.sk.pow, n.sk.pow) : n.sk ? 'up' : 'dn'}"><th>스킬</th><td>${skTxt(o.sk)}</td><td class="ar">→</td><td>${skTxt(n.sk)}</td></tr>`);
+  const tn = (t, c) => `<span class="trait ${c}" title="${traitDesc(t)}">${D.traits[t].name}</span>`;
+  const keys = [...new Set([...Object.keys(o.tc), ...Object.keys(n.tc)])];
+  if (keys.length) {
+    const left = keys.filter((t) => o.tc[t]).map((t) => tn(t, n.tc[t] ? '' : 'rm')).join('') || '<span class="dim">없음</span>';
+    const right = keys.filter((t) => n.tc[t]).map((t) => tn(t, o.tc[t] ? '' : 'add')).join('') || '<span class="dim">없음</span>';
+    rows.push(`<tr><th>특성</th><td>${left}</td><td class="ar">→</td><td>${right}</td></tr>`);
+  }
+  if (o.cells !== n.cells) rows.push(`<tr class="${n.cells > o.cells ? 'dn' : 'up'}"><th>칸 수</th><td>${o.cells}칸</td><td class="ar">→</td><td>${n.cells}칸</td></tr>`);
+  return `<div class="swapdiff"><div class="sdhead"><span class="sdold">− ${o.d.name}${o.lv > 1 ? ` Lv${o.lv}` : ''}</span><span class="sdnew">+ ${n.d.name}${n.lv > 1 ? ` Lv${n.lv}` : ''}</span></div><table>${rows.join('')}</table></div>`;
+}
 function compareHtml() {
   if (!S.held || S.phase === 'battle') return '';
   if (isOrgan(D, S.held) && hoverSock) { const h = compareSocketHtml(); if (h) return h; }
@@ -918,7 +949,8 @@ function compareHtml() {
     if (t.dropped) rows.push(`<span class="cmp dn">자리가 없어 몸 밖으로 밀려나는 파츠 ${t.dropped}개</span>`);
   }
   const label = tInfo ? '몸통 교체' : plan.type === 'absorb' ? `${D.parts[plan.q.id].name} Lv${plan.q.level}→${plan.q.level + 1} 강화` : plan.type === 'swap' ? `교체: ${D.parts[plan.q.id].name} 대신` : plan.type === 'socket' ? '소켓에 장착' : '장착';
-  return `<div class="cmprow"><span class="cmphead">${label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
+  const diff = !tInfo && plan.type === 'swap' ? swapDiffHtml(plan.q, held) : '';
+  return diff + `<div class="cmprow"><span class="cmphead">${diff ? '몸 전체 변화' : label}${lastPointer === 'mouse' ? '' : ' · 같은 칸을 한 번 더 탭하면 놓기'}</span>${rows.length ? rows.join('') : '<span class="cmp">능력치 변화 없음</span>'}</div>`;
 }
 
 function cmpRows(a, b) {
