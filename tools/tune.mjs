@@ -211,6 +211,7 @@ export function tuneAll() {
       sk.power = +(sk._b.power * m ** 0.7 * (dotSk ? 0.75 : 1)).toFixed(3);
       sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
     }
+    P('harpy_wing', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'flight'); }); // 비행은 날개 부위 자동 특성(autoTraits)으로 이미 붙어서 중복 제거(12/13)
     P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)

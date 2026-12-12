@@ -672,9 +672,7 @@
       "str": -1,
       "dur": 2
     },
-    "traits": [
-      "flight"
-    ],
+    "traits": [],
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "chief",
     "rank": "D",
