@@ -2276,7 +2276,7 @@
       },
       "traits": [
         "regen",
-        "regen"
+        "barrier"
       ],
       "skills": [
         {
@@ -2292,14 +2292,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -2326,8 +2318,8 @@
       },
       "traits": [
         "regen",
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier"
       ],
       "skills": [
         {
@@ -2343,14 +2335,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -2377,8 +2361,8 @@
       },
       "traits": [
         "regen",
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier"
       ],
       "skills": [
         {
@@ -2394,14 +2378,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -8439,8 +8415,10 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier",
+        "spiked",
+        "venom"
       ],
       "skills": [
         {
@@ -8457,14 +8435,6 @@
               "dur": 3
             }
           ]
-        },
-        {
-          "name": "생명의 장막",
-          "type": "magic",
-          "cd": 9,
-          "power": 2.16,
-          "base": "int",
-          "barrier": 8
         }
       ],
       "drops": [
@@ -8484,9 +8454,11 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "barrier",
+        "spiked",
+        "venom"
       ],
       "skills": [
         {
@@ -8503,14 +8475,6 @@
               "dur": 3
             }
           ]
-        },
-        {
-          "name": "생명의 장막",
-          "type": "magic",
-          "cd": 7,
-          "power": 2.376,
-          "base": "int",
-          "barrier": 8
         }
       ],
       "drops": [

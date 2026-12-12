@@ -22,4 +22,4 @@ writeFileSync(out, html);
 console.log('wrote', out, html.length, 'bytes');
 
 // 참고 문서(docs/)도 같이 다시 만든다. 프로젝트 공유 폴더가 있으면 거기에도 복사한다.
-try { execSync(`node ${new URL('./gen-docs.mjs', import.meta.url).pathname}`, { stdio: 'ignore' }); const ref = '/mnt/project-files/prototype/ref/'; if (existsSync('/mnt/project-files/prototype/')) { mkdirSync(ref, { recursive: true }); for (const f of readdirSync(new URL('../docs/', import.meta.url))) copyFileSync(new URL(`../docs/${f}`, import.meta.url), ref + f); } } catch (e) { console.log('docs 생성 건너뜀', e.message); }
+try { execSync(`node ${new URL('./gen-docs.mjs', import.meta.url).pathname}`, { stdio: 'ignore' }); execSync(`node ${new URL('./gen-race-parts.mjs', import.meta.url).pathname}`, { stdio: 'ignore' }); const ref = '/mnt/project-files/prototype/ref/'; if (existsSync('/mnt/project-files/prototype/')) { mkdirSync(ref, { recursive: true }); for (const f of readdirSync(new URL('../docs/', import.meta.url))) copyFileSync(new URL(`../docs/${f}`, import.meta.url), ref + f); } } catch (e) { console.log('docs 생성 건너뜀', e.message); }

@@ -1960,7 +1960,7 @@ function overgrowthText(n) {
 }
 
 // 특정 파츠의 스킬/내장에서만 작동하는 특성은 지금 어느 파츠에서 작동 중인지 이름만 알려 준다
-const PART_ONLY = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench', 'regen']);
+const PART_ONLY = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench', 'fear', 'regen']);
 function traitHosts(t) {
   if (!PART_ONLY.has(t) || !S.body) return '';
   const names = [...new Set(equippedAll(D, S.body).filter((q) => defTraits(D, q.id).includes(t)).map((q) => D.parts[q.id].name))];

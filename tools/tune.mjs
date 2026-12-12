@@ -158,6 +158,49 @@ export function tuneAll() {
   if (parts.skull_head) parts.skull_head.skill.power = 1.04; // 12/12 해골 머리 저주 1.56→1.04(초반 D 파츠 최고 위력이었음)
   if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12
   if (parts.slime_tooth && !(parts.slime_tooth.traits || []).includes('lifesteal')) parts.slime_tooth.traits = [...(parts.slime_tooth.traits || []), 'lifesteal']; // 12/12 슬라임 흡혈: 집어삼키기 내장(스킬 있는 내장)에 // 12/12 이프리트 팔 출혈→점화
+  // ---- 12/12 데이터 변경 묶음(사용자 요청 10건). 직사각형→모양 자동 변환·특성 정리 뒤에 마지막으로 덮어써서 genraces를 다시 돌려도 유지된다 ----
+  {
+    tr.spellpierce.desc = '[마법 전용] 이 파츠(와 소켓 장기)의 마법 스킬이 대상 마방의 {pct}%를 무시 (중첩당, 최대 {max}중첩). 몸통 장기에 달면 모든 스킬에 적용';
+    tr.pierce.desc = '이 파츠(와 소켓 장기)의 스킬이 대상 방어의 {pct}%를 무시 (중첩당, 최대 {max}중첩, 물리 방어 기준). 몸통 장기에 달면 모든 스킬에 적용';
+    tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
+    tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
+    tr.barrier = { name: '배리어', desc: '전투 시작과 {cd}초마다 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, {dur}초 지속, 최대 체력의 60%까지). 독·출혈 같은 지속 피해는 막지 못함', coef: 1.6, cd: 12, dur: 8 };
+    tr.waterproof = { name: '방수', desc: '침수에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
+    const P = (id, f) => { if (parts[id]) f(parts[id], id); };
+    const setShape = (p, shape, attach) => { delete p.shape; delete p.rectSize; delete p.attach; if (shape) { p.shape = shape; p.size = [Math.max(...shape.map((r) => r.length)), shape.length]; } if (attach) p.attach = attach; };
+    const setRect = (p, w, h) => { delete p.shape; delete p.rectSize; delete p.attach; p.size = [w, h]; };
+    // 1 펜리르: 머리 = 2×2에 한 칸을 위로 얹은 귀 모양(5칸), 몸통 2×4, 다리 4칸 ㄱ자, 팔은 끝의 1칸에서 연결. 회피·민첩·출혈 특화(힘 일부를 민첩으로)
+    P('fenrir_head', (p) => { setShape(p, ['X.', 'XX', 'XX']); p.stats = { str: 6, agi: 5, int: -1 }; p.traits = ['bleed']; });
+    P('fenrir_torso', (p) => { setRect(p, 2, 4); p.stats = { vit: 6, str: 4, agi: 6, int: -1 }; p.traits = ['nimble']; });
+    P('fenrir_leg', (p) => { setShape(p, ['XX', '.X', '.X']); p.traits = ['hardened', 'nimble']; });
+    P('fenrir_arm', (p) => { setShape(p, ['XXX', 'X..'], [0, 1, 'left']); p.stats = { str: 5, agi: 6, int: -1 }; p.traits = ['bleed', 'nimble']; });
+    // 2 리치 머리: 기절 대신 마력 관통, 6 리치 뇌: 주문 가속, 7 리치 몸통: 배리어 특성
+    P('lich_head', (p) => { p.traits = ['arcane', 'spellpierce']; });
+    P('lich_brain', (p) => { p.traits = ['quicken']; });
+    P('lich_torso', (p) => { p.traits = ['barrier']; });
+    // 3·5 드래곤: 머리 = 출혈·마력 관통 대신 공포, 심장 = 드래곤 하트(마력 관통·비전 증폭)
+    P('dragon_head', (p) => { p.traits = ['fear', 'fireproof']; });
+    P('dragon_heart', (p) => { p.name = '드래곤 하트'; p.traits = ['spellpierce', 'arcane']; });
+    // 4 타이탄: 관통 대신 괴력(힘 배율). 같은 방식으로 관통을 가진 다른 종족 팔도 바꾼다(전갈은 관통 특화라 유지)
+    for (const id of ['titan_arm', 'cyclops_arm', 'spider_foreleg', 'ogre_arm', 'manticore_arm', 'behemoth_arm']) P(id, (p) => { p.traits = p.traits.map((x) => (x === 'pierce' ? 'might' : x)); });
+    // 8·9 세계수 화신: 물리(힘) 중심, 얇고 길게, 주문 가속 빼고 맹독·가시 특화, 머리 배리어는 스킬 → 특성
+    P('worldtree_torso', (p) => { setRect(p, 2, 6); p.stats = { vit: 9, str: 7, dur: 7, agi: -1 }; p.traits = ['spiked']; });
+    P('worldtree_head', (p) => { setRect(p, 1, 4); p.stats = { str: 7, int: 7, agi: -1 }; delete p.skill; p.traits = ['barrier']; });
+    P('worldtree_arm', (p) => { setRect(p, 1, 5); p.stats = { str: 13, dur: 2, agi: -1 }; p.traits = ['venom', 'spiked']; });
+    P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
+    P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
+    P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
+    for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
+      const b = (u.skills || []).filter((s) => s.barrier);
+      if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }
+      if (u.race === 'worldtree') u.traits = [...new Set([...(u.traits || []), 'spiked', 'venom'])].filter((x) => x !== 'regen'); // 맹독 특화라 재생은 뺀다(재생+공격형 DoT 금지 규칙)
+    }
+    // 10 오크·스켈레톤 팔다리 1×3 직선, 인어 다리 → 꼬리(4칸), 침수를 막는 방수, 약탈을 다른 종족에도
+    for (const id of ['orc_arm', 'orc_leg', 'bone_arm', 'bone_leg']) P(id, (p) => setRect(p, 1, 3));
+    P('merfolk_leg', (p) => { p.slot = 'tail'; p.name = '인어 꼬리'; setShape(p, ['X', 'X', 'X', 'X'], [0, 0, 'up']); p.stats = { agi: 4, vit: 2, int: -1 }; });
+    for (const id of ['ifrit_leg', 'golem_leg', 'gargoyle_leg']) P(id, (p) => { if (!p.traits.includes('waterproof')) p.traits = [...p.traits, 'waterproof'].slice(-2); });
+    for (const id of ['kobold_arm', 'ratman_arm', 'orc_arm']) P(id, (p) => { if (!p.traits.includes('plunder')) p.traits = [...p.traits, 'plunder'].slice(-2); });
+  }
   // 12/12 가시 주력 종족 = 트렌트: 가시는 중첩된다(파츠 수만큼, 적은 특성 배열의 개수만큼). 몸통·팔에 가시, 적은 등급마다 가시 중첩이 늘어난다.
   for (const k of ['treant_torso', 'treant_arm']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])]; // 트렌트(C랭크): 가시 파츠 2개
   { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };

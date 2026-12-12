@@ -219,14 +219,15 @@ export class Battle {
     const base = s.base || (magic ? 'int' : 'str'); // 스킬 피해의 바탕: 힘·민첩·지능
     const stat = base === 'int' ? a.matk : a.atk; // 물리는 힘 기반(민첩은 회피·명중·속도)
     const nb = (k) => (s.bound ? (s.bound[k] || 0) : (a.traits[k] || 0)); // 스킬에 귀속된 특성(플레이어는 낸 파츠의 것만)
-    let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a);
+    const fz = (u) => (u.fear && u.fear.left > 0 && this.T.fear ? Math.min(0.6, (u.fear.stacks * this.T.fear.pct) / 100) : 0); // 공포: 공격력·방어력 감소
+    let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a) * (1 - fz(a));
     if (magic && a.traits.arcane) dmg *= 1 + (a.traits.arcane * this.T.arcane.pct) / 100; // 비전 증폭: 마법 전용
     if (a.traits.hunter && t.hp / t.maxHp <= this.T.hunter.hp / 100) dmg *= 1 + (a.traits.hunter * this.T.hunter.pct) / 100; // 사냥꾼: 약해진 적에게
     const crit = rnd() < Math.min(0.75, this.cfg.critChance + ((a.traits.keen || 0) * this.T.keen.pct) / 100);
     if (crit) dmg *= this.cfg.critMult;
     const C = this.cfg.defConstant;
     const ign = Math.min(0.6, (s.pierce || 0) + (magic ? Math.min(nb('spellpierce'), this.T.spellpierce.max) * this.T.spellpierce.pct : Math.min(nb('pierce'), this.T.pierce.max) * this.T.pierce.pct) / 100);
-    dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
+    dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - fz(t)) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
     if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
     if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
@@ -246,6 +247,7 @@ export class Battle {
       const RR = this.sk(a, s);
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur, RR);
       if (this.T.drench && nb('drench')) this.addChill(t);
+      if (this.T.fear && nb('fear')) this.addFear(t);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur, RR); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
@@ -276,10 +278,19 @@ export class Battle {
   addChill(u) {
     if (u.dead) return;
     const T = this.T.drench;
-    if (rnd() < this.resistOf(u, 'steadfast')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; }
+    if (rnd() < this.resistOf(u, 'steadfast') || rnd() < this.resistOf(u, 'waterproof')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; } // 방수: 침수 저항
     const st = Math.min(T.max, (u.chill && u.chill.left > 0 ? u.chill.stacks : 0) + 1);
     u.chill = { stacks: st, left: T.dur };
     this.emit('float', { u, text: `침수 ${st}`, cls: 'status' });
+  }
+  // 공포: 맞은 쪽의 공격력·방어력을 pct%씩(중첩 max) dur초 동안 깎는다. 다시 맞으면 시간이 갱신된다.
+  addFear(u) {
+    if (u.dead) return;
+    const T = this.T.fear;
+    if (rnd() < this.resistOf(u, 'steadfast')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; }
+    const st = Math.min(T.max, (u.fear && u.fear.left > 0 ? u.fear.stacks : 0) + 1);
+    u.fear = { stacks: st, left: T.dur };
+    this.emit('float', { u, text: `공포 ${st}`, cls: 'status' });
   }
   addDot(u, kind, dps, dur, R = null) {
     if (u.dead) return;
@@ -357,6 +368,18 @@ export class Battle {
 
   tickStatus(u, dt) {
     if (u.chill) { u.chill.left -= dt; if (u.chill.left <= 0) u.chill = null; }
+    if (u.fear) { u.fear.left -= dt; if (u.fear.left <= 0) u.fear = null; }
+    if (u.traits.barrier && this.T.barrier && !u.dead) { // 배리어(특성): 전투 시작과 cd초마다 자신에게 보호막. 양 = 마공(지능) × 계수 × 중첩
+      u.barrierT = (u.barrierT ?? 0) - dt;
+      if (u.barrierT <= 0) {
+        const B = this.T.barrier; u.barrierT = B.cd;
+        const amt = Math.round(u.matk * B.coef * u.traits.barrier * (u.side === 'player' ? (this.cfg.skillBase?.int?.mult ?? 1) : 1) * this.cfg.globalDamageMult);
+        const cap = Math.round(u.maxHp * (this.cfg.barrierCapPct ?? 0.6));
+        const R = this.sk(u, { name: '배리어(특성)', type: 'magic' }); R.shield += amt;
+        u.shield = Math.min(cap, Math.max(u.shield || 0, 0) + amt); u.shieldLeft = B.dur;
+        this.emit('float', { u, text: `보호막 ${amt}`, cls: 'status' });
+      }
+    }
     if (u.shield > 0 && (u.shieldLeft -= dt) <= 0) { u.shield = 0; u.shieldLeft = 0; }
     for (const b of u.buffs) b.left -= dt;
     u.buffs = u.buffs.filter((b) => b.left > 0);

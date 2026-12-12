@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키메라 · 종족별 파츠 도감</title>
+<meta name="claude:search" content="키메라 게임의 종족별 파츠 도감. 종족마다 팔·다리·머리·몸통·장기 파츠의 모양을 네모칸 격자로 그리고, 능력치·특성·스킬·종족 보너스를 카드로 정리했다. 이름 검색과 종족·랭크·부위·크기·스킬 종류·특성 필터, 종족별 능력치·스킬 합계가 있고, 특성을 누르면 설명이 뜬다. 어두운 보라 바탕의 게임 자료집 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3eff4,#17131d);--card:light-dark(#fff,#221c2b);--ink:light-dark(#1d1724,#ece4d6);--mute:light-dark(#6a6072,#a59cad);--line:light-dark(#ddd3e0,#372e42);--bone:light-dark(#8a7a5c,#e6d8b8);--teal:#1fa7a0;--red:light-dark(#b3203a,#e0465f);--good:light-dark(#2f7a46,#8fd19e);--gold:#d9a73a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#2a1f35;color:#ece4d6;padding:28px 16px 20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1,h2{font-family:"Black Han Sans",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:8px 0 0;color:#c9bfd2;max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:#c9bfd2}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block}
+.bar{position:static;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:#5b3b78;color:#fff;border-color:#5b3b78}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.nav .rb{flex:none;min-height:36px;font-size:14px;border-radius:999px;padding:0 12px}
+.rn{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;min-width:0;cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:6px}
+.count .rb{min-height:36px;border-radius:999px}
+.sum{margin-top:10px;font-size:14px;display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sum span{display:inline-block;margin:0 4px 2px 0;padding:0 7px;border-radius:5px;background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.sum span.n{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.sum span.tot{background:transparent;color:var(--ink);font-weight:700}
+section{padding:22px 0 6px}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+h2{font-size:30px}
+.rk{font-weight:700;font-size:14px;border-radius:6px;padding:1px 8px;color:#fff}
+.rk.D{background:#6d6a62}.rk.C{background:#2f7a6a}.rk.B{background:#3b5fb0}.rk.A{background:#b3203a}.rk.S{background:linear-gradient(90deg,#d9a73a,#e07bb0,#6cc3e8)}
+.bonus{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-content:start}
+.card.core{border-color:var(--gold)}
+.shape{grid-row:span 3;display:grid;gap:2px;align-self:start}
+.shape i{width:16px;height:16px;border-radius:2px}
+.shape .X{background:var(--bone)}.shape .A{background:var(--teal)}.shape .O{background:var(--red)}.shape .e{background:transparent;outline:1px dashed var(--line);outline-offset:-1px}
+.nm{font-weight:700;line-height:1.3}
+.meta{font-size:13px;color:var(--mute)}
+.meta b{color:var(--gold)}
+.st,.tr{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1}
+.st span{font-size:13px;padding:1px 7px;border-radius:5px;background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.st span.n{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.tr button{min-height:32px;font-size:13px;padding:0 9px;border-radius:999px;background:transparent}
+.sk,.ex{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.sk strong{color:var(--ink)}
+.none{padding:40px 0;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:min(92vw,460px);padding:18px}
+dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 6px}
+
+details{flex:1 1 100%}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.fg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0}.fg>span{width:3em;font-size:14px;color:var(--mute)}.fg .chips{flex:1}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px;max-width:320px}
+.count{font-size:14px;color:var(--mute);margin:14px 0 0}
+footer{padding:30px 16px;color:var(--mute);font-size:14px}
+</style></head><body>
+<header><div class="wrap">
+<h1>종족별 파츠 도감</h1>
+<p id="sub">게임 데이터에서 자동으로 뽑은 파츠 목록입니다.</p>
+<div class="legend">
+<span><i class="sw" style="background:#e6d8b8"></i>파츠가 차지하는 칸</span>
+<span><i class="sw" style="background:#1fa7a0"></i>연결점: 몸통에 닿아야 작동</span>
+<span><i class="sw" style="background:#e0465f"></i>장기(소켓에 넣음)</span>
+<span><i class="sw" style="outline:2px solid #d9a73a"></i>금테 = 핵심 파츠</span>
+</div></div></header>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="파츠·종족·특성·스킬 검색" aria-label="검색">
+<button id="reset">초기화</button>
+<details id="flt"><summary>필터 ▾ <span id="cnt"></span></summary>
+<div class="fg"><span>랭크</span><div class="chips" id="rk"></div></div>
+<div class="fg"><span>부위</span><div class="chips" id="sl"></div></div>
+<div class="fg"><span>크기</span><div class="chips" id="sz"></div></div>
+<div class="fg"><span>스킬</span><div class="chips" id="sk"></div></div>
+<div class="fg"><span>특성</span><select id="tr" aria-label="특성"><option value="">특성 전체</option></select></div>
+</details>
+</div><div class="wrap"><nav class="nav" id="nav" aria-label="종족 바로가기"></nav></div></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dd"></p><button id="df">이 특성 파츠만 보기</button> <button id="dc">닫기</button></dialog>
+<script>
+{
+const DATA = __DATA__;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TD = Object.fromEntries(DATA.traits.map((t) => [t.name, t.desc]));
+const RANKS = ['D', 'C', 'B', 'A', 'S'], SLOTS = ['머리', '팔', '몸통', '다리', '날개', '꼬리', '장기'];
+const SIZES = ['1칸', '2칸', '3칸', '4칸', '5칸', '6칸', '7~8칸', '9칸 이상'], SKS = ['물리 스킬', '마법 스킬', '스킬 없음'];
+const sizeOf = (p) => { const n = p.slot === '장기' ? p.organSlots : p.cells; return n >= 9 ? '9칸 이상' : n >= 7 ? '7~8칸' : n + '칸'; };
+const skOf = (p) => p.skill ? (p.skill.type === '마법' ? '마법 스킬' : p.skill.type === '물리' ? '물리 스킬' : p.skill.type + ' 스킬') : '스킬 없음';
+const st = { q: '', rk: new Set(), sl: new Set(), sz: new Set(), sk: new Set(), tr: '', race: '' };
+document.getElementById('sub').textContent = `${DATA.races.length}개 종족, 파츠 ${DATA.parts.length}개 · 생성 ${DATA.at} · 게임 ${DATA.version} (커밋 ${DATA.commit}) 기준. 능력치는 1레벨 값이고, 종족 보너스는 같은 종족 파츠(장기 포함)가 몸에서 작동 중인 개수 기준입니다. 종족 이름을 누르면 그 종족만 보고, 합계는 지금 보이는 파츠 기준입니다.`;
+const chip = (id, list, set) => { const el = document.getElementById(id); el.innerHTML = list.map((v) => `<button aria-pressed="false" data-v="${v}">${v}${id === 'rk' ? '랭크' : ''}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); draw(); }; };
+chip('rk', RANKS, st.rk); chip('sl', SLOTS, st.sl); chip('sz', SIZES, st.sz); chip('sk', SKS, st.sk);
+const trSel = document.getElementById('tr');
+trSel.innerHTML += DATA.traits.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((t) => `<option>${esc(t.name)}</option>`).join('');
+trSel.onchange = () => { st.tr = trSel.value; draw(); };
+if (matchMedia('(min-width:900px)').matches) document.getElementById('flt').open = true;
+document.getElementById('reset').onclick = () => { st.q = ''; document.getElementById('q').value = ''; ['rk', 'sl', 'sz', 'sk'].forEach((k) => { st[k].clear(); document.querySelectorAll(`#${k} button`).forEach((b) => b.setAttribute('aria-pressed', 'false')); }); st.tr = ''; trSel.value = ''; st.race = ''; draw(); };
+const shape = (p) => { const w = p.grid[0].length; const cls = p.slot === '장기' ? 'O' : null; return `<div class="shape" style="grid-template-columns:repeat(${w},16px)" aria-label="${p.cells}칸">${p.grid.map((r) => [...r].map((c) => `<i class="${c === '.' ? 'e' : cls || c}"></i>`).join('')).join('')}</div>`; };
+const skill = (k) => k ? `<div class="sk">스킬 <strong>${esc(k.name)}</strong> · ${esc(k.type)}${k.base ? `(${esc(k.base)})` : ''} · 쿨타임 ${k.cd}초 · 위력 ${k.power}${k.hits > 1 ? ` × ${k.hits}회` : ''}${k.acc != null ? ` · 명중 ${k.acc}` : ''}${k.sure ? ' · 필중' : ''}${k.desc ? ` — ${esc(k.desc)}` : ''}</div>` : '';
+const card = (p) => {
+  const size = p.slot === '장기' ? `장기 칸 ${p.organSlots}` : `${p.cells}칸`;
+  const ex = [p.socket && `소켓: ${p.socket}`, p.taken && `큰 파츠: 받는 피해 +${p.taken}%`, p.scout && '정찰 가능'].filter(Boolean).join(' · ');
+  return `<article class="card${p.core ? ' core' : ''}">${shape(p)}<div class="nm">${esc(p.name)}</div><div class="meta">${esc(p.slot)} · ${size} · ${esc(p.grade)}${p.core ? ' · <b>핵심</b>' : ''}</div><div></div>
+  <div class="st">${p.stats.map(([k, v]) => `<span class="${v < 0 ? 'n' : ''}">${esc(k)} ${v > 0 ? '+' : ''}${v}</span>`).join('')}</div>
+  ${p.traits.length ? `<div class="tr">${p.traits.map((t) => `<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+  ${skill(p.skill)}${ex ? `<div class="ex">${esc(ex)}</div>` : ''}</article>`;
+};
+const STO = ['힘', '민첩', '지능', '건강', '내구', '정신'];
+const sums = (ps) => {
+  const t = {}; ps.forEach((p) => p.stats.forEach(([k, v]) => (t[k] = (t[k] || 0) + v)));
+  const tot = Object.values(t).reduce((a, b) => a + b, 0);
+  const sk = ps.filter((p) => p.skill), ph = sk.filter((p) => p.skill.type === '물리'), mg = sk.filter((p) => p.skill.type === '마법');
+  const pw = (l) => l.reduce((a, p) => a + p.skill.power * p.skill.hits, 0), dps = (l) => l.reduce((a, p) => a + p.skill.power * p.skill.hits / p.skill.cd, 0);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return `<div class="sum"><div><b>능력치 합</b> (파츠 ${ps.length}개) ${STO.filter((k) => t[k] != null).map((k) => `<span class="${t[k] < 0 ? 'n' : ''}">${k} ${t[k] > 0 ? '+' : ''}${r2(t[k])}</span>`).join('')} <span class="tot">총합 ${r2(tot)}</span></div>
+  <div><b>스킬 합</b> ${sk.length}개 (물리 ${ph.length} · 마법 ${mg.length}${sk.length - ph.length - mg.length ? ` · 기타 ${sk.length - ph.length - mg.length}` : ''}) · 위력 합 ${r2(pw(sk))} (물리 ${r2(pw(ph))} · 마법 ${r2(pw(mg))}) · 초당 위력 합 ${r2(dps(sk))}</div></div>`;
+};
+const hay = (p, r) => [p.name, r.name, p.slot, ...p.traits, p.skill?.name || ''].join(' ').toLowerCase();
+const byRace = {}; DATA.parts.forEach((p) => (byRace[p.race] ??= []).push(p));
+const order = DATA.races.slice().sort((a, b) => (a.id === 'human' ? -1 : b.id === 'human' ? 1 : RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank)));
+const SO = Object.fromEntries(SLOTS.map((s, i) => [s, i]));
+function draw() {
+  const q = st.q.trim().toLowerCase();
+  const out = [], nav = []; let total = 0;
+  for (const r of order) {
+    if (st.rk.size && !st.rk.has(r.rank)) continue;
+    const ps = (byRace[r.id] || []).filter((p) => (!st.sl.size || st.sl.has(p.slot)) && (!st.sz.size || st.sz.has(sizeOf(p))) && (!st.sk.size || st.sk.has(skOf(p))) && (!st.tr || p.traits.includes(st.tr)) && (!q || hay(p, r).includes(q))).sort((a, b) => SO[a.slot] - SO[b.slot]);
+    if (!ps.length) continue;
+    nav.push(`<button class="rb" data-race="${r.id}" aria-pressed="${st.race === r.id}">${esc(r.name)}</button>`);
+    if (st.race && st.race !== r.id) continue;
+    total += ps.length;
+    out.push(`<section id="r-${r.id}"><div class="rh"><h2><button class="rn" data-race="${r.id}" title="이 종족만 보기">${esc(r.name)}</button></h2><span class="rk ${r.rank}">${r.rank}랭크</span><span class="bonus">${r.bonus.length ? '종족 보너스 ' + r.bonus.map(esc).join(' / ') : ''}</span></div>${sums(ps)}<div class="grid">${ps.map(card).join('')}</div></section>`);
+  }
+  const n = st.rk.size + st.sl.size + st.sz.size + st.sk.size + (st.tr ? 1 : 0) + (st.race ? 1 : 0);
+  document.getElementById('cnt').textContent = n ? `(${n}개 적용)` : '';
+  document.getElementById('main').innerHTML = `<p class="count">${st.race ? `<button class="rb" data-race="" aria-pressed="true">${esc(order.find((r) => r.id === st.race).name)}만 보는 중 ✕</button> ` : ''}파츠 ${total}개${st.tr ? ` · 특성 ‘${esc(st.tr)}’: ${esc(TD[st.tr] || '')}` : ''}</p>` + (out.join('') || '<p class="none">조건에 맞는 파츠가 없어요.</p>');
+  document.getElementById('nav').innerHTML = nav.join('');
+}
+document.getElementById('q').oninput = (e) => { st.q = e.target.value; draw(); };
+const dlg = document.getElementById('dlg');
+const pickRace = (e) => { const b = e.target.closest('[data-race]'); if (!b) return false; const id = b.dataset.race; st.race = st.race === id ? '' : id; draw(); scrollTo({ top: document.getElementById('main').offsetTop - 10 }); return true; };
+document.getElementById('nav').onclick = pickRace;
+document.getElementById('main').onclick = (e) => { if (pickRace(e)) return; const b = e.target.closest('[data-t]'); if (!b) return; document.getElementById('dt').textContent = b.dataset.t; document.getElementById('dd').textContent = TD[b.dataset.t] || '설명 없음'; dlg.showModal(); };
+document.getElementById('dc').onclick = () => dlg.close();
+document.getElementById('df').onclick = () => { st.tr = document.getElementById('dt').textContent; trSel.value = st.tr; dlg.close(); draw(); document.getElementById("main").scrollIntoView(); };
+document.getElementById('foot').textContent = '이 페이지는 손으로 쓴 문서가 아니라 게임 데이터(parts.json 등)에서 스크립트로 만든 것입니다. 게임이 바뀌면 다시 만들어야 최신이 됩니다.';
+draw();
+}
+</script></body></html>

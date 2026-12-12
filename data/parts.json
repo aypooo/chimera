@@ -239,8 +239,8 @@
     "race": "orc",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 3,
@@ -248,7 +248,8 @@
       "agi": -1
     },
     "traits": [
-      "frenzy"
+      "frenzy",
+      "plunder"
     ],
     "skill": {
       "name": "내려찍기",
@@ -260,15 +261,7 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "core": true
   },
   "orc_head": {
     "name": "오크 머리",
@@ -317,9 +310,7 @@
       "dur": 2,
       "int": -1
     },
-    "traits": [
-      "hunter"
-    ],
+    "traits": [],
     "sockets": {
       "type": "torso",
       "count": 3
@@ -333,8 +324,8 @@
     "race": "orc",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 3
@@ -344,15 +335,7 @@
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shape": [
-      "XX",
-      "X."
-    ]
+    "core": false
   },
   "orc_heart": {
     "name": "오크 심장",
@@ -467,8 +450,8 @@
     "race": "skeleton",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 4,
@@ -480,15 +463,7 @@
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shape": [
-      "XX",
-      "X."
-    ]
+    "core": false
   },
   "bone_marrow": {
     "name": "검은 골수",
@@ -1174,7 +1149,8 @@
       "int": -1
     },
     "traits": [
-      "steadfast"
+      "steadfast",
+      "waterproof"
     ],
     "grade": "elite",
     "rank": "C",
@@ -1646,7 +1622,8 @@
   },
   "dryad_head": {
     "traits": [
-      "quicken"
+      "quicken",
+      "barrier"
     ],
     "name": "드라이어드 머리",
     "race": "dryad",
@@ -1665,15 +1642,7 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "skill": {
-      "name": "수호 결계",
-      "type": "magic",
-      "cd": 8,
-      "power": 2.4,
-      "base": "int",
-      "barrier": 6
-    }
+    "core": false
   },
   "dryad_torso": {
     "traits": [],
@@ -2709,7 +2678,7 @@
     "rank": "B",
     "core": true,
     "traits": [
-      "pierce",
+      "might",
       "sure"
     ],
     "rectSize": [
@@ -3030,7 +2999,7 @@
     },
     "traits": [
       "venom",
-      "pierce"
+      "might"
     ],
     "skill": {
       "name": "독침",
@@ -3069,7 +3038,7 @@
   },
   "ogre_arm": {
     "traits": [
-      "pierce"
+      "might"
     ],
     "name": "오우거 팔",
     "race": "ogre",
@@ -3425,7 +3394,7 @@
   },
   "manticore_arm": {
     "traits": [
-      "pierce",
+      "might",
       "frenzy"
     ],
     "name": "맨티코어 앞발",
@@ -3518,7 +3487,8 @@
   },
   "gargoyle_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "waterproof"
     ],
     "name": "가고일 짧은 다리",
     "race": "gargoyle",
@@ -4085,7 +4055,8 @@
       "int": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "plunder"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4406,7 +4377,9 @@
       "str": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "plunder"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4610,16 +4583,16 @@
     "gen": true
   },
   "merfolk_leg": {
-    "name": "인어 다리",
+    "name": "인어 꼬리",
     "race": "merfolk",
-    "slot": "leg",
+    "slot": "tail",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
-      "agi": 3,
-      "vit": 1,
+      "agi": 4,
+      "vit": 2,
       "int": -1
     },
     "traits": [
@@ -4629,9 +4602,16 @@
     "rank": "D",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
+    "shape": [
+      "X",
+      "X",
+      "X",
+      "X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
     ]
   },
   "merfolk_heart": {
@@ -6223,7 +6203,8 @@
       "str": -1
     },
     "traits": [
-      "fireproof"
+      "fireproof",
+      "waterproof"
     ],
     "grade": "normal",
     "rank": "B",
@@ -6866,7 +6847,7 @@
     },
     "traits": [
       "stun",
-      "pierce"
+      "might"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7752,8 +7733,8 @@
     "race": "asura",
     "slot": "arm",
     "size": [
-      1,
-      4
+      3,
+      2
     ],
     "stats": {
       "str": 7,
@@ -7779,6 +7760,10 @@
     "rectSize": [
       1,
       4
+    ],
+    "shape": [
+      "XX",
+      ".XX"
     ]
   },
   "asura_arm2": {
@@ -8265,8 +8250,7 @@
       "agi": -1
     },
     "traits": [
-      "bleed",
-      "spellpierce",
+      "fear",
       "fireproof"
     ],
     "grade": "normal",
@@ -8419,7 +8403,7 @@
     "gen": true
   },
   "dragon_heart": {
-    "name": "드래곤 심장",
+    "name": "드래곤 하트",
     "race": "dragon",
     "slot": "organ",
     "size": [
@@ -8430,7 +8414,8 @@
       "vit": 7
     },
     "traits": [
-      "fireproof"
+      "spellpierce",
+      "arcane"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8529,7 +8514,7 @@
       "agi": -1
     },
     "traits": [
-      "pierce",
+      "might",
       "steadfast"
     ],
     "grade": "normal",
@@ -8608,16 +8593,18 @@
     "race": "worldtree",
     "slot": "torso",
     "size": [
-      4,
-      4
+      2,
+      6
     ],
     "stats": {
       "vit": 9,
-      "spi": 7,
+      "str": 7,
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8632,16 +8619,16 @@
     "race": "worldtree",
     "slot": "head",
     "size": [
-      3,
-      3
+      1,
+      4
     ],
     "stats": {
-      "spi": 10,
-      "int": 6,
+      "str": 7,
+      "int": 7,
       "agi": -1
     },
     "traits": [
-      "quicken"
+      "barrier"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8650,14 +8637,6 @@
       "type": "head",
       "count": 1
     },
-    "skill": {
-      "name": "생명의 장막",
-      "type": "magic",
-      "cd": 9,
-      "power": 2.16,
-      "base": "int",
-      "barrier": 8
-    },
     "gen": true
   },
   "worldtree_arm": {
@@ -8665,15 +8644,18 @@
     "race": "worldtree",
     "slot": "arm",
     "size": [
-      2,
-      4
+      1,
+      5
     ],
     "stats": {
-      "spi": 9,
-      "str": 6,
+      "str": 13,
+      "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "venom",
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8692,8 +8674,8 @@
     "race": "worldtree",
     "slot": "leg",
     "size": [
-      2,
-      4
+      1,
+      5
     ],
     "stats": {
       "vit": 8,
@@ -8701,7 +8683,7 @@
       "agi": -1
     },
     "traits": [
-      "clot"
+      "spiked"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8721,7 +8703,7 @@
     },
     "traits": [
       "antidote",
-      "clot"
+      "spiked"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8761,7 +8743,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8785,8 +8769,8 @@
       "agi": -1
     },
     "traits": [
-      "stun",
-      "arcane"
+      "arcane",
+      "spellpierce"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8888,7 +8872,9 @@
     "stats": {
       "int": 8
     },
-    "traits": [],
+    "traits": [
+      "quicken"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,
@@ -8900,16 +8886,18 @@
     "race": "fenrir",
     "slot": "torso",
     "size": [
-      3,
-      3
+      2,
+      4
     ],
     "stats": {
       "vit": 6,
-      "str": 6,
-      "agi": 4,
+      "str": 4,
+      "agi": 6,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8924,12 +8912,12 @@
     "race": "fenrir",
     "slot": "head",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
-      "str": 8,
-      "agi": 3,
+      "str": 6,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -8951,13 +8939,10 @@
       "acc": 80
     },
     "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
     "shape": [
-      ".XX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "fenrir_arm": {
@@ -8969,13 +8954,13 @@
       2
     ],
     "stats": {
-      "str": 7,
-      "agi": 4,
+      "str": 5,
+      "agi": 6,
       "int": -1
     },
     "traits": [
       "bleed",
-      "hunter"
+      "nimble"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8989,13 +8974,14 @@
       "hits": 3
     },
     "gen": true,
-    "rectSize": [
-      1,
-      4
-    ],
     "shape": [
       "XXX",
       "X.."
+    ],
+    "attach": [
+      0,
+      1,
+      "left"
     ]
   },
   "fenrir_leg": {
@@ -9004,7 +8990,7 @@
     "slot": "leg",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "agi": 8,
@@ -9019,13 +9005,10 @@
     "rank": "S",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "shape": [
       "XX",
-      "X."
+      ".X",
+      ".X"
     ]
   },
   "fenrir_heart": {
