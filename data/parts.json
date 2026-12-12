@@ -370,9 +370,7 @@
       "int": 3,
       "str": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "skill": {
       "name": "뼈 가시",
       "type": "magic",
