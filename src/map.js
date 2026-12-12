@@ -128,15 +128,20 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   // 몸통은 시작 종족에 고정(12/12 혈통 규칙): 전리품에 나오지 않는다
   const others = pool.filter((id) => !isTorso(id));
   const base0 = others.length ? others : pool.filter((id) => !isTorso(id));
-  // 잡은 적 등급보다 높은 등급 파츠는 나오지 않는다(일반→일반, 정예→정예까지, 우두머리→영웅까지, 보스→전부). 후보가 모자라면 제한을 푼다.
-  const capped = base0.filter((id) => gi(id) <= topIdx);
-  const base = capped.length >= n ? capped : [...capped, ...base0.filter((id) => gi(id) > topIdx).sort((x, y) => gi(x) - gi(y))].slice(0, Math.max(n, capped.length)); // 모자라면 가장 낮은 위 등급부터 채운다
+  // 일반 칸은 일반 등급 파츠만(모자라면 낮은 위 등급부터 채움). 정예 이상 파츠는 아래 rewardGradeTable의 확률 칸으로만 나온다.
+  const normals = base0.filter((id) => gi(id) === 0);
+  const base = normals.length >= n ? normals : [...normals, ...base0.filter((id) => gi(id) > 0).sort((x, y) => gi(x) - gi(y))].slice(0, Math.max(n, normals.length));
   const used = new Set(out.map((r) => r.id));
-  // 보장: 적 등급에 걸맞은 파츠 하나
-  if (topIdx >= 1 && base.length && Math.random() < (cfg.rewardGradeChance?.[topGrade] ?? 1)) { // 항상이 아니라 확률로(config.rewardGradeChance)
-    const maxG = Math.max(...base.map(gi)), want = Math.min(topIdx, maxG);
-    const cand = base.filter((id) => gi(id) === want && !used.has(id));
-    if (cand.length) { const id = pick(cand); out.push(mk(id)); used.add(id); }
+  // 적 등급 파츠: 확률(chance)로 한 칸을 등급 비율(mix)대로 뽑는다(예: 정예 적=정예만, 보스=정예~영웅~초월 비율). 그 등급 파츠가 없으면 한 단계씩 낮춘다.
+  const GT = cfg.rewardGradeTable?.[topGrade];
+  if (GT && base0.length && Math.random() < GT.chance) {
+    const names = Object.keys(GI);
+    let r = Math.random() * Object.values(GT.mix).reduce((a, b) => a + b, 0), g = 'elite';
+    for (const [k, v] of Object.entries(GT.mix)) { r -= v; if (r < 0) { g = k; break; } }
+    for (let w = names.indexOf(g); w >= 1; w--) {
+      const cand = base0.filter((id) => gi(id) === w && !used.has(id));
+      if (cand.length) { const id = pick(cand); out.push(mk(id)); used.add(id); break; }
+    }
   }
   const potion = out.length < n && Math.random() < cfg.potionChance;
   const wts = cfg.rewardGradeWeight || { normal: 1, elite: 3, chief: 6, transcend: 10 };

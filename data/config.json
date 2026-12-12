@@ -1712,10 +1712,28 @@
     "vampire",
     "lich"
   ],
-  "rewardGradeChance": {
-    "_comment": "정예 이상 적을 잡았을 때 그 등급(정예=정예 파츠, 우두머리=영웅 파츠, 보스=초월) 파츠가 보상에 끼는 확률. 못 끼면 평범하게 뽑힘",
-    "elite": 0.5,
-    "chief": 0.5,
-    "transcend": 0.5
+  "rewardGradeTable": {
+    "_comment": "정예 이상 적을 잡았을 때 등급 파츠가 보상에 끼는 확률(chance)과 그 파츠 등급의 비율(mix). 파츠에 초월 등급이 없으면 한 단계 아래로 대신한다. 못 끼면 평범하게 뽑힘.",
+    "elite": {
+      "chance": 0.25,
+      "mix": {
+        "elite": 1
+      }
+    },
+    "chief": {
+      "chance": 0.3,
+      "mix": {
+        "elite": 0.6,
+        "chief": 0.4
+      }
+    },
+    "transcend": {
+      "chance": 0.4,
+      "mix": {
+        "elite": 0.5,
+        "chief": 0.35,
+        "transcend": 0.15
+      }
+    }
   }
 }

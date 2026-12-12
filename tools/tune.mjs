@@ -194,6 +194,17 @@ export function tuneAll() {
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
     P('orc_torso', (p) => { setRect(p, 2, 3); }); // 오크 몸통 3×3 → 2×3(12/13 요청, 능력치·소켓은 그대로)
     P('bone_arm', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'bleed'); }); // 스켈레톤 팔 출혈 제거(12/13 요청)
+    // 파츠 스킬을 랭크·등급이 오를수록 강하게(12/13): 초당 피해 배수 = 랭크 × 등급. 위력(power)에 m^0.7, 쿨타임(cd)에 m^-0.3로 나눠 반영.
+    // 되풀이 실행해도 겹치지 않게 처음 값을 skill._b에 저장해 두고 항상 그 값에서 계산한다.
+    const RANK_M = { D: 1, C: 1.2, B: 1.45, A: 1.7, S: 2 }, GRADE_M = { normal: 1, elite: 1.12, chief: 1.25, transcend: 1.4 };
+    for (const d of Object.values(parts)) {
+      const sk = d && d.slot && d.slot !== 'organ' ? d.skill : null;
+      if (!sk || (sk.type !== 'phys' && sk.type !== 'magic') || sk.barrier) continue;
+      if (!sk._b) sk._b = { power: sk.power, cd: sk.cd };
+      const m = (RANK_M[d.rank || 'D'] ?? 1) * (GRADE_M[d.grade || 'normal'] ?? 1);
+      sk.power = +(sk._b.power * m ** 0.7).toFixed(3);
+      sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
+    }
     P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
