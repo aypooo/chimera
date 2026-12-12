@@ -46,7 +46,7 @@ export function stageMult(D, ctx) {
     else if (k < E.rampUntil) em = E.easy + (1 - E.easy) * ((k - E.easyFights) / (E.rampUntil - E.easyFights));
   }
   const ema = 1 + (em - 1) * (E?.atkShare ?? 1); // 공격에는 완화를 일부만
-  return { hp: lerp(row.hp) * em * (ctx.boss ? (row.bossHpRel ?? 1) : 1), atk: lerp(row.atk) * ema, def: lerp(row.def), dot: (row.dot ? lerp(row.dot) : 1) * (1 + (em - 1) * (E?.dotShare ?? 1)), dotDelay: row.dotDelay || 0 }; // dot: 적이 거는 출혈·독·화상 피해 배수(직접 피해와 같이 층·초반 완화를 받는다)
+  return { hp: lerp(row.hp) * em * (ctx.boss ? (row.bossHpRel ?? 1) : 1), atk: lerp(row.atk) * ema, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
@@ -65,7 +65,7 @@ export function enemyUnit(D, id, ctx) {
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
   if (traits.nimble && D.traits.nimble) c.eva = Math.min(D.config.derive.evaCap, c.eva + traits.nimble * D.traits.nimble.eva); // 날렵함: 회피 +eva%p(중첩당). 플레이어는 body.js의 특성 mods로 반영
   if (ctx.boss && D.config.difficulty.boss) { const B = D.config.difficulty.boss, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, dotMult: st.dot, dotDelay: st.dotDelay, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
 }
 
 export class Battle {
@@ -253,7 +253,7 @@ export class Battle {
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);
-        else this.addDot(t, e.type, e.dps * (a.dotMult ?? 1), e.dur, RR, a.dotDelay || 0);
+        else this.addDot(t, e.type, e.dps, e.dur, RR);
       }
     }
     if (a.traits.execution && !t.dead && t.hp / t.maxHp <= this.T.execution.pct / 100) {
@@ -292,14 +292,15 @@ export class Battle {
     u.fear = { stacks: st, left: T.dur };
     this.emit('float', { u, text: `공포 ${st}`, cls: 'status' });
   }
-  addDot(u, kind, dps, dur, R = null, delay = 0) { // delay: 걸린 뒤 이 초가 지나야 피해가 시작(층별 완화, 지속 시간은 그 뒤부터 센다)
+  addDot(u, kind, dps, dur, R = null) {
     if (u.dead) return;
     const res = this.resistOf(u, { poison: 'antidote', bleed: 'clot', burn: 'fireproof' }[kind]);
     if (res >= 1) return;
     dps *= 1 - res;
     const same = u.dots.filter((d) => d.kind === kind);
     if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
-    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R, wait: delay });
+    const tick = this.T[{ poison: 'venom', bleed: 'bleed', burn: 'ignite' }[kind]]?.tick || 1; // 트레잇에 적힌 피해 간격(초)
+    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R, tick, timer: 0, acc: 0 });
   }
 
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
@@ -385,10 +386,13 @@ export class Battle {
     u.buffs = u.buffs.filter((b) => b.left > 0);
     let dot = 0;
     for (const d of u.dots) {
-      if (d.wait > 0) { d.wait -= dt; continue; } // 시작 지연 중
       const step = Math.min(dt, d.left);
-      dot += d.dps * step; if (d.R) d.R.dot += d.dps * step;
-      { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.dps * step; }
+      d.acc += d.dps * step; d.timer += step; // 피해는 tick초마다 모아서 한 번에 준다(끝날 때 못 채운 간격의 피해는 사라진다)
+      if (d.timer >= d.tick - 1e-9) {
+        dot += d.acc; if (d.R) d.R.dot += d.acc;
+        { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.acc; }
+        d.acc = 0; d.timer = 0;
+      }
       d.left -= dt;
     }
     u.dots = u.dots.filter((d) => d.left > 0);
