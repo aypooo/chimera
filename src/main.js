@@ -453,6 +453,7 @@ function torsoGuard() {
   return false;
 }
 function headGuard() { if (!torsoGuard()) return false; if (liveHeads().length) return true; toast('머리가 하나는 있어야 해요. 머리 파츠를 몸통에 붙이세요'); return false; }
+let sacBypass = false; // 제단에서 후보 선택 대신 평소처럼 집기(들기 버튼)
 function cellClick(g, x, y) {
   if (S.phase === 'battle') return;
   const G = gridOf(g);
@@ -467,7 +468,7 @@ function cellClick(g, x, y) {
     return;
   }
   if (S.levelPick) { if (q) levelPick(q); return; }
-  if (sacPhase() && !S.held) { if (q) sacSelect(q); return; }
+  if (sacPhase() && !S.held && !sacBypass && S.sacReq !== -1 && q && sacCandidates().includes(q)) { sacSelect(q); return; } // 제단이 원하는 파츠만 '바칠 후보'로 고르고, 나머지·이미 바친 뒤에는 평소처럼 집어 교체·보관할 수 있다
   if (S.held) {
     const plan = planDrop(g, x, y);
     if (!plan) { toast(isOrgan(D, S.held) ? '장기는 몸통·머리 파츠의 소켓이나 몸 밖 바닥에 놓아요' : '여기에는 놓을 수 없어요'); return; }
@@ -604,7 +605,7 @@ function socketTap(g, hostUid, i) {
   if (!host) return;
   const organ = host.organs[i];
   if (S.levelPick) { levelPick(organ || host); return; }
-  if (sacPhase() && !S.held) { if (organ) sacSelect(organ); else toast('빈 소켓이에요. 바칠 장기나 파츠를 누르세요'); return; }
+  if (sacPhase() && !S.held && !sacBypass && S.sacReq !== -1 && organ && sacCandidates().includes(organ)) { sacSelect(organ); return; }
   if (S.unlockMode) { toast('몸 바깥쪽 점선 칸을 누르세요'); return; }
   if (S.held && isOrgan(D, S.held)) { socketInsert(host, i); return; }
   if (S.held) { cellClick(g, host.x, host.y); return; }
@@ -2136,7 +2137,7 @@ const reqText = () => (S.sacReq === -1 ? '이미 제물을 받았어요(떠나�
 function sacBarHtml() {
   const q = S.sacPick ? sacCandidates().find((x) => x.uid === S.sacPick) : null;
   const info = q ? `<div class="sacinfo"><b>${D.parts[q.id].name}</b> <span class="dim">Lv${q.level || 1}${isOrgan(D, q) ? ' · 장기' : ` · ${sacCells(q)}칸`}</span></div>
-      <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 바치고 살점 +${D.config.sacrifice.fixedFlesh ?? 1}</button></div>`
+      <div class="sacbtns"><button data-act="sac" data-uid="${q.uid}" data-mode="flesh">🩸 바치고 살점 +${D.config.sacrifice.fixedFlesh ?? 1}</button><button data-act="sac-hold" data-uid="${q.uid}">✋ 들기(교체·보관)</button></div>`
     : `<div class="sacinfo dim">제단이 원하는 것: <b>${reqText()}</b>. 장비창에서 눌러 고르세요(붉은 점선 = 바칠 수 있음)</div>`;
   const intro = `<div class="sacintro"><b>🩸 제물의 제단</b><div class="dim">제단이 <b>${reqText()}</b>를 원해요. 바치면 <b>살점 ${D.config.sacrifice.fixedFlesh ?? 1}개</b>를 줘요. 몸통은 바칠 수 없어요.</div></div>`;
   return `<div class="sacbar">${intro}${info}<button data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
@@ -2145,6 +2146,17 @@ function renderSacrifice() {
   return `<h2>🩸 제물의 제단</h2><p class="dim flavor">"몸의 일부를 바치면 제단이 대가를 돌려준다."</p>${hpStrip()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : `<p class="dim">제단이 원하는 것: <b>${reqText()}</b>. 장비창에서 눌러 고른 뒤 바치면 살점 ${D.config.sacrifice.fixedFlesh ?? 1}개를 받아요.</p>`}
     <div class="reroll-row"><button class="big" data-act="event-leave" ${S.held ? 'disabled' : ''}>떠나기</button></div>`;
+}
+// 제단에서 고른 파츠를 바치지 않고 집어 든다(다른 파츠와 교체하거나 보관함에 넣을 때)
+function sacHold(uid) {
+  const q = sacAll().find((x) => x.uid === uid);
+  if (!q || S.held) return;
+  S.sacPick = null;
+  sacBypass = true;
+  try {
+    const host = S.body.parts.find((h) => h.organs.includes(q));
+    if (host) socketTap('body', host.uid, host.organs.indexOf(q)); else cellClick('body', q.x, q.y);
+  } finally { sacBypass = false; }
 }
 function doSacrifice(uid) {
   if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; }
@@ -2536,6 +2548,7 @@ function bindEvents() {
         rotate: rotateHeld, flip: flipHeld, swap: () => { if (S.held && isOrgan(D, S.held) && hoverSock) { const hs = hoverSock; socketTap('body', hs.uid, hs.i); } else if (hover) cellClick(hover.g, hover.x, hover.y); }, stash: stashHeld, trash: trashOrCancel, confirm: confirmReward,
         suture: doSuture,
         sac: () => doSacrifice(Number(actEl.dataset.uid)),
+        'sac-hold': () => sacHold(Number(actEl.dataset.uid)),
         repair: () => repairPart(),
         report: () => openReport(),
         'report-close': () => { const el = $('#rpt'); if (el) el.hidden = true; },
