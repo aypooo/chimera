@@ -1607,7 +1607,7 @@ function showRacePicker(fromRestart = false) {
   document.getElementById('racepick')?.remove();
   const cards = meta.races.filter((r) => D.config.bloodlines?.[r]).map((r) => {
     const B = D.config.bloodlines[r];
-    return `<button class="racecard race-${r}" data-act="race-pick" data-startrace="${r}"><b class="rc-name">${RACE_NAMES[r]}</b><span class="rc-bl">${B.name}</span><span class="rc-desc">${bloodlineLines(D, r).map((l) => `<span>• ${l}</span>`).join('')}</span></button>`;
+    return `<button class="racecard race-${r}" data-act="race-pick" data-startrace="${r}"><b class="rc-name">${RACE_NAMES[r]}</b><span class="rc-desc">${bloodlineLines(D, r).map((l) => `<span>• ${l}</span>`).join('')}</span></button>`;
   }).join('');
   const el = document.createElement('div');
   el.id = 'racepick';
@@ -1955,7 +1955,7 @@ function bloodlineCardHtml(p) {
   let live = '';
   if (B.adapt) live = `<span class="bl-live ${p.bl.adapt ? 'on' : ''}">지금 ${p.bl.kinds}종 → 주는 피해 ${p.bl.adapt ? `+${Math.round(p.bl.adapt * 100)}% 켜짐` : `+0% (${B.adapt[0][0]}종부터)`}</span>`;
   if (B.durMult) live = `<span class="bl-live on">내구 ${Math.round(p.stats.dur)} (원래 대비 -${Math.round((1 - B.durMult) * 100)}%)</span>`;
-  return `<div class="blcard race-${id}"><b class="bl-name">🩸 ${B.name}</b> <span class="dim">(${RACE_NAMES[id]})</span>${live}<div class="bl-lines">${bloodlineLines(D, id).map((l) => `<span>• ${l}</span>`).join('')}</div></div>`;
+  return `<div class="blcard race-${id}"><b class="bl-name">🩸 ${RACE_NAMES[id]}</b>${live}<div class="bl-lines">${bloodlineLines(D, id).map((l) => `<span>• ${l}</span>`).join('')}</div></div>`;
 }
 // 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
 function infoBarHtml(p) {
