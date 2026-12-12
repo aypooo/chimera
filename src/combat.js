@@ -104,6 +104,7 @@ export class Battle {
     let s = u.speed * (this.mods.speedMult || 1);
     s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
     if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
+    if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 침수: 충전 속도 감소 = 쿨타임이 길어짐
     return s;
   }
   evaOf(u) {
@@ -242,6 +243,7 @@ export class Battle {
       s._fxDone = true;
       const RR = this.sk(a, s);
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur, RR);
+      if (this.T.drench && nb('drench')) this.addChill(t);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur, RR); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
@@ -267,6 +269,15 @@ export class Battle {
     let any = false;
     for (const s of t.skills) if (!s.ready && s.t > 0) { s.t = 0; any = true; }
     this.emit('float', { u: t, text: any ? '쿨 초기화' : '기절', cls: 'status' });
+  }
+  // 침수(물 속성): 맞은 쪽의 충전 속도를 pct%씩(중첩 max) dur초 동안 늦춘다. 다시 맞으면 시간이 갱신된다.
+  addChill(u) {
+    if (u.dead) return;
+    const T = this.T.drench;
+    if (rnd() < this.resistOf(u, 'steadfast')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; }
+    const st = Math.min(T.max, (u.chill && u.chill.left > 0 ? u.chill.stacks : 0) + 1);
+    u.chill = { stacks: st, left: T.dur };
+    this.emit('float', { u, text: `침수 ${st}`, cls: 'status' });
   }
   addDot(u, kind, dps, dur, R = null) {
     if (u.dead) return;
@@ -343,6 +354,7 @@ export class Battle {
   reviveNote(u) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; u.lowEvents.push(C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
 
   tickStatus(u, dt) {
+    if (u.chill) { u.chill.left -= dt; if (u.chill.left <= 0) u.chill = null; }
     if (u.shield > 0 && (u.shieldLeft -= dt) <= 0) { u.shield = 0; u.shieldLeft = 0; }
     for (const b of u.buffs) b.left -= dt;
     u.buffs = u.buffs.filter((b) => b.left > 0);

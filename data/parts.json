@@ -1735,7 +1735,8 @@
   },
   "naga_tail": {
     "traits": [
-      "stun"
+      "stun",
+      "drench"
     ],
     "name": "나가 꼬리",
     "race": "naga",
@@ -1774,7 +1775,8 @@
   },
   "naga_arm": {
     "traits": [
-      "arcane"
+      "arcane",
+      "drench"
     ],
     "name": "나가 팔",
     "race": "naga",
@@ -4549,7 +4551,9 @@
       "spi": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -6957,7 +6961,9 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7007,7 +7013,9 @@
       "vit": 4,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "chief",
     "rank": "A",
     "core": true,
@@ -7332,7 +7340,9 @@
       "vit": 4,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,

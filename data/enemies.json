@@ -2407,7 +2407,9 @@
         "dur": 3,
         "spi": 6
       },
-      "traits": [],
+      "traits": [
+        "drench"
+      ],
       "skills": [
         {
           "name": "물의 창",
@@ -2445,7 +2447,8 @@
         "spi": 6
       },
       "traits": [
-        "agile"
+        "agile",
+        "drench"
       ],
       "skills": [
         {
@@ -2487,7 +2490,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "drench"
       ],
       "skills": [
         {
@@ -2530,7 +2534,8 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -5267,7 +5272,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen"
+        "regen",
+        "drench"
       ],
       "skills": [
         {
@@ -5294,7 +5300,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "agile"
+        "agile",
+        "drench"
       ],
       "skills": [
         {
@@ -5332,7 +5339,8 @@
       "traits": [
         "regen",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "drench"
       ],
       "skills": [
         {
@@ -5371,7 +5379,8 @@
         "regen",
         "agile",
         "lifesteal",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -7544,7 +7553,8 @@
       "stats": {},
       "traits": [
         "hardened",
-        "regen"
+        "regen",
+        "drench"
       ],
       "skills": [
         {
@@ -7591,7 +7601,8 @@
       "traits": [
         "hardened",
         "regen",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -7736,7 +7747,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "drench"
       ],
       "skills": [
         {
@@ -7782,7 +7794,8 @@
       "traits": [
         "regen",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {

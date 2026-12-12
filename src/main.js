@@ -1959,7 +1959,7 @@ function overgrowthText(n) {
 }
 
 // 특정 파츠의 스킬/내장에서만 작동하는 특성은 지금 어느 파츠에서 작동 중인지 이름만 알려 준다
-const PART_ONLY = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'regen']);
+const PART_ONLY = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench', 'regen']);
 function traitHosts(t) {
   if (!PART_ONLY.has(t) || !S.body) return '';
   const names = [...new Set(equippedAll(D, S.body).filter((q) => defTraits(D, q.id).includes(t)).map((q) => D.parts[q.id].name))];
@@ -2404,6 +2404,7 @@ function skillDesc(s) {
     if (t === 'venom') return `맹독: 초당 ${T.dps} · ${T.dur}초 독 부여`;
     if (t === 'bleed') return `출혈: 초당 ${T.dps} · ${T.dur}초 출혈 부여`;
     if (t === 'stun') return `기절: ${T.dur}초 기절`;
+    if (t === 'drench') return `침수${n > 1 ? '×' + n : ''}: 적 충전 속도 -${T.pct}% (${T.dur}초, 맞을수록 중첩 최대 ${T.max}) = 쿨타임이 길어짐`;
     if (t === 'ignite') return `점화(마법 전용): 초당 ${T.dps} · ${T.dur}초 화상 부여`;
     if (t === 'pierce') return `관통${n > 1 ? '×' + n : ''}: 방어 ${Math.min(n, T.max) * T.pct}% 무시`;
     if (t === 'spellpierce') return `마력 관통(마법 전용)${n > 1 ? '×' + n : ''}: 마방 ${Math.min(n, T.max) * T.pct}% 무시`;

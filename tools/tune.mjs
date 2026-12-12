@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
-const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite']);
+const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench']);
 const EXEMPT = { dragon: ['fireproof'], wyvern: ['fireproof'], sahagin: ['coldblood'] }; // 종족 전체에 붙는 특성은 한도에서 뺀다
 const STUN_DROP_RACES = new Set(['insect', 'harpy', 'lizard', 'naga', 'mycoid', 'slime', 'gnoll', 'merfolk', 'abomination', 'shoggoth', 'arachne', 'behemoth', 'leviathan', 'kraken', 'asura', 'illithid', 'titan', 'lich']);
 const TRAIT_CAP = 2;
@@ -168,7 +168,7 @@ export function tuneAll() {
   {
     const KEEP_DOT = { skeleton: 'bleed', ghoul: 'bleed', imp: 'venom', manticore: 'venom', ratman: 'venom', wyvern: 'venom' };
     const REGEN_DROP_REGEN = new Set(['ratman']); // 재생 대신 독이 컨셉인 종족은 재생을 뺀다
-    const PROTECT = { manticore: ['frenzy'], cyclops: ['sure'], ifrit: ['ignite'], shoggoth: ['arcane'], arachne: ['venom'], basilisk: ['hardened'], gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
+    const PROTECT = { merfolk: ['drench'], naga: ['drench'], kraken: ['drench'], leviathan: ['drench'], manticore: ['frenzy'], cyclops: ['sure'], ifrit: ['ignite'], shoggoth: ['arcane'], arachne: ['venom'], basilisk: ['hardened'], gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
     const DROP_ORDER = ['arcane', 'quicken', 'hunter', 'keen', 'execution', 'spellpierce', 'coldblood', 'sure', 'steadfast', 'stun', 'tenacity', 'clot', 'antidote', 'pierce', 'agile', 'frenzy'];
     const rm = (list, race, x) => { for (const d of list) if (d.race === race && (d.traits || []).includes(x)) d.traits = d.traits.filter((y) => y !== x); };
     const units = Object.values(en.units), pl = Object.values(parts);
@@ -198,6 +198,10 @@ export function tuneAll() {
       for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
     } }
+  // 12/12 침수(물 속성 스킬 특성: 적 충전 속도↓=쿨타임↑): 물 종족의 스킬 있는 파츠에. 인어(D)·나가(C)·크라켄(A)·리바이어던(A)
+  tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 중첩 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
+  for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
+  for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
   { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'torso']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
     for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
