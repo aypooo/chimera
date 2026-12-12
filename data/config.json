@@ -1455,15 +1455,11 @@
   "partDamage": {
     "thresholds": [
       {
-        "hp": 0.35,
+        "hp": 0.5,
         "parts": 1
-      },
-      {
-        "hp": 0.1,
-        "parts": 2
       }
     ],
-    "reviveParts": 3,
+    "reviveParts": 2,
     "maxDur": 3,
     "statLossPerStep": 0.15,
     "skillLossPerStep": 0.12,

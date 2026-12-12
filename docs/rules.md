@@ -1,6 +1,6 @@
 # 층 구조·확률·계산 규칙
 
-> 자동 생성 문서 — 직접 고치지 마세요. 생성: 2026-12-12 11:59 KST · 커밋 49ec739 (v215) (+커밋 안 한 변경 포함)
+> 자동 생성 문서 — 직접 고치지 마세요. 생성: 2026-12-12 12:02 KST · 커밋 9c36b59 (v216) (+커밋 안 한 변경 포함)
 > 다시 만들기: `node tools/gen-docs.mjs`
 
 ## 층 구조
@@ -64,7 +64,7 @@
 `피해 = 스탯(공격=힘×2, 마법=지능×2) × 스킬 위력 × (1+버프) × 전역 보정 1 × 100/(100+방어(내구×2 등)) × 치명(5%, ×1.5)` — 최소 1.
 
 - 체력: 기본 286 + 건강×7.1 (적은 건강×28.6)
-- 파츠 손상: {"thresholds":[{"hp":0.35,"parts":1},{"hp":0.1,"parts":2}],"reviveParts":3,"maxDur":3,"statLossPerStep":0.15,"skillLossPerStep":0.12,"repairFlesh":1}
+- 파츠 손상: {"thresholds":[{"hp":0.5,"parts":1}],"reviveParts":2,"maxDur":3,"statLossPerStep":0.15,"skillLossPerStep":0.12,"repairFlesh":1}
 - 등급별 스킬 위력 배수: {"normal":1,"elite":1.08,"chief":1.16,"transcend":1.25}
 - 기절 쿨타임 배수: 1.3
 - 비대화·체형·크기 보너스는 config.overgrowth / bodyBalance / sizeBonus 참고
