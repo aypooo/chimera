@@ -229,6 +229,21 @@ export function tuneAll() {
       }
     }
   }
+  // 12/12 날렵함(회피형 특성): 회피 +4%p(중첩당). 기민함은 스킬 속도 특성이라 회피와 별개. 다리에 붙이는 회피형 종족: 작고 빠른 종족 위주.
+  tr.nimble = { name: '날렵함', desc: '회피 +{eva}%p (중첩당). 몸놀림이 가벼워 공격을 피하기 쉽다', eva: 4, mods: { evaAdd: 4 } };
+  {
+    const NIMBLE = ['goblin', 'kobold', 'harpy', 'pixie', 'wolf', 'ratman', 'imp', 'lizard', 'insect', 'griffin', 'wyvern', 'fenrir'];
+    for (const race of NIMBLE) {
+      const P = Object.values(parts).filter((d) => d.race === race), kinds = new Set(P.filter((d) => d.slot !== 'organ').flatMap((d) => d.traits || []));
+      for (const leg of P.filter((d) => d.slot === 'leg')) {
+        if ((leg.traits || []).includes('nimble')) continue;
+        if ((leg.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length >= TRAIT_CAP) continue;
+        if (!kinds.has('nimble') && kinds.size >= 5) continue; // 종족당 파츠 특성 종류 5개 이내
+        leg.traits = [...(leg.traits || []), 'nimble']; kinds.add('nimble');
+      }
+      for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes('nimble')) u.traits = [...(u.traits || []), 'nimble'];
+    }
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

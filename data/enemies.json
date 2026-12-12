@@ -850,7 +850,9 @@
         "dur": 2,
         "spi": 1
       },
-      "traits": [],
+      "traits": [
+        "nimble"
+      ],
       "skills": [
         {
           "name": "할퀴기",
@@ -883,7 +885,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1086,7 +1089,8 @@
         "spi": 2
       },
       "traits": [
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1120,7 +1124,8 @@
       },
       "traits": [
         "venom",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1166,7 +1171,8 @@
         "spi": 2
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1199,7 +1205,8 @@
         "spi": 2
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1241,7 +1248,8 @@
         "spi": 3
       },
       "traits": [
-        "regen"
+        "regen",
+        "nimble"
       ],
       "skills": [
         {
@@ -1276,7 +1284,8 @@
       },
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "nimble"
       ],
       "skills": [
         {
@@ -1375,7 +1384,8 @@
       "traits": [
         "agile",
         "venom",
-        "plunder"
+        "plunder",
+        "nimble"
       ],
       "skills": [
         {
@@ -1422,7 +1432,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1562,7 +1573,8 @@
         "spi": 2
       },
       "traits": [
-        "frenzy"
+        "frenzy",
+        "nimble"
       ],
       "skills": [
         {
@@ -1596,7 +1608,8 @@
       },
       "traits": [
         "frenzy",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1641,7 +1654,8 @@
       "traits": [
         "frenzy",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -1686,7 +1700,8 @@
       "traits": [
         "frenzy",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -2041,7 +2056,8 @@
         "spi": 5
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -2074,7 +2090,8 @@
         "spi": 5
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -2124,7 +2141,8 @@
       },
       "traits": [
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -2174,7 +2192,8 @@
       },
       "traits": [
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -3118,7 +3137,8 @@
       },
       "traits": [
         "agile",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -3161,7 +3181,8 @@
       },
       "traits": [
         "regen",
-        "regen"
+        "regen",
+        "nimble"
       ],
       "skills": [
         {
@@ -3818,7 +3839,8 @@
       },
       "traits": [
         "venom",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -3853,7 +3875,8 @@
       },
       "traits": [
         "venom",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -4766,7 +4789,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "plunder"
+        "plunder",
+        "nimble"
       ],
       "skills": [
         {
@@ -4793,7 +4817,8 @@
       "stats": {},
       "traits": [
         "plunder",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -4830,7 +4855,8 @@
       "traits": [
         "plunder",
         "agile",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -4868,7 +4894,8 @@
         "plunder",
         "agile",
         "tenacity",
-        "execution"
+        "execution",
+        "nimble"
       ],
       "skills": [
         {
@@ -4904,7 +4931,8 @@
       "stats": {},
       "traits": [
         "agile",
-        "quicken"
+        "quicken",
+        "nimble"
       ],
       "skills": [
         {
@@ -4932,7 +4960,8 @@
       "traits": [
         "agile",
         "quicken",
-        "flight"
+        "flight",
+        "nimble"
       ],
       "skills": [
         {
@@ -4977,7 +5006,8 @@
         "agile",
         "quicken",
         "flight",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -5024,7 +5054,8 @@
         "quicken",
         "flight",
         "venom",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -5067,7 +5098,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -5102,7 +5134,8 @@
       "stats": {},
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -5154,7 +5187,8 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -5214,7 +5248,8 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -5560,7 +5595,8 @@
       "traits": [
         "venom",
         "agile",
-        "keen"
+        "keen",
+        "nimble"
       ],
       "skills": [
         {
@@ -5590,7 +5626,8 @@
         "venom",
         "agile",
         "keen",
-        "spiked"
+        "spiked",
+        "nimble"
       ],
       "skills": [
         {
@@ -5637,7 +5674,8 @@
         "agile",
         "keen",
         "spiked",
-        "hardened"
+        "hardened",
+        "nimble"
       ],
       "skills": [
         {
@@ -5701,7 +5739,8 @@
         "keen",
         "spiked",
         "hardened",
-        "frenzy"
+        "frenzy",
+        "nimble"
       ],
       "skills": [
         {
@@ -5762,7 +5801,8 @@
       "traits": [
         "agile",
         "frenzy",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5799,7 +5839,8 @@
         "agile",
         "frenzy",
         "flight",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5846,7 +5887,8 @@
         "frenzy",
         "flight",
         "lifesteal",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5895,7 +5937,8 @@
         "flight",
         "lifesteal",
         "tenacity",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -8587,7 +8630,8 @@
       "traits": [
         "lifesteal",
         "frenzy",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -8641,7 +8685,8 @@
         "lifesteal",
         "frenzy",
         "hunter",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {

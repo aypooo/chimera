@@ -536,7 +536,8 @@
       "dur": 3
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "chief",
     "rank": "C",
@@ -3499,7 +3500,8 @@
   },
   "imp_leg": {
     "traits": [
-      "fireproof"
+      "fireproof",
+      "nimble"
     ],
     "name": "임프 짧은 다리",
     "race": "imp",
@@ -3536,7 +3538,8 @@
   },
   "spider_shortleg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "name": "거미 뒷다리",
     "race": "insect",
@@ -3566,7 +3569,8 @@
   },
   "lizard_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "name": "리자드맨 짧은 다리",
     "race": "lizard",
@@ -4110,7 +4114,8 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4258,7 +4263,8 @@
       "str": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4433,7 +4439,8 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4939,7 +4946,8 @@
       "int": -1
     },
     "traits": [
-      "fireproof"
+      "fireproof",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "C",
@@ -5137,7 +5145,8 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "C",
@@ -9004,7 +9013,8 @@
       "int": -1
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "S",
