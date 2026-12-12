@@ -161,6 +161,30 @@ export function tuneAll() {
   for (const k of ['treant_torso', 'treant_arm']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])]; // 트렌트(C랭크): 가시 파츠 2개
   { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };
     for (const [id, tr] of Object.entries(TR)) if (U[id]) U[id].traits = tr; }
+  // 12/12 종족 컨셉 정리(특성 조합 규칙): ① 맹독+출혈은 한 종족에 같이 두지 않는다(컨셉에 맞는 쪽만) ② 재생 종족에는 맹독·출혈 같은 공격 지속 피해를 두지 않는다 ③ 흡혈 종족은 흡혈 차단(coldblood)을 두지 않는다
+  // ④ 파츠에 붙은 서로 다른 특성이 한 종족에 5개를 넘으면 컨셉과 먼 단발 특성부터 뺀다(특화 종족의 주력 특성은 보호). 방어 특성(방염·해독·응혈)은 짝이 되는 공격 특성과 같이 가져도 된다.
+  tr.coldblood.name = '혈액 차단'; // 12/12 이름 변경(냉혈 → 혈액 차단: 흡혈로 공격한 적의 회복을 줄임)
+  {
+    const KEEP_DOT = { skeleton: 'bleed', ghoul: 'bleed', imp: 'venom', manticore: 'venom', ratman: 'venom', wyvern: 'venom' };
+    const REGEN_DROP_REGEN = new Set(['ratman']); // 재생 대신 독이 컨셉인 종족은 재생을 뺀다
+    const PROTECT = { gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
+    const DROP_ORDER = ['arcane', 'quicken', 'hunter', 'keen', 'execution', 'spellpierce', 'coldblood', 'sure', 'steadfast', 'stun', 'tenacity', 'clot', 'antidote', 'pierce', 'agile', 'frenzy'];
+    const rm = (list, race, x) => { for (const d of list) if (d.race === race && (d.traits || []).includes(x)) d.traits = d.traits.filter((y) => y !== x); };
+    const units = Object.values(en.units), pl = Object.values(parts);
+    for (const race of Object.keys(en.races)) {
+      const P = pl.filter((d) => d.race === race), U = units.filter((d) => d.race === race), A = [...P, ...U];
+      const has = (x) => A.some((d) => (d.traits || []).includes(x));
+      const regen = has('regen'), prot = PROTECT[race] || [];
+      if (regen && REGEN_DROP_REGEN.has(race)) rm(A, race, 'regen');
+      else if (regen) { rm(A, race, 'venom'); rm(A, race, 'bleed'); }
+      if (has('venom') && has('bleed')) rm(A, race, KEEP_DOT[race] === 'bleed' ? 'venom' : 'bleed');
+      if (['lich', 'sahagin', 'specter'].includes(race)) rm(A, race, 'lifesteal'); // 이 종족들은 흡혈 차단(혈액 차단)이 컨셉이라 흡혈은 뺀다
+      else if (has('lifesteal')) rm(A, race, 'coldblood');
+      if (race === 'lich') for (const u of U) if (!(u.traits || []).includes('coldblood')) u.traits = [...(u.traits || []), 'coldblood']; // genraces의 리치 특성 유지
+      const kinds = () => { const c = {}; for (const d of P) if (d.slot !== 'organ') for (const x of d.traits || []) c[x] = (c[x] || 0) + 1; return c; };
+      for (const x of DROP_ORDER) { const c = kinds(); if (Object.keys(c).length <= 5) break; if (c[x] === 1 && !prot.includes(x)) rm(P, race, x); }
+    }
+  }
   // 12/12 소형화 회피 하향: 단계별 회피 3·6·9 → 2·4·6, 4단계부터 단계당 +3 → +2 (민첩은 그대로)
   cfg.smallBonus.stepTable = [{ agi: 3, eva: 2 }, { agi: 5, eva: 4 }, { agi: 7, eva: 6 }]; cfg.smallBonus.stepExtra = { agi: 2, eva: 2 };
   // 12/12 특성 특화 종족: 흩어져 있던 특성마다 주력 종족을 정해 그 종족 파츠에 같은 특성을 겹쳐 붙인다(파츠마다 중첩). 적도 그 종족이면 한 번씩 추가.

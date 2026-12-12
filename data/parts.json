@@ -386,7 +386,6 @@
       "str": -1
     },
     "traits": [
-      "execution",
       "bleed"
     ],
     "skill": {
@@ -415,7 +414,6 @@
       "vit": -1
     },
     "traits": [
-      "venom",
       "spellpierce"
     ],
     "sockets": {
@@ -844,9 +842,7 @@
       "agi": 5,
       "vit": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
@@ -1480,7 +1476,6 @@
   },
   "imp_arm": {
     "traits": [
-      "bleed",
       "ignite"
     ],
     "name": "임프 팔",
@@ -1614,7 +1609,6 @@
   },
   "dryad_arm": {
     "traits": [
-      "bleed",
       "arcane"
     ],
     "name": "드라이어드 덩굴팔",
@@ -2051,8 +2045,7 @@
   },
   "ghoul_claw": {
     "traits": [
-      "lifesteal",
-      "venom"
+      "lifesteal"
     ],
     "name": "구울 손톱팔",
     "race": "ghoul",
@@ -2181,8 +2174,7 @@
   },
   "ghoul_brain": {
     "traits": [
-      "undead",
-      "coldblood"
+      "undead"
     ],
     "name": "구울 뇌",
     "race": "ghoul",
@@ -2527,7 +2519,6 @@
   },
   "mycoid_arm": {
     "traits": [
-      "venom",
       "arcane"
     ],
     "name": "마이코니드 팔",
@@ -3402,7 +3393,6 @@
   },
   "manticore_arm": {
     "traits": [
-      "bleed",
       "pierce"
     ],
     "name": "맨티코어 앞발",
@@ -4362,9 +4352,7 @@
       "str": 2,
       "int": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4814,7 +4802,6 @@
       "int": -1
     },
     "traits": [
-      "bleed",
       "fireproof"
     ],
     "grade": "normal",
@@ -7139,9 +7126,7 @@
       "agi": 2,
       "str": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7328,9 +7313,7 @@
       "vit": 4,
       "agi": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7441,7 +7424,6 @@
       "agi": -1
     },
     "traits": [
-      "venom",
       "antidote"
     ],
     "grade": "normal",
@@ -7479,7 +7461,6 @@
       "int": -1
     },
     "traits": [
-      "bleed",
       "hunter"
     ],
     "grade": "normal",
@@ -8583,9 +8564,7 @@
       "str": 6,
       "agi": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8732,9 +8711,7 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "S",
     "core": false,

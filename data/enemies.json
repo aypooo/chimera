@@ -3293,8 +3293,7 @@
         "spi": 6
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -3342,8 +3341,7 @@
         "spi": 6
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -3393,7 +3391,6 @@
       "traits": [
         "regen",
         "regen",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -4105,8 +4102,7 @@
         "spi": 4
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -4152,8 +4148,7 @@
         "spi": 4
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -4201,7 +4196,6 @@
       "traits": [
         "regen",
         "regen",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -4587,9 +4581,7 @@
       "race": "sahagin",
       "tier": "normal",
       "stats": {},
-      "traits": [
-        "lifesteal"
-      ],
+      "traits": [],
       "skills": [
         {
           "name": "삼지창 찌르기",
@@ -4615,7 +4607,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile"
       ],
       "skills": [
@@ -4659,7 +4650,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile",
         "frenzy"
       ],
@@ -4712,7 +4702,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile",
         "frenzy",
         "execution"
@@ -5214,8 +5203,7 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity",
-        "regen"
+        "tenacity"
       ],
       "skills": [
         {
@@ -5480,8 +5468,7 @@
       "traits": [
         "regen",
         "spiked",
-        "hardened",
-        "venom"
+        "hardened"
       ],
       "skills": [
         {
@@ -5520,7 +5507,6 @@
         "regen",
         "spiked",
         "hardened",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -6488,8 +6474,7 @@
         "undead",
         "agile",
         "quicken",
-        "venom",
-        "lifesteal"
+        "venom"
       ],
       "skills": [
         {
@@ -6535,7 +6520,6 @@
         "agile",
         "quicken",
         "venom",
-        "lifesteal",
         "tenacity"
       ],
       "skills": [
@@ -6966,8 +6950,7 @@
       "traits": [
         "regen",
         "frenzy",
-        "antidote",
-        "venom"
+        "antidote"
       ],
       "skills": [
         {
@@ -7007,7 +6990,6 @@
         "regen",
         "frenzy",
         "antidote",
-        "venom",
         "spiked"
       ],
       "skills": [
@@ -7048,7 +7030,6 @@
         "regen",
         "frenzy",
         "antidote",
-        "venom",
         "spiked",
         "tenacity"
       ],
@@ -7837,7 +7818,6 @@
       "stats": {},
       "traits": [
         "regen",
-        "venom",
         "antidote"
       ],
       "skills": [
@@ -7898,7 +7878,6 @@
       "stats": {},
       "traits": [
         "regen",
-        "venom",
         "antidote",
         "tenacity"
       ],
@@ -8538,8 +8517,7 @@
         "regen",
         "arcane",
         "spellpierce",
-        "coldblood",
-        "lifesteal"
+        "coldblood"
       ],
       "skills": [
         {
