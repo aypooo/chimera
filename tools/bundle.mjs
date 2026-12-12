@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFi
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const data = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, JSON.parse(read(`data/${f}.json`))]));
-const js = ['data', 'body', 'combat', 'map', 'bot', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint','bonepaint', 'handparts', 'art', 'audio', 'main']
+const js = ['data', 'body', 'combat', 'map', 'bot', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint','bonepaint','symbolpaint', 'handparts', 'art', 'audio', 'main']
   .map((m) => read(`src/${m}.js`).replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '').replace(/^export\s+/gm, ''))
   .join('\n');
 // 빌드 정보: 커밋 수(=버전 번호)·짧은 커밋·빌드 시각(KST). 커밋 안 한 변경이 있으면 '+'가 붙는다.
