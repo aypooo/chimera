@@ -157,14 +157,17 @@ export function tuneAll() {
   // 손으로 확정한 파츠 값(genraces를 다시 돌려도 유지되게 여기서 마지막에 덮어쓴다)
   if (parts.skull_head) parts.skull_head.skill.power = 1.04; // 12/12 해골 머리 저주 1.56→1.04(초반 D 파츠 최고 위력이었음)
   if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12 이프리트 팔 출혈→점화
-  // 12/12 가시 주력 종족 = 트렌트: 가시는 중첩된다(파츠 수만큼, 적은 특성 배열의 개수만큼). 몸통·팔·다리에 가시, 적은 등급마다 가시 중첩이 늘어난다.
-  for (const k of ['treant_torso', 'treant_arm', 'treant_leg']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])];
+  // 12/12 가시 주력 종족 = 트렌트: 가시는 중첩된다(파츠 수만큼, 적은 특성 배열의 개수만큼). 몸통·팔에 가시, 적은 등급마다 가시 중첩이 늘어난다.
+  for (const k of ['treant_torso', 'treant_arm']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])]; // 트렌트(C랭크): 가시 파츠 2개
   { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };
     for (const [id, tr] of Object.entries(TR)) if (U[id]) U[id].traits = tr; }
   // 12/12 소형화 회피 하향: 단계별 회피 3·6·9 → 2·4·6, 4단계부터 단계당 +3 → +2 (민첩은 그대로)
   cfg.smallBonus.stepTable = [{ agi: 3, eva: 2 }, { agi: 5, eva: 4 }, { agi: 7, eva: 6 }]; cfg.smallBonus.stepExtra = { agi: 2, eva: 2 };
   // 12/12 특성 특화 종족: 흩어져 있던 특성마다 주력 종족을 정해 그 종족 파츠에 같은 특성을 겹쳐 붙인다(파츠마다 중첩). 적도 그 종족이면 한 번씩 추가.
-  { const SPEC = { gnoll: ['keen', ['head', 'arm', 'leg']], griffin: ['hunter', ['head', 'arm', 'torso']], scorpion: ['pierce', ['head', 'arm', 'torso']], illithid: ['spellpierce', ['head', 'torso', 'leg']], ogre: ['stun', ['head', 'arm']], titan: ['steadfast', ['torso', 'arm', 'leg']], troll: ['clot', ['torso', 'leg', 'arm']], hydra: ['antidote', ['head', 'arm', 'torso']], pixie: ['quicken', ['head', 'arm', 'leg']], asura: ['execution', ['head', 'arm']], behemoth: ['tenacity', ['torso', 'leg']] };
+  { const SPEC = { // 랭크가 낮으면 특성 파츠 1개(종족 많이), C는 1~2개, A·S는 3개 다
+      gnoll: ['keen', ['arm']], pixie: ['quicken', ['head']], scorpion: ['pierce', ['arm']], ogre: ['stun', ['head']], griffin: ['hunter', ['arm']],
+      troll: ['clot', ['torso', 'leg']],
+      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', ['head', 'torso', 'leg']], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']] };
     for (const [race, [tr, slots]] of Object.entries(SPEC)) {
       for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
