@@ -751,7 +751,7 @@ function takeReward(i) {
     revertReward(true);
   }
   // 꺼내기 직전 상태를 통째로 저장해 두고, 다시 누르면 그대로 되돌린다
-  const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh });
+  const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh, vault: meta?.vault ?? null }); // 보관함도 같이 저장: 보상을 꺼낸 채 보관함을 써도 되돌리면 같이 돌아온다
   if (r.kind === 'part') {
     if (S.held && !stashPart(S.held)) { toast('손에 든 파츠를 먼저 내려놓으세요'); return; }
     S.held = makePart(r.id, r.level || 1, r.q || 0);
@@ -773,8 +773,8 @@ function revertReward(quiet = false) {
   const ro = S.rewardOut;
   if (!ro) return;
   if (!quiet) S.rwRevert = (S.rwRevert || 0) + 1;
-  if (ro.vaulted && meta?.vault?.uid === ro.uid) { meta.vault = null; saveMeta(); }
   const snap = structuredClone(ro.snap);
+  if (meta && 'vault' in snap) { meta.vault = snap.vault; saveMeta(); } else if (ro.vaulted && meta?.vault?.uid === ro.uid) { meta.vault = null; saveMeta(); }
   S.body = snap.body; S.held = snap.held; S.wounds = snap.wounds; S.flesh = snap.flesh;
   S.unlockMode = false;
   S.rewardOut = null;
@@ -1435,18 +1435,20 @@ function rotVault() {
   meta.vault = null; saveMeta();
   toast(`보관함의 ${D.parts[p.id].name}이(가) 층이 끝나 썩어서 사라졌어요`);
 }
-function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && (!S.rewardOut || S.rewardOut.vaulted || (S.held && S.rewardOut.uid === S.held.uid)) && !S.unlockMode && !S.levelPick; }
+function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && !S.unlockMode && !S.levelPick; }
 function vaultTap() {
   if (!vaultUsable()) { toast(S.rewardOut ? '다른 보상을 꺼낸 상태에서는 보관함을 쓸 수 없어요. 먼저 놓거나 취소하세요' : '지금은 보관함을 쓸 수 없어요'); return; }
   const cur = meta.vault;
   if (S.held) {
-    if (cur) { toast('보관함에는 파츠 하나만 넣을 수 있어요. 먼저 꺼내세요'); return; }
     if (!vaultFits(S.held)) { toast('이 파츠는 보관 소켓 모양에 들어가지 않아요(회전·반전해도). 시작 화면의 해금 창에서 포인트로 늘려요'); return; }
+    const out = cur ? structuredClone(cur) : null; // 보관함에 이미 있으면 손에 든 파츠와 맞바꾼다
+    if (out) delete out.vcells;
     meta.vault = structuredClone(S.held);
     { const f = vaultFit(S.held); if (f && !isOrgan(D, S.held)) meta.vault.rot = f.rot; meta.vault.vcells = f.cells; } // 칸 모양 안에서의 자리(회전·반전 포함)를 같이 저장
     if (S.rewardOut && S.rewardOut.uid === S.held.uid) S.rewardOut = { ...S.rewardOut, vaulted: true }; // 보상을 보관함으로: 카드를 다시 누르면 되돌린다
-    toast(`${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
-    S.held = null; saveMeta(); render(); return;
+    if (out && S.rewardOut?.vaulted && S.rewardOut.uid === out.uid) S.rewardOut = { ...S.rewardOut, vaulted: false };
+    toast(out ? `${D.parts[S.held.id].name}을(를) 보관하고 ${D.parts[out.id].name}을(를) 꺼냈어요` : `${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
+    S.held = out; saveMeta(); render(); return;
   }
   if (!cur) { toast('보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
   const p = structuredClone(cur);
