@@ -1006,7 +1006,8 @@ function compareSocketHtml() {
     if (!same) return '';
     bh.organs.find((o) => o.uid === same.uid).level++; label = `${D.parts[same.id].name} 강화`;
   } else { bh.organs.push(held); label = '소켓에 장착'; }
-  return cmpBlock(label, profile(), computePlayer(D, B), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
+  const diff = pushed ? swapDiffHtml(pushed, held) : '';
+  return diff + cmpBlock(diff ? '몸 전체 변화' : label, profile(), computePlayer(D, B), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
 }
 
 // 미리보기 중인 자리가 교체(파츠·몸통)일 때 하단 줄에 나오는 교체 버튼: 같은 칸을 한 번 더 누르는 것과 같다
