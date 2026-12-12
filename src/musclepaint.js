@@ -14,8 +14,8 @@ function mpBlob(c, cx, cy, rx, ry, o = {}) {
     const u = (x + 0.5 - cx) / rx, v = (y + 0.5 - cy) / ry, r2 = u * u + v * v;
     if (r2 > 1) continue;
     const z = Math.sqrt(1 - r2), d = (u * MP_L[0] + v * MP_L[1] + z * MP_L[2]) / MP_LN;
-    let t = d > 0.72 ? 4 : d > 0.3 ? 3 : d > -0.2 ? 2 : 1;
-    t = mpClamp(t + (o.tone || 0), 1, 4);
+    let t = d > 0.82 ? 4 : d > 0.12 ? 3 : 2; // 단계를 줄여 덜 울퉁불퉁하게(2단 + 아주 작은 하이라이트)
+    t = mpClamp(t + (o.tone || 0), 2, 4);
     if (o.keep && mpGet(c, x, y) !== '.') continue;
     mpSet(c, x, y, o.pal ? o.pal[t - 1] : String(t));
   }
@@ -63,14 +63,12 @@ function mpTorso(W, H, o = {}) {
   // 전거근 톱니
   for (const [dy, dx] of [[0.42, 9.4], [0.5, 9.0], [0.58, 8.6]]) for (const sg of [-1, 1]) mpBlob(c, cx + sg * dx * s, Y(dy), 2.4 * s, 1.7, { tone: -1, keep: false });
   // 복직근 6칸(오른쪽 칸은 살짝 어긋나게)
-  const rows = Math.max(2, Math.round((H / 45) * 3.2));
+  const rows = Math.max(2, Math.round((H / 45) * 2.4));
   for (let i = 0; i < rows; i++) for (const sg of [-1, 1]) mpBlob(c, cx + sg * 2.9 * s, Y(0.44) + i * ((H / 45) * 5.1) + (sg > 0 ? 0.6 : 0), 2.6 * s, (H / 45) * 2.35, { tone: -1 });
   // 복사근 V
   for (const sg of [-1, 1]) mpBlob(c, cx + sg * 7.6 * s, Y(0.78), 3.4 * s, (H / 45) * 5, { tone: -1 });
-  // 장골(골반뼈) 능선
-  for (const sg of [-1, 1]) mpBlob(c, cx + sg * 9 * s, Y(0.9), 3 * s, (H / 45) * 2.4, { tone: 0 });
   // 가슴 가운데 골(흉골)과 배 가운데 선
-  for (let y = Math.round(Y(0.2)); y < Y(0.9); y++) if (y % 4 !== 0) mpSet(c, cx - 1, y, '1');
+  for (let y = Math.round(Y(0.2)); y < Y(0.9); y++) if (y % 4 !== 0) mpSet(c, cx - 1, y, '2');
   // 아래 단면(다리 붙는 쪽)
   for (let y = H - 2; y < H; y++) for (let x = cx - 8 * s; x < cx + 8 * s; x++) mpSet(c, x, y, 'R');
   if (o.fur) mpFray(c, 3, 1, 6);

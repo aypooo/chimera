@@ -24,8 +24,8 @@ function gpTube(c, pts, rads, o = {}) {
   for (const [key, b] of best) {
     const x = key % c.W, y = (key / c.W) | 0;
     const u = (x + 0.5 - b.cx) / b.r, v = (y + 0.5 - b.cy) / b.r, sh = u * 0.9 + v * 0.3;
-    let t = sh < -0.5 ? 4 : sh < 0.0 ? 3 : sh < 0.55 ? 2 : 1;
-    t = gpClamp(t + (o.tone || 0), 1, 4);
+    let t = sh < -0.62 ? 4 : sh < 0.22 ? 3 : 2; // 3단(왼쪽 가장자리 하이라이트·바탕·그늘)만
+    t = gpClamp(t + (o.tone || 0), 2, 4);
     c.g[y][x] = o.pal ? o.pal[t - 1] : String(t);
   }
 }
@@ -35,9 +35,9 @@ const gpPath = (pts, k) => { // 꺾은선 위 k번째 마디(0~1) 좌표
   return pts.at(-1);
 };
 // 관절 혹: 밝은 위쪽, 어두운 아래 그림자
-function gpKnob(c, x, y, r, claw = false) { mpBlob(c, x, y, r, r * 0.9, { tone: 0 }); mpSet(c, x - r * 0.35, y - r * 0.4, claw ? 'w' : '4'); mpSet(c, x + r * 0.45, y + r * 0.5, '1'); }
+function gpKnob(c, x, y, r, claw = false) { mpBlob(c, x, y, r, r * 0.9, { tone: 0 }); mpSet(c, x - r * 0.35, y - r * 0.4, claw ? 'w' : '4'); mpSet(c, x + r * 0.45, y + r * 0.5, '2'); }
 // 힘줄: 관을 따라 어두운 선(군데군데 끊김)
-function gpTendon(c, pts, k0, k1, off, ch = '1', gap = 3) {
+function gpTendon(c, pts, k0, k1, off, ch = '2', gap = 3) {
   let i = 0;
   for (let k = k0; k <= k1; k += 0.02, i++) { if (i % gap === 2) continue; const [x, y] = gpPath(pts, k), [x2, y2] = gpPath(pts, Math.min(1, k + 0.02)); const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1; mpSet(c, x + (-dy / L) * off, y + (dx / L) * off, ch); }
 }
@@ -59,7 +59,7 @@ function gpArm(H, o = {}) {
   mpBlob(c, 8, Y(6), 4.4 * t, 3.3, o.pauldron ? { pal: MP_STEEL } : {});          // 어깨
   gpKnob(c, 5.2 + sw, Y(21.5), 2.5 * t);                                          // 팔꿈치
   mpSet(c, 3.3 + sw, Y(21.5), 'b'); mpSet(c, 3.6 + sw, Y(20.8), 'b');             // 팔꿈치 뼈 가시
-  gpTendon(c, pts, 0.52, 0.95, 0.9); gpTendon(c, pts, 0.15, 0.42, -0.8, '2');     // 힘줄
+  gpTendon(c, pts, 0.55, 0.9, 0.9);     // 힘줄
   // 손: 큰 손바닥 + 긴 손가락 넷 + 엄지, 발톱
   const [hx, hy] = [8.8, Y(36)];
   mpBlob(c, hx, hy, 3.4 * t, 2.6, {});
@@ -81,7 +81,7 @@ function gpLeg(H, o = {}) {
   gpKnob(c, 5.3 + sw, Y(19.5), 2.7 * t);                                          // 무릎
   mpSet(c, 3.2 + sw, Y(19.5), 'b'); mpSet(c, 3.5 + sw, Y(18.8), 'b');
   mpBlob(c, 7.2, Y(25.5), 2.6 * t, 3.6 * sy, {});                                 // 종아리 불룩
-  gpTendon(c, pts, 0.3, 0.7, 0.9); gpTendon(c, pts, 0.08, 0.3, -0.9, '2');
+  gpTendon(c, pts, 0.35, 0.7, 0.9);
   // 발: 뒤꿈치 + 넓게 벌어진 긴 발가락 셋 + 발톱
   const [fx, fy] = [8.6, Y(36.5)];
   mpBlob(c, fx, fy, 3.2 * t, 2.3, {});
@@ -105,7 +105,7 @@ function gpTorso(W, H, o = {}) {
     const hl = hw + (y < 14 * sy ? hunch * 0.5 : 0) - (y > 24 * sy ? belly * 1.2 : 0), hr = hw - (y < 14 * sy ? hunch * 0.5 : 0) + (y > 24 * sy ? belly * 1.6 : 0);
     for (let x = Math.ceil(cx - hl); x < cx + hr; x++) {
       const w = cx + hr - (cx - hl), u = (x + 0.5 - (cx - hl)) / w * 2 - 1; // -1 왼쪽 ~ 1 오른쪽
-      const t = u < -0.62 ? 4 : u < -0.05 ? 3 : u < 0.55 ? 2 : 1;
+      const t = u < -0.72 ? 4 : u < 0.28 ? 3 : 2;
       mpSet(c, x, y, String(t));
     }
   }
@@ -125,15 +125,14 @@ function gpTorso(W, H, o = {}) {
       for (let i = 2; i <= len; i++) {
         const x = Math.round(cxr + sg * i), y = Math.round(y0 + (i * i) / (len * 1.5));
         if (mpGet(c, x, y) === '.') continue;
-        mpSet(c, x, y, '1');
-        if (sg < 0 && mpGet(c, x, y - 1) !== '.' && mpGet(c, x, y - 1) !== '1') mpSet(c, x, y - 1, '4');
+        mpSet(c, x, y, '2');
       }
     }
   }
   // 흉골·배 가운데 홈 + 배꼽 + 가죽 주름
   const cxs = (y) => cx0 + Math.sin(y / (H / 3.2)) * sw;
-  for (let y = Math.round(11 * sy); y < 36 * sy; y++) if (y % 4 !== 0) mpSet(c, cxs(y) - 0.5, y, '1');
-  if (belly > 0.2) { mpBlob(c, cxs(30 * sy) + 1.2, 30 * sy, 6 * sx * (0.6 + belly * 0.5), 4.8 * sy, { tone: 0 }); mpSet(c, cxs(31 * sy) + 1, 31 * sy, '1'); mpSet(c, cxs(31 * sy) + 1, 32 * sy, '1'); for (const dy of [27, 36]) mpLine(c, cxs(dy * sy) - 6 * sx, dy * sy, cxs(dy * sy) + 7 * sx, dy * sy + 1, '1'); }
+  for (let y = Math.round(11 * sy); y < 36 * sy; y++) if (y % 4 !== 0) mpSet(c, cxs(y) - 0.5, y, '2');
+  if (belly > 0.2) { mpBlob(c, cxs(30 * sy) + 1.2, 30 * sy, 6 * sx * (0.6 + belly * 0.5), 4.8 * sy, { tone: 0 }); mpSet(c, cxs(31 * sy) + 1, 31 * sy, '2'); mpSet(c, cxs(31 * sy) + 1, 32 * sy, '2'); for (const dy of [27, 36]) mpLine(c, cxs(dy * sy) - 6 * sx, dy * sy, cxs(dy * sy) + 7 * sx, dy * sy + 1, '2'); }
   // 골반뼈가 살갗 밑으로 튀어나옴
   mpSet(c, cx0 - 7.6 * sx, 33 * sy, '4'); mpSet(c, cx0 - 7 * sx, 33.6 * sy, '4'); mpSet(c, cx0 + 8 * sx, 34 * sy, '3');
   // 아래 단면
@@ -150,8 +149,8 @@ export const GAUNT = (() => {
     for (let x = 7; x < 24; x++) { mpSet(t, x, 38 + (x % 3 === 0 ? 1 : 0), 'O'); mpSet(t, x, 39, 'o'); mpSet(t, x, 40 + (x % 4 === 0 ? 1 : 0), 'O'); }
     G.human_torso = out(t); G.human_arm = out(gpArm(45, { thick: 0.95 })); G.human_leg = out(gpLeg(45, { thick: 0.95 })); }
   // 오크: 거대하지만 힘줄이 드러난 덩치. 몸통은 근육 방식 유지(musclepaint), 팔다리만 투박하게
-  { G.orc_arm = out(gpArm(45, { thick: 1.4, pauldron: true, finger: 4.6, clawLen: 1, sway: 0.8 }));
-    G.orc_leg = out(gpLeg(45, { thick: 1.4, toe: 3.6, clawLen: 1, sway: 0.8 })); }
+  { G.orc_arm = out(gpArm(45, { thick: 1.25, pauldron: true, finger: 4.6, clawLen: 1, sway: 0.8 }));
+    G.orc_leg = out(gpLeg(45, { thick: 1.25, toe: 3.6, clawLen: 1, sway: 0.8 })); }
   // 맨티코어: 늘씬한 짐승, 털 가장자리
   { // 몸통은 근육 방식(musclepaint) 갈기 달린 것을 그대로 쓴다
     G.manticore_arm = out(gpArm(45, { thick: 1.05, claw: 'w', clawLen: 3 })); G.manticore_leg = out(gpLeg(45, { thick: 1.1, clawLen: 3 })); }
