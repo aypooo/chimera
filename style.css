@@ -711,3 +711,11 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .rpt-t th, .rpt-t td { padding: 4px 6px; text-align: right; border-bottom: 1px solid #2c2434; white-space: nowrap; } .rpt-t th:first-child, .rpt-t td:first-child { text-align: left; white-space: normal; }
 .sm { font-size: 11.5px; }
 @media (max-width: 600px) { .rpt-sum { grid-template-columns: repeat(2, 1fr); } .rpt-t { font-size: 11.5px; } .rpt-t th, .rpt-t td { padding: 3px 4px; } }
+
+/* 제단: 원하는 칸 수의 파츠는 금빛으로 강조, 나머지는 흐리게 */
+.part.sac-ok, .sock.sac-ok { outline: 3px solid #ffd24a !important; outline-offset: -2px; box-shadow: 0 0 14px 2px rgba(255, 210, 74, .75), inset 0 0 0 999px rgba(255, 210, 74, .18) !important; animation: sacglow 1.2s ease-in-out infinite alternate; z-index: 2; }
+.part.shaped.sac-ok { outline: none !important; box-shadow: none !important; background: transparent !important; }
+.part.shaped.sac-ok .pc { outline: 3px solid #ffd24a; box-shadow: 0 0 12px rgba(255, 210, 74, .8), inset 0 0 0 999px rgba(255, 210, 74, .2); animation: sacglow 1.2s ease-in-out infinite alternate; }
+.part.sac-no, .sock.sac-no { opacity: .38; filter: grayscale(.7); }
+.part.sac-pick, .sock.sac-pick { outline: 3px solid #ff5a7a !important; }
+@keyframes sacglow { from { filter: brightness(1); } to { filter: brightness(1.25); } }

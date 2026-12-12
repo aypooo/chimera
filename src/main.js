@@ -2088,7 +2088,7 @@ function sacAll() {
 }
 function sacCandidates() { return sacAll().filter((q) => S.sacReq == null || sacCells(q) === S.sacReq); }
 const sacPhase = () => S.phase === 'altar' && S.eventKind === 'sacrifice';
-const sacCls = (q) => (sacPhase() ? ` ${sacCandidates().includes(q) ? 'sac-ok' : ''}${S.sacPick === q.uid ? ' sac-pick' : ''}` : '');
+const sacCls = (q) => (sacPhase() && S.sacReq !== -1 ? ` ${sacCandidates().includes(q) ? 'sac-ok' : 'sac-no'}${S.sacPick === q.uid ? ' sac-pick' : ''}` : '');
 // 장비창에서 바칠 파츠를 직접 눌러 고른다(다시 누르면 취소)
 function sacSelect(q) {
   if (!q) return;

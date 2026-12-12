@@ -2200,7 +2200,9 @@
     "core": false
   },
   "troll_arm": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "트롤 팔",
     "race": "troll",
     "slot": "arm",
@@ -2236,7 +2238,9 @@
     ]
   },
   "troll_leg": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "트롤 다리",
     "race": "troll",
     "slot": "leg",
@@ -2295,7 +2299,9 @@
     ]
   },
   "troll_torso": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "트롤 몸통",
     "race": "troll",
     "slot": "torso",
@@ -3048,7 +3054,8 @@
   },
   "ogre_arm": {
     "traits": [
-      "pierce"
+      "pierce",
+      "stun"
     ],
     "name": "오우거 팔",
     "race": "ogre",
@@ -3660,7 +3667,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "keen"
     ],
     "grade": "normal",
     "rank": "D",
@@ -3733,7 +3741,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "keen"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4190,7 +4200,9 @@
       "agi": 1,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "quicken"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4216,7 +4228,9 @@
       "int": 1,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "quicken"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4993,7 +5007,9 @@
       "str": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hunter"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5016,7 +5032,9 @@
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hunter"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5051,7 +5069,8 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "hunter"
     ],
     "grade": "normal",
     "rank": "C",
@@ -5869,7 +5888,9 @@
       "str": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "pierce"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5892,7 +5913,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "pierce"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6725,7 +6748,9 @@
       "dur": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tenacity"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6815,7 +6840,9 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tenacity"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7406,7 +7433,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7430,7 +7459,8 @@
       "agi": -1
     },
     "traits": [
-      "venom"
+      "venom",
+      "antidote"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7618,7 +7648,8 @@
       "int": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "execution"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7659,7 +7690,8 @@
       "int": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "execution"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7964,7 +7996,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spellpierce"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8063,7 +8097,9 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "spellpierce"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8358,7 +8394,9 @@
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8415,7 +8453,8 @@
       "agi": -1
     },
     "traits": [
-      "pierce"
+      "pierce",
+      "steadfast"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8442,7 +8481,9 @@
       "str": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,

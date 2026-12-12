@@ -161,6 +161,14 @@ export function tuneAll() {
   for (const k of ['treant_torso', 'treant_arm', 'treant_leg']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])];
   { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };
     for (const [id, tr] of Object.entries(TR)) if (U[id]) U[id].traits = tr; }
+  // 12/12 소형화 회피 하향: 단계별 회피 3·6·9 → 2·4·6, 4단계부터 단계당 +3 → +2 (민첩은 그대로)
+  cfg.smallBonus.stepTable = [{ agi: 3, eva: 2 }, { agi: 5, eva: 4 }, { agi: 7, eva: 6 }]; cfg.smallBonus.stepExtra = { agi: 2, eva: 2 };
+  // 12/12 특성 특화 종족: 흩어져 있던 특성마다 주력 종족을 정해 그 종족 파츠에 같은 특성을 겹쳐 붙인다(파츠마다 중첩). 적도 그 종족이면 한 번씩 추가.
+  { const SPEC = { gnoll: ['keen', ['head', 'arm', 'leg']], griffin: ['hunter', ['head', 'arm', 'torso']], scorpion: ['pierce', ['head', 'arm', 'torso']], illithid: ['spellpierce', ['head', 'torso', 'leg']], ogre: ['stun', ['head', 'arm']], titan: ['steadfast', ['torso', 'arm', 'leg']], troll: ['clot', ['torso', 'leg', 'arm']], hydra: ['antidote', ['head', 'arm', 'torso']], pixie: ['quicken', ['head', 'arm', 'leg']], asura: ['execution', ['head', 'arm']], behemoth: ['tenacity', ['torso', 'leg']] };
+    for (const [race, [tr, slots]] of Object.entries(SPEC)) {
+      for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
+      for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
+    } }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
