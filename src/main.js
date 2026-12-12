@@ -319,7 +319,7 @@ function endBattle() {
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0);
   S.rewards = generateRewards(D, S.door.enemyIds, 0, allowedRaces());
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
-  if (!S.tutRun && S.door.grade && S.door.grade !== 'normal' && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade)) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
+  if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal')) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
   S.phase = 'reward';
   S.battle = null;
@@ -2144,7 +2144,7 @@ function renderRewards() {
   const skipTxt = D.config.skipRewardFlesh ? '살점을 얻을 수도 있어요' : '';
   const skipTile = `<button class="reward skip${ro ? ' other' : ''}" data-act="confirm" ${S.held || ro ? 'disabled' : ''}><div class="pcard"><div class="pc-title">선택 안 함</div><div class="dim">아무것도 고르지 않고 넘어가요${skipTxt ? `<br>${skipTxt}` : ''}</div></div></button>`;
   const loose = looseParts().length;
-  return `<h2>승리 · 전리품 <button class="rptbtn" data-act="report">📊 전투 기록</button></h2>${hpStrip(true)}${S.winFlesh ? '<p class="fleshgain">강한 적을 쓰러뜨려 <b>살점 +1</b>을 얻었어요.</p>' : ''}
+  return `<h2>승리 · 전리품 <button class="rptbtn" data-act="report">📊 전투 기록</button></h2>${hpStrip(true)}${S.winFlesh ? '<p class="fleshgain">전투에서 이겨 <b>살점 +1</b>을 얻었어요.</p>' : ''}
 
     <p class="dim">전투에서 승리하여 전리품을 얻었다. 전리품은 적의 살점이다.</p>
     <div class="rewards">${cards}${skipTile}</div>

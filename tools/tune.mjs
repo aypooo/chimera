@@ -16,7 +16,7 @@ export function tuneAll() {
   cfg.floor.steps = [...Array(10).fill('fight'), 'boss']; // 한 층 = 전투 10회 + 보스(마지막) = 11칸
   cfg.floorClearFlesh = 0; // 층 돌파 살점 없음
   cfg.altarFlesh = 1;
-  cfg.skipFleshChanceByFloor = [0.25, 0.2, 0.1, 0.08, 0.065, 0.05, 0.04, 0.03, 0.02]; // 보상을 안 고를 때 살점 확률(층별)
+  cfg.skipFleshChanceByFloor = [0.4, 0.35, 0.28, 0.2, 0.16, 0.12, 0.1, 0.08, 0.08]; cfg.normalWinFleshByFloor = [0.2, 0.18, 0.12, 0.08, 0.04, 0, 0, 0, 0]; cfg.fleshDecayMin = 0.4; // 보상을 안 고를 때 살점 확률(층별)
   cfg.grades.floorRankWeights.rows[7] = [0.5, 1, 14, 45, 39.5]; // 8층: B 미만은 거의 안 나온다
   cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
   cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
@@ -25,7 +25,7 @@ export function tuneAll() {
   // 12/12 저층 고등급·고랭크 줄이기(사용자: 1층에 바실리스크·고등급이 너무 자주 나옴). B랭크는 1층에서 '가끔 억까' 수준(문 0.3%)
   { const w = cfg.grades.floorWeights; w[0] = [84, 15, 1, 0]; w[1] = [62, 28, 9, 1]; w[2] = [46, 32, 17, 5]; w[3] = [34, 32, 23, 11];
     const r = cfg.grades.floorRankWeights.rows; r[0] = [96.7, 3, 0.3, 0, 0]; r[1] = [82, 16, 2, 0, 0]; r[2] = [64, 30, 6, 0, 0]; r[3] = [46, 38, 14, 2, 0]; }
-  cfg.fleshDecay = 0.95; cfg.winFleshChance = { elite: 0.25, chief: 0.45, transcend: 0.65 }; // 살점: 얻은 수가 늘수록 확률 ×0.95^얻은수, 정예 이상 승리 시 보상과 별개로 확률 지급
+  cfg.fleshDecay = 0.95; cfg.winFleshChance = { elite: 0.22, chief: 0.38, transcend: 0.55 }; // 살점: 얻은 수가 늘수록 확률 ×0.95^얻은수, 정예 이상 승리 시 보상과 별개로 확률 지급
   cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
   cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
   cfg.levelFlatBonus = 0.5;
