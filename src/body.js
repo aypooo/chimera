@@ -604,6 +604,12 @@ export function computePlayer(D, body, opts = {}) {
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   if (traits.might && D.traits.might) stats.str = Math.round(stats.str * (1 + (traits.might * D.traits.might.pct) / 100)); // 괴력: 힘을 배율로 올린다
+  const BLC = opts.bloodline && cfg.bloodlines?.[opts.bloodline]; // 혈통(플레이어 전용): 시작 종족의 특수 규칙
+  if (BLC) {
+    if (BLC.frenzy) traits.frenzy = (traits.frenzy || 0) + BLC.frenzy;
+    if (BLC.tenacity) traits.tenacity = (traits.tenacity || 0) + BLC.tenacity;
+    if (BLC.durMult) stats.dur *= BLC.durMult;
+  }
   const c = deriveCombat(D, stats);
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = activeParts(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
@@ -651,7 +657,8 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
+  return { stats, ...c, traits, skills, bl, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
@@ -662,6 +669,29 @@ export function armTangle(cfg, n) {
   if (n <= 0) return { acc: 0, pow: 0 };
   const at = (arr, bey) => (n <= arr.length ? arr[n - 1] : (arr[arr.length - 1] || 0) + (n - arr.length) * bey);
   return { acc: as.length ? at(as, A.armPenaltyBeyond ?? 30) : n * (A.armPenalty ?? 0), pow: Math.min(0.8, ps.length ? at(ps, A.armPowerBeyond ?? 0.15) : 0) };
+}
+// 혈통 상태: 종족 개수·켜진 단계. 전투(combat.js)와 상태창이 이 값을 쓴다.
+export function bloodlineState(D, id, races) {
+  const B = D.config.bloodlines?.[id];
+  if (!B) return null;
+  const kinds = Object.values(races || {}).filter((n) => n > 0).length; // 작동 중인 파츠(장기 포함)의 서로 다른 종족 수
+  let adapt = 0;
+  for (const [at, v] of B.adapt || []) if (kinds >= at) adapt = v;
+  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), burst: B.burst || null };
+}
+// 혈통 설명 줄(숫자는 설정값에서 만든다 — 숨은 보정 없음)
+export function bloodlineLines(D, id) {
+  const B = D.config.bloodlines?.[id];
+  if (!B) return [];
+  const pc = (v) => `${Math.round(Math.abs(v) * 100)}%`;
+  const L = [];
+  if (B.adapt) L.push(`작동 중인 파츠의 종족이 ${B.adapt.map(([at, v]) => `${at}종 이상이면 주는 피해 +${pc(v)}`).join(', ')} (같은 종족은 한 종으로 셈, 합산 아님)`);
+  if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
+  if (B.frenzy) L.push(`광란 ${B.frenzy}중첩 기본 보유 (직접 피해 +${D.traits.frenzy.pct * B.frenzy}%, 회피 -${D.traits.frenzy.evaLoss * B.frenzy}, 시전 실패 확률 ${D.traits.frenzy.resetPct * B.frenzy}%). 회복 효과는 그대로`);
+  if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);
+  if (B.tenacity) L.push(`불굴 ${B.tenacity}중첩 기본 보유 (전투마다 1회 치명상을 체력 1로 버팀)`);
+  if (B.magicDmg) L.push(`주는 마법 피해 +${pc(B.magicDmg)}`);
+  return L;
 }
 export function createRaceBody(D, race, opts = {}) {
   if (race === 'human') return createBody(D);

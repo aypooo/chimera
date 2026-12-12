@@ -125,9 +125,9 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   const mk = (id) => ({ kind: 'part', id, q: rollQuality(D), level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
   const isTorso = (id) => D.parts[id]?.slot === 'torso';
   const torsos = pool.filter(isTorso);
-  if (torsos.length && (isBoss || Math.random() < (cfg.torsoRewardChance ?? 0.3))) out.push(mk(pick(torsos)));
+  // 몸통은 시작 종족에 고정(12/12 혈통 규칙): 전리품에 나오지 않는다
   const others = pool.filter((id) => !isTorso(id));
-  const base = others.length ? others : pool;
+  const base = others.length ? others : pool.filter((id) => !isTorso(id));
   const used = new Set(out.map((r) => r.id));
   // 보장: 적 등급에 걸맞은 파츠 하나
   if (topIdx >= 1 && base.length) {

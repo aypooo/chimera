@@ -204,7 +204,7 @@ function build() {
   }
   // raceBonus 배열에는 gen 표시를 못 붙이므로 만든 종족 id 목록을 따로 둔다
   cfg.genRaces = SPECS.map((s) => s.id);
-  cfg.meta.startRaces = [...new Set([...cfg.meta.startRaces, ...SPECS.map((x) => x.id)])]; // 신규 종족도 처음부터 선택 가능(12/11 요청)
+  cfg.meta.encounterRaces = [...new Set([...(cfg.meta.encounterRaces || []), ...SPECS.map((x) => x.id)])]; // 신규 종족은 적·전리품으로 등장(시작 종족은 meta.startRaces 4종만, 12/12 혈통 규칙)
   cfg.meta.raceCost = { D: 10, C: 20, B: 40, A: 70, S: 120 };
   for (const [id, tiers] of Object.entries(RACE_BONUS)) cfg.raceBonus[id] = tiers.map((x) => ({ ...x })); // 12/11: 전 종족 보너스 표 적용
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg);

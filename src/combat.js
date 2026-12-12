@@ -104,6 +104,7 @@ export class Battle {
   speedOf(u) {
     let s = u.speed * (this.mods.speedMult || 1);
     s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
+    if (u.bl?.burst && this.time < u.bl.burst.sec) s *= 1 + u.bl.burst.speed; // 혈통(고블린 기습): 전투 초반 충전 속도
     if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
     if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 침수: 충전 속도 감소 = 쿨타임이 길어짐
     return s;
@@ -111,6 +112,7 @@ export class Battle {
   evaOf(u) {
     let e = u.eva + (this.mods.evaAdd || 0) - (u.side === 'player' ? 0 : (u.traits.frenzy || 0) * this.T.frenzy.evaLoss); // 플레이어의 광란 회피 감소는 능력치(화면 표시)에 이미 들어 있다
     if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
+    if (u.bl?.burst && this.time < u.bl.burst.sec) e += u.bl.burst.eva; // 혈통(고블린 기습)
     e = Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
     return evaEffective(this.cfg, e); // 소프트캡: 회피가 높을수록 올려도 덜 오른다
   }
@@ -118,7 +120,7 @@ export class Battle {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;
     for (const b of u.buffs) m += b.dmgMult;
     m += u.dmgBonus || 0; // 큰 파츠 보너스
-    return m * this.cfg.globalDamageMult;
+    return m * this.cfg.globalDamageMult * (u.bl?.dmgMult || 1); // 혈통(인간 적응자): 주는 직접 피해
   }
   takenMultOf(u) {
     let m = 1 - Math.min(0.6, ((u.traits.hardened || 0) * this.T.hardened.pct) / 100);
@@ -221,6 +223,8 @@ export class Battle {
     const nb = (k) => (s.bound ? (s.bound[k] || 0) : (a.traits[k] || 0)); // 스킬에 귀속된 특성(플레이어는 낸 파츠의 것만)
     const fz = (u) => (u.fear && u.fear.left > 0 && this.T.fear ? Math.min(0.6, (u.fear.stacks * this.T.fear.pct) / 100) : 0); // 공포: 공격력·방어력 감소
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a) * (1 - fz(a));
+    if (magic && a.bl?.magicMult) dmg *= a.bl.magicMult; // 혈통(스켈레톤): 마법 피해
+    if (!magic && base !== 'int' && a.bl?.burst && this.time < a.bl.burst.sec) dmg *= 1 + a.bl.burst.str; // 혈통(고블린 기습): 힘 감소
     if (magic && a.traits.arcane) dmg *= 1 + (a.traits.arcane * this.T.arcane.pct) / 100; // 비전 증폭: 마법 전용
     if (a.traits.hunter && t.hp / t.maxHp <= this.T.hunter.hp / 100) dmg *= 1 + (a.traits.hunter * this.T.hunter.pct) / 100; // 사냥꾼: 약해진 적에게
     const crit = rnd() < Math.min(0.75, this.cfg.critChance + ((a.traits.keen || 0) * this.T.keen.pct) / 100);

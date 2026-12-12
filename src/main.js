@@ -5,7 +5,7 @@ import {
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
-  evaEffective,
+  evaEffective, bloodlineLines,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
@@ -119,11 +119,14 @@ function copyRuns() {
 function clearRuns() { try { localStorage.removeItem(RUNS_KEY); } catch { /* 무시 */ } runLog = null; toast('플레이 기록을 지웠어요'); renderHeader(); }
 
 // ---------- 런 상태 ----------
-function newRun() {
+let curRace = 'human'; // 이번 런의 시작 종족(혈통)
+function newRun(raceArg) {
+  if (raceArg) curRace = raceArg;
   runLog = null;
   S = {
     phase: 'map',
-    body: createBody(D),
+    race: curRace,
+    body: curRace === 'human' ? createBody(D) : createRaceBody(D, curRace, { organs: D.config.meta.unlockedStartOrgans }),
     rewardOut: null,
     held: null,
     wounds: 0,
@@ -174,7 +177,8 @@ function nextFloor() {
 }
 function floorFight() { return S.plan.slice(0, S.step + 1).filter((k) => k === 'fight').length; }
 function stepKind() { return S.plan[S.step]; }
-function profile() { return computePlayer(D, S.body); }
+const blOf = () => (S && !S.tutRun && !S.startRace && S.race ? S.race : null); // 혈통은 일반 런의 시작 종족에만(튜토리얼·테스트 제외)
+function profile() { return computePlayer(D, S.body, { bloodline: blOf() }); }
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
 function busy() { return S.unlockMode || !!S.held; }
 
@@ -941,7 +945,7 @@ function compareHtml() {
       }
     }
   } catch (e) { return ''; }
-  const a = profile(), b = computePlayer(D, B);
+  const a = profile(), b = computePlayer(D, B, { bloodline: blOf() });
   const rows = cmpRows(a, b);
   if (tInfo) {
     const t = tInfo;
@@ -1008,7 +1012,7 @@ function compareSocketHtml() {
     bh.organs.find((o) => o.uid === same.uid).level++; label = `${D.parts[same.id].name} 강화`;
   } else { bh.organs.push(held); label = '소켓에 장착'; }
   const diff = pushed ? swapDiffHtml(pushed, held) : '';
-  return diff + cmpBlock(diff ? '몸 전체 변화' : label, profile(), computePlayer(D, B), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
+  return diff + cmpBlock(diff ? '몸 전체 변화' : label, profile(), computePlayer(D, B, { bloodline: blOf() }), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
 }
 
 // 미리보기 중인 자리가 교체(파츠·몸통)일 때 하단 줄에 나오는 교체 버튼: 같은 칸을 한 번 더 누르는 것과 같다
@@ -1273,6 +1277,7 @@ function applySave(d) {
   newRun();
   const r = structuredClone(d.run);
   Object.assign(S, r, { manual: new Set(r.manual || []), battle: null, paused: false });
+  if (!('race' in r)) S.race = null; // 혈통 도입 전 저장은 혈통 없이 이어한다
   S.looseArmed = 0;
   hover = null; hoverSock = null;
   lastSaved = '';
@@ -1304,14 +1309,14 @@ const META_KEY = 'chimera.meta';
 const META_VER = 2;
 let meta = null;
 let metaDoc = null, metaTimer = 0;
-function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], vaultCells: [[0, 0]], fleshCarry: 0 }; }
+function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], raceRev: 2, vaultCells: [[0, 0]], fleshCarry: 0 }; }
 function normalizeMeta(o) {
   try {
     if (!o || o.v !== META_VER) return null;
     const m = emptyMeta();
     m.t = o.t || 0; m.ach = o.ach || {}; m.flags = o.flags || {};
     m.points = Math.max(0, Number(o.points) || 0); m.earned = Math.max(0, Number(o.earned) || 0);
-    m.races = [...new Set([...D.config.meta.startRaces, ...(o.races || [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
+    m.races = [...new Set([...D.config.meta.startRaces, ...(o.raceRev === 2 ? (o.races || []) : [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
     m.fleshCarry = Math.max(0, Math.min(D.config.meta.fleshCarryCosts.length, Number(o.fleshCarry) || 0));
     m.vaultCells = validVaultCells(o.vaultCells) || VAULT_PRESETS[Math.max(0, Math.min(VAULT_PRESETS.length - 1, Number(o.vaultLv) || 0))];
     const p = o.vault;
@@ -1374,7 +1379,7 @@ function grant(id) {
 const racePrice = (r) => D.config.meta.raceCost[D.enemies.races[r]?.rank || 'D'] ?? 10;
 const raceUnlocked = (r) => meta.races.includes(r);
 // 등장 가능한 종족: 해금한 종족 + (테스트 메뉴로 고른 시작 종족)
-const allowedRaces = () => new Set([...(meta?.races || D.config.meta.startRaces), ...(S.startRace ? [S.startRace] : [])]);
+const allowedRaces = () => new Set([...(D.config.meta.encounterRaces || D.config.meta.startRaces), ...(meta?.races || []), ...(S.startRace ? [S.startRace] : [])]); // 적·전리품 종족(시작 종족 해금과는 별개)
 function unlockRace(r) {
   if (raceUnlocked(r)) return;
   const c = racePrice(r);
@@ -1488,7 +1493,7 @@ function vaultHtml() {
 function unlockBoxHtml() {
   const M = D.config.meta;
   const ach = M.achievements.map((a) => `<div class="achrow ${achDone(a.id) ? 'done' : ''}"><span>${achDone(a.id) ? '✔' : '○'}</span><div><b>${a.name}</b><div class="dim">${a.desc}</div></div><span class="dim">+${a.points}P</span></div>`).join('');
-  const races = Object.keys(RACE_NAMES).filter((r) => r !== 'human' && Object.values(D.parts).some((p) => p.race === r)).map((r) => {
+  const races = Object.keys(RACE_NAMES).filter((r) => r !== 'human' && D.config.bloodlines?.[r] && Object.values(D.parts).some((p) => p.race === r)).map((r) => {
     const rk = D.enemies.races[r]?.rank || 'D', open = raceUnlocked(r), c = racePrice(r);
     return `<div class="achrow ${open ? 'done' : ''}"><span>${open ? '✔' : '🔒'}</span><div><b>${RACE_NAMES[r]}</b> <span class="dim">${rk}랭크</span></div>${open ? '<span class="dim">해금됨</span>' : `<button data-act="unlock-race" data-race="${r}" ${meta.points < c ? 'disabled' : ''}>${c}P 해금</button>`}</div>`;
   }).join('');
@@ -1500,7 +1505,7 @@ function unlockBoxHtml() {
   const p = meta.vault;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
-    <div class="unlock-sec"><b>종족</b>${races}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
+    <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(혈통 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
     <div class="unlock-sec"><b>업적</b>${ach}</div>
     <div class="row"><button data-act="unlock-close">닫기</button> <button data-act="test-points" class="dim">🧪 테스트: +50P</button></div>`;
 }
@@ -1596,6 +1601,28 @@ function simRun() {
   out.innerHTML = head + '<div class="dim">계산 중…</div>';
   setTimeout(step, 0);
 }
+// 시작 종족 고르기: 몸통은 바꿀 수 없고, 종족마다 혈통(특수 규칙)이 하나씩 붙는다
+function showRacePicker(fromRestart = false) {
+  document.getElementById('racepick')?.remove();
+  const cards = meta.races.filter((r) => D.config.bloodlines?.[r]).map((r) => {
+    const B = D.config.bloodlines[r];
+    return `<button class="racecard race-${r}" data-act="race-pick" data-startrace="${r}"><b class="rc-name">${RACE_NAMES[r]}</b><span class="rc-bl">혈통 · ${B.name}</span><span class="rc-desc">${bloodlineLines(D, r).map((l) => `<span>• ${l}</span>`).join('')}</span></button>`;
+  }).join('');
+  const el = document.createElement('div');
+  el.id = 'racepick';
+  el.innerHTML = `<div class="racepick-box"><h2>시작 종족을 고르세요</h2><p class="dim">고른 종족의 몸통은 바꿀 수 없어요. 혈통 규칙은 이 런 내내 플레이어에게만 적용돼요. 이후 파츠는 어떤 종족이든 붙일 수 있어요.</p><div class="racecards">${cards}</div><div class="title-btns"><button class="small" data-act="race-cancel">취소</button></div></div>`;
+  document.body.appendChild(el);
+}
+function pickStartRace(r) {
+  if (!raceUnlocked(r)) return;
+  document.getElementById('racepick')?.remove();
+  clearSave(); lastSaved = ''; saveOn = true;
+  document.getElementById('title')?.remove();
+  startRace = 'human'; unlockedRace = 'human';
+  curRace = r;
+  if (r === 'human' && !tutState().skip) { startGuide(); S.race = 'human'; return; }
+  newRun(r);
+}
 function showTitle() {
   if (document.getElementById('title')) return;
   const st = tutState(), sv = readSave();
@@ -1607,7 +1634,7 @@ function showTitle() {
     <h1>Chimera</h1>
     <div class="title-tabs"><button data-act="title-tab" data-tab="normal" class="on">일반</button><button data-act="title-tab" data-tab="test">테스트</button></div>
     <div class="tab-normal">
-      ${meta.races.length > 1 ? `<div class="title-btns"><label class="small racepick">시작 종족 <select id="start-unlocked">${meta.races.map((r) => `<option value="${r}" ${unlockedRace === r ? 'selected' : ''}>${RACE_NAMES[r] || r}</option>`).join('')}</select></label></div>` : ''}
+      <p class="dim">시작을 누르면 시작 종족(혈통)을 고릅니다.</p>
     </div>
     <div class="tab-test" hidden><div class="title-btns">${testSel}</div><p class="dim">종족을 고르면 그 런은 업적·포인트가 쌓이지 않아요.</p>${simPanelHtml()}</div>
     <div class="title-btns">
@@ -1920,6 +1947,15 @@ function renderBody() {
     ${editable && loose ? `<div class="warn">몸에 붙지 않은 파츠 ${loose}개${organsIn(looseParts()) ? `(장기 ${organsIn(looseParts())}개 포함)` : ''}(빨간 점선)는 확정하거나 문에 들어가면 사라져요. 버려질 장기는 빈 소켓이 있으면 자동으로 옮겨져요.</div>` : ''}`;
 }
 
+// 혈통 카드: 상태창 맨 위에 눈에 띄게(켜짐 여부 포함)
+function bloodlineCardHtml(p) {
+  if (!p.bl) return '';
+  const id = p.bl.id, B = D.config.bloodlines[id];
+  let live = '';
+  if (B.adapt) live = `<span class="bl-live ${p.bl.adapt ? 'on' : ''}">지금 ${p.bl.kinds}종 → 주는 피해 ${p.bl.adapt ? `+${Math.round(p.bl.adapt * 100)}% 켜짐` : `+0% (${B.adapt[0][0]}종부터)`}</span>`;
+  if (B.durMult) live = `<span class="bl-live on">내구 ${Math.round(p.stats.dur)} (원래 대비 -${Math.round((1 - B.durMult) * 100)}%)</span>`;
+  return `<div class="blcard race-${id}"><b class="bl-name">🩸 혈통 · ${B.name}</b> <span class="dim">(${RACE_NAMES[id]})</span>${live}<div class="bl-lines">${bloodlineLines(D, id).map((l) => `<span>• ${l}</span>`).join('')}</div></div>`;
+}
 // 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
 function infoBarHtml(p) {
   const stat = Object.entries(p.stats).map(([k, v]) => `<span class="stat" data-stat="${k}">${STAT_NAMES[k]} <b>${Math.round(v)}</b></span>`).join('')
@@ -1941,6 +1977,7 @@ function infoBarHtml(p) {
   const skills = p.skills.map((s, i) => `<span class="skchip" data-skill="${i}" title="${s.name}: 누르면 상세">${s.name} <b>${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''}</b></span>`).join('');
   const bal = balanceHtml(p);
   return `<div class="infobar">
+    ${bloodlineCardHtml(p)}
     <div class="irow">${stat}</div>
     ${penaltyRow(p)}
     <div class="irow"><span class="dim">종족</span>${race || '<span class="dim">없음</span>'}<span class="dim sepl">특성</span>${traits || '<span class="dim">없음</span>'}<details class="balsum"><summary>체형·패널티 규칙 ▾</summary><div class="balbody">${bal}${p.detached ? `<div class="warn">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요.</div>` : ''}</div></details></div>
@@ -2303,6 +2340,7 @@ function updateBattleDom() {
     const burn = u.dots.filter((d) => d.kind === 'burn').length;
     if (burn) st.push(`<span class="st burn">화상×${burn}</span>`);
     if (u.buffs.length) st.push('<span class="st buff">강화</span>');
+    if (u.bl?.burst && S.battle && S.battle.time < u.bl.burst.sec) st.push(`<span class="st buff">기습 ${Math.ceil(u.bl.burst.sec - S.battle.time)}초</span>`);
     if (u.tenacityUsed && u.traits.tenacity) st.push('<span class="st dim">불굴 소진</span>');
     el.querySelector('.status').innerHTML = st.join('');
     u.skills.forEach((s, j) => {
@@ -2536,7 +2574,7 @@ function bindEvents() {
     const act = actEl?.dataset.act;
     if (act) {
       ({
-        restart: () => { if (S.phase === 'gameover' || S.phase === 'victory' || confirmRestart()) newRun(); },
+        restart: () => { if (S.phase === 'gameover' || S.phase === 'victory' || confirmRestart()) showRacePicker(true); },
         tuning: () => { const p = $('#tuning'); p.hidden = !p.hidden; if (!p.hidden) renderTuning(); },
         'tuning-reset': () => { store(null); D.config = structuredClone(D.defaultConfig); delete D.config._comment; renderTuning(); render(); },
         'tuning-copy': () => {
@@ -2563,15 +2601,13 @@ function bindEvents() {
         'tut-next': nextTutStep,
         'title-start': () => {
           if (readSave() && !(title.armed && Date.now() - title.armed < 5000)) { title.armed = Date.now(); const b = document.querySelector('[data-act=title-start]'); if (b) b.textContent = '저장이 지워져요. 한 번 더'; return; }
-          clearSave(); lastSaved = ''; saveOn = true;
           startRace = titleTab === 'test' ? (document.getElementById('start-race')?.value || 'human') : 'human';
-          document.getElementById('title')?.remove();
-          if (titleTab === 'normal') unlockedRace = document.getElementById('start-unlocked')?.value || unlockedRace; else unlockedRace = 'human';
-          if (!raceUnlocked(unlockedRace)) unlockedRace = 'human';
-          if (startRace !== 'human') { newRun(); S.body = createRaceBody(D, startRace); S.startRace = startRace; render(); }
-          else if (unlockedRace !== 'human') { newRun(); S.body = createRaceBody(D, unlockedRace, { organs: D.config.meta.unlockedStartOrgans }); S.race = unlockedRace; render(); }
-          else if (tutState().skip) newRun(); else startGuide();
+          if (titleTab === 'test' && startRace !== 'human') { clearSave(); lastSaved = ''; saveOn = true; document.getElementById('title')?.remove(); curRace = 'human'; newRun(); S.body = createRaceBody(D, startRace); S.race = null; S.startRace = startRace; render(); return; }
+          if (titleTab === 'test') { clearSave(); lastSaved = ''; saveOn = true; document.getElementById('title')?.remove(); curRace = 'human'; if (tutState().skip) newRun(); else startGuide(); S.race = null; return; }
+          showRacePicker();
         },
+        'race-pick': () => pickStartRace(actEl.dataset.startrace),
+        'race-cancel': () => { document.getElementById('racepick')?.remove(); },
         'sim-run': simRun,
         'bot-run': botSim,
         'title-tab': () => {
@@ -2632,7 +2668,7 @@ function bindEvents() {
     }
   });
 
-  document.addEventListener('change', (e) => { if (e.target.id === 'sim-fl') { const f = document.getElementById('sim-fi'); if (f) f.value = (Number(e.target.value) - 1) * 15; } if (e.target.id === 'start-race') startRace = e.target.value; if (e.target.id === 'start-unlocked') unlockedRace = e.target.value; });
+  document.addEventListener('change', (e) => { if (e.target.id === 'sim-fl') { const f = document.getElementById('sim-fi'); if (f) f.value = (Number(e.target.value) - 1) * 15; } if (e.target.id === 'start-race') startRace = e.target.value; });
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.manual) {
