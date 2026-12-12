@@ -211,6 +211,12 @@ export function tuneAll() {
       sk.power = +(sk._b.power * m ** 0.7 * (dotSk ? 0.75 : 1)).toFixed(3);
       sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
     }
+    // 머리: 4칸짜리 꺾인 모양·세로 막대는 2×2로 통일(12/13 요청). 칸 수가 같아 능력치·무게 규칙은 그대로. 5칸 이상 큰 머리(펜리르·드래곤·베히모스·베홀더·티탄)는 무게 페널티가 의도라 그대로 둔다.
+    for (const [id, d] of Object.entries(parts)) {
+      if (!d || d.slot !== 'head') continue;
+      const n = d.shape ? d.shape.join('').replace(/\./g, '').length : d.size[0] * d.size[1];
+      if (n === 4 && (d.shape || d.size[0] !== d.size[1])) setRect(d, 2, 2);
+    }
     P('harpy_wing', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'flight'); }); // 비행은 날개 부위 자동 특성(autoTraits)으로 이미 붙어서 중복 제거(12/13)
     // 꺾인 팔·다리·날개·꼬리: 연결점(몸통에 닿는 칸)이 한 칸짜리 끝에 오도록 모양을 고친다(12/13). 원래 모양은 _shape0에 보관해 되풀이 실행해도 같은 결과.
     // 위로 붙는 파츠는 맨 윗줄이 한 칸, 왼쪽으로 붙는 날개는 맨 왼쪽 줄이 한 칸. 자동으로 상하·좌우를 뒤집어 맞추고, 안 되는 모양(3칸 폭 등)은 아래 손모양을 쓴다.
