@@ -7,11 +7,19 @@ export function makePart(id, level = 1, q = 0) {
 }
 
 // 품질: 파츠가 나올 때마다 -2~+2 보정이 붙는다(폐품 -2·저열 -1·정예 +1·영웅 +2, 0은 태그 없음). 확률은 config.quality.chance.
-export function rollQuality(D) {
-  const ch = D.config.quality?.chance;
-  if (!ch) return 0;
+export function rollQuality(D, enemyGrade) {
+  const Q = D.config.quality;
+  if (!Q) return 0;
+  // 정예 이상 적을 잡았을 때만 확률(chance)로 +품질(정예 +1·영웅 +2·초월 +3)이 붙고, 비율(mix)은 적 등급별 표를 따른다.
+  const T = Q.byEnemyGrade?.[enemyGrade];
+  if (T && Math.random() < T.chance) {
+    const tot = Object.values(T.mix).reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot;
+    for (const [k, v] of Object.entries(T.mix)) { if ((r -= v) < 0) return Number(k); }
+  }
+  // 그 밖에는 폐품·저열만 확률로(chance의 음수 칸). 양수 품질은 위 표로만 나온다.
   let r = Math.random();
-  for (const k of ['-2', '-1', '1', '2']) { if ((r -= ch[k] || 0) < 0) return Number(k); }
+  for (const k of ['-2', '-1']) { if ((r -= Q.chance?.[k] || 0) < 0) return Number(k); }
   return 0;
 }
 export const qualityName = (D, q) => (q ? D.config.quality?.names?.[String(q)] || '' : '');

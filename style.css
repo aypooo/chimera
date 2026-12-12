@@ -299,7 +299,7 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .grade { font-size: 10px; padding: 1px 5px; border-radius: 8px; background: #3a3f4a; color: #e8e8e8; vertical-align: 1px; }
 .grade.g-core { background: #5a6a3a; } .grade.g-C { background: #2f5d8a; } .grade.g-B { background: #8a3a3a; }
 .qtag { font-size: 10px; padding: 1px 5px; border-radius: 8px; vertical-align: 1px; font-weight: 700; }
-.qtag.qm2 { background: #4a3020; color: #d9a070; } .qtag.qm1 { background: #3a3a3a; color: #bdbdbd; } .qtag.qp1 { background: #2f5d8a; color: #cfe6ff; } .qtag.qp2 { background: #a0722a; color: #fff0c0; box-shadow: 0 0 6px #e0b050; }
+.qtag.qm2 { background: #4a3020; color: #d9a070; } .qtag.qm1 { background: #3a3a3a; color: #bdbdbd; } .qtag.qp1 { background: #2f5d8a; color: #cfe6ff; } .qtag.qp2 { background: #a0722a; color: #fff0c0; box-shadow: 0 0 6px #e0b050; } .qtag.qp3 { background: #7a2a8a; color: #ffe0ff; box-shadow: 0 0 8px #d070f0; }
 .grade.g-elite { background: #2f5d8a; } .grade.g-chief { background: #7a4fa0; } .grade.g-transcend { background: #a0722a; }
 :root { --wolf: #8c8f9e; --golem: #a3927a; --manticore: #c8553d; }
 .race-wolf { background: var(--wolf); --rc: var(--wolf); } .race-golem { background: var(--golem); --rc: var(--golem); } .race-manticore { background: var(--manticore); --rc: var(--manticore); }
