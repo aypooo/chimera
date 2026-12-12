@@ -307,7 +307,7 @@ export function tuneAll() {
   for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
-  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'torso']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
+  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'leg']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
     for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
       const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot);
       if (L.some((x) => (x.traits || []).includes(tr))) continue;
@@ -332,6 +332,15 @@ export function tuneAll() {
         if (pick) { leg.traits = [...(leg.traits || []), pick]; kinds.add(pick); }
       }
     }
+  }
+  // 12/13 불굴: 파츠마다 1회. 쓰면 그 파츠가 손상(내구 1칸)돼 수리 전까지 못 쓴다. 종족당 한 파츠에만 달리고, A·S 종족만 여러 파츠에 달 수 있다(발동 횟수 = 온전한 불굴 파츠 수).
+  tr.tenacity.desc = '치명상을 입으면 체력 1로 버틴다(이 파츠마다 1회). 발동하면 이 파츠가 손상(내구 1칸)돼 수리하기 전까지 다시 쓸 수 없다. 종족당 한 파츠에만 달리고, A·S 종족은 여러 파츠에 달려 그만큼 여러 번 버틴다(적은 전투마다 1회)';
+  for (const id of ['troll_torso', 'cyclops_torso']) if (parts[id]) parts[id].traits = (parts[id].traits || []).filter((t) => t !== 'tenacity'); // 몸통은 고정이라 플레이어가 못 얻는다. 트롤은 다리로 옮김
+  if (parts.troll_leg && !(parts.troll_leg.traits || []).includes('tenacity')) parts.troll_leg.traits = [...(parts.troll_leg.traits || []), 'tenacity'];
+  for (const race of Object.keys(en.races)) { // 종족당 한 파츠만(A·S 제외)
+    if (['A', 'S'].includes(en.races[race].rank)) continue;
+    const L = Object.entries(parts).filter(([, d]) => d.race === race && (d.traits || []).includes('tenacity'));
+    L.slice(1).forEach(([, d]) => { d.traits = d.traits.filter((t) => t !== 'tenacity'); });
   }
   // 12/12 날렵함(회피형 특성): 회피 +4%p(중첩당). 기민함은 스킬 속도 특성이라 회피와 별개. 다리에 붙이는 회피형 종족: 작고 빠른 종족 위주.
   tr.nimble = { name: '날렵함', desc: '회피 +{eva}%p (중첩당). 몸놀림이 가벼워 공격을 피하기 쉽다', eva: 3, mods: { evaAdd: 3 } };

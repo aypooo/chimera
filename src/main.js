@@ -237,7 +237,7 @@ function frame(now) {
 }
 
 // 파츠 손상(내구 칸 방식): 전투 중 체력이 40% 이하로 처음 내려가면 파츠 1개, 부활(불굴·라이프 베슬)하면 2개에 내구 1칸씩 닳는다(전투 뒤 적용).
-// 파츠당 내구 3칸. 칸마다 능력치·스킬이 줄고 3칸이 다 닳으면 파손(기능 정지). 라이프 베슬을 쓰면 그 파츠는 바로 파손. 살점으로 전부 수리.
+// 파츠당 내구 3칸. 칸마다 능력치·스킬이 줄고 3칸이 다 닳으면 파손(기능 정지). 라이프 베슬을 쓰면 그 파츠는 바로 파손. 살점으로 파츠 하나씩 수리(파츠당 살점 1개).
 function applyPartDamage(unit) {
   const C = D.config.partDamage;
   if (!C || S.tutRun) return;
@@ -246,29 +246,31 @@ function applyPartDamage(unit) {
   const bump = (q, n) => { q.dmg = Math.min(max, dmgOf(q) + n); hit.set(q, q.dmg); };
   let vessels = unit.vesselUsed || 0;
   if (vessels) for (const q of equippedAll(D, S.body)) if (vessels && dmgOf(q) < max && partTraits(D, q).includes('lifevessel')) { bump(q, max); vessels--; } // 사용한 베슬은 파손
+  { let tn = unit.tenacityN || 0; // 불굴을 쓴 만큼, 온전한 불굴 파츠가 1칸씩 손상돼 수리 전까지 다시 못 쓴다
+    if (tn) for (const q of equippedAll(D, S.body)) if (tn && dmgOf(q) === 0 && partTraits(D, q).includes('tenacity')) { bump(q, 1); tn--; } }
   for (const n of unit.lowEvents || []) {
     const pool = equippedAll(D, S.body).filter((q) => dmgOf(q) < max && D.parts[q.id].slot !== 'torso');
     for (let i = 0; i < n && pool.length; i++) bump(pool.splice(Math.floor(Math.random() * pool.length), 1)[0], 1);
   }
   ev('d', [...hit].map(([q, v]) => `${q.id}:${v}`));
   const broken = [...hit].filter(([, v]) => v >= max).map(([q]) => name(q)), worn = [...hit].filter(([, v]) => v < max).map(([q, v]) => `${name(q)}(${v}/${max})`);
-  S.dmgNote = hit.size ? `⚠ 파츠 손상: ${[...worn, ...broken.map((x) => `${x} 파손`)].join(', ')}. 살점으로 전부 수리할 수 있어요` : null;
+  S.dmgNote = hit.size ? `⚠ 파츠 손상: ${[...worn, ...broken.map((x) => `${x} 파손`)].join(', ')}. 살점 1개로 파츠 하나씩 수리할 수 있어요` : null;
   if (S.dmgNote) toast(S.dmgNote);
 }
-function repairPart() { // 살점 repairFlesh개로 모든 손상·파손을 되돌린다
-  const cost = D.config.partDamage?.repairFlesh ?? 1, list = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0);
-  if (!list.length) return;
+function repairPart(uid) { // 살점 repairFlesh개로 파츠 하나의 손상·파손을 되돌린다
+  const cost = D.config.partDamage?.repairFlesh ?? 1, q = equippedAll(D, S.body).find((x) => x.uid === uid && dmgOf(x) > 0);
+  if (!q) return;
   if (S.flesh < cost) { toast(`살점 ${cost}개가 필요해요`); return; }
   S.flesh -= cost; fleshEv(-cost, 'repair');
-  for (const q of list) { q.dmg = 0; delete q.hurt; }
-  toast('손상된 파츠를 모두 수리했어요');
+  q.dmg = 0; delete q.hurt;
+  toast(`${D.parts[q.id].name}을(를) 수리했어요`);
   render();
 }
 function repairHtml() {
   if (S.phase === 'battle' || S.held) return '';
   const list = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0), cost = D.config.partDamage?.repairFlesh ?? 1, max = D.config.partDamage?.maxDur ?? 3;
   if (!list.length) return '';
-  return `<div class="repairs"><b>⚠ 손상된 파츠</b> ${list.map((q) => `${D.parts[q.id].name} ${dmgOf(q) >= max ? '<b>파손</b>' : `${dmgOf(q)}/${max}`}`).join(' · ')} <button data-act="repair" ${S.flesh < cost ? 'disabled' : ''}>🛠 모두 수리 (살점 ${cost})</button>${S.flesh < cost ? ' <span class="dim">살점이 모자라요</span>' : ''}</div>`;
+  return `<div class="repairs"><b>⚠ 손상된 파츠</b> <span class="dim">(파츠 하나당 살점 ${cost}개로 수리)</span>${S.flesh < cost ? ' <span class="dim">살점이 모자라요</span>' : ''}<div class="repair-list">${list.map((q) => `<button data-act="repair" data-uid="${q.uid}" ${S.flesh < cost ? 'disabled' : ''}>🛠 ${D.parts[q.id].name} ${dmgOf(q) >= max ? '파손' : `${dmgOf(q)}/${max}`} 수리 (살점 ${cost})</button>`).join('')}</div></div>`;
 }
 // ---------- 전투 결산(전투 기록) ----------
 function reportHtml(r) {
@@ -1863,7 +1865,7 @@ function gridHtml(g) {
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
-      ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}${dmgOf(q) ? `<span class="badtag hurttag" title="손상: 내구 칸이 닳을수록 능력치와 스킬 위력이 줄고, 다 닳으면 파손돼 기능이 멈춰요. 살점으로 수리해요">${isBroken(D, q) ? '✖ 파손' : `⚠ 내구 ${(D.config.partDamage?.maxDur ?? 3) - dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}`}</span>` : ''}
+      ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}${dmgOf(q) ? `<span class="badtag hurttag" title="손상: 내구 칸이 닳을수록 능력치와 스킬 위력이 줄고, 다 닳으면 파손돼 기능이 멈춰요. 살점 1개로 이 파츠를 수리해요">${isBroken(D, q) ? '✖ 파손' : `⚠ 내구 ${(D.config.partDamage?.maxDur ?? 3) - dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}`}</span>` : ''}
       ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
@@ -2020,7 +2022,7 @@ function penaltyList(p) {
   if (p.takenBonus) out.push({ k: 'taken', name: `받는 피해 +${Math.round(p.takenBonus * 100)}%`, d: `원인: ${[p.overgrowth ? `비대화 ${Math.round((overgrowthEffect(D, p.overgrowth).taken || 0) * 100)}%` : '', hv && hv.taken ? `큰 파츠 ${Math.round(hv.taken * 100)}%` : ''].filter(Boolean).join(', ') || '파츠·종족 효과'}.` });
   if (p.detached) out.push({ k: 'detached', name: `미연결 파츠 ${p.detached}개`, d: '몸통에 직접 닿지 않은 파츠는 작동하지 않아요. 몸통에 닿게 옮기세요.' });
   const bad = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0);
-  if (bad.length) out.push({ k: 'dmg', name: `손상 ${bad.length}개`, d: bad.map((q) => `${D.parts[q.id].name} ${isBroken(D, q) ? '파손(기능 정지)' : `${dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}칸`}`).join(' · ') + '. 살점 1개로 전부 수리해요.' });
+  if (bad.length) out.push({ k: 'dmg', name: `손상 ${bad.length}개`, d: bad.map((q) => `${D.parts[q.id].name} ${isBroken(D, q) ? '파손(기능 정지)' : `${dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}칸`}`).join(' · ') + '. 살점 1개로 파츠 하나씩 수리해요.' });
   if (p.smallDeficit) out.push({ k: 'small', good: true, name: `소형화 ${smallStacks(D, p.smallDeficit)}단계`, d: `파츠가 적어 가벼워졌어요(보너스): ${smallEffect(D, smallStacks(D, p.smallDeficit)).agi ? `민첩 +${smallEffect(D, smallStacks(D, p.smallDeficit)).agi}, ` : ''}회피 +${smallEffect(D, smallStacks(D, p.smallDeficit)).eva}%.` });
   return out;
 }
@@ -2057,7 +2059,7 @@ function partCard(q, extraCls = '') {
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 전부 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
+    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 이 파츠를 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
     <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
@@ -2598,7 +2600,7 @@ function bindEvents() {
         suture: doSuture,
         sac: () => doSacrifice(Number(actEl.dataset.uid)),
         'sac-hold': () => sacHold(Number(actEl.dataset.uid)),
-        repair: () => repairPart(),
+        repair: () => repairPart(Number(actEl.dataset.uid)),
         report: () => openReport(),
         'report-close': () => { const el = $('#rpt'); if (el) el.hidden = true; },
         'event-leave': leaveEvent,

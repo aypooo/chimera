@@ -666,6 +666,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .hurttag { background: #5a1414 !important; color: #ffb4b4 !important; }
 .repairs { margin: 8px 0; padding: 8px; border: 1px solid #7a3a3a; border-radius: 8px; background: #2a1618; font-size: 13px; }
 .repairs button { margin: 2px 4px 2px 0; }
+.repair-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .cmpbox { margin: 4px 0 6px; padding: 5px 7px; border: 1px solid #3c4658; border-radius: 6px; background: #1a2030; font-size: 12px; }
 .cmp-up { color: #7ce3a0; } .cmp-down { color: #ff8f8f; }
 

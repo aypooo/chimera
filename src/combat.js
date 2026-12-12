@@ -338,12 +338,14 @@ export class Battle {
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
     if (u.side === 'player' && u.hp > 0) this.lowHp(u); // 체력이 임계 아래로 처음 내려가면 파츠 손상 기록
     if (u.hp <= 0) {
-      if (u.traits.tenacity && !u.tenacityUsed) {
-        u.tenacityUsed = true; u.hp = 1;
+      const tn = u.side === 'player' ? (u.traits.tenacity || 0) : Math.min(1, u.traits.tenacity || 0); // 플레이어: 온전한(손상 없는) 불굴 파츠 수만큼 발동, 적: 전투마다 1회
+      if (!u.tenacityUsed && tn > (u.tenacityN || 0)) {
+        u.tenacityN = (u.tenacityN || 0) + 1; u.hp = 1;
+        if (u.tenacityN >= tn) u.tenacityUsed = true; // 더 쓸 불굴이 없음
         this.note(`${u.name} 불굴 발동`);
-        this.say(`${u.name}: 불굴! 체력 1로 버팀`, 'big');
+        this.say(`${u.name}: 불굴! 체력 1로 버팀${u.side === 'player' && tn > 1 ? ` (남은 불굴 ${tn - u.tenacityN})` : ''}`, 'big');
         this.emit('float', { u, text: '불굴', cls: 'status' });
-        this.reviveNote(u);
+        this.reviveNote(u, u.side === 'player' ? 0 : undefined); // 플레이어는 임의 파츠 대신 불굴 파츠 자신이 손상된다(전투 뒤 main.applyPartDamage)
         return;
       }
       const LV = this.T.lifevessel;
@@ -368,7 +370,7 @@ export class Battle {
     u.lowFlags ??= {}; u.lowEvents ??= [];
     for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp && !u.lowFlags[th.hp]) { u.lowFlags[th.hp] = 1; u.lowEvents.push(th.parts); }
   }
-  reviveNote(u) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; u.lowEvents.push(C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
+  reviveNote(u, parts) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; if (parts !== 0) u.lowEvents.push(parts ?? C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
 
   tickStatus(u, dt) {
     if (u.chill) { u.chill.left -= dt; if (u.chill.left <= 0) u.chill = null; }

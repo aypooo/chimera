@@ -2458,7 +2458,8 @@
   },
   "troll_leg": {
     "traits": [
-      "clot"
+      "clot",
+      "tenacity"
     ],
     "name": "트롤 다리",
     "race": "troll",
@@ -2523,8 +2524,7 @@
   },
   "troll_torso": {
     "traits": [
-      "clot",
-      "tenacity"
+      "clot"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -3019,9 +3019,7 @@
     "core": true
   },
   "cyclops_torso": {
-    "traits": [
-      "tenacity"
-    ],
+    "traits": [],
     "name": "사이클롭스 몸통",
     "race": "cyclops",
     "slot": "torso",

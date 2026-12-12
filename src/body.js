@@ -580,7 +580,7 @@ export function computePlayer(D, body, opts = {}) {
   for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
-    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t)) traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
+    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t) && !(t === 'tenacity' && dmgOf(p) > 0)) traits[t] = (traits[t] || 0) + 1; // 손상된 파츠의 불굴은 수리 전까지 못 쓴다 // 흡혈·독은 파츠 귀속(스킬별)
     if (def.slot === 'leg') { hasLegs = true; legs++; }
     if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
