@@ -36,14 +36,14 @@ export function tuneAll() {
   tr.hardened.pct = 5;
   tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
   tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
-  tr.undead = { name: '언데드', desc: '마법 피해 -{pct}% (중첩당, 최대 60%)', pct: 10 };
+  delete tr.undead; // 언데드 트레잇 삭제(12/12): 독·출혈 내성은 스켈레톤 종족 보너스(파츠 수)로
   delete tr.stun.dur;
 
   // ---- 파츠 ----
   const byRace = {};
   for (const [id, d] of Object.entries(parts)) { if (d && typeof d === 'object' && d.slot) (byRace[d.race || '?'] ||= []).push(id); }
   // 스켈레톤 몸통에도 언데드
-  if (parts.bone_ribcage && !parts.bone_ribcage.traits.includes('undead')) { parts.bone_ribcage.traits.push('undead'); log.push('bone_ribcage +undead'); }
+  // (스켈레톤 몸통 언데드 부여는 삭제)
   // 재생은 내장에만
   for (const [race, ids] of Object.entries(byRace)) {
     const organs = ids.filter((i) => parts[i].slot === 'organ');
@@ -162,6 +162,12 @@ export function tuneAll() {
   {
     tr.spellpierce.desc = '[마법 전용] 이 파츠(와 소켓 장기)의 마법 스킬이 대상 마방의 {pct}%를 무시 (중첩당, 최대 {max}중첩). 몸통 장기에 달면 모든 스킬에 적용';
     tr.pierce.desc = '이 파츠(와 소켓 장기)의 스킬이 대상 방어의 {pct}%를 무시 (중첩당, 최대 {max}중첩, 물리 방어 기준). 몸통 장기에 달면 모든 스킬에 적용';
+    // 지속 피해 간격: 초당 피해는 그대로 두고 tick초마다 모아서 준다(설명에 그대로 적혀 있어 계산 가능, 층별 숨은 보정 없음)
+    for (const k of ['bleed', 'venom', 'ignite']) { // 같은 스킬에 독·출혈·화상 특성이 여러 개 겹치면 초당 피해가 중첩 수만큼 늘어난다(최대 maxStack중첩)
+      tr[k].maxStack = 3;
+      tr[k].desc = tr[k].desc.replace(', 중첩돼도 수치는 같음)', ', 중첩당 초당 피해 +{dps}, 최대 {maxStack}중첩)');
+    }
+    for (const k of ['bleed', 'venom', 'ignite']) { tr[k].tick = 2; if (!tr[k].desc.includes('{tick}')) tr[k].desc = tr[k].desc.replace('{dur}초,', '{dur}초, {tick}초마다 모아서 적용,'); }
     tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
     tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
     tr.barrier = { name: '배리어', desc: '전투 시작과 {cd}초마다 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, {dur}초 지속, 최대 체력의 60%까지). 독·출혈 같은 지속 피해는 막지 못함', coef: 1.6, cd: 12, dur: 8 };
@@ -190,6 +196,61 @@ export function tuneAll() {
     P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
     P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
+    P('orc_torso', (p) => { setRect(p, 2, 3); }); // 오크 몸통 3×3 → 2×3(12/13 요청, 능력치·소켓은 그대로)
+    P('bone_arm', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'bleed'); }); // 스켈레톤 팔 출혈 제거(12/13 요청)
+    // 파츠 스킬을 랭크·등급이 오를수록 강하게(12/13): 초당 피해 배수 = 랭크 × 등급. 위력(power)에 m^0.7, 쿨타임(cd)에 m^-0.3로 나눠 반영.
+    // 되풀이 실행해도 겹치지 않게 처음 값을 skill._b에 저장해 두고 항상 그 값에서 계산한다.
+    const RANK_M = { D: 1, C: 1.2, B: 1.45, A: 1.7, S: 2 }, GRADE_M = { normal: 1, elite: 1.12, chief: 1.25, transcend: 1.4 };
+    for (const d of Object.values(parts)) {
+      const sk = d && d.slot && d.slot !== 'organ' ? d.skill : null;
+      if (!sk || (sk.type !== 'phys' && sk.type !== 'magic') || sk.barrier) continue;
+      if (!sk._b) sk._b = { power: sk.power, cd: sk.cd };
+      const m = (RANK_M[d.rank || 'D'] ?? 1) * (GRADE_M[d.grade || 'normal'] ?? 1);
+      const dotSk = (d.traits || []).some((t) => t === 'venom' || t === 'bleed') || (sk.effects || []).some((e) => e.type === 'poison' || e.type === 'bleed'); // 맹독·출혈 스킬은 직접 피해 계수 ×0.75, 다단 히트는 1회로(12/13)
+      if (dotSk) sk.hits = 1;
+      sk.power = +(sk._b.power * m ** 0.7 * (dotSk ? 0.75 : 1)).toFixed(3);
+      sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
+    }
+    // 머리: 4칸짜리 꺾인 모양·세로 막대는 2×2로 통일(12/13 요청). 칸 수가 같아 능력치·무게 규칙은 그대로. 5칸 이상 큰 머리(펜리르·드래곤·베히모스·베홀더·티탄)는 무게 페널티가 의도라 그대로 둔다.
+    for (const [id, d] of Object.entries(parts)) {
+      if (!d || d.slot !== 'head') continue;
+      const n = d.shape ? d.shape.join('').replace(/\./g, '').length : d.size[0] * d.size[1];
+      if (n === 4 && (d.shape || d.size[0] !== d.size[1])) setRect(d, 2, 2);
+    }
+    P('harpy_wing', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'flight'); }); // 비행은 날개 부위 자동 특성(autoTraits)으로 이미 붙어서 중복 제거(12/13)
+    // 꺾인 팔·다리·날개·꼬리: 연결점(몸통에 닿는 칸)이 한 칸짜리 끝에 오도록 모양을 고친다(12/13). 원래 모양은 _shape0에 보관해 되풀이 실행해도 같은 결과.
+    // 위로 붙는 파츠는 맨 윗줄이 한 칸, 왼쪽으로 붙는 날개는 맨 왼쪽 줄이 한 칸. 자동으로 상하·좌우를 뒤집어 맞추고, 안 되는 모양(3칸 폭 등)은 아래 손모양을 쓴다.
+    const NARROW = { golem_leg: ['X.', 'XX', 'XX'], troll_arm: ['X.', 'XX', 'XX'], behemoth_arm: ['X.', 'XX', 'XX'], troll_leg: ['.X', 'XX', 'XX'], shoggoth_arm: ['X.', 'XX', 'X.'], asura_arm: ['X.', 'XX', '.X'] };
+    const cellsOf = (sh) => sh.flatMap((r, y) => [...r].map((c, x) => (c === 'X' ? [x, y] : null)).filter(Boolean));
+    for (const [id, d] of Object.entries(parts)) {
+      if (!d || !d.shape || !['arm', 'leg', 'wing', 'tail'].includes(d.slot)) continue;
+      if (id === 'asura_arm2') continue; // 오른쪽으로 붙는 한 칸 끝이라 이미 맞음
+      if (!d._shape0) d._shape0 = { shape: [...d.shape], attach: d.attach ? [...d.attach] : null };
+      const s0 = d._shape0.shape, dir = d._shape0.attach?.[2] || 'up';
+      let sh = NARROW[id] || s0, at;
+      const width = (shp, ay0) => { const c = cellsOf(shp); return dir === 'left' ? c.filter((q) => q[0] === 0).length : c.filter((q) => q[1] === 0).length; };
+      if (!NARROW[id]) {
+        const flip = dir === 'left' ? s0.map((r) => [...r].reverse().join('')) : [...s0].reverse();
+        sh = width(s0) === 1 ? s0 : width(flip) === 1 ? flip : s0;
+      }
+      const cs = cellsOf(sh), line = dir === 'left' ? cs.filter((q) => q[0] === 0) : cs.filter((q) => q[1] === 0);
+      if (line.length !== 1) { log.push(`접합부 한 칸 실패: ${id}`); continue; }
+      d.shape = sh; at = line[0];
+      d.attach = d._shape0.attach ? [at[0], at[1], d._shape0.attach[2]] : [at[0], at[1]];
+      d.size = [Math.max(...sh.map((r) => r.length)), sh.length];
+    }
+    P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
+    P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
+    const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
+    cfg.undeadRaces = [...UND];
+    for (const d of Object.values(parts)) if (d && Array.isArray(d.traits)) d.traits = d.traits.filter((t) => t !== 'undead');
+    for (const u of Object.values(en.units)) if (Array.isArray(u.traits)) u.traits = u.traits.filter((t) => t !== 'undead');
+    cfg.raceBonus.skeleton = [ // 스켈레톤(뼈) 파츠 수 단계: 독·출혈 내성은 플레이어에게만 적용
+      { at: 2, dotResist: 0.5, text: '독·출혈 피해 -50%' },
+      { at: 4, dotImmune: true, text: '독·출혈 면역' },
+    ];
+    // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
+    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'skull_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
     for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
       const b = (u.skills || []).filter((s) => s.barrier);
       if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }
@@ -246,7 +307,7 @@ export function tuneAll() {
   for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
-  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'torso']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
+  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'leg']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
     for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
       const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot);
       if (L.some((x) => (x.traits || []).includes(tr))) continue;
@@ -271,6 +332,15 @@ export function tuneAll() {
         if (pick) { leg.traits = [...(leg.traits || []), pick]; kinds.add(pick); }
       }
     }
+  }
+  // 12/13 불굴: 파츠마다 1회. 쓰면 그 파츠가 손상(내구 1칸)돼 수리 전까지 못 쓴다. 종족당 한 파츠에만 달리고, A·S 종족만 여러 파츠에 달 수 있다(발동 횟수 = 온전한 불굴 파츠 수).
+  tr.tenacity.desc = '치명상을 입으면 체력 1로 버틴다(이 파츠마다 1회). 발동하면 이 파츠가 손상(내구 1칸)돼 수리하기 전까지 다시 쓸 수 없다. 종족당 한 파츠에만 달리고, A·S 종족은 여러 파츠에 달려 그만큼 여러 번 버틴다(적은 전투마다 1회)';
+  for (const id of ['troll_torso', 'cyclops_torso']) if (parts[id]) parts[id].traits = (parts[id].traits || []).filter((t) => t !== 'tenacity'); // 몸통은 고정이라 플레이어가 못 얻는다. 트롤은 다리로 옮김
+  if (parts.troll_leg && !(parts.troll_leg.traits || []).includes('tenacity')) parts.troll_leg.traits = [...(parts.troll_leg.traits || []), 'tenacity'];
+  for (const race of Object.keys(en.races)) { // 종족당 한 파츠만(A·S 제외)
+    if (['A', 'S'].includes(en.races[race].rank)) continue;
+    const L = Object.entries(parts).filter(([, d]) => d.race === race && (d.traits || []).includes('tenacity'));
+    L.slice(1).forEach(([, d]) => { d.traits = d.traits.filter((t) => t !== 'tenacity'); });
   }
   // 12/12 날렵함(회피형 특성): 회피 +4%p(중첩당). 기민함은 스킬 속도 특성이라 회피와 별개. 다리에 붙이는 회피형 종족: 작고 빠른 종족 위주.
   tr.nimble = { name: '날렵함', desc: '회피 +{eva}%p (중첩당). 몸놀림이 가벼워 공격을 피하기 쉽다', eva: 3, mods: { evaAdd: 3 } };

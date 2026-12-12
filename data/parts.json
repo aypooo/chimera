@@ -41,7 +41,11 @@
       "type": "phys",
       "cd": 2.9,
       "power": 0.592,
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.592,
+        "cd": 2.9
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -144,9 +148,13 @@
     "skill": {
       "name": "할퀴기",
       "type": "phys",
-      "cd": 1.4,
-      "power": 0.162,
-      "hits": 2
+      "cd": 1.31,
+      "power": 0.142,
+      "hits": 1,
+      "_b": {
+        "power": 0.162,
+        "cd": 1.4
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -254,14 +262,25 @@
     "skill": {
       "name": "내려찍기",
       "type": "phys",
-      "cd": 4.2,
-      "power": 1.5,
+      "cd": 3.93,
+      "power": 1.754,
       "base": "str",
-      "acc": 90
+      "acc": 90,
+      "_b": {
+        "power": 1.5,
+        "cd": 4.2
+      }
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    }
   },
   "orc_head": {
     "name": "오크 머리",
@@ -287,7 +306,11 @@
       "type": "phys",
       "cd": 5,
       "power": 0.7,
-      "base": "str"
+      "base": "str",
+      "_b": {
+        "power": 0.7,
+        "cd": 5
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -303,7 +326,7 @@
     "slot": "torso",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "vit": 4,
@@ -335,7 +358,14 @@
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    }
   },
   "orc_heart": {
     "name": "오크 심장",
@@ -370,16 +400,18 @@
       "int": 3,
       "str": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "skill": {
       "name": "뼈 가시",
       "type": "magic",
       "cd": 2.2,
       "power": 0.353,
       "hits": 2,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.353,
+        "cd": 2.2
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -399,7 +431,7 @@
       "vit": -1
     },
     "traits": [
-      "spellpierce"
+      "barrier"
     ],
     "sockets": {
       "type": "head",
@@ -408,9 +440,13 @@
     "skill": {
       "name": "저주",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.04,
-      "base": "int"
+      "cd": 4.86,
+      "power": 1.216,
+      "base": "int",
+      "_b": {
+        "power": 1.04,
+        "cd": 5.2
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -435,7 +471,7 @@
     },
     "traits": [
       "spiked",
-      "undead"
+      "barrier"
     ],
     "sockets": {
       "type": "torso",
@@ -458,12 +494,18 @@
       "dur": -1
     },
     "traits": [
-      "coldblood",
-      "undead"
+      "coldblood"
     ],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    }
   },
   "bone_marrow": {
     "name": "검은 골수",
@@ -478,8 +520,7 @@
       "vit": 1
     },
     "traits": [
-      "hardened",
-      "undead"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "D",
@@ -515,7 +556,19 @@
     ],
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "spider_head": {
     "name": "거미 머리",
@@ -536,9 +589,13 @@
     "skill": {
       "name": "독니",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.177,
-      "hits": 2
+      "cd": 2.08,
+      "power": 0.151,
+      "hits": 1,
+      "_b": {
+        "power": 0.177,
+        "cd": 2.2
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -594,7 +651,19 @@
     ],
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X..",
+        "XXX",
+        "..X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "spider_torso": {
     "name": "거미 몸통",
@@ -640,7 +709,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "agi": 3,
@@ -648,13 +717,22 @@
       "str": -1,
       "dur": 2
     },
-    "traits": [
-      "flight"
-    ],
+    "traits": [],
     "_note": "날개: 회피 +6, 속도 +5%, 대신 방어 -10%",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "harpy_talon": {
     "name": "하피 발톱다리",
@@ -681,9 +759,13 @@
     "skill": {
       "name": "발톱 할퀴기",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.208,
-      "hits": 2
+      "cd": 2.13,
+      "power": 0.169,
+      "hits": 1,
+      "_b": {
+        "power": 0.208,
+        "cd": 2.2
+      }
     },
     "grade": "elite",
     "rank": "D",
@@ -691,14 +773,25 @@
     "traits": [
       "bleed",
       "hardened"
-    ]
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "harpy_head": {
     "name": "하피 머리",
     "race": "harpy",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -713,7 +806,11 @@
       "type": "magic",
       "cd": 6,
       "power": 0.36,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.36,
+        "cd": 6
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -721,15 +818,7 @@
       "type": "head",
       "count": 1
     },
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "core": false
   },
   "harpy_heart": {
     "name": "하피 심장",
@@ -777,14 +866,30 @@
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
-      "cd": 4,
-      "power": 0.474,
-      "hits": 2
+      "cd": 3.74,
+      "power": 0.554,
+      "hits": 2,
+      "_b": {
+        "power": 0.474,
+        "cd": 4
+      }
     },
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "lizard_arm": {
     "name": "리자드맨 팔",
@@ -806,7 +911,11 @@
       "type": "phys",
       "cd": 2.4,
       "power": 0.465,
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.465,
+        "cd": 2.4
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -818,7 +927,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "agi": 5,
@@ -830,7 +939,11 @@
       "type": "phys",
       "cd": 3,
       "power": 0.235,
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.235,
+        "cd": 3
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -838,16 +951,7 @@
       "type": "head",
       "count": 1
     },
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
-    ]
+    "core": false
   },
   "lizard_heart": {
     "name": "리자드맨 심장",
@@ -889,10 +993,14 @@
     "skill": {
       "name": "참수",
       "type": "phys",
-      "cd": 6.5,
-      "power": 2.4,
+      "cd": 6.08,
+      "power": 2.806,
       "base": "str",
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 2.4,
+        "cd": 6.5
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -900,6 +1008,17 @@
     "rectSize": [
       1,
       3
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
     ],
     "shape": [
       "X.",
@@ -932,9 +1051,13 @@
     "skill": {
       "name": "금화 세례",
       "type": "phys",
-      "cd": 2,
-      "power": 0.078,
-      "hits": 3
+      "cd": 1.87,
+      "power": 0.091,
+      "hits": 3,
+      "_b": {
+        "power": 0.078,
+        "cd": 2
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -964,9 +1087,13 @@
     "skill": {
       "name": "할퀴기",
       "type": "phys",
-      "cd": 1.8,
-      "power": 0.242,
-      "hits": 2
+      "cd": 1.68,
+      "power": 0.212,
+      "hits": 1,
+      "_b": {
+        "power": 0.242,
+        "cd": 1.8
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -975,9 +1102,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "wolf_leg": {
@@ -1010,7 +1148,19 @@
     ],
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "wolf_head": {
     "name": "늑대인간 머리",
@@ -1018,7 +1168,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 5,
@@ -1032,8 +1182,12 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.2,
-      "power": 0.381,
-      "hits": 2
+      "power": 0.286,
+      "hits": 1,
+      "_b": {
+        "power": 0.381,
+        "cd": 3.2
+      }
     },
     "sockets": {
       "type": "head",
@@ -1041,16 +1195,7 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
-    ]
+    "core": false
   },
   "wolf_heart": {
     "name": "늑대인간 심장",
@@ -1093,10 +1238,14 @@
     "skill": {
       "name": "내려찍기",
       "type": "phys",
-      "cd": 5.5,
-      "power": 1.8,
+      "cd": 5.03,
+      "power": 2.214,
       "base": "str",
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 1.8,
+        "cd": 5.5
+      }
     },
     "grade": "elite",
     "rank": "C",
@@ -1138,8 +1287,8 @@
     "race": "golem",
     "slot": "leg",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "dur": 4,
@@ -1159,9 +1308,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "golem_core": {
@@ -1214,14 +1375,30 @@
     "skill": {
       "name": "독침",
       "type": "phys",
-      "cd": 3,
-      "power": 0.338,
-      "hits": 2
+      "cd": 2.51,
+      "power": 0.384,
+      "hits": 1,
+      "_b": {
+        "power": 0.338,
+        "cd": 3
+      }
     },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
     "grade": "chief",
     "rank": "B",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "manticore_wing": {
     "name": "맨티코어 날개",
@@ -1238,7 +1415,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "agi": 5,
@@ -1248,14 +1425,25 @@
     "traits": [],
     "grade": "elite",
     "rank": "B",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "manticore_head": {
     "name": "맨티코어 머리",
     "race": "manticore",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -1270,9 +1458,13 @@
     "skill": {
       "name": "포효",
       "type": "magic",
-      "cd": 5.8,
-      "power": 1.44,
-      "base": "int"
+      "cd": 5.19,
+      "power": 1.868,
+      "base": "int",
+      "_b": {
+        "power": 1.44,
+        "cd": 5.8
+      }
     },
     "sockets": {
       "type": "head",
@@ -1280,15 +1472,7 @@
     },
     "grade": "normal",
     "rank": "B",
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "core": false
   },
   "manticore_heart": {
     "name": "맨티코어 심장",
@@ -1443,7 +1627,6 @@
   },
   "skull_ember": {
     "traits": [
-      "undead",
       "arcane"
     ],
     "name": "해골 혼불",
@@ -1481,7 +1664,11 @@
       "type": "magic",
       "cd": 3,
       "power": 1.2,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 1.2,
+        "cd": 3
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -1496,7 +1683,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "spi": 3,
@@ -1510,22 +1697,18 @@
     "skill": {
       "name": "불씨 저주",
       "type": "magic",
-      "cd": 4,
-      "power": 0.96,
-      "base": "int"
+      "cd": 3.74,
+      "power": 0.842,
+      "base": "int",
+      "_b": {
+        "power": 0.96,
+        "cd": 4
+      },
+      "hits": 1
     },
     "grade": "chief",
     "rank": "D",
-    "core": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
-    ]
+    "core": true
   },
   "imp_wing": {
     "traits": [],
@@ -1543,7 +1726,7 @@
     ],
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "stats": {
       "agi": 1,
@@ -1554,7 +1737,18 @@
     "_note": "작은 날개: 회피 +3, 속도 +3%",
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "imp_heart": {
     "traits": [
@@ -1614,7 +1808,11 @@
       "type": "magic",
       "cd": 3.4,
       "power": 1.08,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 1.08,
+        "cd": 3.4
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -1687,9 +1885,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "dryad_seed": {
@@ -1743,14 +1952,31 @@
     "skill": {
       "name": "휘감기",
       "type": "magic",
-      "cd": 4.5,
-      "power": 0.72,
-      "base": "int"
+      "cd": 3.98,
+      "power": 0.956,
+      "base": "int",
+      "_b": {
+        "power": 0.72,
+        "cd": 4.5
+      }
     },
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "naga_arm": {
     "traits": [
@@ -1772,10 +1998,14 @@
     "skill": {
       "name": "물의 창",
       "type": "magic",
-      "cd": 3.2,
-      "power": 1.44,
+      "cd": 3.03,
+      "power": 1.636,
       "base": "int",
-      "acc": 90
+      "acc": 90,
+      "_b": {
+        "power": 1.44,
+        "cd": 3.2
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -1795,7 +2025,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "spi": 4,
@@ -1809,22 +2039,17 @@
     "skill": {
       "name": "매혹의 노래",
       "type": "magic",
-      "cd": 6,
-      "power": 0.6,
-      "base": "int"
+      "cd": 5.49,
+      "power": 0.738,
+      "base": "int",
+      "_b": {
+        "power": 0.6,
+        "cd": 6
+      }
     },
     "grade": "elite",
     "rank": "C",
-    "core": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "core": true
   },
   "naga_heart": {
     "traits": [
@@ -1884,7 +2109,7 @@
     },
     "sockets": {
       "type": "torso",
-      "count": 1
+      "count": 2
     },
     "grade": "normal",
     "rank": "D",
@@ -1985,7 +2210,9 @@
     "core": false
   },
   "imp_torso": {
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "name": "임프 몸통",
     "race": "imp",
     "slot": "torso",
@@ -2006,7 +2233,9 @@
     "core": false
   },
   "naga_torso": {
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "name": "나가 몸통",
     "race": "naga",
     "slot": "torso",
@@ -2048,9 +2277,13 @@
     "skill": {
       "name": "할퀴기",
       "type": "phys",
-      "cd": 2,
-      "power": 0.338,
-      "hits": 2
+      "cd": 1.87,
+      "power": 0.395,
+      "hits": 2,
+      "_b": {
+        "power": 0.338,
+        "cd": 2
+      }
     },
     "grade": "chief",
     "rank": "D",
@@ -2087,7 +2320,7 @@
     "race": "ghoul",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -2102,25 +2335,19 @@
       "name": "게걸스러운 물기",
       "type": "phys",
       "cd": 3.4,
-      "power": 0.265,
-      "hits": 2
+      "power": 0.199,
+      "hits": 1,
+      "_b": {
+        "power": 0.265,
+        "cd": 3.4
+      }
     },
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "XXX",
-      ".X."
-    ]
+    "core": false
   },
   "ghoul_torso": {
-    "traits": [
-      "undead"
-    ],
+    "traits": [],
     "name": "구울 몸통",
     "race": "ghoul",
     "slot": "torso",
@@ -2161,9 +2388,7 @@
     "core": false
   },
   "ghoul_brain": {
-    "traits": [
-      "undead"
-    ],
+    "traits": [],
     "name": "구울 뇌",
     "race": "ghoul",
     "slot": "organ",
@@ -2185,8 +2410,8 @@
     "race": "troll",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 6,
@@ -2198,10 +2423,14 @@
     "skill": {
       "name": "후려치기",
       "type": "phys",
-      "cd": 4.1,
-      "power": 1.35,
+      "cd": 3.75,
+      "power": 1.66,
       "base": "str",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.35,
+        "cd": 4.1
+      }
     },
     "grade": "elite",
     "rank": "C",
@@ -2210,14 +2439,27 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "troll_leg": {
     "traits": [
-      "clot"
+      "clot",
+      "tenacity"
     ],
     "name": "트롤 다리",
     "race": "troll",
@@ -2239,9 +2481,21 @@
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
+      ".X",
       "XX",
-      "X.",
       "XX"
     ]
   },
@@ -2253,7 +2507,7 @@
     "race": "troll",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -2266,20 +2520,11 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "XXX",
-      ".X."
-    ]
+    "core": false
   },
   "troll_torso": {
     "traits": [
-      "clot",
-      "tenacity"
+      "clot"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -2360,7 +2605,7 @@
     ],
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "stats": {
       "dur": 4,
@@ -2371,7 +2616,18 @@
     "_note": "돌날개: 회피 +2, 방어 +10%",
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "gargoyle_arm": {
     "traits": [
@@ -2392,9 +2648,13 @@
     "skill": {
       "name": "석화 파동",
       "type": "magic",
-      "cd": 3.7,
-      "power": 1.08,
-      "base": "int"
+      "cd": 3.5,
+      "power": 1.227,
+      "base": "int",
+      "_b": {
+        "power": 1.08,
+        "cd": 3.7
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -2406,7 +2666,8 @@
   },
   "gargoyle_head": {
     "traits": [
-      "stun"
+      "stun",
+      "barrier"
     ],
     "name": "가고일 머리",
     "race": "gargoyle",
@@ -2427,9 +2688,13 @@
     "skill": {
       "name": "석화의 눈길",
       "type": "magic",
-      "cd": 6,
-      "power": 0.48,
-      "base": "int"
+      "cd": 5.68,
+      "power": 0.545,
+      "base": "int",
+      "_b": {
+        "power": 0.48,
+        "cd": 6
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -2525,7 +2790,11 @@
       "type": "magic",
       "cd": 3,
       "power": 0.84,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.84,
+        "cd": 3
+      }
     },
     "grade": "normal",
     "rank": "D",
@@ -2557,7 +2826,7 @@
     "race": "mycoid",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -2573,19 +2842,15 @@
       "type": "magic",
       "cd": 5,
       "power": 0.6,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.6,
+        "cd": 5
+      }
     },
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "XXX",
-      ".X."
-    ]
+    "core": false
   },
   "mycoid_torso": {
     "traits": [],
@@ -2669,10 +2934,14 @@
     "skill": {
       "name": "바위 던지기",
       "type": "phys",
-      "cd": 5.5,
-      "power": 1.62,
+      "cd": 4.6,
+      "power": 2.456,
       "base": "str",
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 1.62,
+        "cd": 5.5
+      }
     },
     "grade": "chief",
     "rank": "B",
@@ -2721,7 +2990,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 5,
@@ -2737,27 +3006,20 @@
     "skill": {
       "name": "외눈 노려보기",
       "type": "magic",
-      "cd": 6,
-      "power": 0.648,
-      "base": "int"
+      "cd": 5.02,
+      "power": 0.983,
+      "base": "int",
+      "_b": {
+        "power": 0.648,
+        "cd": 6
+      }
     },
     "grade": "chief",
     "rank": "B",
-    "core": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "core": true
   },
   "cyclops_torso": {
-    "traits": [
-      "tenacity"
-    ],
+    "traits": [],
     "name": "사이클롭스 몸통",
     "race": "cyclops",
     "slot": "torso",
@@ -2841,10 +3103,14 @@
     "skill": {
       "name": "참수",
       "type": "phys",
-      "cd": 7.2,
-      "power": 2,
+      "cd": 6.38,
+      "power": 2.656,
       "base": "str",
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 2,
+        "cd": 7.2
+      }
     },
     "grade": "chief",
     "rank": "C",
@@ -2853,9 +3119,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "minotaur_leg": {
@@ -2905,10 +3182,14 @@
     "skill": {
       "name": "들이받기",
       "type": "phys",
-      "cd": 5.9,
-      "power": 0.888,
+      "cd": 5.4,
+      "power": 1.092,
       "hits": 2,
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 0.888,
+        "cd": 5.9
+      }
     },
     "grade": "elite",
     "rank": "C",
@@ -3004,9 +3285,13 @@
     "skill": {
       "name": "독침",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.312,
-      "hits": 2
+      "cd": 2.01,
+      "power": 0.288,
+      "hits": 1,
+      "_b": {
+        "power": 0.312,
+        "cd": 2.2
+      }
     },
     "grade": "elite",
     "rank": "C",
@@ -3057,10 +3342,14 @@
     "skill": {
       "name": "몽둥이 내려치기",
       "type": "phys",
-      "cd": 5.2,
-      "power": 1.7,
+      "cd": 4.76,
+      "power": 2.091,
       "base": "str",
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 1.7,
+        "cd": 5.2
+      }
     },
     "grade": "elite",
     "rank": "C",
@@ -3136,10 +3425,14 @@
     "skill": {
       "name": "박치기",
       "type": "phys",
-      "cd": 5,
-      "power": 0.9,
+      "cd": 4.73,
+      "power": 1.023,
       "base": "str",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 0.9,
+        "cd": 5
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -3245,9 +3538,13 @@
     "skill": {
       "name": "분해 광선",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.8,
-      "base": "int"
+      "cd": 5.22,
+      "power": 2.391,
+      "base": "int",
+      "_b": {
+        "power": 1.8,
+        "cd": 5.9
+      }
     },
     "grade": "chief",
     "rank": "C",
@@ -3288,10 +3585,14 @@
     "skill": {
       "name": "정신 채찍",
       "type": "magic",
-      "cd": 3.2,
-      "power": 1.14,
+      "cd": 3.03,
+      "power": 1.295,
       "base": "int",
-      "acc": 90
+      "acc": 90,
+      "_b": {
+        "power": 1.14,
+        "cd": 3.2
+      }
     },
     "grade": "normal",
     "rank": "C",
@@ -3303,9 +3604,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "beholder_leg": {
@@ -3412,11 +3724,15 @@
     "skill": {
       "name": "발톱 후리기",
       "type": "phys",
-      "cd": 3.4,
-      "power": 0.9,
+      "cd": 2.94,
+      "power": 1.264,
       "base": "str",
       "hits": 2,
-      "acc": 70
+      "acc": 70,
+      "_b": {
+        "power": 0.9,
+        "cd": 3.4
+      }
     },
     "grade": "elite",
     "rank": "B",
@@ -3530,6 +3846,17 @@
     "rectSize": [
       1,
       3
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
     ],
     "shape": [
       "X.",
@@ -3684,7 +4011,11 @@
       "type": "magic",
       "cd": 5.8,
       "power": 1.2,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 1.2,
+        "cd": 5.8
+      }
     },
     "gen": true,
     "rectSize": [
@@ -3716,18 +4047,33 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 2,
-      "power": 0.3,
+      "power": 0.225,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.3,
+        "cd": 2
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "gnoll_leg": {
@@ -3754,9 +4100,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "gnoll_heart": {
@@ -3848,8 +4205,13 @@
       "name": "날카로운 이빨",
       "type": "phys",
       "cd": 4.6,
-      "power": 1,
-      "base": "str"
+      "power": 0.75,
+      "base": "str",
+      "_b": {
+        "power": 1,
+        "cd": 4.6
+      },
+      "hits": 1
     },
     "gen": true,
     "rectSize": [
@@ -3882,7 +4244,11 @@
       "cd": 2.4,
       "power": 0.36,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.36,
+        "cd": 2.4
+      }
     },
     "gen": true,
     "rectSize": [
@@ -3942,11 +4308,26 @@
     "skill": {
       "name": "꼬리 후려치기",
       "type": "phys",
-      "cd": 3,
-      "power": 0.75,
-      "base": "str"
+      "cd": 2.81,
+      "power": 0.877,
+      "base": "str",
+      "_b": {
+        "power": 0.75,
+        "cd": 3
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "sahagin_heart": {
     "name": "사하긴 심장",
@@ -4033,7 +4414,11 @@
       "type": "magic",
       "cd": 5.8,
       "power": 1.2,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 1.2,
+        "cd": 5.8
+      }
     },
     "gen": true,
     "rectSize": [
@@ -4066,7 +4451,11 @@
       "type": "phys",
       "cd": 2.2,
       "power": 0.66,
-      "base": "str"
+      "base": "str",
+      "_b": {
+        "power": 0.66,
+        "cd": 2.2
+      }
     },
     "gen": true
   },
@@ -4157,7 +4546,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 3,
@@ -4179,19 +4568,15 @@
       "name": "가루 뿌리기",
       "type": "magic",
       "cd": 4.6,
-      "power": 1.2,
-      "base": "int"
+      "power": 0.9,
+      "base": "int",
+      "_b": {
+        "power": 1.2,
+        "cd": 4.6
+      },
+      "hits": 1
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "gen": true
   },
   "pixie_arm": {
     "name": "픽시 팔",
@@ -4215,7 +4600,11 @@
       "type": "magic",
       "cd": 2.2,
       "power": 0.792,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.792,
+        "cd": 2.2
+      }
     },
     "gen": true
   },
@@ -4260,14 +4649,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "pixie_heart": {
     "name": "픽시 심장",
@@ -4355,8 +4755,13 @@
       "name": "역병 숨결",
       "type": "magic",
       "cd": 5.8,
-      "power": 1.32,
-      "base": "int"
+      "power": 0.99,
+      "base": "int",
+      "_b": {
+        "power": 1.32,
+        "cd": 5.8
+      },
+      "hits": 1
     },
     "gen": true,
     "rectSize": [
@@ -4389,7 +4794,11 @@
       "cd": 1.8,
       "power": 0.27,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.27,
+        "cd": 1.8
+      }
     },
     "gen": true,
     "rectSize": [
@@ -4448,11 +4857,26 @@
     "skill": {
       "name": "꼬리 채찍",
       "type": "phys",
-      "cd": 3,
-      "power": 0.75,
-      "base": "str"
+      "cd": 2.81,
+      "power": 0.877,
+      "base": "str",
+      "_b": {
+        "power": 0.75,
+        "cd": 3
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "ratman_heart": {
     "name": "래트맨 심장",
@@ -4503,7 +4927,9 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4518,7 +4944,7 @@
     "race": "merfolk",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -4542,17 +4968,13 @@
       "cd": 5.8,
       "power": 1.44,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.44,
+        "cd": 5.8
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "gen": true
   },
   "merfolk_arm": {
     "name": "인어 팔",
@@ -4578,7 +5000,11 @@
       "type": "magic",
       "cd": 2.6,
       "power": 0.936,
-      "base": "int"
+      "base": "int",
+      "_b": {
+        "power": 0.936,
+        "cd": 2.6
+      }
     },
     "gen": true
   },
@@ -4602,6 +5028,19 @@
     "rank": "D",
     "core": false,
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    },
     "shape": [
       "X",
       "X",
@@ -4678,7 +5117,7 @@
     "race": "abomination",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -4699,20 +5138,16 @@
     "skill": {
       "name": "비명",
       "type": "magic",
-      "cd": 6.3,
-      "power": 1.452,
+      "cd": 5.96,
+      "power": 1.65,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.452,
+        "cd": 6.3
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "XXX",
-      ".X."
-    ]
+    "gen": true
   },
   "abomination_arm": {
     "name": "어보미네이션 팔",
@@ -4734,9 +5169,13 @@
     "skill": {
       "name": "뭉개기",
       "type": "phys",
-      "cd": 3,
-      "power": 0.9,
-      "base": "str"
+      "cd": 2.84,
+      "power": 1.023,
+      "base": "str",
+      "_b": {
+        "power": 0.9,
+        "cd": 3
+      }
     },
     "gen": true,
     "rectSize": [
@@ -4837,7 +5276,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 4,
@@ -4857,20 +5296,15 @@
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
-      "cd": 4.1,
-      "power": 1.008,
-      "base": "str"
+      "cd": 3.88,
+      "power": 1.145,
+      "base": "str",
+      "_b": {
+        "power": 1.008,
+        "cd": 4.1
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "gen": true
   },
   "wyvern_arm": {
     "name": "와이번 앞날개",
@@ -4894,7 +5328,7 @@
     "core": false,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
@@ -4904,12 +5338,27 @@
     "skill": {
       "name": "날개 발톱",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.33,
+      "cd": 2.08,
+      "power": 0.375,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.33,
+        "cd": 2.2
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "wyvern_leg": {
     "name": "와이번 다리",
@@ -4971,12 +5420,28 @@
     "skill": {
       "name": "독침",
       "type": "phys",
-      "cd": 3,
-      "power": 0.375,
+      "cd": 2.66,
+      "power": 0.374,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.375,
+        "cd": 3
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "wyvern_heart": {
     "name": "와이번 심장",
@@ -5062,9 +5527,13 @@
     "skill": {
       "name": "부리 찍기",
       "type": "phys",
-      "cd": 3.4,
-      "power": 0.952,
-      "base": "str"
+      "cd": 3.22,
+      "power": 1.082,
+      "base": "str",
+      "_b": {
+        "power": 0.952,
+        "cd": 3.4
+      }
     },
     "gen": true,
     "rectSize": [
@@ -5095,15 +5564,30 @@
     "skill": {
       "name": "급강하 발톱",
       "type": "phys",
-      "cd": 2.4,
-      "power": 0.36,
+      "cd": 2.27,
+      "power": 0.307,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.36,
+        "cd": 2.4
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       3
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
     ],
     "shape": [
       "X.",
@@ -5135,9 +5619,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "griffin_sp": {
@@ -5160,14 +5655,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "griffin_heart": {
     "name": "그리핀 심장",
@@ -5235,7 +5741,7 @@
     "race": "treant",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -5254,19 +5760,15 @@
     "skill": {
       "name": "잎새 폭풍",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.296,
-      "base": "int"
+      "cd": 4.92,
+      "power": 1.472,
+      "base": "int",
+      "_b": {
+        "power": 1.296,
+        "cd": 5.2
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "gen": true
   },
   "treant_arm": {
     "name": "트렌트 팔",
@@ -5290,19 +5792,35 @@
     "skill": {
       "name": "가지 휘두르기",
       "type": "phys",
-      "cd": 3.2,
-      "power": 0.96,
-      "base": "str"
+      "cd": 3.03,
+      "power": 1.091,
+      "base": "str",
+      "_b": {
+        "power": 0.96,
+        "cd": 3.2
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "treant_leg": {
@@ -5329,9 +5847,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "treant_heart": {
@@ -5419,9 +5948,13 @@
     "skill": {
       "name": "석화의 시선",
       "type": "magic",
-      "cd": 4.6,
-      "power": 1.248,
-      "base": "int"
+      "cd": 4.36,
+      "power": 1.418,
+      "base": "int",
+      "_b": {
+        "power": 1.248,
+        "cd": 4.6
+      }
     },
     "gen": true,
     "rectSize": [
@@ -5449,19 +5982,34 @@
     "skill": {
       "name": "석화 가루",
       "type": "magic",
-      "cd": 2.4,
-      "power": 0.432,
+      "cd": 2.27,
+      "power": 0.491,
       "base": "int",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.432,
+        "cd": 2.4
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "cockatrice_leg": {
@@ -5488,9 +6036,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "cockatrice_sp": {
@@ -5512,14 +6071,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "cockatrice_heart": {
     "name": "코카트리스 심장",
@@ -5587,7 +6157,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 5,
@@ -5608,21 +6178,16 @@
     "skill": {
       "name": "매혹",
       "type": "magic",
-      "cd": 5.8,
-      "power": 1.44,
+      "cd": 5.49,
+      "power": 1.636,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.44,
+        "cd": 5.8
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "gen": true
   },
   "succubus_arm": {
     "name": "서큐버스 팔",
@@ -5646,9 +6211,13 @@
     "skill": {
       "name": "생기 흡수",
       "type": "magic",
-      "cd": 3.2,
-      "power": 1.008,
-      "base": "int"
+      "cd": 3.03,
+      "power": 1.145,
+      "base": "int",
+      "_b": {
+        "power": 1.008,
+        "cd": 3.2
+      }
     },
     "gen": true,
     "rectSize": [
@@ -5700,14 +6269,25 @@
     "core": true,
     "shape": [
       "XX",
-      "X."
+      ".X"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "succubus_heart": {
     "name": "서큐버스 심장",
@@ -5759,7 +6339,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5774,7 +6356,7 @@
     "race": "specter",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -5796,20 +6378,16 @@
     "skill": {
       "name": "공포의 시선",
       "type": "magic",
-      "cd": 5.8,
-      "power": 1.44,
+      "cd": 5.49,
+      "power": 1.636,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.44,
+        "cd": 5.8
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "gen": true
   },
   "specter_arm": {
     "name": "스펙터 팔",
@@ -5831,9 +6409,13 @@
     "skill": {
       "name": "냉기 손길",
       "type": "magic",
-      "cd": 2.6,
-      "power": 0.936,
-      "base": "int"
+      "cd": 2.46,
+      "power": 1.063,
+      "base": "int",
+      "_b": {
+        "power": 0.936,
+        "cd": 2.6
+      }
     },
     "gen": true
   },
@@ -5929,7 +6511,7 @@
     "race": "scorpion",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -5948,19 +6530,15 @@
     "skill": {
       "name": "집게 물기",
       "type": "phys",
-      "cd": 3.4,
-      "power": 0.952,
-      "base": "str"
+      "cd": 3.22,
+      "power": 1.082,
+      "base": "str",
+      "_b": {
+        "power": 0.952,
+        "cd": 3.4
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "XXX",
-      ".X."
-    ]
+    "gen": true
   },
   "scorpion_arm": {
     "name": "자이언트 스콜피온 팔",
@@ -5984,9 +6562,13 @@
     "skill": {
       "name": "집게 내리치기",
       "type": "phys",
-      "cd": 3,
-      "power": 0.9,
-      "base": "str"
+      "cd": 2.84,
+      "power": 1.023,
+      "base": "str",
+      "_b": {
+        "power": 0.9,
+        "cd": 3
+      }
     },
     "gen": true,
     "rectSize": [
@@ -6052,12 +6634,28 @@
     "skill": {
       "name": "치명 독침",
       "type": "phys",
-      "cd": 3.2,
-      "power": 0.4,
+      "cd": 2.83,
+      "power": 0.398,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.4,
+        "cd": 3.2
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "scorpion_heart": {
     "name": "자이언트 스콜피온 심장",
@@ -6109,7 +6707,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6145,10 +6745,14 @@
     "skill": {
       "name": "화염 숨결",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.512,
+      "cd": 5.28,
+      "power": 1.961,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.512,
+        "cd": 5.9
+      }
     },
     "gen": true,
     "rectSize": [
@@ -6178,10 +6782,14 @@
     "skill": {
       "name": "불꽃 채찍",
       "type": "magic",
-      "cd": 2.6,
-      "power": 0.468,
+      "cd": 2.33,
+      "power": 0.607,
       "base": "int",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.468,
+        "cd": 2.6
+      }
     },
     "gen": true,
     "rectSize": [
@@ -6281,7 +6889,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 4,
@@ -6302,29 +6910,24 @@
     "skill": {
       "name": "정신 오염",
       "type": "magic",
-      "cd": 6.5,
-      "power": 1.56,
+      "cd": 5.81,
+      "power": 2.023,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.56,
+        "cd": 6.5
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "gen": true
   },
   "shoggoth_arm": {
     "name": "쇼고스 팔",
     "race": "shoggoth",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 4,
@@ -6338,19 +6941,35 @@
     "skill": {
       "name": "촉수 후리기",
       "type": "phys",
-      "cd": 2.6,
-      "power": 0.39,
+      "cd": 2.33,
+      "power": 0.506,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.39,
+        "cd": 2.6
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "X.."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "X.."
+      "X.",
+      "XX",
+      "X."
     ]
   },
   "shoggoth_leg": {
@@ -6377,9 +6996,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "shoggoth_heart": {
@@ -6471,10 +7101,15 @@
     "skill": {
       "name": "실 토하기",
       "type": "magic",
-      "cd": 5.2,
-      "power": 1.404,
+      "cd": 4.65,
+      "power": 1.366,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.404,
+        "cd": 5.2
+      },
+      "hits": 1
     },
     "gen": true
   },
@@ -6501,10 +7136,14 @@
     "skill": {
       "name": "독 바늘",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.33,
+      "cd": 1.97,
+      "power": 0.321,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.33,
+        "cd": 2.2
+      }
     },
     "gen": true,
     "rectSize": [
@@ -6622,10 +7261,14 @@
     "skill": {
       "name": "석화 시선",
       "type": "magic",
-      "cd": 6.5,
-      "power": 1.8,
+      "cd": 5.81,
+      "power": 2.335,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.8,
+        "cd": 6.5
+      }
     },
     "gen": true,
     "rectSize": [
@@ -6656,18 +7299,34 @@
     "skill": {
       "name": "독니 물기",
       "type": "phys",
-      "cd": 3,
-      "power": 0.9,
-      "base": "str"
+      "cd": 2.68,
+      "power": 0.876,
+      "base": "str",
+      "_b": {
+        "power": 0.9,
+        "cd": 3
+      },
+      "hits": 1
     },
     "gen": true,
     "rectSize": [
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "basilisk_leg": {
@@ -6694,9 +7353,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "basilisk_sp": {
@@ -6730,11 +7400,27 @@
     "skill": {
       "name": "꼬리 후려치기",
       "type": "phys",
-      "cd": 3.4,
-      "power": 0.85,
-      "base": "str"
+      "cd": 2.84,
+      "power": 1.289,
+      "base": "str",
+      "_b": {
+        "power": 0.85,
+        "cd": 3.4
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "basilisk_heart": {
     "name": "바실리스크 심장",
@@ -6826,9 +7512,13 @@
     "skill": {
       "name": "뿔 들이받기",
       "type": "phys",
-      "cd": 5.2,
-      "power": 1.35,
-      "base": "str"
+      "cd": 4.43,
+      "power": 1.957,
+      "base": "str",
+      "_b": {
+        "power": 1.35,
+        "cd": 5.2
+      }
     },
     "gen": true
   },
@@ -6837,8 +7527,8 @@
     "race": "behemoth",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 9,
@@ -6855,18 +7545,34 @@
     "skill": {
       "name": "대지 강타",
       "type": "phys",
-      "cd": 3.9,
-      "power": 1.02,
-      "base": "str"
+      "cd": 3.33,
+      "power": 1.479,
+      "base": "str",
+      "_b": {
+        "power": 1.02,
+        "cd": 3.9
+      }
     },
     "gen": true,
     "rectSize": [
       2,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XXX",
-      "XX."
+      "X.",
+      "XX",
+      "XX"
     ]
   },
   "behemoth_leg": {
@@ -6892,6 +7598,17 @@
     "rectSize": [
       1,
       3
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
     ],
     "shape": [
       "X.",
@@ -6987,10 +7704,14 @@
     "skill": {
       "name": "해일 포효",
       "type": "phys",
-      "cd": 6.5,
-      "power": 1.5,
+      "cd": 5.54,
+      "power": 2.175,
       "base": "str",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.5,
+        "cd": 6.5
+      }
     },
     "gen": true,
     "rectSize": [
@@ -7020,10 +7741,14 @@
     "skill": {
       "name": "해류 채찍",
       "type": "phys",
-      "cd": 2.8,
-      "power": 0.42,
+      "cd": 2.39,
+      "power": 0.609,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.42,
+        "cd": 2.8
+      }
     },
     "gen": true
   },
@@ -7084,11 +7809,27 @@
     "skill": {
       "name": "꼬리 쓸기",
       "type": "phys",
-      "cd": 3.6,
-      "power": 0.9,
-      "base": "str"
+      "cd": 2.87,
+      "power": 1.525,
+      "base": "str",
+      "_b": {
+        "power": 0.9,
+        "cd": 3.6
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "leviathan_heart": {
     "name": "레비아탄 심장",
@@ -7156,7 +7897,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "int": 7,
@@ -7176,21 +7917,16 @@
     "skill": {
       "name": "재의 숨결",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.62,
+      "cd": 5.03,
+      "power": 2.349,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.62,
+        "cd": 5.9
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      "X.",
-      "X.",
-      "XX"
-    ]
+    "gen": true
   },
   "phoenix_arm": {
     "name": "피닉스 팔",
@@ -7212,10 +7948,14 @@
     "skill": {
       "name": "불꽃 깃털",
       "type": "magic",
-      "cd": 2.4,
-      "power": 0.432,
+      "cd": 2.05,
+      "power": 0.626,
       "base": "int",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.432,
+        "cd": 2.4
+      }
     },
     "gen": true,
     "rectSize": [
@@ -7267,14 +8007,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "phoenix_heart": {
     "name": "피닉스 심장",
@@ -7344,7 +8095,7 @@
     "slot": "head",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "str": 5,
@@ -7365,21 +8116,16 @@
     "skill": {
       "name": "먹물 분사",
       "type": "magic",
-      "cd": 6.5,
-      "power": 1.68,
+      "cd": 5.54,
+      "power": 2.436,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.68,
+        "cd": 6.5
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".X",
-      ".X",
-      "XX"
-    ]
+    "gen": true
   },
   "kraken_arm": {
     "name": "크라켄 팔",
@@ -7403,10 +8149,14 @@
     "skill": {
       "name": "촉수 조이기",
       "type": "phys",
-      "cd": 2.8,
-      "power": 0.42,
+      "cd": 2.39,
+      "power": 0.609,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.42,
+        "cd": 2.8
+      }
     },
     "gen": true
   },
@@ -7521,10 +8271,14 @@
     "skill": {
       "name": "독 브레스",
       "type": "magic",
-      "cd": 4.6,
-      "power": 1.44,
+      "cd": 3.92,
+      "power": 2.088,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.44,
+        "cd": 4.6
+      }
     },
     "gen": true,
     "rectSize": [
@@ -7554,10 +8308,14 @@
     "skill": {
       "name": "머리 물기",
       "type": "phys",
-      "cd": 2.4,
-      "power": 0.36,
+      "cd": 2.05,
+      "power": 0.522,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.36,
+        "cd": 2.4
+      }
     },
     "gen": true
   },
@@ -7616,11 +8374,27 @@
     "skill": {
       "name": "꼬리 후려치기",
       "type": "phys",
-      "cd": 3.4,
-      "power": 0.85,
-      "base": "str"
+      "cd": 2.71,
+      "power": 1.441,
+      "base": "str",
+      "_b": {
+        "power": 0.85,
+        "cd": 3.4
+      }
     },
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "hydra_heart": {
     "name": "히드라 심장",
@@ -7691,7 +8465,7 @@
     "race": "asura",
     "slot": "head",
     "size": [
-      3,
+      2,
       2
     ],
     "stats": {
@@ -7713,28 +8487,24 @@
     "skill": {
       "name": "분노의 일갈",
       "type": "phys",
-      "cd": 5.8,
-      "power": 1.4,
+      "cd": 4.95,
+      "power": 2.03,
       "base": "str",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.4,
+        "cd": 5.8
+      }
     },
-    "gen": true,
-    "rectSize": [
-      2,
-      2
-    ],
-    "shape": [
-      ".XX",
-      "XX."
-    ]
+    "gen": true
   },
   "asura_arm": {
     "name": "아수라 팔",
     "race": "asura",
     "slot": "arm",
     "size": [
-      3,
-      2
+      2,
+      3
     ],
     "stats": {
       "str": 7,
@@ -7751,19 +8521,35 @@
     "skill": {
       "name": "육비 난타",
       "type": "phys",
-      "cd": 2,
-      "power": 0.2,
+      "cd": 1.71,
+      "power": 0.29,
       "base": "str",
-      "hits": 3
+      "hits": 3,
+      "_b": {
+        "power": 0.2,
+        "cd": 2
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".XX"
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
+      "X.",
       "XX",
-      ".XX"
+      ".X"
     ]
   },
   "asura_arm2": {
@@ -7795,9 +8581,13 @@
     "skill": {
       "name": "수라의 일격",
       "type": "phys",
-      "cd": 3.9,
-      "power": 1.02,
-      "base": "str"
+      "cd": 3.33,
+      "power": 1.479,
+      "base": "str",
+      "_b": {
+        "power": 1.02,
+        "cd": 3.9
+      }
     },
     "gen": true
   },
@@ -7912,10 +8702,14 @@
     "skill": {
       "name": "피의 속삭임",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.62,
+      "cd": 5.03,
+      "power": 2.349,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.62,
+        "cd": 5.9
+      }
     },
     "gen": true,
     "rectSize": [
@@ -7946,10 +8740,14 @@
     "skill": {
       "name": "흡혈 손톱",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.33,
+      "cd": 1.88,
+      "power": 0.478,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.33,
+        "cd": 2.2
+      }
     },
     "gen": true
   },
@@ -7997,14 +8795,25 @@
     "core": true,
     "shape": [
       "XXX",
-      "XX."
+      ".XX"
     ],
     "attach": [
       0,
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "XX."
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "vampire_heart": {
     "name": "뱀파이어 심장",
@@ -8095,10 +8904,14 @@
     "skill": {
       "name": "정신 파쇄",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.62,
+      "cd": 5.03,
+      "power": 2.349,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.62,
+        "cd": 5.9
+      }
     },
     "gen": true,
     "rectSize": [
@@ -8128,20 +8941,36 @@
     "skill": {
       "name": "촉수 두뇌 흡입",
       "type": "magic",
-      "cd": 2.6,
-      "power": 0.468,
+      "cd": 2.22,
+      "power": 0.679,
       "base": "int",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.468,
+        "cd": 2.6
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       4
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "illithid_leg": {
@@ -8169,9 +8998,20 @@
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      "XX"
     ]
   },
   "illithid_heart": {
@@ -8263,10 +9103,14 @@
     "skill": {
       "name": "용의 숨결",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.728,
+      "cd": 4.79,
+      "power": 2.807,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.728,
+        "cd": 5.9
+      }
     },
     "gen": true
   },
@@ -8292,19 +9136,34 @@
     "skill": {
       "name": "용발톱",
       "type": "phys",
-      "cd": 2.6,
-      "power": 0.39,
+      "cd": 2.11,
+      "power": 0.634,
       "base": "str",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.39,
+        "cd": 2.6
+      }
     },
     "gen": true,
     "rectSize": [
       1,
       3
     ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    },
+    "attach": [
+      0,
+      0
+    ],
     "shape": [
-      "XX",
-      "X."
+      "X.",
+      "XX"
     ]
   },
   "dragon_leg": {
@@ -8336,7 +9195,19 @@
       0,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "left"
+      ]
+    }
   },
   "dragon_tail": {
     "name": "드래곤 꼬리",
@@ -8369,7 +9240,20 @@
       0,
       "up"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        "X.",
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "dragon_sp": {
     "name": "드래곤 날개",
@@ -8400,7 +9284,18 @@
       1,
       "left"
     ],
-    "gen": true
+    "gen": true,
+    "_shape0": {
+      "shape": [
+        ".XXX",
+        "XXXX"
+      ],
+      "attach": [
+        0,
+        1,
+        "left"
+      ]
+    }
   },
   "dragon_heart": {
     "name": "드래곤 하트",
@@ -8493,10 +9388,14 @@
     "skill": {
       "name": "거인의 일갈",
       "type": "magic",
-      "cd": 6.5,
-      "power": 1.8,
+      "cd": 5.28,
+      "power": 2.924,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.8,
+        "cd": 6.5
+      }
     },
     "gen": true
   },
@@ -8523,9 +9422,13 @@
     "skill": {
       "name": "거인의 주먹",
       "type": "phys",
-      "cd": 3.9,
-      "power": 1.02,
-      "base": "str"
+      "cd": 3.17,
+      "power": 1.657,
+      "base": "str",
+      "_b": {
+        "power": 1.02,
+        "cd": 3.9
+      }
     },
     "gen": true
   },
@@ -8619,8 +9522,8 @@
     "race": "worldtree",
     "slot": "head",
     "size": [
-      1,
-      4
+      2,
+      2
     ],
     "stats": {
       "str": 7,
@@ -8662,10 +9565,14 @@
     "skill": {
       "name": "뿌리 채찍",
       "type": "phys",
-      "cd": 2.8,
-      "power": 0.42,
+      "cd": 2.27,
+      "power": 0.512,
       "base": "str",
-      "hits": 2
+      "hits": 1,
+      "_b": {
+        "power": 0.42,
+        "cd": 2.8
+      }
     },
     "gen": true
   },
@@ -8782,10 +9689,14 @@
     "skill": {
       "name": "죽음의 마법",
       "type": "magic",
-      "cd": 5.9,
-      "power": 1.728,
+      "cd": 4.79,
+      "power": 2.807,
       "base": "int",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.728,
+        "cd": 5.9
+      }
     },
     "gen": true,
     "rectSize": [
@@ -8813,10 +9724,14 @@
     "skill": {
       "name": "뼈 창",
       "type": "magic",
-      "cd": 2.4,
-      "power": 0.432,
+      "cd": 1.95,
+      "power": 0.702,
       "base": "int",
-      "hits": 2
+      "hits": 2,
+      "_b": {
+        "power": 0.432,
+        "cd": 2.4
+      }
     },
     "gen": true
   },
@@ -8933,10 +9848,15 @@
     "skill": {
       "name": "신의 아귀",
       "type": "phys",
-      "cd": 5.2,
-      "power": 1.44,
+      "cd": 4.22,
+      "power": 1.754,
       "base": "str",
-      "acc": 80
+      "acc": 80,
+      "_b": {
+        "power": 1.44,
+        "cd": 5.2
+      },
+      "hits": 1
     },
     "gen": true,
     "shape": [
@@ -8968,19 +9888,34 @@
     "skill": {
       "name": "사슬 끊는 발톱",
       "type": "phys",
-      "cd": 2.2,
-      "power": 0.22,
+      "cd": 1.79,
+      "power": 0.268,
       "base": "str",
-      "hits": 3
+      "hits": 1,
+      "_b": {
+        "power": 0.22,
+        "cd": 2.2
+      }
     },
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "XXX",
+        "X.."
+      ],
+      "attach": [
+        0,
+        1,
+        "left"
+      ]
+    },
     "shape": [
       "XXX",
-      "X.."
+      "..X"
     ],
     "attach": [
       0,
-      1,
+      0,
       "left"
     ]
   },
@@ -9005,10 +9940,22 @@
     "rank": "S",
     "core": false,
     "gen": true,
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
     "shape": [
-      "XX",
       ".X",
-      ".X"
+      ".X",
+      "XX"
+    ],
+    "attach": [
+      1,
+      0
     ]
   },
   "fenrir_heart": {

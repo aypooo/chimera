@@ -46,7 +46,7 @@ export function stageMult(D, ctx) {
     else if (k < E.rampUntil) em = E.easy + (1 - E.easy) * ((k - E.easyFights) / (E.rampUntil - E.easyFights));
   }
   const ema = 1 + (em - 1) * (E?.atkShare ?? 1); // 공격에는 완화를 일부만
-  return { hp: lerp(row.hp) * em * (ctx.boss ? (row.bossHpRel ?? 1) : 1), atk: lerp(row.atk) * ema, def: lerp(row.def), dot: (row.dot ? lerp(row.dot) : 1) * (1 + (em - 1) * (E?.dotShare ?? 1)) }; // dot: 적이 거는 출혈·독·화상 피해 배수(직접 피해와 같이 층·초반 완화를 받는다)
+  return { hp: lerp(row.hp) * em * (ctx.boss ? (row.bossHpRel ?? 1) : 1), atk: lerp(row.atk) * ema, def: lerp(row.def) };
 }
 // ctx = { fight: 전투 번호(0부터, 런 전체), floor: 층(1부터), tut: 튜토리얼 배수(선택) }
 export function enemyUnit(D, id, ctx) {
@@ -65,7 +65,7 @@ export function enemyUnit(D, id, ctx) {
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
   if (traits.nimble && D.traits.nimble) c.eva = Math.min(D.config.derive.evaCap, c.eva + traits.nimble * D.traits.nimble.eva); // 날렵함: 회피 +eva%p(중첩당). 플레이어는 body.js의 특성 mods로 반영
   if (ctx.boss && D.config.difficulty.boss) { const B = D.config.difficulty.boss, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, dotMult: st.dot, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, takenBonus: P.takenBonus || 0, dotRes: (D.config.undeadRaces || []).includes(def.race) ? 1 : 0, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
 }
 
 export class Battle {
@@ -104,6 +104,7 @@ export class Battle {
   speedOf(u) {
     let s = u.speed * (this.mods.speedMult || 1);
     s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
+    if (u.bl?.burst && this.time < u.bl.burst.sec) s *= 1 + u.bl.burst.speed; // 혈통(고블린 기습): 전투 초반 충전 속도
     if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
     if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 침수: 충전 속도 감소 = 쿨타임이 길어짐
     return s;
@@ -111,6 +112,7 @@ export class Battle {
   evaOf(u) {
     let e = u.eva + (this.mods.evaAdd || 0) - (u.side === 'player' ? 0 : (u.traits.frenzy || 0) * this.T.frenzy.evaLoss); // 플레이어의 광란 회피 감소는 능력치(화면 표시)에 이미 들어 있다
     if (u.overgrowth > 0 && this.mods.overgrownEvaPenalty) e -= this.mods.overgrownEvaPenalty;
+    if (u.bl?.burst && this.time < u.bl.burst.sec) e += u.bl.burst.eva; // 혈통(고블린 기습)
     e = Math.max(0, Math.min(this.cfg.derive.evaCap, e)); // 회피 상한은 derive.evaCap 하나로
     return evaEffective(this.cfg, e); // 소프트캡: 회피가 높을수록 올려도 덜 오른다
   }
@@ -118,7 +120,7 @@ export class Battle {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;
     for (const b of u.buffs) m += b.dmgMult;
     m += u.dmgBonus || 0; // 큰 파츠 보너스
-    return m * this.cfg.globalDamageMult;
+    return m * this.cfg.globalDamageMult * (u.bl?.dmgMult || 1) * (u.bl?.lowHp && u.hp <= u.maxHp * u.bl.lowHp.at ? 1 + u.bl.lowHp.dmg : 1); // 혈통(인간 적응자·오크 전투광기): 주는 직접 피해
   }
   takenMultOf(u) {
     let m = 1 - Math.min(0.6, ((u.traits.hardened || 0) * this.T.hardened.pct) / 100);
@@ -221,6 +223,8 @@ export class Battle {
     const nb = (k) => (s.bound ? (s.bound[k] || 0) : (a.traits[k] || 0)); // 스킬에 귀속된 특성(플레이어는 낸 파츠의 것만)
     const fz = (u) => (u.fear && u.fear.left > 0 && this.T.fear ? Math.min(0.6, (u.fear.stacks * this.T.fear.pct) / 100) : 0); // 공포: 공격력·방어력 감소
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a) * (1 - fz(a));
+    if (magic && a.bl?.magicMult) dmg *= a.bl.magicMult; // 혈통(스켈레톤): 마법 피해
+    if (!magic && base !== 'int' && a.bl?.burst && this.time < a.bl.burst.sec) dmg *= 1 + a.bl.burst.str; // 혈통(고블린 기습): 힘 감소
     if (magic && a.traits.arcane) dmg *= 1 + (a.traits.arcane * this.T.arcane.pct) / 100; // 비전 증폭: 마법 전용
     if (a.traits.hunter && t.hp / t.maxHp <= this.T.hunter.hp / 100) dmg *= 1 + (a.traits.hunter * this.T.hunter.pct) / 100; // 사냥꾼: 약해진 적에게
     const crit = rnd() < Math.min(0.75, this.cfg.critChance + ((a.traits.keen || 0) * this.T.keen.pct) / 100);
@@ -229,7 +233,6 @@ export class Battle {
     const ign = Math.min(0.6, (s.pierce || 0) + (magic ? Math.min(nb('spellpierce'), this.T.spellpierce.max) * this.T.spellpierce.pct : Math.min(nb('pierce'), this.T.pierce.max) * this.T.pierce.pct) / 100);
     dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - fz(t)) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
-    if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
     if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
     dmg = Math.max(1, Math.round(dmg));
     { const R = this.sk(a, s); R.hits++; R.dmg += dmg; if (crit) R.crit++; if (dmg > R.max) R.max = dmg; }
@@ -245,15 +248,15 @@ export class Battle {
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       const RR = this.sk(a, s);
-      if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur, RR);
+      if (venomN) this.addDot(t, 'poison', this.T.venom.dps * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
       if (this.T.drench && nb('drench')) this.addChill(t);
       if (this.T.fear && nb('fear')) this.addFear(t);
-      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur, RR); // 점화: 마법 전용 화상
-      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur, RR);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
+      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);
-        else this.addDot(t, e.type, e.dps * (a.dotMult ?? 1), e.dur, RR);
+        else this.addDot(t, e.type, e.dps, e.dur, RR);
       }
     }
     if (a.traits.execution && !t.dead && t.hp / t.maxHp <= this.T.execution.pct / 100) {
@@ -265,7 +268,7 @@ export class Battle {
   }
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
-  resistOf(u, trait) { return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
+  resistOf(u, trait) { if (u.dotRes && (trait === 'antidote' || trait === 'clot')) return Math.max(u.dotRes, Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100)); /* 스켈레톤 종족 보너스: 독·출혈 내성 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
   // 기절: 멈추지 않는다. 충전 중이던 스킬의 쿨타임만 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성은 이 효과를 막을 확률(중첩 3이면 면역).
   stunUnit(t) {
     if (t.dead) return;
@@ -299,13 +302,14 @@ export class Battle {
     dps *= 1 - res;
     const same = u.dots.filter((d) => d.kind === kind);
     if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
-    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R });
+    const tick = this.T[{ poison: 'venom', bleed: 'bleed', burn: 'ignite' }[kind]]?.tick || 1; // 트레잇에 적힌 피해 간격(초)
+    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R, tick, timer: 0, acc: 0 });
   }
 
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
   heal(u, amt, kind = 'regen') {
     if (u.dead || amt <= 0) return;
-    amt *= this.mods.healMult || 1;
+    amt *= (this.mods.healMult || 1) * (u.bl?.healMult ?? 1); // 혈통(스켈레톤): 회복 효과 감소
     const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
     u.hp += gain;
     if (gain <= 0) return;
@@ -334,12 +338,14 @@ export class Battle {
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
     if (u.side === 'player' && u.hp > 0) this.lowHp(u); // 체력이 임계 아래로 처음 내려가면 파츠 손상 기록
     if (u.hp <= 0) {
-      if (u.traits.tenacity && !u.tenacityUsed) {
-        u.tenacityUsed = true; u.hp = 1;
+      const tn = u.side === 'player' ? (u.traits.tenacity || 0) : Math.min(1, u.traits.tenacity || 0); // 플레이어: 온전한(손상 없는) 불굴 파츠 수만큼 발동, 적: 전투마다 1회
+      if (!u.tenacityUsed && tn > (u.tenacityN || 0)) {
+        u.tenacityN = (u.tenacityN || 0) + 1; u.hp = 1;
+        if (u.tenacityN >= tn) u.tenacityUsed = true; // 더 쓸 불굴이 없음
         this.note(`${u.name} 불굴 발동`);
-        this.say(`${u.name}: 불굴! 체력 1로 버팀`, 'big');
+        this.say(`${u.name}: 불굴! 체력 1로 버팀${u.side === 'player' && tn > 1 ? ` (남은 불굴 ${tn - u.tenacityN})` : ''}`, 'big');
         this.emit('float', { u, text: '불굴', cls: 'status' });
-        this.reviveNote(u);
+        this.reviveNote(u, u.side === 'player' ? 0 : undefined); // 플레이어는 임의 파츠 대신 불굴 파츠 자신이 손상된다(전투 뒤 main.applyPartDamage)
         return;
       }
       const LV = this.T.lifevessel;
@@ -364,7 +370,7 @@ export class Battle {
     u.lowFlags ??= {}; u.lowEvents ??= [];
     for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp && !u.lowFlags[th.hp]) { u.lowFlags[th.hp] = 1; u.lowEvents.push(th.parts); }
   }
-  reviveNote(u) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; u.lowEvents.push(C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
+  reviveNote(u, parts) { const C = this.cfg.partDamage; if (!C) return; u.lowEvents ??= []; if (parts !== 0) u.lowEvents.push(parts ?? C.reviveParts ?? 3); u.lowFlags ??= {}; for (const th of C.thresholds || []) if (u.hp / u.maxHp <= th.hp) u.lowFlags[th.hp] = 1; }
 
   tickStatus(u, dt) {
     if (u.chill) { u.chill.left -= dt; if (u.chill.left <= 0) u.chill = null; }
@@ -386,8 +392,12 @@ export class Battle {
     let dot = 0;
     for (const d of u.dots) {
       const step = Math.min(dt, d.left);
-      dot += d.dps * step; if (d.R) d.R.dot += d.dps * step;
-      { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.dps * step; }
+      d.acc += d.dps * step; d.timer += step; // 피해는 tick초마다 모아서 한 번에 준다(끝날 때 못 채운 간격의 피해는 사라진다)
+      if (d.timer >= d.tick - 1e-9) {
+        dot += d.acc; if (d.R) d.R.dot += d.acc;
+        { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.acc; }
+        d.acc = 0; d.timer = 0;
+      }
       d.left -= dt;
     }
     u.dots = u.dots.filter((d) => d.left > 0);
@@ -396,7 +406,7 @@ export class Battle {
       if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
     }
     if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 / 2 * dt); // 2초당 pct%
-    if (u.traits.undead && this.mods.undeadRegenPct) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
+    if (this.mods.undeadRegenPct && (this.cfg.undeadRaces || []).includes(u.race)) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
   }
 
   checkEnd() {

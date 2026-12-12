@@ -7,11 +7,19 @@ export function makePart(id, level = 1, q = 0) {
 }
 
 // 품질: 파츠가 나올 때마다 -2~+2 보정이 붙는다(폐품 -2·저열 -1·정예 +1·영웅 +2, 0은 태그 없음). 확률은 config.quality.chance.
-export function rollQuality(D) {
-  const ch = D.config.quality?.chance;
-  if (!ch) return 0;
+export function rollQuality(D, enemyGrade) {
+  const Q = D.config.quality;
+  if (!Q) return 0;
+  // 정예 이상 적을 잡았을 때만 확률(chance)로 +품질(정예 +1·영웅 +2·초월 +3)이 붙고, 비율(mix)은 적 등급별 표를 따른다.
+  const T = Q.byEnemyGrade?.[enemyGrade];
+  if (T && Math.random() < T.chance) {
+    const tot = Object.values(T.mix).reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot;
+    for (const [k, v] of Object.entries(T.mix)) { if ((r -= v) < 0) return Number(k); }
+  }
+  // 그 밖에는 폐품·저열만 확률로(chance의 음수 칸). 양수 품질은 위 표로만 나온다.
   let r = Math.random();
-  for (const k of ['-2', '-1', '1', '2']) { if ((r -= ch[k] || 0) < 0) return Number(k); }
+  for (const k of ['-2', '-1']) { if ((r -= Q.chance?.[k] || 0) < 0) return Number(k); }
   return 0;
 }
 export const qualityName = (D, q) => (q ? D.config.quality?.names?.[String(q)] || '' : '');
@@ -572,7 +580,7 @@ export function computePlayer(D, body, opts = {}) {
   for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
-    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t)) traits[t] = (traits[t] || 0) + 1; // 흡혈·독은 파츠 귀속(스킬별)
+    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t) && !(t === 'tenacity' && dmgOf(p) > 0)) traits[t] = (traits[t] || 0) + 1; // 손상된 파츠의 불굴은 수리 전까지 못 쓴다 // 흡혈·독은 파츠 귀속(스킬별)
     if (def.slot === 'leg') { hasLegs = true; legs++; }
     if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
@@ -604,7 +612,14 @@ export function computePlayer(D, body, opts = {}) {
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   if (traits.might && D.traits.might) stats.str = Math.round(stats.str * (1 + (traits.might * D.traits.might.pct) / 100)); // 괴력: 힘을 배율로 올린다
+  const BLC = opts.bloodline && cfg.bloodlines?.[opts.bloodline]; // 혈통(플레이어 전용): 시작 종족의 특수 규칙
+  if (BLC) {
+    if (BLC.frenzy) traits.frenzy = (traits.frenzy || 0) + BLC.frenzy;
+    if (BLC.tenacity) traits.tenacity = (traits.tenacity || 0) + BLC.tenacity;
+    if (BLC.durMult) stats.dur *= BLC.durMult;
+  }
   const c = deriveCombat(D, stats);
+  if (BLC?.hpMult) c.maxHp = Math.max(1, Math.round(c.maxHp * BLC.hpMult)); // 혈통: 최대 체력 배수
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = activeParts(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
@@ -633,11 +648,14 @@ export function computePlayer(D, body, opts = {}) {
   // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
   const races = raceCounts(D, body);
   const rb = raceBonuses(D, races);
+  let dotRes = 0;
   for (const b of rb.filter((x) => x.on)) {
     for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
     if (b.atk) c.dex = Math.round(c.dex * b.atk); // 공격 보너스는 연타(민첩 공격)에도
     if (b.speed) c.speed *= b.speed;
     if (b.eva) c.eva = Math.min(D.config.derive.evaCap, c.eva + b.eva);
+    if (b.dotResist) dotRes = Math.max(dotRes, b.dotResist); // 독·출혈 피해 감소(플레이어 전용)
+    if (b.dotImmune) dotRes = 1;
   }
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
@@ -651,7 +669,8 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
-  return { stats, ...c, traits, skills, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
+  return { stats, ...c, traits, skills, bl, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
@@ -662,6 +681,31 @@ export function armTangle(cfg, n) {
   if (n <= 0) return { acc: 0, pow: 0 };
   const at = (arr, bey) => (n <= arr.length ? arr[n - 1] : (arr[arr.length - 1] || 0) + (n - arr.length) * bey);
   return { acc: as.length ? at(as, A.armPenaltyBeyond ?? 30) : n * (A.armPenalty ?? 0), pow: Math.min(0.8, ps.length ? at(ps, A.armPowerBeyond ?? 0.15) : 0) };
+}
+// 혈통 상태: 종족 개수·켜진 단계. 전투(combat.js)와 상태창이 이 값을 쓴다.
+export function bloodlineState(D, id, races) {
+  const B = D.config.bloodlines?.[id];
+  if (!B) return null;
+  const kinds = Object.values(races || {}).filter((n) => n > 0).length; // 작동 중인 파츠(장기 포함)의 서로 다른 종족 수
+  let adapt = 0;
+  for (const [at, v] of B.adapt || []) if (kinds >= at) adapt = v;
+  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), healMult: B.healMult ?? 1, burst: B.burst || null, lowHp: B.lowHp || null };
+}
+// 혈통 설명 줄(숫자는 설정값에서 만든다 — 숨은 보정 없음)
+export function bloodlineLines(D, id) {
+  const B = D.config.bloodlines?.[id];
+  if (!B) return [];
+  const pc = (v) => `${Math.round(Math.abs(v) * 100)}%`;
+  const L = [];
+  if (B.adapt) L.push(`작동 중인 파츠의 종족이 ${B.adapt.map(([at, v]) => `${at}종 이상이면 주는 피해 +${pc(v)}`).join(', ')} (같은 종족은 한 종으로 셈, 합산 아님)`);
+  if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
+  if (B.lowHp) L.push(`체력 ${Math.round(B.lowHp.at * 100)}% 이하일 때 주는 직접 피해 +${Math.round(B.lowHp.dmg * 100)}% (광란 트레잇과는 별개, 회복 효과는 그대로)`);
+  if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);
+  if (B.tenacity) L.push(`불굴 ${B.tenacity}중첩 기본 보유 (전투마다 1회 치명상을 체력 1로 버팀)`);
+  if (B.magicDmg) L.push(`주는 마법 피해 +${pc(B.magicDmg)}`);
+  if (B.healMult != null && B.healMult !== 1) L.push(`받는 회복 효과 -${Math.round((1 - B.healMult) * 100)}% (흡혈·재생·전투 후 회복·물약. 층 클리어 완전 회복은 그대로)`);
+  if (B.hpMult) L.push(`최대 체력 -${Math.round((1 - B.hpMult) * 100)}%`);
+  return L;
 }
 export function createRaceBody(D, race, opts = {}) {
   if (race === 'human') return createBody(D);
@@ -749,7 +793,7 @@ export function createRaceBody(D, race, opts = {}) {
   if (placed.head) fill(placed.head, 'head');
   // 쓰지 않은 채로 열어 둔 칸은 닫는다(시작 몸은 파츠가 차지한 칸만 열려 있다)
   const occ = occupancy(D, body);
-  for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && c.extra && !occ[y][x]) body.cells[y][x] = null; }
+  for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && !occ[y][x]) body.cells[y][x] = null; } // 시작 몸 모양(인간 틀)에서 남은 빈 칸도 닫는다: 열린 칸 = 이 종족 파츠가 차지한 칸만
   return body;
 }
 

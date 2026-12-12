@@ -299,7 +299,7 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .grade { font-size: 10px; padding: 1px 5px; border-radius: 8px; background: #3a3f4a; color: #e8e8e8; vertical-align: 1px; }
 .grade.g-core { background: #5a6a3a; } .grade.g-C { background: #2f5d8a; } .grade.g-B { background: #8a3a3a; }
 .qtag { font-size: 10px; padding: 1px 5px; border-radius: 8px; vertical-align: 1px; font-weight: 700; }
-.qtag.qm2 { background: #4a3020; color: #d9a070; } .qtag.qm1 { background: #3a3a3a; color: #bdbdbd; } .qtag.qp1 { background: #2f5d8a; color: #cfe6ff; } .qtag.qp2 { background: #a0722a; color: #fff0c0; box-shadow: 0 0 6px #e0b050; }
+.qtag.qm2 { background: #4a3020; color: #d9a070; } .qtag.qm1 { background: #3a3a3a; color: #bdbdbd; } .qtag.qp1 { background: #2f5d8a; color: #cfe6ff; } .qtag.qp2 { background: #a0722a; color: #fff0c0; box-shadow: 0 0 6px #e0b050; } .qtag.qp3 { background: #7a2a8a; color: #ffe0ff; box-shadow: 0 0 8px #d070f0; }
 .grade.g-elite { background: #2f5d8a; } .grade.g-chief { background: #7a4fa0; } .grade.g-transcend { background: #a0722a; }
 :root { --wolf: #8c8f9e; --golem: #a3927a; --manticore: #c8553d; }
 .race-wolf { background: var(--wolf); --rc: var(--wolf); } .race-golem { background: var(--golem); --rc: var(--golem); } .race-manticore { background: var(--manticore); --rc: var(--manticore); }
@@ -666,6 +666,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .hurttag { background: #5a1414 !important; color: #ffb4b4 !important; }
 .repairs { margin: 8px 0; padding: 8px; border: 1px solid #7a3a3a; border-radius: 8px; background: #2a1618; font-size: 13px; }
 .repairs button { margin: 2px 4px 2px 0; }
+.repair-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .cmpbox { margin: 4px 0 6px; padding: 5px 7px; border: 1px solid #3c4658; border-radius: 6px; background: #1a2030; font-size: 12px; }
 .cmp-up { color: #7ce3a0; } .cmp-down { color: #ff8f8f; }
 
@@ -749,3 +750,19 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 #heldbar .swapdiff .trait { font-size: 10.5px; padding: 0 4px; margin: 0 2px 0 0; }
 #heldbar .cmprow { gap: 2px 8px; font-size: 11.5px; }
 #heldbar .cmprow .cmp { margin-top: 0; }
+
+/* ---- 시작 종족 선택·혈통 카드 (12/12) ---- */
+#racepick { position: fixed; inset: 0; z-index: 95; background: rgba(8, 5, 8, .94); display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 16px; }
+.racepick-box { max-width: 880px; width: 100%; text-align: center; }
+.racepick-box h2 { margin: 0 0 6px; color: #f2668e; }
+.racecards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+.racecard { text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: #1b1418; border: 1px solid #4a3340; border-radius: 10px; color: #ddd; cursor: pointer; font: inherit; }
+.racecard:hover, .racecard:focus-visible { border-color: #f2668e; background: #241a20; }
+.racecard .rc-name { font-size: 20px; }
+.racecard .rc-bl { color: #f2c06a; font-weight: 700; }
+.racecard .rc-desc { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.45; color: #cbb; }
+.blcard { border: 1px solid #f2668e; background: linear-gradient(90deg, rgba(242, 102, 142, .18), rgba(242, 102, 142, .04)); border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; font-size: 12.5px; }
+.blcard .bl-name { color: #f2a0b8; font-size: 14px; }
+.blcard .bl-live { margin-left: 8px; padding: 1px 7px; border-radius: 10px; background: #2a2025; color: #aaa; }
+.blcard .bl-live.on { background: #5a2a3a; color: #ffd0dc; font-weight: 700; }
+.blcard .bl-lines { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; color: #d8c8cc; }
