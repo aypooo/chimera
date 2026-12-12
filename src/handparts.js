@@ -7,6 +7,7 @@
 // - 줄 표기: [시작줄, 끝줄, '글자x개수,글자x개수,…'] (글자만 쓰면 1개). 줄이 겹치면 나중 것이 이긴다.
 import { gridSvg } from './sprites.js';
 import { MUSCLE } from './musclepaint.js';
+import { GAUNT } from './gauntpaint.js';
 
 const rle = (s) => s.split(',').map((t) => { const [c, n] = t.split('x'); return c.repeat(n ? +n : 1); }).join('');
 function build(W, H, spec, patches = [], post = []) {
@@ -196,7 +197,7 @@ HANDS.gargoyle_torso = (() => {
 })();
 
 // 근육 덩어리 방식으로 다시 그린 것이 위의 거울 통짜(인간~가고일, 스켈레톤 제외)보다 우선한다
-Object.assign(HANDS, MUSCLE);
+Object.assign(HANDS, MUSCLE, GAUNT); // 마르고 휘어진 괴물 스타일(gauntpaint)이 다시 그 위
 
 export const HAND_IDS = Object.keys(HANDS);
 export function handSprite(id, ramp) {

@@ -116,6 +116,7 @@ function mpLimb(H, kind, o = {}) {
 // 끝 마무리 도우미(공개): 발톱·가시·갈기·쇠붙이를 얹는다
 const mpPutRows = (c, rows, x0, y0) => rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.') mpSet(c, x0 + i, y0 + j, ch); }));
 
+export { mpBlob, mpLine, mpSet, mpGet, mpMk, mpRows, mpPutRows, mpProfile, mpFray, MP_STEEL };
 export const MUSCLE = (() => {
   const M = {};
   const out = (c) => mpRows(c);
