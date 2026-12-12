@@ -122,8 +122,8 @@ export function tuneAll() {
   // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
-  // 손상: 체력이 50% 이하면 파츠 1개, 부활(불굴·라이프 베슬) 때 2개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
-  cfg.partDamage = { thresholds: [{ hp: 0.5, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
+  // 손상: 체력이 40% 이하면 파츠 1개, 부활(불굴·라이프 베슬) 때 2개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
+  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
   // ---- 12/12 파츠 모양 다양화(테트리스): 직사각형 팔·다리·머리를 같은 칸 수의 L·J·S·T 모양으로 바꾼다. 칸 수가 같아 능력치 균형은 그대로. 시작 인간 파츠(normal)는 직사각형 유지. 이미 shape가 있으면 건드리지 않음.
   {
     const SH = { // 칸 수 → 후보 모양(위쪽 줄이 몸통 쪽). null = 직사각형 유지

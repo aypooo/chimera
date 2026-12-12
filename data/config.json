@@ -1455,7 +1455,7 @@
   "partDamage": {
     "thresholds": [
       {
-        "hp": 0.5,
+        "hp": 0.4,
         "parts": 1
       }
     ],
