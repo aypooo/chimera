@@ -120,7 +120,7 @@ export class Battle {
     let m = 1 + ((u.traits.frenzy || 0) * this.T.frenzy.pct) / 100;
     for (const b of u.buffs) m += b.dmgMult;
     m += u.dmgBonus || 0; // 큰 파츠 보너스
-    return m * this.cfg.globalDamageMult * (u.bl?.dmgMult || 1); // 혈통(인간 적응자): 주는 직접 피해
+    return m * this.cfg.globalDamageMult * (u.bl?.dmgMult || 1) * (u.bl?.lowHp && u.hp <= u.maxHp * u.bl.lowHp.at ? 1 + u.bl.lowHp.dmg : 1); // 혈통(인간 적응자·오크 전투광기): 주는 직접 피해
   }
   takenMultOf(u) {
     let m = 1 - Math.min(0.6, ((u.traits.hardened || 0) * this.T.hardened.pct) / 100);
@@ -310,7 +310,7 @@ export class Battle {
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
   heal(u, amt, kind = 'regen') {
     if (u.dead || amt <= 0) return;
-    amt *= this.mods.healMult || 1;
+    amt *= (this.mods.healMult || 1) * (u.bl?.healMult ?? 1); // 혈통(스켈레톤): 회복 효과 감소
     const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
     u.hp += gain;
     if (gain <= 0) return;

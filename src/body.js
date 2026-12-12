@@ -611,6 +611,7 @@ export function computePlayer(D, body, opts = {}) {
     if (BLC.durMult) stats.dur *= BLC.durMult;
   }
   const c = deriveCombat(D, stats);
+  if (BLC?.hpMult) c.maxHp = Math.max(1, Math.round(c.maxHp * BLC.hpMult)); // 혈통: 최대 체력 배수
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = activeParts(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
   // 특수 파츠 효과(날개·꼬리 등의 mods). 꼬리의 균형(penaltyRelief)은 가장 큰 것 하나만
@@ -677,7 +678,7 @@ export function bloodlineState(D, id, races) {
   const kinds = Object.values(races || {}).filter((n) => n > 0).length; // 작동 중인 파츠(장기 포함)의 서로 다른 종족 수
   let adapt = 0;
   for (const [at, v] of B.adapt || []) if (kinds >= at) adapt = v;
-  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), burst: B.burst || null };
+  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), healMult: B.healMult ?? 1, burst: B.burst || null, lowHp: B.lowHp || null };
 }
 // 혈통 설명 줄(숫자는 설정값에서 만든다 — 숨은 보정 없음)
 export function bloodlineLines(D, id) {
@@ -687,10 +688,12 @@ export function bloodlineLines(D, id) {
   const L = [];
   if (B.adapt) L.push(`작동 중인 파츠의 종족이 ${B.adapt.map(([at, v]) => `${at}종 이상이면 주는 피해 +${pc(v)}`).join(', ')} (같은 종족은 한 종으로 셈, 합산 아님)`);
   if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
-  if (B.frenzy) L.push(`광란 ${B.frenzy}중첩 기본 보유 (직접 피해 +${D.traits.frenzy.pct * B.frenzy}%, 회피 -${D.traits.frenzy.evaLoss * B.frenzy}, 시전 실패 확률 ${D.traits.frenzy.resetPct * B.frenzy}%). 회복 효과는 그대로`);
+  if (B.lowHp) L.push(`체력 ${Math.round(B.lowHp.at * 100)}% 이하일 때 주는 직접 피해 +${Math.round(B.lowHp.dmg * 100)}% (광란 트레잇과는 별개, 회복 효과는 그대로)`);
   if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);
   if (B.tenacity) L.push(`불굴 ${B.tenacity}중첩 기본 보유 (전투마다 1회 치명상을 체력 1로 버팀)`);
   if (B.magicDmg) L.push(`주는 마법 피해 +${pc(B.magicDmg)}`);
+  if (B.healMult != null && B.healMult !== 1) L.push(`회복 효과 -${Math.round((1 - B.healMult) * 100)}% (흡혈·재생·전투 후 회복·물약. 층 클리어 완전 회복은 그대로)`);
+  if (B.hpMult) L.push(`최대 체력 -${Math.round((1 - B.hpMult) * 100)}%`);
   return L;
 }
 export function createRaceBody(D, race, opts = {}) {

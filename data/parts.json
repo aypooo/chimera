@@ -434,8 +434,8 @@
       "str": -1
     },
     "traits": [
-      "spiked",
-      "undead"
+      "undead",
+      "barrier"
     ],
     "sockets": {
       "type": "torso",

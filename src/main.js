@@ -313,7 +313,7 @@ function endBattle() {
   S.report = b.report();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
   const hpEnd = Math.max(1, Math.round(b.player.hp));
-  S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0))));
+  S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0)) * (p.bl?.healMult ?? 1)));
   S.lastBattle = { hpEnd, healed: p.maxHp - S.wounds - hpEnd };
   applyPartDamage(b.player);
   S.fightIndex++;
@@ -765,7 +765,7 @@ function takeReward(i) {
     // 폰: 파츠를 쥔 채 장비창 화면으로 전환(취소하면 다시 선택 화면). 튜토리얼은 기존 흐름(스크롤)을 쓴다
     if (isNarrow() && !S.tutRun) { S.focus = 'body'; focusJump = true; }
   } else {
-    const heal = Math.round(profile().maxHp * D.config.potionHealPct);
+    const heal = Math.round(profile().maxHp * D.config.potionHealPct * (profile().bl?.healMult ?? 1));
     S.rewardOut = { i, kind: 'potion', snap };
     S.wounds = Math.max(0, S.wounds - heal);
     toast('물약을 마셨어요');
@@ -2340,6 +2340,7 @@ function updateBattleDom() {
     const burn = u.dots.filter((d) => d.kind === 'burn').length;
     if (burn) st.push(`<span class="st burn">화상×${burn}</span>`);
     if (u.buffs.length) st.push('<span class="st buff">강화</span>');
+    if (u.bl?.lowHp && u.hp <= u.maxHp * u.bl.lowHp.at) st.push(`<span class="st buff">전투광기 +${Math.round(u.bl.lowHp.dmg * 100)}%</span>`);
     if (u.bl?.burst && S.battle && S.battle.time < u.bl.burst.sec) st.push(`<span class="st buff">기습 ${Math.ceil(u.bl.burst.sec - S.battle.time)}초</span>`);
     if (u.tenacityUsed && u.traits.tenacity) st.push('<span class="st dim">불굴 소진</span>');
     el.querySelector('.status').innerHTML = st.join('');

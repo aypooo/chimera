@@ -1693,13 +1693,17 @@
     },
     "orc": {
       "name": "전투광기",
-      "frenzy": 1,
+      "lowHp": {
+        "at": 0.3,
+        "dmg": 0.25
+      },
       "durMult": 0.85
     },
     "skeleton": {
-      "name": "불사의 의지",
-      "tenacity": 1,
-      "magicDmg": 0.05
+      "name": "뼈의 몸",
+      "magicDmg": 0.15,
+      "healMult": 0.5,
+      "hpMult": 0.9
     }
   }
 }
