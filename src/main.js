@@ -78,9 +78,9 @@ function logEnd(result) {
 }
 // 자동 전송은 불가능하다: 아티팩트 화면은 외부 주소로 보내는 요청(fetch·폼·이미지·iframe)을 보안 정책으로 막는다(구글 폼 전송 시험도 실패).
 // 그래서 '이번 판 결과 보내기'로 코드를 복사해 메신저에 붙여넣는 방식만 쓴다. 복사가 막힌 환경에서는 코드를 상자에 띄워 직접 복사하게 한다.
-// 자동 전송은 이 화면의 보안 정책이 허용하는 곳(예: github.io 같은 일반 웹 호스팅)에서만 켠다. 아티팩트에서는 시도하지 않는다.
+// 자동 전송은 이 화면의 보안 정책이 허용하는 곳(github.io, Cloudflare Pages의 pages.dev 같은 일반 웹 호스팅)에서만 켠다. 아티팩트에서는 시도하지 않는다.
 const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSeihtM-Tw1J18eYU0lNb1q0iv0KNDIetURfklhzEhNs6cZtaA/formResponse', FORM_ENTRY = '1974839743';
-const AUTO_OK = /(^|\.)github\.io$/.test(location.hostname);
+const AUTO_OK = /(^|\.)(github\.io|pages\.dev)$/.test(location.hostname);
 const SHARE_KEY = 'chimera.share.v1';
 const shareOn = () => { try { return localStorage.getItem(SHARE_KEY) !== 'off'; } catch { return true; } };
 function setShareOn(v) { try { localStorage.setItem(SHARE_KEY, v ? 'on' : 'off'); } catch { /* 저장소 없음 */ } render(); }
