@@ -248,7 +248,7 @@ export function tuneAll() {
   if (parts.human_torso) parts.human_torso.stats = { dur: 2, vit: 3, str: 1, agi: -1 };
   if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
   // 12/12 회피를 모으기 어렵게: 소프트캡(evaSoft) 적용, 표시 회피 상한 90→80, 명중 최소치 30→40(명중이 너무 낮아져 아무것도 못 맞히는 것 방지). 필중 스킬은 그대로 회피를 무시한다.
-  cfg.evaSoft = 0; cfg.derive.evaCap = 80; cfg.accuracy.min = 40; cfg.derive.evaPerAgi = 0.7; // 소프트캡은 끔(회피율 자체를 건드리지 않고 쌓이는 원천을 줄인다): 민첩당 회피 1→0.7
+  cfg.evaSoft = 0; cfg.derive.evaCap = 80; cfg.accuracy.min = 40; cfg.derive.evaPerAgi = 0.9; // 소프트캡은 끔(회피율 자체를 건드리지 않고 쌓이는 원천을 줄인다): 민첩당 회피 1→0.7
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
