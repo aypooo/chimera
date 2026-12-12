@@ -240,6 +240,10 @@ export function tuneAll() {
       d.size = [Math.max(...sh.map((r) => r.length)), sh.length];
     }
     P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
+    // 12/13 시작 종족 격차 줄이기(측정: 인간 16·오크 14·고블린 36·스켈레톤 42%, 목표 20%). 인간·오크는 그대로.
+    P('skull_head', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'barrier'); }); // 스켈레톤 시작 배리어 2중첩 → 1중첩(몸통만). 배리어 파츠 수 유지를 위해 위 목록에 임프 머리로 대체
+    P('goblin_hand', (p) => { p.stats = { ...p.stats, agi: 2 }; }); // 고블린 손 민첩 3→2(맹독을 빼면 스킬 계수 하향이 풀려 오히려 세져서 맹독은 유지)
+    cfg.raceBonus.goblin = [{ at: 2, eva: 3, text: '회피 +3' }, { at: 4, speed: 1.05, atk: 1.03, text: '속도 +5%, 물리 피해 +3%' }]; // 회피 +5→+3, 속도 +8→+5%, 물리 +6→+3%
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
     cfg.undeadRaces = [...UND];
@@ -250,7 +254,7 @@ export function tuneAll() {
       { at: 4, dotImmune: true, text: '독·출혈 면역' },
     ];
     // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
-    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'skull_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
+    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'imp_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
     for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
       const b = (u.skills || []).filter((s) => s.barrier);
       if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }

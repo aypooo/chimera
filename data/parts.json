@@ -137,7 +137,7 @@
       2
     ],
     "stats": {
-      "agi": 3,
+      "agi": 2,
       "vit": 1,
       "str": -1
     },
@@ -430,9 +430,7 @@
       "int": 3,
       "vit": -1
     },
-    "traits": [
-      "barrier"
-    ],
+    "traits": [],
     "sockets": {
       "type": "head",
       "count": 1
@@ -1676,7 +1674,8 @@
   },
   "imp_head": {
     "traits": [
-      "venom"
+      "venom",
+      "barrier"
     ],
     "name": "임프 머리",
     "race": "imp",
