@@ -785,7 +785,7 @@ export function createRaceBody(D, race, opts = {}) {
   if (placed.head) fill(placed.head, 'head');
   // 쓰지 않은 채로 열어 둔 칸은 닫는다(시작 몸은 파츠가 차지한 칸만 열려 있다)
   const occ = occupancy(D, body);
-  for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && c.extra && !occ[y][x]) body.cells[y][x] = null; }
+  for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && !occ[y][x]) body.cells[y][x] = null; } // 시작 몸 모양(인간 틀)에서 남은 빈 칸도 닫는다: 열린 칸 = 이 종족 파츠가 차지한 칸만
   return body;
 }
 
