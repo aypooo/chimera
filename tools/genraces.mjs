@@ -95,7 +95,7 @@ export const SPECS = [
     nm: ['사막 전갈', '거대 전갈', '독침 전갈왕', '모래의 폭군'], t: { s: [3, 2], w: 'vit2 dur2 str1', k: 2 }, h: { w: 'str2 dur1', sk: ['집게 물기', 'phys', 3.4, 1, 0.28] }, a: { s: [1, 3], w: 'str3 dur1', sk: ['집게 내리치기', 'phys', 3.0, 1] }, l: { s: [1, 3], w: 'agi2 vit1' }, x: { k: 'tail', n: '전갈 독침 꼬리', w: 'str2 dur1 vit1', sk: ['치명 독침', 'phys', 3.2, 2], tr: ['venom'] }, o: ['vit1', 'dur1'] },
   // ── B (4) ──
   { id: 'ifrit', name: '이프리트', rank: 'B', ramp: 'crimson', b: 'mage', tr: ['frenzy'], up: { elite: ['venom'], chief: ['execution'], transcend: ['tenacity'] },
-    nm: ['이프리트', '불길의 이프리트', '화염 대공', '재의 술탄'], t: { s: [2, 3], w: 'int2 vit2 spi1' }, h: { w: 'int3 spi1', sk: ['화염 숨결', 'magic', 4.5, 1, 0.28] }, a: { s: [1, 4], w: 'int3 str1', sk: ['불꽃 채찍', 'magic', 2.6, 2], tr: ['bleed'] }, l: { s: [1, 3], w: 'agi2 int1' }, o: ['int1', 'spi1'] },
+    nm: ['이프리트', '불길의 이프리트', '화염 대공', '재의 술탄'], t: { s: [2, 3], w: 'int2 vit2 spi1' }, h: { w: 'int3 spi1', sk: ['화염 숨결', 'magic', 4.5, 1, 0.28] }, a: { s: [1, 4], w: 'int3 str1', sk: ['불꽃 채찍', 'magic', 2.6, 2], tr: ['ignite'] }, l: { s: [1, 3], w: 'agi2 int1' }, o: ['int1', 'spi1'] },
   { id: 'shoggoth', name: '쇼고스', rank: 'B', ramp: 'violet', b: 'regen', tr: ['regen', 'frenzy'], up: { elite: ['venom'], chief: ['spiked'], transcend: ['tenacity'] },
     nm: ['쇼고스', '굶주린 쇼고스', '심연의 덩어리', '고대의 노예주'], t: { s: [3, 3], w: 'vit3 str2 int1', k: 2 }, h: { w: 'int2 spi2', sk: ['정신 오염', 'magic', 5.0, 1, 0.26], tr: ['stun'] }, a: { s: [1, 4], w: 'str3 vit2', sk: ['촉수 후리기', 'phys', 2.6, 2] }, l: { s: [1, 3], w: 'vit3 str1' }, o: ['vit1', 'int1'] },
   { id: 'arachne', name: '아라크네', rank: 'B', ramp: 'violet', b: 'wild', tr: ['venom'], up: { elite: ['agile'], chief: ['lifesteal'], transcend: ['tenacity'] },

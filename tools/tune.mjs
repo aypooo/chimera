@@ -154,6 +154,9 @@ export function tuneAll() {
     }
     if (n) log.push(`직사각형 → 테트리스 모양: ${n}개`);
   }
+  // 손으로 확정한 파츠 값(genraces를 다시 돌려도 유지되게 여기서 마지막에 덮어쓴다)
+  if (parts.skull_head) parts.skull_head.skill.power = 1.04; // 12/12 해골 머리 저주 1.56→1.04(초반 D 파츠 최고 위력이었음)
+  if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12 이프리트 팔 출혈→점화
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
