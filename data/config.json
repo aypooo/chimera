@@ -15,8 +15,8 @@
     "matkPerInt": 2,
     "mdefPerSpi": 1,
     "dexPerAgi": 2,
-    "evaPerAgi": 1,
-    "evaCap": 90,
+    "evaPerAgi": 0.9,
+    "evaCap": 80,
     "speedPerAgi": 0.02,
     "hpBase": 286,
     "enemyHpPerVit": 28.6,
@@ -1263,20 +1263,20 @@
     "stepTable": [
       {
         "agi": 3,
-        "eva": 3
+        "eva": 2
       },
       {
         "agi": 5,
-        "eva": 6
+        "eva": 4
       },
       {
         "agi": 7,
-        "eva": 9
+        "eva": 6
       }
     ],
     "stepExtra": {
       "agi": 2,
-      "eva": 3
+      "eva": 2
     },
     "_comment": "소형화: 장기를 뺀 칸 합이 below(22) 미만이면 모자란 칸 stepCells개마다 1단계(모자라는 칸이 stepCells 미만이면 0단계=효과 없음). 단계별 누적 효과는 stepTable(1·2·3단계의 민첩 증가·회피 증가), 4단계부터는 단계마다 stepExtra를 더한다."
   },
@@ -1350,7 +1350,7 @@
   "autoTraits_comment": "자동 특성: 파츠의 부위(slots)와 칸 수(minCells~maxCells)가 맞으면 parts.json에 적지 않아도 그 특성이 붙는다.",
   "accuracy": {
     "_comment": "명중: 스킬 명중(acc, 기본 100; sure=필중은 명중·회피 판정 없음) + (민첩-accRefAgi)×accPerAgi - 손꼬임을 [min,max]로 제한. 손꼬임: 팔이 armFree개를 넘은 개수(n)마다 단계표(armPenaltySteps 명중 -%p, armPowerSteps 팔 스킬 위력 -%, 표 밖은 단계당 Beyond만큼 더)가 누적 적용. 명중 판정 후 회피 판정. 마법도 동일.",
-    "min": 30,
+    "min": 40,
     "armFree": 3,
     "armPenalty": 15,
     "max": 95,
@@ -1435,15 +1435,15 @@
   "magicPowerScaled": 1.2,
   "barrierCapPct": 0.6,
   "skipFleshChanceByFloor": [
-    0.25,
+    0.4,
+    0.35,
+    0.28,
     0.2,
+    0.16,
+    0.12,
     0.1,
     0.08,
-    0.065,
-    0.05,
-    0.04,
-    0.03,
-    0.02
+    0.08
   ],
   "stunCdMult": 1.3,
   "gradeSkillPow": {
@@ -1455,15 +1455,11 @@
   "partDamage": {
     "thresholds": [
       {
-        "hp": 0.35,
+        "hp": 0.4,
         "parts": 1
-      },
-      {
-        "hp": 0.1,
-        "parts": 2
       }
     ],
-    "reviveParts": 3,
+    "reviveParts": 2,
     "maxDur": 3,
     "statLossPerStep": 0.15,
     "skillLossPerStep": 0.12,
@@ -1482,9 +1478,9 @@
   ],
   "fleshDecay": 0.95,
   "winFleshChance": {
-    "elite": 0.25,
-    "chief": 0.45,
-    "transcend": 0.65
+    "elite": 0.22,
+    "chief": 0.38,
+    "transcend": 0.55
   },
   "difficulty": {
     "_comment": "적 난이도의 단일 조정점. 적 능력치 = 종족 스탯 규칙(raceProfile) × 등급·랭크 배수(grades) × 이 표. floors[i]는 i+1층 첫 전투→마지막 전투 값으로 전투 번호에 따라 직선 보간(hp·atk·def 배수). bossHpRel: 보스 체력에만 곱하는 상대 배수(보스 보정 boss.hp는 별도). early: 런 첫 전투들의 완화(체력은 easy, 공격은 atkShare만큼만). boss: 층 마지막 보스 추가 보정(층이 rampFloors에 오를 때까지 서서히). 이 값만 고치면 난이도가 바뀌고, 다른 곳(tools/tune.mjs 등)은 건드리지 않는다.",
@@ -1492,78 +1488,98 @@
     "floors": [
       {
         "hp": [
-          0.306,
-          0.374
+          0.245,
+          0.299
         ],
         "atk": [
-          0.165,
-          0.203
+          0.149,
+          0.183
         ],
         "def": [
           0.5,
           0.626
         ],
-        "bossHpRel": 0.733
+        "bossHpRel": 0.733,
+        "dot": [
+          0.3,
+          0.4
+        ]
       },
       {
         "hp": [
-          0.209,
-          0.242
+          0.272,
+          0.316
         ],
         "atk": [
-          0.134,
-          0.156
+          0.147,
+          0.17
         ],
         "def": [
-          0.635,
-          0.754
+          0.667,
+          0.792
         ],
-        "bossHpRel": 0.829
+        "bossHpRel": 0.829,
+        "dot": [
+          0.4,
+          0.5
+        ]
       },
       {
         "hp": [
-          0.228,
-          0.255
+          0.287,
+          0.322
         ],
         "atk": [
-          0.145,
-          0.162
+          0.158,
+          0.176
         ],
         "def": [
-          0.764,
-          0.877
+          0.802,
+          0.921
         ],
-        "bossHpRel": 0.862
+        "bossHpRel": 0.862,
+        "dot": [
+          0.6,
+          0.7
+        ]
       },
       {
         "hp": [
-          0.238,
-          0.259
-        ],
-        "atk": [
-          0.149,
-          0.162
-        ],
-        "def": [
-          0.886,
-          0.992
-        ],
-        "bossHpRel": 0.9
-      },
-      {
-        "hp": [
-          0.24,
-          0.258
+          0.299,
+          0.326
         ],
         "atk": [
           0.163,
-          0.173
+          0.176
         ],
         "def": [
-          1.001,
-          1.101
+          0.93,
+          1.042
         ],
-        "bossHpRel": 0.945
+        "bossHpRel": 0.9,
+        "dot": [
+          0.7,
+          0.8
+        ]
+      },
+      {
+        "hp": [
+          0.291,
+          0.313
+        ],
+        "atk": [
+          0.177,
+          0.189
+        ],
+        "def": [
+          1.051,
+          1.156
+        ],
+        "bossHpRel": 0.945,
+        "dot": [
+          0.8,
+          0.9
+        ]
       },
       {
         "hp": [
@@ -1571,59 +1587,75 @@
           0.273
         ],
         "atk": [
-          0.173,
-          0.184
+          0.175,
+          0.185
         ],
         "def": [
-          1.109,
-          1.202
+          1.164,
+          1.262
         ],
-        "bossHpRel": 0.945
+        "bossHpRel": 0.945,
+        "dot": [
+          0.9,
+          1
+        ]
       },
       {
         "hp": [
-          0.248,
+          0.242,
+          0.256
+        ],
+        "atk": [
+          0.182,
+          0.192
+        ],
+        "def": [
+          1.272,
+          1.362
+        ],
+        "bossHpRel": 1,
+        "dot": [
+          1,
+          1
+        ]
+      },
+      {
+        "hp": [
+          0.251,
           0.262
         ],
         "atk": [
-          0.184,
-          0.194
+          0.192,
+          0.199
         ],
         "def": [
-          1.211,
-          1.297
+          1.371,
+          1.455
         ],
-        "bossHpRel": 1
+        "bossHpRel": 1,
+        "dot": [
+          1,
+          1
+        ]
       },
       {
         "hp": [
-          0.262,
-          0.273
+          0.251,
+          0.262
         ],
         "atk": [
-          0.194,
-          0.201
+          0.195,
+          0.202
         ],
         "def": [
-          1.306,
-          1.386
+          1.464,
+          1.549
         ],
-        "bossHpRel": 1
-      },
-      {
-        "hp": [
-          0.273,
-          0.284
-        ],
-        "atk": [
-          0.201,
-          0.207
-        ],
-        "def": [
-          1.394,
-          1.475
-        ],
-        "bossHpRel": 1
+        "bossHpRel": 1,
+        "dot": [
+          1,
+          1
+        ]
       }
     ],
     "early": {
@@ -1631,7 +1663,8 @@
       "easyFights": 3,
       "easy": 0.6,
       "rampUntil": 5,
-      "atkShare": 0
+      "atkShare": 0,
+      "dotShare": 1
     },
     "boss": {
       "hp": 1.5,
@@ -1639,5 +1672,29 @@
       "def": 1.15,
       "rampFloors": 5
     }
-  }
+  },
+  "normalWinFleshByFloor": [
+    0.2,
+    0.18,
+    0.12,
+    0.08,
+    0.04,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fleshDecayMin": 0.4,
+  "fleshFloorMult": [
+    1.35,
+    1.3,
+    1.25,
+    0.85,
+    0.85,
+    0.85,
+    0.9,
+    0.9,
+    0.9
+  ],
+  "evaSoft": 0
 }

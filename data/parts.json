@@ -57,7 +57,7 @@
     ],
     "stats": {
       "dur": 2,
-      "vit": 4,
+      "vit": 3,
       "str": 1,
       "agi": -1
     },
@@ -81,7 +81,6 @@
     "stats": {
       "dur": 1,
       "agi": 2,
-      "vit": 1,
       "str": -1
     },
     "traits": [],
@@ -175,7 +174,11 @@
     },
     "grade": "elite",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "goblin_eye": {
     "name": "고블린 눈",
@@ -207,7 +210,8 @@
       "dur": 2
     },
     "traits": [
-      "agile"
+      "agile",
+      "hardened"
     ],
     "grade": "normal",
     "rank": "D",
@@ -244,7 +248,8 @@
       "agi": -1
     },
     "traits": [
-      "frenzy"
+      "frenzy",
+      "plunder"
     ],
     "skill": {
       "name": "내려찍기",
@@ -286,7 +291,11 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "orc_torso": {
     "name": "오크 몸통",
@@ -301,9 +310,7 @@
       "dur": 2,
       "int": -1
     },
-    "traits": [
-      "hunter"
-    ],
+    "traits": [],
     "sockets": {
       "type": "torso",
       "count": 3
@@ -323,7 +330,9 @@
     "stats": {
       "vit": 3
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -362,7 +371,6 @@
       "str": -1
     },
     "traits": [
-      "execution",
       "bleed"
     ],
     "skill": {
@@ -391,7 +399,6 @@
       "vit": -1
     },
     "traits": [
-      "venom",
       "spellpierce"
     ],
     "sockets": {
@@ -402,12 +409,16 @@
       "name": "저주",
       "type": "magic",
       "cd": 5.2,
-      "power": 1.56,
+      "power": 1.04,
       "base": "int"
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "bone_ribcage": {
     "name": "뼈 흉곽",
@@ -498,7 +509,10 @@
       "str": -1,
       "dur": 3
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "chief",
     "rank": "C",
     "core": true
@@ -575,7 +589,8 @@
       "vit": 2
     },
     "traits": [
-      "agile"
+      "agile",
+      "hardened"
     ],
     "grade": "chief",
     "rank": "C",
@@ -674,7 +689,8 @@
     "rank": "D",
     "core": true,
     "traits": [
-      "bleed"
+      "bleed",
+      "hardened"
     ]
   },
   "harpy_head": {
@@ -682,7 +698,7 @@
     "race": "harpy",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -705,7 +721,15 @@
       "type": "head",
       "count": 1
     },
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "harpy_heart": {
     "name": "하피 심장",
@@ -794,15 +818,13 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "agi": 5,
       "vit": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "skill": {
       "name": "물어뜯기",
       "type": "phys",
@@ -816,7 +838,16 @@
       "type": "head",
       "count": 1
     },
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "lizard_heart": {
     "name": "리자드맨 심장",
@@ -842,8 +873,8 @@
     "race": "orc",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "unique": true,
     "stats": {
@@ -865,7 +896,15 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "X.",
+      "XX"
+    ]
   },
   "goblin_crown": {
     "name": "고블린 대왕의 왕관 머리",
@@ -899,15 +938,19 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "wolf_claw": {
     "name": "늑대인간 발톱팔",
     "race": "wolf",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "agi": 3,
@@ -927,7 +970,15 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "wolf_leg": {
     "name": "늑대인간 뒷다리",
@@ -954,7 +1005,8 @@
       "str": 2
     },
     "traits": [
-      "frenzy"
+      "frenzy",
+      "clot"
     ],
     "grade": "chief",
     "rank": "D",
@@ -966,7 +1018,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "str": 5,
@@ -989,7 +1041,16 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "wolf_heart": {
     "name": "늑대인간 심장",
@@ -1039,7 +1100,11 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      3
+    ]
   },
   "golem_torso": {
     "name": "골렘 몸통",
@@ -1057,7 +1122,8 @@
       "int": -2
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "steadfast"
     ],
     "sockets": {
       "type": "torso",
@@ -1072,8 +1138,8 @@
     "race": "golem",
     "slot": "leg",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "dur": 4,
@@ -1082,10 +1148,21 @@
       "agi": -1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast",
+      "waterproof"
+    ],
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      3
+    ],
+    "shape": [
+      "XXX",
+      "XX."
+    ]
   },
   "golem_core": {
     "name": "골렘 핵",
@@ -1178,7 +1255,7 @@
     "race": "manticore",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -1187,7 +1264,8 @@
       "vit": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "frenzy"
     ],
     "skill": {
       "name": "포효",
@@ -1202,7 +1280,15 @@
     },
     "grade": "normal",
     "rank": "B",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "manticore_heart": {
     "name": "맨티코어 심장",
@@ -1378,7 +1464,6 @@
   },
   "imp_arm": {
     "traits": [
-      "bleed",
       "ignite"
     ],
     "name": "임프 팔",
@@ -1411,7 +1496,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "spi": 3,
@@ -1431,7 +1516,16 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "imp_wing": {
     "traits": [],
@@ -1503,7 +1597,6 @@
   },
   "dryad_arm": {
     "traits": [
-      "bleed",
       "arcane"
     ],
     "name": "드라이어드 덩굴팔",
@@ -1529,7 +1622,8 @@
   },
   "dryad_head": {
     "traits": [
-      "quicken"
+      "quicken",
+      "barrier"
     ],
     "name": "드라이어드 머리",
     "race": "dryad",
@@ -1548,15 +1642,7 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false,
-    "skill": {
-      "name": "수호 결계",
-      "type": "magic",
-      "cd": 8,
-      "power": 2.4,
-      "base": "int",
-      "barrier": 6
-    }
+    "core": false
   },
   "dryad_torso": {
     "traits": [],
@@ -1581,20 +1667,30 @@
     "core": true
   },
   "dryad_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "드라이어드 뿌리다리",
     "race": "dryad",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 3
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "dryad_seed": {
     "traits": [
@@ -1618,7 +1714,8 @@
   },
   "naga_tail": {
     "traits": [
-      "stun"
+      "stun",
+      "drench"
     ],
     "name": "나가 꼬리",
     "race": "naga",
@@ -1657,7 +1754,8 @@
   },
   "naga_arm": {
     "traits": [
-      "arcane"
+      "arcane",
+      "drench"
     ],
     "name": "나가 팔",
     "race": "naga",
@@ -1681,7 +1779,11 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "naga_head": {
     "traits": [
@@ -1693,7 +1795,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "spi": 4,
@@ -1713,7 +1815,16 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "naga_heart": {
     "traits": [
@@ -1920,7 +2031,7 @@
   "ghoul_claw": {
     "traits": [
       "lifesteal",
-      "venom"
+      "frenzy"
     ],
     "name": "구울 손톱팔",
     "race": "ghoul",
@@ -1946,7 +2057,9 @@
     "core": true
   },
   "ghoul_leg": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "구울 다리",
     "race": "ghoul",
     "slot": "leg",
@@ -1959,7 +2072,11 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "ghoul_head": {
     "traits": [
@@ -1970,7 +2087,7 @@
     "race": "ghoul",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -1990,7 +2107,15 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "ghoul_torso": {
     "traits": [
@@ -2037,8 +2162,7 @@
   },
   "ghoul_brain": {
     "traits": [
-      "undead",
-      "coldblood"
+      "undead"
     ],
     "name": "구울 뇌",
     "race": "ghoul",
@@ -2061,8 +2185,8 @@
     "race": "troll",
     "slot": "arm",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "str": 6,
@@ -2081,10 +2205,20 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      3
+    ],
+    "shape": [
+      "XXX",
+      "XX."
+    ]
   },
   "troll_leg": {
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "name": "트롤 다리",
     "race": "troll",
     "slot": "leg",
@@ -2100,7 +2234,16 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X.",
+      "XX"
+    ]
   },
   "troll_head": {
     "traits": [
@@ -2110,7 +2253,7 @@
     "race": "troll",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -2123,10 +2266,21 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "troll_torso": {
-    "traits": [],
+    "traits": [
+      "clot",
+      "tenacity"
+    ],
     "name": "트롤 몸통",
     "race": "troll",
     "slot": "torso",
@@ -2244,7 +2398,11 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "gargoyle_head": {
     "traits": [
@@ -2275,7 +2433,11 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "gargoyle_torso": {
     "traits": [
@@ -2346,7 +2508,6 @@
   },
   "mycoid_arm": {
     "traits": [
-      "venom",
       "arcane"
     ],
     "name": "마이코니드 팔",
@@ -2371,7 +2532,9 @@
     "core": false
   },
   "mycoid_leg": {
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "name": "마이코니드 다리",
     "race": "mycoid",
     "slot": "leg",
@@ -2394,7 +2557,7 @@
     "race": "mycoid",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -2414,7 +2577,15 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "mycoid_torso": {
     "traits": [],
@@ -2507,12 +2678,18 @@
     "rank": "B",
     "core": true,
     "traits": [
-      "pierce"
+      "might",
+      "sure"
+    ],
+    "rectSize": [
+      2,
+      3
     ]
   },
   "cyclops_leg": {
     "traits": [
-      "arcane"
+      "arcane",
+      "tenacity"
     ],
     "name": "사이클롭스 다리",
     "race": "cyclops",
@@ -2528,7 +2705,11 @@
     },
     "grade": "normal",
     "rank": "B",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      3
+    ]
   },
   "cyclops_head": {
     "traits": [
@@ -2540,7 +2721,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "int": 5,
@@ -2562,7 +2743,16 @@
     },
     "grade": "chief",
     "rank": "B",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "cyclops_torso": {
     "traits": [
@@ -2640,8 +2830,8 @@
     "race": "minotaur",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "str": 4,
@@ -2658,10 +2848,20 @@
     },
     "grade": "chief",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "minotaur_leg": {
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "name": "미노타우로스 발굽 다리",
     "race": "minotaur",
     "slot": "leg",
@@ -2676,7 +2876,11 @@
     "_note": "발굽: 속도 +4%",
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "minotaur_head": {
     "traits": [
@@ -2708,7 +2912,11 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "minotaur_torso": {
     "traits": [
@@ -2791,7 +2999,7 @@
     },
     "traits": [
       "venom",
-      "pierce"
+      "might"
     ],
     "skill": {
       "name": "독침",
@@ -2802,7 +3010,11 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "web_gland": {
     "name": "거미줄샘",
@@ -2826,7 +3038,7 @@
   },
   "ogre_arm": {
     "traits": [
-      "pierce"
+      "might"
     ],
     "name": "오우거 팔",
     "race": "ogre",
@@ -2852,10 +3064,16 @@
     },
     "grade": "elite",
     "rank": "C",
-    "core": true
+    "core": true,
+    "rectSize": [
+      2,
+      3
+    ]
   },
   "ogre_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "오우거 다리",
     "race": "ogre",
     "slot": "leg",
@@ -2870,7 +3088,11 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      2,
+      3
+    ]
   },
   "ogre_heart": {
     "traits": [
@@ -2971,7 +3193,9 @@
     "core": true
   },
   "slime_torso": {
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "name": "슬라임 몸통",
     "race": "slime",
     "slot": "torso",
@@ -3054,8 +3278,8 @@
     "race": "beholder",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "int": 5,
@@ -3074,10 +3298,20 @@
     "core": false,
     "traits": [
       "spellpierce"
+    ],
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
     ]
   },
   "beholder_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "다리 촉수",
     "race": "beholder",
     "slot": "leg",
@@ -3160,8 +3394,8 @@
   },
   "manticore_arm": {
     "traits": [
-      "bleed",
-      "pierce"
+      "might",
+      "frenzy"
     ],
     "name": "맨티코어 앞발",
     "race": "manticore",
@@ -3189,7 +3423,9 @@
     "core": true
   },
   "manticore_leg": {
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "name": "맨티코어 뒷다리",
     "race": "manticore",
     "slot": "leg",
@@ -3204,7 +3440,11 @@
     },
     "grade": "normal",
     "rank": "B",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "dryad_sap": {
     "traits": [
@@ -3227,7 +3467,10 @@
     "core": true
   },
   "imp_leg": {
-    "traits": [],
+    "traits": [
+      "fireproof",
+      "nimble"
+    ],
     "name": "임프 짧은 다리",
     "race": "imp",
     "slot": "leg",
@@ -3244,7 +3487,8 @@
   },
   "gargoyle_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "waterproof"
     ],
     "name": "가고일 짧은 다리",
     "race": "gargoyle",
@@ -3262,13 +3506,16 @@
     "core": false
   },
   "spider_shortleg": {
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "name": "거미 뒷다리",
     "race": "insect",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "startPair": true,
     "stats": {
@@ -3279,10 +3526,21 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "X.",
+      "XX"
+    ]
   },
   "lizard_leg": {
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "name": "리자드맨 짧은 다리",
     "race": "lizard",
     "slot": "leg",
@@ -3327,7 +3585,9 @@
     "core": true
   },
   "slime_tooth": {
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "name": "슬라임 포식낭",
     "race": "slime",
     "slot": "organ",
@@ -3426,15 +3686,19 @@
       "power": 1.2,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "gnoll_arm": {
     "name": "놀 팔",
     "race": "gnoll",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "str": 3,
@@ -3456,26 +3720,44 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "gnoll_leg": {
     "name": "놀 다리",
     "race": "gnoll",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "agi": 3,
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "gnoll_heart": {
     "name": "놀 심장",
@@ -3569,7 +3851,11 @@
       "power": 1,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "sahagin_arm": {
     "name": "사하긴 팔",
@@ -3598,7 +3884,11 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "sahagin_leg": {
     "name": "사하긴 다리",
@@ -3745,7 +4035,11 @@
       "power": 1.2,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "kobold_arm": {
     "name": "코볼트 팔",
@@ -3761,7 +4055,8 @@
       "int": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "plunder"
     ],
     "grade": "normal",
     "rank": "D",
@@ -3788,7 +4083,10 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -3859,7 +4157,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "int": 3,
@@ -3884,7 +4182,16 @@
       "power": 1.2,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "pixie_arm": {
     "name": "픽시 팔",
@@ -3925,7 +4232,10 @@
       "int": 1,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4048,7 +4358,11 @@
       "power": 1.32,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "ratman_arm": {
     "name": "래트맨 팔",
@@ -4064,7 +4378,7 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "plunder"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4077,7 +4391,11 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "ratman_leg": {
     "name": "래트맨 다리",
@@ -4092,7 +4410,10 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4197,7 +4518,7 @@
     "race": "merfolk",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -4223,7 +4544,15 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "merfolk_arm": {
     "name": "인어 팔",
@@ -4238,7 +4567,9 @@
       "spi": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4252,23 +4583,36 @@
     "gen": true
   },
   "merfolk_leg": {
-    "name": "인어 다리",
+    "name": "인어 꼬리",
     "race": "merfolk",
-    "slot": "leg",
+    "slot": "tail",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
-      "agi": 3,
-      "vit": 1,
+      "agi": 4,
+      "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shape": [
+      "X",
+      "X",
+      "X",
+      "X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ]
   },
   "merfolk_heart": {
     "name": "인어 심장",
@@ -4334,7 +4678,7 @@
     "race": "abomination",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -4360,7 +4704,15 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "abomination_arm": {
     "name": "어보미네이션 팔",
@@ -4386,7 +4738,11 @@
       "power": 0.9,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ]
   },
   "abomination_leg": {
     "name": "어보미네이션 다리",
@@ -4401,11 +4757,17 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "abomination_heart": {
     "name": "어보미네이션 심장",
@@ -4475,7 +4837,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "str": 4,
@@ -4483,7 +4845,6 @@
       "int": -1
     },
     "traits": [
-      "bleed",
       "fireproof"
     ],
     "grade": "normal",
@@ -4500,7 +4861,16 @@
       "power": 1.008,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "wyvern_arm": {
     "name": "와이번 앞날개",
@@ -4555,12 +4925,17 @@
       "int": -1
     },
     "traits": [
-      "fireproof"
+      "fireproof",
+      "nimble"
     ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "wyvern_sp": {
     "name": "와이번 독침 꼬리",
@@ -4691,15 +5066,19 @@
       "power": 0.952,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "griffin_arm": {
     "name": "그리핀 팔",
     "race": "griffin",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "str": 3,
@@ -4707,7 +5086,8 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "hunter"
     ],
     "grade": "normal",
     "rank": "C",
@@ -4720,26 +5100,45 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "X.",
+      "XX"
+    ]
   },
   "griffin_leg": {
     "name": "그리핀 다리",
     "race": "griffin",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "agi": 4,
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "griffin_sp": {
     "name": "그리핀 날개",
@@ -4819,7 +5218,9 @@
       "dur": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -4834,7 +5235,7 @@
     "race": "treant",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -4857,22 +5258,32 @@
       "power": 1.296,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "treant_arm": {
     "name": "트렌트 팔",
     "race": "treant",
     "slot": "arm",
     "size": [
-      1,
-      4
+      2,
+      3
     ],
     "stats": {
       "str": 5,
       "dur": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -4883,26 +5294,45 @@
       "power": 0.96,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
+    "shape": [
+      "XX",
+      ".X",
+      ".X"
+    ]
   },
   "treant_leg": {
     "name": "트렌트 다리",
     "race": "treant",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 3,
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "treant_heart": {
     "name": "트렌트 심장",
@@ -4993,15 +5423,19 @@
       "power": 1.248,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "cockatrice_arm": {
     "name": "코카트리스 팔",
     "race": "cockatrice",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "int": 3,
@@ -5020,26 +5454,44 @@
       "base": "int",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "cockatrice_leg": {
     "name": "코카트리스 다리",
     "race": "cockatrice",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "agi": 3,
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "cockatrice_sp": {
     "name": "코카트리스 날개",
@@ -5135,7 +5587,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "int": 5,
@@ -5161,7 +5613,16 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "succubus_arm": {
     "name": "서큐버스 팔",
@@ -5189,7 +5650,11 @@
       "power": 1.008,
       "base": "int"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "succubus_leg": {
     "name": "서큐버스 다리",
@@ -5204,11 +5669,17 @@
       "int": 2,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "succubus_sp": {
     "name": "서큐버스 박쥐 날개",
@@ -5303,7 +5774,7 @@
     "race": "specter",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -5330,7 +5801,15 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "specter_arm": {
     "name": "스펙터 팔",
@@ -5371,11 +5850,17 @@
       "spi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "coldblood"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "specter_heart": {
     "name": "스펙터 심장",
@@ -5444,7 +5929,7 @@
     "race": "scorpion",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -5467,7 +5952,15 @@
       "power": 0.952,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ]
   },
   "scorpion_arm": {
     "name": "자이언트 스콜피온 팔",
@@ -5495,7 +5988,11 @@
       "power": 0.9,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "scorpion_leg": {
     "name": "자이언트 스콜피온 다리",
@@ -5510,11 +6007,17 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "scorpion_sp": {
     "name": "전갈 독침 꼬리",
@@ -5647,7 +6150,11 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "ifrit_arm": {
     "name": "이프리트 팔",
@@ -5663,7 +6170,7 @@
       "agi": -1
     },
     "traits": [
-      "bleed"
+      "ignite"
     ],
     "grade": "normal",
     "rank": "B",
@@ -5676,7 +6183,11 @@
       "base": "int",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ]
   },
   "ifrit_leg": {
     "name": "이프리트 다리",
@@ -5691,7 +6202,10 @@
       "int": 2,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof",
+      "waterproof"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -5749,7 +6263,9 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "arcane"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -5765,7 +6281,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "int": 4,
@@ -5773,7 +6289,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "arcane"
     ],
     "grade": "normal",
     "rank": "B",
@@ -5790,15 +6307,24 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "shoggoth_arm": {
     "name": "쇼고스 팔",
     "race": "shoggoth",
     "slot": "arm",
     "size": [
-      1,
-      4
+      3,
+      2
     ],
     "stats": {
       "str": 4,
@@ -5817,26 +6343,44 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
+    "shape": [
+      "XXX",
+      "X.."
+    ]
   },
   "shoggoth_leg": {
     "name": "쇼고스 다리",
     "race": "shoggoth",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 5,
       "str": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "shoggoth_heart": {
     "name": "쇼고스 심장",
@@ -5914,7 +6458,8 @@
       "str": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "venom"
     ],
     "grade": "normal",
     "rank": "B",
@@ -5961,7 +6506,11 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "arachne_leg": {
     "name": "아라크네 다리",
@@ -5976,7 +6525,9 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6032,7 +6583,9 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6056,7 +6609,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "hardened"
     ],
     "grade": "normal",
     "rank": "B",
@@ -6073,15 +6627,19 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "basilisk_arm": {
     "name": "바실리스크 팔",
     "race": "basilisk",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "str": 5,
@@ -6102,26 +6660,44 @@
       "power": 0.9,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "basilisk_leg": {
     "name": "바실리스크 다리",
     "race": "basilisk",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 4,
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "basilisk_sp": {
     "name": "바실리스크 꼬리",
@@ -6212,7 +6788,9 @@
       "dur": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tenacity"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6235,7 +6813,9 @@
       "dur": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tenacity"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6257,8 +6837,8 @@
     "race": "behemoth",
     "slot": "arm",
     "size": [
-      2,
-      3
+      3,
+      2
     ],
     "stats": {
       "str": 9,
@@ -6267,7 +6847,7 @@
     },
     "traits": [
       "stun",
-      "pierce"
+      "might"
     ],
     "grade": "normal",
     "rank": "A",
@@ -6279,26 +6859,44 @@
       "power": 1.02,
       "base": "str"
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      3
+    ],
+    "shape": [
+      "XXX",
+      "XX."
+    ]
   },
   "behemoth_leg": {
     "name": "베히모스 다리",
     "race": "behemoth",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 5,
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tenacity"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "X.",
+      "XX"
+    ]
   },
   "behemoth_heart": {
     "name": "베히모스 심장",
@@ -6394,7 +6992,11 @@
       "base": "str",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "leviathan_arm": {
     "name": "레비아탄 팔",
@@ -6409,7 +7011,9 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6436,11 +7040,17 @@
       "dur": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "leviathan_sp": {
     "name": "레비아탄 꼬리",
@@ -6455,7 +7065,9 @@
       "vit": 4,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "drench"
+    ],
     "grade": "chief",
     "rank": "A",
     "core": true,
@@ -6544,7 +7156,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "int": 7,
@@ -6569,7 +7181,16 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      "X.",
+      "X.",
+      "XX"
+    ]
   },
   "phoenix_arm": {
     "name": "피닉스 팔",
@@ -6584,9 +7205,7 @@
       "agi": 2,
       "str": -1
     },
-    "traits": [
-      "bleed"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6598,7 +7217,11 @@
       "base": "int",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "phoenix_leg": {
     "name": "피닉스 다리",
@@ -6613,11 +7236,17 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "fireproof"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "phoenix_sp": {
     "name": "피닉스 불꽃 날개",
@@ -6715,7 +7344,7 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "str": 5,
@@ -6741,7 +7370,16 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "kraken_arm": {
     "name": "크라켄 팔",
@@ -6757,7 +7395,7 @@
       "agi": -1
     },
     "traits": [
-      "bleed"
+      "drench"
     ],
     "grade": "normal",
     "rank": "A",
@@ -6785,7 +7423,9 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "clot"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6843,7 +7483,9 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -6867,7 +7509,7 @@
       "agi": -1
     },
     "traits": [
-      "venom"
+      "antidote"
     ],
     "grade": "normal",
     "rank": "A",
@@ -6884,7 +7526,11 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "hydra_arm": {
     "name": "히드라 팔",
@@ -6900,7 +7546,6 @@
       "int": -1
     },
     "traits": [
-      "bleed",
       "hunter"
     ],
     "grade": "normal",
@@ -6929,11 +7574,17 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "hydra_sp": {
     "name": "히드라 꼬리",
@@ -7023,7 +7674,9 @@
       "agi": 4,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "execution"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7038,7 +7691,7 @@
     "race": "asura",
     "slot": "head",
     "size": [
-      2,
+      3,
       2
     ],
     "stats": {
@@ -7047,7 +7700,8 @@
       "int": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "execution"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7064,15 +7718,23 @@
       "base": "str",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "shape": [
+      ".XX",
+      "XX."
+    ]
   },
   "asura_arm": {
     "name": "아수라 팔",
     "race": "asura",
     "slot": "arm",
     "size": [
-      1,
-      4
+      3,
+      2
     ],
     "stats": {
       "str": 7,
@@ -7080,7 +7742,8 @@
       "int": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "execution"
     ],
     "grade": "normal",
     "rank": "A",
@@ -7093,7 +7756,15 @@
       "base": "str",
       "hits": 3
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
+    "shape": [
+      "XX",
+      ".XX"
+    ]
   },
   "asura_arm2": {
     "name": "아수라 윗팔",
@@ -7143,11 +7814,17 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "asura_heart": {
     "name": "아수라 심장",
@@ -7240,7 +7917,11 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "vampire_arm": {
     "name": "뱀파이어 팔",
@@ -7285,11 +7966,17 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ]
   },
   "vampire_sp": {
     "name": "뱀파이어 박쥐 날개",
@@ -7369,7 +8056,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spellpierce"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7411,15 +8100,19 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "illithid_arm": {
     "name": "일리시드 팔",
     "race": "illithid",
     "slot": "arm",
     "size": [
-      1,
-      4
+      2,
+      3
     ],
     "stats": {
       "int": 7,
@@ -7440,26 +8133,46 @@
       "base": "int",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      4
+    ],
+    "shape": [
+      "XX",
+      ".X",
+      ".X"
+    ]
   },
   "illithid_leg": {
     "name": "일리시드 다리",
     "race": "illithid",
     "slot": "leg",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "vit": 5,
       "agi": 3,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "spellpierce",
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      ".X"
+    ]
   },
   "illithid_heart": {
     "name": "일리시드 심장",
@@ -7537,8 +8250,7 @@
       "agi": -1
     },
     "traits": [
-      "bleed",
-      "spellpierce",
+      "fear",
       "fireproof"
     ],
     "grade": "normal",
@@ -7563,8 +8275,8 @@
     "race": "dragon",
     "slot": "arm",
     "size": [
-      1,
-      3
+      2,
+      2
     ],
     "stats": {
       "str": 8,
@@ -7585,7 +8297,15 @@
       "base": "str",
       "hits": 2
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      1,
+      3
+    ],
+    "shape": [
+      "XX",
+      "X."
+    ]
   },
   "dragon_leg": {
     "name": "드래곤 다리",
@@ -7683,7 +8403,7 @@
     "gen": true
   },
   "dragon_heart": {
-    "name": "드래곤 심장",
+    "name": "드래곤 하트",
     "race": "dragon",
     "slot": "organ",
     "size": [
@@ -7694,7 +8414,8 @@
       "vit": 7
     },
     "traits": [
-      "fireproof"
+      "spellpierce",
+      "arcane"
     ],
     "grade": "normal",
     "rank": "S",
@@ -7734,7 +8455,9 @@
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7791,7 +8514,8 @@
       "agi": -1
     },
     "traits": [
-      "pierce"
+      "might",
+      "steadfast"
     ],
     "grade": "normal",
     "rank": "S",
@@ -7818,7 +8542,9 @@
       "str": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7867,16 +8593,18 @@
     "race": "worldtree",
     "slot": "torso",
     "size": [
-      4,
-      4
+      2,
+      6
     ],
     "stats": {
       "vit": 9,
-      "spi": 7,
+      "str": 7,
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7891,16 +8619,16 @@
     "race": "worldtree",
     "slot": "head",
     "size": [
-      3,
-      3
+      1,
+      4
     ],
     "stats": {
-      "spi": 10,
-      "int": 6,
+      "str": 7,
+      "int": 7,
       "agi": -1
     },
     "traits": [
-      "quicken"
+      "barrier"
     ],
     "grade": "normal",
     "rank": "S",
@@ -7909,14 +8637,6 @@
       "type": "head",
       "count": 1
     },
-    "skill": {
-      "name": "생명의 장막",
-      "type": "magic",
-      "cd": 9,
-      "power": 2.16,
-      "base": "int",
-      "barrier": 8
-    },
     "gen": true
   },
   "worldtree_arm": {
@@ -7924,16 +8644,17 @@
     "race": "worldtree",
     "slot": "arm",
     "size": [
-      2,
-      4
+      1,
+      5
     ],
     "stats": {
-      "spi": 9,
-      "str": 6,
+      "str": 13,
+      "dur": 2,
       "agi": -1
     },
     "traits": [
-      "bleed"
+      "venom",
+      "spiked"
     ],
     "grade": "normal",
     "rank": "S",
@@ -7953,15 +8674,17 @@
     "race": "worldtree",
     "slot": "leg",
     "size": [
-      2,
-      4
+      1,
+      5
     ],
     "stats": {
       "vit": 8,
       "dur": 7,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -7980,7 +8703,7 @@
     },
     "traits": [
       "antidote",
-      "clot"
+      "spiked"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8020,7 +8743,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8044,8 +8769,8 @@
       "agi": -1
     },
     "traits": [
-      "stun",
-      "arcane"
+      "arcane",
+      "spellpierce"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8062,7 +8787,11 @@
       "base": "int",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ]
   },
   "lich_arm": {
     "name": "리치 팔",
@@ -8077,9 +8806,7 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8106,7 +8833,9 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8143,7 +8872,9 @@
     "stats": {
       "int": 8
     },
-    "traits": [],
+    "traits": [
+      "quicken"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,
@@ -8155,16 +8886,18 @@
     "race": "fenrir",
     "slot": "torso",
     "size": [
-      3,
-      3
+      2,
+      4
     ],
     "stats": {
       "vit": 6,
-      "str": 6,
-      "agi": 4,
+      "str": 4,
+      "agi": 6,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -8180,11 +8913,11 @@
     "slot": "head",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
-      "str": 8,
-      "agi": 3,
+      "str": 6,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -8205,24 +8938,29 @@
       "base": "str",
       "acc": 80
     },
-    "gen": true
+    "gen": true,
+    "shape": [
+      "X.",
+      "XX",
+      "XX"
+    ]
   },
   "fenrir_arm": {
     "name": "펜리르 팔",
     "race": "fenrir",
     "slot": "arm",
     "size": [
-      1,
-      4
+      3,
+      2
     ],
     "stats": {
-      "str": 7,
-      "agi": 4,
+      "str": 5,
+      "agi": 6,
       "int": -1
     },
     "traits": [
       "bleed",
-      "hunter"
+      "nimble"
     ],
     "grade": "normal",
     "rank": "S",
@@ -8235,14 +8973,23 @@
       "base": "str",
       "hits": 3
     },
-    "gen": true
+    "gen": true,
+    "shape": [
+      "XXX",
+      "X.."
+    ],
+    "attach": [
+      0,
+      1,
+      "left"
+    ]
   },
   "fenrir_leg": {
     "name": "펜리르 다리",
     "race": "fenrir",
     "slot": "leg",
     "size": [
-      1,
+      2,
       3
     ],
     "stats": {
@@ -8250,11 +8997,19 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened",
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shape": [
+      "XX",
+      ".X",
+      ".X"
+    ]
   },
   "fenrir_heart": {
     "name": "펜리르 심장",

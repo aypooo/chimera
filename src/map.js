@@ -168,8 +168,10 @@ export const isEvent = (k) => typeof k === 'string' && k.startsWith('event:');
 
 // 살점을 얻을 확률(건너뛰기 'skip' 또는 이긴 적의 등급): 이번 런에 살점을 얻은 수(got)가 늘수록 fleshDecay^got로 줄어든다
 export function fleshChance(D, floor, got, kind) {
-  const c = D.config, base = kind === 'skip' ? skipChance(D, floor) : (c.winFleshChance?.[kind] ?? 0);
-  return base * Math.pow(c.fleshDecay ?? 1, got || 0);
+  const c = D.config;
+  const base = kind === 'skip' ? skipChance(D, floor) : kind === 'normal' ? (c.normalWinFleshByFloor?.[Math.min((c.normalWinFleshByFloor?.length || 1) - 1, Math.max(0, floor - 1))] ?? 0) : (c.winFleshChance?.[kind] ?? 0);
+  const fm = c.fleshFloorMult?.[Math.min((c.fleshFloorMult?.length || 1) - 1, Math.max(0, floor - 1))] ?? 1;
+  return Math.min(1, base * fm * Math.max(c.fleshDecayMin ?? 0, Math.pow(c.fleshDecay ?? 1, got || 0))); // 얻은 살점 수만큼 확률이 줄되, 바닥(fleshDecayMin)은 지켜서 후반에도 층당 1~2개는 나온다
 }
 // 보상을 안 고를 때 살점을 얻을 확률: 층별 표(skipFleshChanceByFloor), 없으면 옛 공식
 export function skipChance(D, floor) {

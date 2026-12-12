@@ -139,7 +139,7 @@ export function botRun(D, styleKey = 'random', ro = {}) {
       if (b.result !== 'win') return { won: false, fight, flesh };
       wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
       fight++;
-      if (door.grade !== 'normal' && D.config.skipRewardFlesh && Math.random() < fleshChance(D, floor, fgot, door.grade)) { botGrow(body, 1); flesh += 1; fgot += 1; }
+      if (D.config.skipRewardFlesh && Math.random() < fleshChance(D, floor, fgot, door.grade || 'normal')) { botGrow(body, 1); flesh += 1; fgot += 1; }
       const rs = generateRewards(D, door.enemyIds, 0);
       if (st.none) continue; // 아무것도 안 줍는다
       if (rnd) {

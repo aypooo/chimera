@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
-const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite']);
+const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench']);
 const EXEMPT = { dragon: ['fireproof'], wyvern: ['fireproof'], sahagin: ['coldblood'] }; // 종족 전체에 붙는 특성은 한도에서 뺀다
 const STUN_DROP_RACES = new Set(['insect', 'harpy', 'lizard', 'naga', 'mycoid', 'slime', 'gnoll', 'merfolk', 'abomination', 'shoggoth', 'arachne', 'behemoth', 'leviathan', 'kraken', 'asura', 'illithid', 'titan', 'lich']);
 const TRAIT_CAP = 2;
@@ -16,7 +16,7 @@ export function tuneAll() {
   cfg.floor.steps = [...Array(10).fill('fight'), 'boss']; // 한 층 = 전투 10회 + 보스(마지막) = 11칸
   cfg.floorClearFlesh = 0; // 층 돌파 살점 없음
   cfg.altarFlesh = 1;
-  cfg.skipFleshChanceByFloor = [0.25, 0.2, 0.1, 0.08, 0.065, 0.05, 0.04, 0.03, 0.02]; // 보상을 안 고를 때 살점 확률(층별)
+  cfg.skipFleshChanceByFloor = [0.4, 0.35, 0.28, 0.2, 0.16, 0.12, 0.1, 0.08, 0.08]; cfg.normalWinFleshByFloor = [0.2, 0.18, 0.12, 0.08, 0.04, 0, 0, 0, 0]; cfg.fleshDecayMin = 0.4; cfg.fleshFloorMult = [1.35, 1.3, 1.25, 0.85, 0.85, 0.85, 0.9, 0.9, 0.9]; // 층별 배수(1~3층 상향, 4층부터 하향): 모든 살점 확률에 곱한다(한 곳 조정) // 보상을 안 고를 때 살점 확률(층별)
   cfg.grades.floorRankWeights.rows[7] = [0.5, 1, 14, 45, 39.5]; // 8층: B 미만은 거의 안 나온다
   cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
   cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
@@ -25,7 +25,7 @@ export function tuneAll() {
   // 12/12 저층 고등급·고랭크 줄이기(사용자: 1층에 바실리스크·고등급이 너무 자주 나옴). B랭크는 1층에서 '가끔 억까' 수준(문 0.3%)
   { const w = cfg.grades.floorWeights; w[0] = [84, 15, 1, 0]; w[1] = [62, 28, 9, 1]; w[2] = [46, 32, 17, 5]; w[3] = [34, 32, 23, 11];
     const r = cfg.grades.floorRankWeights.rows; r[0] = [96.7, 3, 0.3, 0, 0]; r[1] = [82, 16, 2, 0, 0]; r[2] = [64, 30, 6, 0, 0]; r[3] = [46, 38, 14, 2, 0]; }
-  cfg.fleshDecay = 0.95; cfg.winFleshChance = { elite: 0.25, chief: 0.45, transcend: 0.65 }; // 살점: 얻은 수가 늘수록 확률 ×0.95^얻은수, 정예 이상 승리 시 보상과 별개로 확률 지급
+  cfg.fleshDecay = 0.95; cfg.winFleshChance = { elite: 0.22, chief: 0.38, transcend: 0.55 }; // 살점: 얻은 수가 늘수록 확률 ×0.95^얻은수, 정예 이상 승리 시 보상과 별개로 확률 지급
   cfg.stunCdMult = 1.3; // 기절이 붙은 스킬의 쿨타임 배수
   cfg.gradeSkillPow = { normal: 1, elite: 1.08, chief: 1.16, transcend: 1.25 }; // 파츠 등급별 스킬 위력 배수
   cfg.levelFlatBonus = 0.5;
@@ -122,8 +122,176 @@ export function tuneAll() {
   // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
-  // 손상: 체력이 35% 이하면 파츠 1개, 10% 이하면 2개, 부활(불굴·라이프 베슬) 때 3개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
-  cfg.partDamage = { thresholds: [{ hp: 0.35, parts: 1 }, { hp: 0.10, parts: 2 }], reviveParts: 3, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
+  // 손상: 체력이 40% 이하면 파츠 1개, 부활(불굴·라이프 베슬) 때 2개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
+  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
+  // ---- 12/12 파츠 모양 다양화(테트리스): 직사각형 팔·다리·머리를 같은 칸 수의 L·J·S·T 모양으로 바꾼다. 칸 수가 같아 능력치 균형은 그대로. 시작 인간 파츠(normal)는 직사각형 유지. 이미 shape가 있으면 건드리지 않음.
+  {
+    const SH = { // 칸 수 → 후보 모양(위쪽 줄이 몸통 쪽). null = 직사각형 유지
+      'arm3': [null, ['XX', 'X.'], ['XX', '.X'], ['X.', 'XX']], 'leg3': [null, ['XX', 'X.'], ['XX', '.X'], ['X.', 'XX']],
+      'arm4': [null, ['X.', 'X.', 'XX'], ['XX', '.X', '.X'], ['XXX', '.X.'], ['XX', '.XX'], ['XXX', 'X..']], 'leg4': [null, ['X.', 'X.', 'XX'], ['XX', '.X', '.X'], ['XX', '.XX'], ['XXX', '.X.']],
+      'arm6': [null, ['XX', 'XX', 'X.'], ['XXX', 'XX.'], ['XXX', '.XX']], 'leg6': [null, ['XX', 'XX', '.X'], ['XXX', 'XX.'], ['XX', 'X.', 'XX']],
+      'head4': [null, ['X.', 'X.', 'XX'], ['.X', '.X', 'XX'], ['XXX', '.X.'], ['.XX', 'XX.']], 'head6': [null, ['XXX', 'XX.'], ['XX', 'XX', 'X.']],
+    };
+    const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const KEEP = { head: 0.5, arm: 0.6, leg: 0.6 }; // 부위·칸 수 묶음마다 이 비율은 직사각형(직선)으로 남긴다(해시 순서 고정)
+    for (const p of Object.values(parts)) if (p.rectSize) { delete p.shape; p.size = p.rectSize; } // 다시 계산하려고 자동 모양 되돌림(rectSize = 원래 직사각형)
+    const groups = {};
+    for (const [id, p] of Object.entries(parts)) {
+      if (id.startsWith('_') || p.shape || !p.size || !['arm', 'leg', 'head'].includes(p.slot)) continue;
+      if (p.race === 'human' && p.grade === 'normal') continue;
+      const key = p.slot + p.size[0] * p.size[1];
+      if (SH[key]) (groups[key] ||= []).push(id);
+    }
+    let n = 0;
+    for (const [key, ids] of Object.entries(groups)) {
+      ids.sort((a, b) => hash(a) - hash(b) || (a < b ? -1 : 1));
+      const keep = Math.round(ids.length * KEEP[key.replace(/\d+$/, '')]);
+      const opts = SH[key].filter(Boolean);
+      ids.slice(keep).forEach((id) => {
+        const p = parts[id], pick = opts[hash(id + 's') % opts.length];
+        p.rectSize = p.size; p.shape = pick; p.size = [Math.max(...pick.map((r) => r.length)), pick.length]; n++;
+      });
+    }
+    if (n) log.push(`직사각형 → 테트리스 모양: ${n}개`);
+  }
+  // 손으로 확정한 파츠 값(genraces를 다시 돌려도 유지되게 여기서 마지막에 덮어쓴다)
+  if (parts.skull_head) parts.skull_head.skill.power = 1.04; // 12/12 해골 머리 저주 1.56→1.04(초반 D 파츠 최고 위력이었음)
+  if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12
+  if (parts.slime_tooth && !(parts.slime_tooth.traits || []).includes('lifesteal')) parts.slime_tooth.traits = [...(parts.slime_tooth.traits || []), 'lifesteal']; // 12/12 슬라임 흡혈: 집어삼키기 내장(스킬 있는 내장)에 // 12/12 이프리트 팔 출혈→점화
+  // ---- 12/12 데이터 변경 묶음(사용자 요청 10건). 직사각형→모양 자동 변환·특성 정리 뒤에 마지막으로 덮어써서 genraces를 다시 돌려도 유지된다 ----
+  {
+    tr.spellpierce.desc = '[마법 전용] 이 파츠(와 소켓 장기)의 마법 스킬이 대상 마방의 {pct}%를 무시 (중첩당, 최대 {max}중첩). 몸통 장기에 달면 모든 스킬에 적용';
+    tr.pierce.desc = '이 파츠(와 소켓 장기)의 스킬이 대상 방어의 {pct}%를 무시 (중첩당, 최대 {max}중첩, 물리 방어 기준). 몸통 장기에 달면 모든 스킬에 적용';
+    tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
+    tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
+    tr.barrier = { name: '배리어', desc: '전투 시작과 {cd}초마다 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, {dur}초 지속, 최대 체력의 60%까지). 독·출혈 같은 지속 피해는 막지 못함', coef: 1.6, cd: 12, dur: 8 };
+    tr.waterproof = { name: '방수', desc: '침수에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
+    const P = (id, f) => { if (parts[id]) f(parts[id], id); };
+    const setShape = (p, shape, attach) => { delete p.shape; delete p.rectSize; delete p.attach; if (shape) { p.shape = shape; p.size = [Math.max(...shape.map((r) => r.length)), shape.length]; } if (attach) p.attach = attach; };
+    const setRect = (p, w, h) => { delete p.shape; delete p.rectSize; delete p.attach; p.size = [w, h]; };
+    // 1 펜리르: 머리 = 2×2에 한 칸을 위로 얹은 귀 모양(5칸), 몸통 2×4, 다리 4칸 ㄱ자, 팔은 끝의 1칸에서 연결. 회피·민첩·출혈 특화(힘 일부를 민첩으로)
+    P('fenrir_head', (p) => { setShape(p, ['X.', 'XX', 'XX']); p.stats = { str: 6, agi: 5, int: -1 }; p.traits = ['bleed']; });
+    P('fenrir_torso', (p) => { setRect(p, 2, 4); p.stats = { vit: 6, str: 4, agi: 6, int: -1 }; p.traits = ['nimble']; });
+    P('fenrir_leg', (p) => { setShape(p, ['XX', '.X', '.X']); p.traits = ['hardened', 'nimble']; });
+    P('fenrir_arm', (p) => { setShape(p, ['XXX', 'X..'], [0, 1, 'left']); p.stats = { str: 5, agi: 6, int: -1 }; p.traits = ['bleed', 'nimble']; });
+    // 2 리치 머리: 기절 대신 마력 관통, 6 리치 뇌: 주문 가속, 7 리치 몸통: 배리어 특성
+    P('lich_head', (p) => { p.traits = ['arcane', 'spellpierce']; });
+    P('lich_brain', (p) => { p.traits = ['quicken']; });
+    P('lich_torso', (p) => { p.traits = ['barrier']; });
+    // 3·5 드래곤: 머리 = 출혈·마력 관통 대신 공포, 심장 = 드래곤 하트(마력 관통·비전 증폭)
+    P('dragon_head', (p) => { p.traits = ['fear', 'fireproof']; });
+    P('dragon_heart', (p) => { p.name = '드래곤 하트'; p.traits = ['spellpierce', 'arcane']; });
+    // 4 타이탄: 관통 대신 괴력(힘 배율). 같은 방식으로 관통을 가진 다른 종족 팔도 바꾼다(전갈은 관통 특화라 유지)
+    for (const id of ['titan_arm', 'cyclops_arm', 'spider_foreleg', 'ogre_arm', 'manticore_arm', 'behemoth_arm']) P(id, (p) => { p.traits = p.traits.map((x) => (x === 'pierce' ? 'might' : x)); });
+    // 8·9 세계수 화신: 물리(힘) 중심, 얇고 길게, 주문 가속 빼고 맹독·가시 특화, 머리 배리어는 스킬 → 특성
+    P('worldtree_torso', (p) => { setRect(p, 2, 6); p.stats = { vit: 9, str: 7, dur: 7, agi: -1 }; p.traits = ['spiked']; });
+    P('worldtree_head', (p) => { setRect(p, 1, 4); p.stats = { str: 7, int: 7, agi: -1 }; delete p.skill; p.traits = ['barrier']; });
+    P('worldtree_arm', (p) => { setRect(p, 1, 5); p.stats = { str: 13, dur: 2, agi: -1 }; p.traits = ['venom', 'spiked']; });
+    P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
+    P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
+    P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
+    for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
+      const b = (u.skills || []).filter((s) => s.barrier);
+      if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }
+      if (u.race === 'worldtree') u.traits = [...new Set([...(u.traits || []), 'spiked', 'venom'])].filter((x) => x !== 'regen'); // 맹독 특화라 재생은 뺀다(재생+공격형 DoT 금지 규칙)
+    }
+    // 10 오크·스켈레톤 팔다리 1×3 직선, 인어 다리 → 꼬리(4칸), 침수를 막는 방수, 약탈을 다른 종족에도
+    for (const id of ['orc_arm', 'orc_leg', 'bone_arm', 'bone_leg']) P(id, (p) => setRect(p, 1, 3));
+    P('merfolk_leg', (p) => { p.slot = 'tail'; p.name = '인어 꼬리'; setShape(p, ['X', 'X', 'X', 'X'], [0, 0, 'up']); p.stats = { agi: 4, vit: 2, int: -1 }; });
+    for (const id of ['ifrit_leg', 'golem_leg', 'gargoyle_leg']) P(id, (p) => { if (!p.traits.includes('waterproof')) p.traits = [...p.traits, 'waterproof'].slice(-2); });
+    for (const id of ['kobold_arm', 'ratman_arm', 'orc_arm']) P(id, (p) => { if (!p.traits.includes('plunder')) p.traits = [...p.traits, 'plunder'].slice(-2); });
+  }
+  // 12/12 가시 주력 종족 = 트렌트: 가시는 중첩된다(파츠 수만큼, 적은 특성 배열의 개수만큼). 몸통·팔에 가시, 적은 등급마다 가시 중첩이 늘어난다.
+  for (const k of ['treant_torso', 'treant_arm']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])]; // 트렌트(C랭크): 가시 파츠 2개
+  { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };
+    for (const [id, tr] of Object.entries(TR)) if (U[id]) U[id].traits = tr; }
+  // 12/12 종족 컨셉 정리(특성 조합 규칙): ① 맹독+출혈은 한 종족에 같이 두지 않는다(컨셉에 맞는 쪽만) ② 재생 종족에는 맹독·출혈 같은 공격 지속 피해를 두지 않는다 ③ 흡혈 종족은 흡혈 차단(coldblood)을 두지 않는다
+  // ④ 파츠에 붙은 서로 다른 특성이 한 종족에 5개를 넘으면 컨셉과 먼 단발 특성부터 뺀다(특화 종족의 주력 특성은 보호). 방어 특성(방염·해독·응혈)은 짝이 되는 공격 특성과 같이 가져도 된다.
+  tr.coldblood.name = '혈액 차단'; // 12/12 이름 변경(냉혈 → 혈액 차단: 흡혈로 공격한 적의 회복을 줄임)
+  {
+    const KEEP_DOT = { skeleton: 'bleed', ghoul: 'bleed', imp: 'venom', manticore: 'venom', ratman: 'venom', wyvern: 'venom' };
+    const REGEN_DROP_REGEN = new Set(['ratman']); // 재생 대신 독이 컨셉인 종족은 재생을 뺀다
+    const PROTECT = { merfolk: ['drench'], naga: ['drench'], kraken: ['drench'], leviathan: ['drench'], manticore: ['frenzy'], cyclops: ['sure'], ifrit: ['ignite'], shoggoth: ['arcane'], arachne: ['venom'], basilisk: ['hardened'], gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
+    const DROP_ORDER = ['arcane', 'quicken', 'hunter', 'keen', 'execution', 'spellpierce', 'coldblood', 'sure', 'steadfast', 'stun', 'tenacity', 'clot', 'antidote', 'pierce', 'agile', 'frenzy'];
+    const rm = (list, race, x) => { for (const d of list) if (d.race === race && (d.traits || []).includes(x)) d.traits = d.traits.filter((y) => y !== x); };
+    const units = Object.values(en.units), pl = Object.values(parts);
+    for (const race of Object.keys(en.races)) {
+      const P = pl.filter((d) => d.race === race), U = units.filter((d) => d.race === race), A = [...P, ...U];
+      const has = (x) => A.some((d) => (d.traits || []).includes(x));
+      const regen = has('regen'), prot = PROTECT[race] || [];
+      if (regen && REGEN_DROP_REGEN.has(race)) rm(A, race, 'regen');
+      else if (regen) { rm(A, race, 'venom'); rm(A, race, 'bleed'); }
+      if (has('venom') && has('bleed')) rm(A, race, KEEP_DOT[race] === 'bleed' ? 'venom' : 'bleed');
+      if (['lich', 'sahagin', 'specter'].includes(race)) rm(A, race, 'lifesteal'); // 이 종족들은 흡혈 차단(혈액 차단)이 컨셉이라 흡혈은 뺀다
+      else if (has('lifesteal')) rm(A, race, 'coldblood');
+      if (race === 'lich') for (const u of U) if (!(u.traits || []).includes('coldblood')) u.traits = [...(u.traits || []), 'coldblood']; // genraces의 리치 특성 유지
+      const kinds = () => { const c = {}; for (const d of P) if (d.slot !== 'organ') for (const x of d.traits || []) c[x] = (c[x] || 0) + 1; return c; };
+      for (const x of DROP_ORDER) { const c = kinds(); if (Object.keys(c).length <= 5) break; if (c[x] === 1 && !prot.includes(x)) rm(P, race, x); }
+    }
+  }
+  // 12/12 소형화 회피 하향: 단계별 회피 3·6·9 → 2·4·6, 4단계부터 단계당 +3 → +2 (민첩은 그대로)
+  cfg.smallBonus.stepTable = [{ agi: 3, eva: 2 }, { agi: 5, eva: 4 }, { agi: 7, eva: 6 }]; cfg.smallBonus.stepExtra = { agi: 2, eva: 2 };
+  // 12/12 특성 특화 종족: 흩어져 있던 특성마다 주력 종족을 정해 그 종족 파츠에 같은 특성을 겹쳐 붙인다(파츠마다 중첩). 적도 그 종족이면 한 번씩 추가.
+  { const SPEC = { // 랭크가 낮으면 특성 파츠 1개(종족 많이), C는 1~2개, A·S는 3개 다
+      gnoll: ['keen', ['arm']], pixie: ['quicken', ['head']], scorpion: ['pierce', ['arm']], ogre: ['stun', ['head']], griffin: ['hunter', ['arm']],
+      troll: ['clot', ['torso', 'leg']],
+      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', ['head', 'torso', 'leg']], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']],
+      manticore: ['frenzy', ['head', 'arm']], cyclops: ['sure', ['head', 'arm']], ifrit: ['ignite', ['head', 'arm']], shoggoth: ['arcane', ['head', 'torso']], arachne: ['venom', ['arm', 'head']], basilisk: ['hardened', ['torso', 'head']] }; // B랭크는 2개
+    for (const [race, [tr, slots]] of Object.entries(SPEC)) {
+      for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
+      for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
+    } }
+  // 12/12 침수(물 속성 스킬 특성: 적 충전 속도↓=쿨타임↑): 물 종족의 스킬 있는 파츠에. 인어(D)·나가(C)·크라켄(A)·리바이어던(A)
+  tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 중첩 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
+  for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
+  for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
+  // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
+  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'torso']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
+    for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
+      const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot);
+      if (L.some((x) => (x.traits || []).includes(tr))) continue;
+      const p = L.find((x) => (x.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr];
+    } }
+  // 12/12 다리 방어형 특성 몰아주기: 다리에는 스킬이 없으니 스킬 귀속이 아닌 방어 특성을 붙인다. 종족이 이미 가진 방어 특성을 우선(컨셉 유지), 없으면 경질화. 컨셉 규칙(종류 5개 이내·흡혈 종족은 혈액 차단 제외·가시는 가시 종족만)을 지킨다.
+  {
+    const DEF = ['hardened', 'clot', 'antidote', 'fireproof', 'steadfast', 'spiked', 'tenacity', 'coldblood'];
+    for (const race of Object.keys(en.races)) {
+      const P = Object.values(parts).filter((d) => d.race === race), legs = P.filter((d) => d.slot === 'leg');
+      if (!legs.length) continue;
+      const kinds = new Set(P.filter((d) => d.slot !== 'organ').flatMap((d) => d.traits || []));
+      const have = new Set(P.flatMap((d) => d.traits || []));
+      const lifesteal = have.has('lifesteal');
+      const ok = (x) => !(x === 'coldblood' && lifesteal) && !(x === 'spiked' && !['treant', 'skeleton', 'golem', 'gargoyle', 'abomination', 'dragon'].includes(race));
+      for (const leg of legs) {
+        if ((leg.traits || []).some((x) => DEF.includes(x))) continue;
+        if ((leg.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length >= TRAIT_CAP) continue;
+        const room = (x) => kinds.has(x) || kinds.size < 5; // 새 종류를 늘려 5개를 넘기지 않게
+        let pick = DEF.find((x) => ok(x) && have.has(x) && room(x) && !(leg.traits || []).includes(x)); // 종족이 이미 가진 방어 특성
+        if (!pick && room('hardened')) pick = 'hardened';
+        if (pick) { leg.traits = [...(leg.traits || []), pick]; kinds.add(pick); }
+      }
+    }
+  }
+  // 12/12 날렵함(회피형 특성): 회피 +4%p(중첩당). 기민함은 스킬 속도 특성이라 회피와 별개. 다리에 붙이는 회피형 종족: 작고 빠른 종족 위주.
+  tr.nimble = { name: '날렵함', desc: '회피 +{eva}%p (중첩당). 몸놀림이 가벼워 공격을 피하기 쉽다', eva: 3, mods: { evaAdd: 3 } };
+  {
+    const NIMBLE = ['goblin', 'kobold', 'harpy', 'pixie', 'wolf', 'ratman', 'imp', 'lizard', 'insect', 'griffin', 'wyvern', 'fenrir'];
+    for (const race of NIMBLE) {
+      const P = Object.values(parts).filter((d) => d.race === race), kinds = new Set(P.filter((d) => d.slot !== 'organ').flatMap((d) => d.traits || []));
+      for (const leg of P.filter((d) => d.slot === 'leg')) {
+        if ((leg.traits || []).includes('nimble')) continue;
+        if ((leg.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length >= TRAIT_CAP) continue;
+        if (!kinds.has('nimble') && kinds.size >= 5) continue; // 종족당 파츠 특성 종류 5개 이내
+        leg.traits = [...(leg.traits || []), 'nimble']; kinds.add('nimble');
+      }
+      for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes('nimble')) u.traits = [...(u.traits || []), 'nimble'];
+    }
+  }
+  // 12/12 인간 파츠를 D랭크 일반 규칙(몸통 양수 합 약 5.5, 다리 약 3)에 맞춤: 몸통 체력 4→3, 다리 체력 1 제거. 주먹(팔 스킬)은 시작 공격 감을 위해 유지.
+  if (parts.human_torso) parts.human_torso.stats = { dur: 2, vit: 3, str: 1, agi: -1 };
+  if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
+  // 12/12 회피를 모으기 어렵게: 소프트캡(evaSoft) 적용, 표시 회피 상한 90→80, 명중 최소치 30→40(명중이 너무 낮아져 아무것도 못 맞히는 것 방지). 필중 스킬은 그대로 회피를 무시한다.
+  cfg.evaSoft = 0; cfg.derive.evaCap = 80; cfg.accuracy.min = 40; cfg.derive.evaPerAgi = 0.9; // 소프트캡은 끔(회피율 자체를 건드리지 않고 쌓이는 원천을 줄인다): 민첩당 회피 1→0.7
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

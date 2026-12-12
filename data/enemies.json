@@ -850,7 +850,9 @@
         "dur": 2,
         "spi": 1
       },
-      "traits": [],
+      "traits": [
+        "nimble"
+      ],
       "skills": [
         {
           "name": "할퀴기",
@@ -883,7 +885,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1086,7 +1089,8 @@
         "spi": 2
       },
       "traits": [
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1120,7 +1124,8 @@
       },
       "traits": [
         "venom",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1166,7 +1171,8 @@
         "spi": 2
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1199,7 +1205,8 @@
         "spi": 2
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1241,7 +1248,8 @@
         "spi": 3
       },
       "traits": [
-        "regen"
+        "regen",
+        "nimble"
       ],
       "skills": [
         {
@@ -1276,7 +1284,8 @@
       },
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "nimble"
       ],
       "skills": [
         {
@@ -1375,7 +1384,8 @@
       "traits": [
         "agile",
         "venom",
-        "plunder"
+        "plunder",
+        "nimble"
       ],
       "skills": [
         {
@@ -1422,7 +1432,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -1562,7 +1573,8 @@
         "spi": 2
       },
       "traits": [
-        "frenzy"
+        "frenzy",
+        "nimble"
       ],
       "skills": [
         {
@@ -1596,7 +1608,8 @@
       },
       "traits": [
         "frenzy",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -1641,7 +1654,8 @@
       "traits": [
         "frenzy",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -1686,7 +1700,8 @@
       "traits": [
         "frenzy",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -1869,7 +1884,8 @@
         "spi": 2
       },
       "traits": [
-        "venom"
+        "venom",
+        "frenzy"
       ],
       "skills": [
         {
@@ -1904,7 +1920,8 @@
       },
       "traits": [
         "venom",
-        "hardened"
+        "hardened",
+        "frenzy"
       ],
       "skills": [
         {
@@ -2039,7 +2056,8 @@
         "spi": 5
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -2072,7 +2090,8 @@
         "spi": 5
       },
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -2122,7 +2141,8 @@
       },
       "traits": [
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -2172,7 +2192,8 @@
       },
       "traits": [
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "nimble"
       ],
       "skills": [
         {
@@ -2255,7 +2276,7 @@
       },
       "traits": [
         "regen",
-        "regen"
+        "barrier"
       ],
       "skills": [
         {
@@ -2271,14 +2292,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -2305,8 +2318,8 @@
       },
       "traits": [
         "regen",
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier"
       ],
       "skills": [
         {
@@ -2322,14 +2335,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -2356,8 +2361,8 @@
       },
       "traits": [
         "regen",
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier"
       ],
       "skills": [
         {
@@ -2373,14 +2378,6 @@
             }
           ],
           "base": "int"
-        },
-        {
-          "name": "수호 결계",
-          "type": "magic",
-          "cd": 8,
-          "power": 2.4,
-          "base": "int",
-          "barrier": 6
         }
       ],
       "drops": [
@@ -2405,7 +2402,9 @@
         "dur": 3,
         "spi": 6
       },
-      "traits": [],
+      "traits": [
+        "drench"
+      ],
       "skills": [
         {
           "name": "물의 창",
@@ -2443,7 +2442,8 @@
         "spi": 6
       },
       "traits": [
-        "agile"
+        "agile",
+        "drench"
       ],
       "skills": [
         {
@@ -2485,7 +2485,8 @@
       },
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "drench"
       ],
       "skills": [
         {
@@ -2528,7 +2529,8 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -2758,7 +2760,8 @@
       },
       "traits": [
         "regen",
-        "regen"
+        "regen",
+        "clot"
       ],
       "skills": [
         {
@@ -2792,7 +2795,8 @@
       "traits": [
         "regen",
         "regen",
-        "hardened"
+        "hardened",
+        "clot"
       ],
       "skills": [
         {
@@ -2828,7 +2832,8 @@
       "traits": [
         "regen",
         "regen",
-        "hardened"
+        "hardened",
+        "clot"
       ],
       "skills": [
         {
@@ -2878,7 +2883,8 @@
         "regen",
         "regen",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "clot"
       ],
       "skills": [
         {
@@ -3107,7 +3113,8 @@
       },
       "traits": [
         "agile",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -3150,7 +3157,8 @@
       },
       "traits": [
         "regen",
-        "regen"
+        "regen",
+        "nimble"
       ],
       "skills": [
         {
@@ -3289,8 +3297,7 @@
         "spi": 6
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -3338,8 +3345,7 @@
         "spi": 6
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -3389,7 +3395,6 @@
       "traits": [
         "regen",
         "regen",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -3438,7 +3443,8 @@
         "spi": 1
       },
       "traits": [
-        "frenzy"
+        "frenzy",
+        "sure"
       ],
       "skills": [
         {
@@ -3471,7 +3477,8 @@
       },
       "traits": [
         "frenzy",
-        "hardened"
+        "hardened",
+        "sure"
       ],
       "skills": [
         {
@@ -3520,7 +3527,8 @@
       },
       "traits": [
         "frenzy",
-        "hardened"
+        "hardened",
+        "sure"
       ],
       "skills": [
         {
@@ -3570,7 +3578,8 @@
       "traits": [
         "frenzy",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "sure"
       ],
       "skills": [
         {
@@ -3806,7 +3815,8 @@
       },
       "traits": [
         "venom",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -3841,7 +3851,8 @@
       },
       "traits": [
         "venom",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -3882,7 +3893,9 @@
         "dur": 4,
         "spi": 2
       },
-      "traits": [],
+      "traits": [
+        "stun"
+      ],
       "skills": [
         {
           "name": "몽둥이 내려치기",
@@ -3913,7 +3926,8 @@
         "spi": 2
       },
       "traits": [
-        "hardened"
+        "hardened",
+        "stun"
       ],
       "skills": [
         {
@@ -3961,7 +3975,8 @@
       },
       "traits": [
         "hardened",
-        "frenzy"
+        "frenzy",
+        "stun"
       ],
       "skills": [
         {
@@ -4010,7 +4025,8 @@
       "traits": [
         "hardened",
         "frenzy",
-        "tenacity"
+        "tenacity",
+        "stun"
       ],
       "skills": [
         {
@@ -4096,8 +4112,7 @@
         "spi": 4
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -4143,8 +4158,7 @@
         "spi": 4
       },
       "traits": [
-        "regen",
-        "venom"
+        "regen"
       ],
       "skills": [
         {
@@ -4192,7 +4206,6 @@
       "traits": [
         "regen",
         "regen",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -4406,7 +4419,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "agile"
+        "agile",
+        "keen"
       ],
       "skills": [
         {
@@ -4441,7 +4455,8 @@
       "stats": {},
       "traits": [
         "agile",
-        "execution"
+        "execution",
+        "keen"
       ],
       "skills": [
         {
@@ -4486,7 +4501,8 @@
       "traits": [
         "agile",
         "execution",
-        "frenzy"
+        "frenzy",
+        "keen"
       ],
       "skills": [
         {
@@ -4532,7 +4548,8 @@
         "agile",
         "execution",
         "frenzy",
-        "tenacity"
+        "tenacity",
+        "keen"
       ],
       "skills": [
         {
@@ -4574,9 +4591,7 @@
       "race": "sahagin",
       "tier": "normal",
       "stats": {},
-      "traits": [
-        "lifesteal"
-      ],
+      "traits": [],
       "skills": [
         {
           "name": "삼지창 찌르기",
@@ -4602,7 +4617,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile"
       ],
       "skills": [
@@ -4646,7 +4660,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile",
         "frenzy"
       ],
@@ -4699,7 +4712,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "lifesteal",
         "agile",
         "frenzy",
         "execution"
@@ -4753,7 +4765,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "plunder"
+        "plunder",
+        "nimble"
       ],
       "skills": [
         {
@@ -4780,7 +4793,8 @@
       "stats": {},
       "traits": [
         "plunder",
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -4817,7 +4831,8 @@
       "traits": [
         "plunder",
         "agile",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -4855,7 +4870,8 @@
         "plunder",
         "agile",
         "tenacity",
-        "execution"
+        "execution",
+        "nimble"
       ],
       "skills": [
         {
@@ -4891,7 +4907,8 @@
       "stats": {},
       "traits": [
         "agile",
-        "quicken"
+        "quicken",
+        "nimble"
       ],
       "skills": [
         {
@@ -4919,7 +4936,8 @@
       "traits": [
         "agile",
         "quicken",
-        "flight"
+        "flight",
+        "nimble"
       ],
       "skills": [
         {
@@ -4964,7 +4982,8 @@
         "agile",
         "quicken",
         "flight",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -5011,7 +5030,8 @@
         "quicken",
         "flight",
         "venom",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -5054,7 +5074,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "agile"
+        "agile",
+        "nimble"
       ],
       "skills": [
         {
@@ -5089,7 +5110,8 @@
       "stats": {},
       "traits": [
         "agile",
-        "venom"
+        "venom",
+        "nimble"
       ],
       "skills": [
         {
@@ -5141,7 +5163,8 @@
       "traits": [
         "agile",
         "venom",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {
@@ -5202,7 +5225,7 @@
         "agile",
         "venom",
         "tenacity",
-        "regen"
+        "nimble"
       ],
       "skills": [
         {
@@ -5260,7 +5283,8 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen"
+        "regen",
+        "drench"
       ],
       "skills": [
         {
@@ -5287,7 +5311,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "agile"
+        "agile",
+        "drench"
       ],
       "skills": [
         {
@@ -5325,7 +5350,8 @@
       "traits": [
         "regen",
         "agile",
-        "lifesteal"
+        "lifesteal",
+        "drench"
       ],
       "skills": [
         {
@@ -5364,7 +5390,8 @@
         "regen",
         "agile",
         "lifesteal",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -5467,8 +5494,7 @@
       "traits": [
         "regen",
         "spiked",
-        "hardened",
-        "venom"
+        "hardened"
       ],
       "skills": [
         {
@@ -5507,7 +5533,6 @@
         "regen",
         "spiked",
         "hardened",
-        "venom",
         "tenacity"
       ],
       "skills": [
@@ -5546,7 +5571,8 @@
       "traits": [
         "venom",
         "agile",
-        "keen"
+        "keen",
+        "nimble"
       ],
       "skills": [
         {
@@ -5576,7 +5602,8 @@
         "venom",
         "agile",
         "keen",
-        "spiked"
+        "spiked",
+        "nimble"
       ],
       "skills": [
         {
@@ -5623,7 +5650,8 @@
         "agile",
         "keen",
         "spiked",
-        "hardened"
+        "hardened",
+        "nimble"
       ],
       "skills": [
         {
@@ -5687,7 +5715,8 @@
         "keen",
         "spiked",
         "hardened",
-        "frenzy"
+        "frenzy",
+        "nimble"
       ],
       "skills": [
         {
@@ -5747,7 +5776,9 @@
       "stats": {},
       "traits": [
         "agile",
-        "frenzy"
+        "frenzy",
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5783,7 +5814,9 @@
       "traits": [
         "agile",
         "frenzy",
-        "flight"
+        "flight",
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5829,7 +5862,9 @@
         "agile",
         "frenzy",
         "flight",
-        "lifesteal"
+        "lifesteal",
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5877,7 +5912,9 @@
         "frenzy",
         "flight",
         "lifesteal",
-        "tenacity"
+        "tenacity",
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -5922,7 +5959,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "spiked"
       ],
       "skills": [
         {
@@ -5950,6 +5988,7 @@
       "traits": [
         "regen",
         "hardened",
+        "spiked",
         "spiked"
       ],
       "skills": [
@@ -5988,6 +6027,7 @@
         "regen",
         "hardened",
         "spiked",
+        "spiked",
         "tenacity"
       ],
       "skills": [
@@ -6025,6 +6065,8 @@
       "traits": [
         "regen",
         "hardened",
+        "spiked",
+        "spiked",
         "spiked",
         "tenacity"
       ],
@@ -6466,8 +6508,7 @@
         "undead",
         "agile",
         "quicken",
-        "venom",
-        "lifesteal"
+        "venom"
       ],
       "skills": [
         {
@@ -6513,7 +6554,6 @@
         "agile",
         "quicken",
         "venom",
-        "lifesteal",
         "tenacity"
       ],
       "skills": [
@@ -6915,7 +6955,8 @@
       "traits": [
         "regen",
         "frenzy",
-        "antidote"
+        "antidote",
+        "arcane"
       ],
       "skills": [
         {
@@ -6945,7 +6986,7 @@
         "regen",
         "frenzy",
         "antidote",
-        "venom"
+        "arcane"
       ],
       "skills": [
         {
@@ -6985,8 +7026,8 @@
         "regen",
         "frenzy",
         "antidote",
-        "venom",
-        "spiked"
+        "spiked",
+        "arcane"
       ],
       "skills": [
         {
@@ -7026,9 +7067,9 @@
         "regen",
         "frenzy",
         "antidote",
-        "venom",
         "spiked",
-        "tenacity"
+        "tenacity",
+        "arcane"
       ],
       "skills": [
         {
@@ -7454,7 +7495,8 @@
         "frenzy",
         "hardened",
         "pierce",
-        "steadfast"
+        "steadfast",
+        "tenacity"
       ],
       "skills": [
         {
@@ -7530,7 +7572,8 @@
       "stats": {},
       "traits": [
         "hardened",
-        "regen"
+        "regen",
+        "drench"
       ],
       "skills": [
         {
@@ -7577,7 +7620,8 @@
       "traits": [
         "hardened",
         "regen",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -7722,7 +7766,8 @@
       "stats": {},
       "traits": [
         "regen",
-        "hardened"
+        "hardened",
+        "drench"
       ],
       "skills": [
         {
@@ -7768,7 +7813,8 @@
       "traits": [
         "regen",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "drench"
       ],
       "skills": [
         {
@@ -7814,7 +7860,6 @@
       "stats": {},
       "traits": [
         "regen",
-        "venom",
         "antidote"
       ],
       "skills": [
@@ -7875,7 +7920,6 @@
       "stats": {},
       "traits": [
         "regen",
-        "venom",
         "antidote",
         "tenacity"
       ],
@@ -8371,8 +8415,10 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen",
-        "hardened"
+        "hardened",
+        "barrier",
+        "spiked",
+        "venom"
       ],
       "skills": [
         {
@@ -8389,14 +8435,6 @@
               "dur": 3
             }
           ]
-        },
-        {
-          "name": "생명의 장막",
-          "type": "magic",
-          "cd": 9,
-          "power": 2.16,
-          "base": "int",
-          "barrier": 8
         }
       ],
       "drops": [
@@ -8416,9 +8454,11 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "regen",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "barrier",
+        "spiked",
+        "venom"
       ],
       "skills": [
         {
@@ -8435,14 +8475,6 @@
               "dur": 3
             }
           ]
-        },
-        {
-          "name": "생명의 장막",
-          "type": "magic",
-          "cd": 7,
-          "power": 2.376,
-          "base": "int",
-          "barrier": 8
         }
       ],
       "drops": [
@@ -8515,8 +8547,7 @@
         "regen",
         "arcane",
         "spellpierce",
-        "coldblood",
-        "lifesteal"
+        "coldblood"
       ],
       "skills": [
         {
@@ -8563,7 +8594,8 @@
       "traits": [
         "lifesteal",
         "frenzy",
-        "hunter"
+        "hunter",
+        "nimble"
       ],
       "skills": [
         {
@@ -8617,7 +8649,8 @@
         "lifesteal",
         "frenzy",
         "hunter",
-        "tenacity"
+        "tenacity",
+        "nimble"
       ],
       "skills": [
         {

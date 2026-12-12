@@ -36,6 +36,7 @@ export function partShape(D, id, rot) {
   }
   // 연결점 칸: 이 칸들 중 하나가 어느 방향으로든 몸통에 닿으면 작동한다
   let at = attachOf(def, w, h);
+  if (def.shape && !def.attach && at) { const ok = new Set(cells.map((c) => c.join(','))); const f = at.filter(([x, y]) => ok.has(x + ',' + y)); at = f.length ? f : [cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])[0]]; } // 모양 파츠의 연결점은 실제 칸 위에
   if (rot & 4) { // 좌우 반전
     cells = cells.map(([x, y]) => [w - 1 - x, y]);
     if (at) at = at.map(([x, y]) => [w - 1 - x, y]);
@@ -438,7 +439,7 @@ export function autoTraitsOf(D, id) {
 }
 export const defTraits = (D, id) => [...D.parts[id].traits, ...autoTraitsOf(D, id)];
 // 스킬에 귀속되는 특성(그 파츠와 소켓 장기의 스킬에만 적용)
-export const SKILL_TRAITS = ['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite'];
+export const SKILL_TRAITS = ['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench', 'fear'];
 export function partTraits(D, p) {
   return [...defTraits(D, p.id), ...p.extraTraits];
 }
@@ -588,6 +589,11 @@ export function computePlayer(D, body, opts = {}) {
     for (const q of [host, ...host.organs].filter((x) => !isBroken(D, x))) for (const t of partTraits(D, q)) if (SKILL_TRAITS.includes(t)) bound[t] = (bound[t] || 0) + 1;
     sk.bound = bound;
   }
+  { // 몸통 장기(스킬이 없는 몸통 안쪽)의 관통·마력 관통은 모든 스킬에 적용
+    const gl = {};
+    for (const host of body.parts.filter((h) => connectedSet(D, body).has(h))) for (const q of host.organs.filter((x) => !isBroken(D, x) && D.parts[x.id].socket === 'torso')) for (const t of partTraits(D, q)) if (t === 'pierce' || t === 'spellpierce') gl[t] = (gl[t] || 0) + 1;
+    if (Object.keys(gl).length) for (const sk of skills) { sk.bound = { ...(sk.bound || {}) }; for (const [t, n] of Object.entries(gl)) sk.bound[t] = (sk.bound[t] || 0) + n; }
+  }
   const NP = !!(opts.noPenalties || opts.noOvergrowth); // 적: 플레이어 전용 패널티(비대화·손꼬임·구조 결함·큰 파츠·이동불가)를 받지 않는다
   const og = NP ? 0 : overgrowthStacks(D, body);
   const ogE = overgrowthEffect(D, og);
@@ -597,6 +603,7 @@ export function computePlayer(D, body, opts = {}) {
   const flawN = NP ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
+  if (traits.might && D.traits.might) stats.str = Math.round(stats.str * (1 + (traits.might * D.traits.might.pct) / 100)); // 괴력: 힘을 배율로 올린다
   const c = deriveCombat(D, stats);
   c.eva = Math.min(cfg.derive.evaCap, c.eva + smE.eva);
   const torsoDef = activeParts(D, body).map((p) => D.parts[p.id]).find((d) => d.slot === 'torso');
@@ -745,3 +752,6 @@ export function createRaceBody(D, race, opts = {}) {
   for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) { const c = body.cells[y][x]; if (c && c.extra && !occ[y][x]) body.cells[y][x] = null; }
   return body;
 }
+
+// 회피 소프트캡: 표시된 회피 e%의 실제 효율 = e×100/(100+e×evaSoft). 낮은 회피는 거의 그대로, 높은 회피일수록 덜 쌓인다(config.evaSoft, 0이면 끔).
+export function evaEffective(cfg, e) { const s = cfg.evaSoft || 0; return s ? (e * 100) / (100 + e * s) : e; }
