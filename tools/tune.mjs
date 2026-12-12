@@ -163,6 +163,10 @@ export function tuneAll() {
     tr.spellpierce.desc = '[마법 전용] 이 파츠(와 소켓 장기)의 마법 스킬이 대상 마방의 {pct}%를 무시 (중첩당, 최대 {max}중첩). 몸통 장기에 달면 모든 스킬에 적용';
     tr.pierce.desc = '이 파츠(와 소켓 장기)의 스킬이 대상 방어의 {pct}%를 무시 (중첩당, 최대 {max}중첩, 물리 방어 기준). 몸통 장기에 달면 모든 스킬에 적용';
     // 지속 피해 간격: 초당 피해는 그대로 두고 tick초마다 모아서 준다(설명에 그대로 적혀 있어 계산 가능, 층별 숨은 보정 없음)
+    for (const k of ['bleed', 'venom', 'ignite']) { // 같은 스킬에 독·출혈·화상 특성이 여러 개 겹치면 초당 피해가 중첩 수만큼 늘어난다(최대 maxStack중첩)
+      tr[k].maxStack = 3;
+      tr[k].desc = tr[k].desc.replace(', 중첩돼도 수치는 같음)', ', 중첩당 초당 피해 +{dps}, 최대 {maxStack}중첩)');
+    }
     for (const k of ['bleed', 'venom', 'ignite']) { tr[k].tick = 2; if (!tr[k].desc.includes('{tick}')) tr[k].desc = tr[k].desc.replace('{dur}초,', '{dur}초, {tick}초마다 모아서 적용,'); }
     tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
     tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };

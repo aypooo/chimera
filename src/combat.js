@@ -248,11 +248,11 @@ export class Battle {
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       const RR = this.sk(a, s);
-      if (venomN) this.addDot(t, 'poison', this.T.venom.dps, this.T.venom.dur, RR);
+      if (venomN) this.addDot(t, 'poison', this.T.venom.dps * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
       if (this.T.drench && nb('drench')) this.addChill(t);
       if (this.T.fear && nb('fear')) this.addFear(t);
-      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps, this.T.ignite.dur, RR); // 점화: 마법 전용 화상
-      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps, this.T.bleed.dur, RR);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
+      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);

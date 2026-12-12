@@ -2489,11 +2489,11 @@ function skillDesc(s) {
   const bl = Object.entries(s.bound || {}).filter(([t]) => t !== 'sure').map(([t, n]) => {
     const T = D.traits[t];
     if (t === 'lifesteal') return `흡혈${n > 1 ? '×' + n : ''}: 준 피해의 ${Math.min(n, T.max || 99) * T.pct}% 회복`;
-    if (t === 'venom') return `맹독: 초당 ${T.dps} · ${T.dur}초 독 부여`;
-    if (t === 'bleed') return `출혈: 초당 ${T.dps} · ${T.dur}초 출혈 부여`;
+    if (t === 'venom') return `맹독${n > 1 ? '×' + n : ''}: 초당 ${T.dps * Math.min(n, T.maxStack || 1)} · ${T.dur}초 독 부여`;
+    if (t === 'bleed') return `출혈${n > 1 ? '×' + n : ''}: 초당 ${T.dps * Math.min(n, T.maxStack || 1)} · ${T.dur}초 출혈 부여`;
     if (t === 'stun') return `기절: ${T.dur}초 기절`;
     if (t === 'drench') return `침수${n > 1 ? '×' + n : ''}: 적 충전 속도 -${T.pct}% (${T.dur}초, 맞을수록 중첩 최대 ${T.max}) = 쿨타임이 길어짐`;
-    if (t === 'ignite') return `점화(마법 전용): 초당 ${T.dps} · ${T.dur}초 화상 부여`;
+    if (t === 'ignite') return `점화${n > 1 ? '×' + n : ''}(마법 전용): 초당 ${T.dps * Math.min(n, T.maxStack || 1)} · ${T.dur}초 화상 부여`;
     if (t === 'pierce') return `관통${n > 1 ? '×' + n : ''}: 방어 ${Math.min(n, T.max) * T.pct}% 무시`;
     if (t === 'spellpierce') return `마력 관통(마법 전용)${n > 1 ? '×' + n : ''}: 마방 ${Math.min(n, T.max) * T.pct}% 무시`;
     return `${T.name}${n > 1 ? '×' + n : ''}`;
@@ -2501,12 +2501,13 @@ function skillDesc(s) {
   const extra = `<br>명중 <b>${sure ? '필중' : Math.round(hit) + '%'}</b>${sure ? ' (명중·회피 판정 없음)' : ` (스킬 ${s.acc ?? 100}% + 민첩 보정 ${Math.round(P.acc || 0)}${s.fromArm && P.armAcc ? ` − 손꼬임 ${P.armAcc}` : ''}, 최대 ${A.max ?? 100}%)`}${s.fromArm && P.armPow ? `<br>손꼬임: 위력 −${Math.round(P.armPow * 100)}% (이미 반영된 값)` : ''}${effLines.length ? `<br>효과: ${effLines.join(', ')}` : ''}${bl.length ? `<br>특성: ${bl.join(' · ')}` : ''}`;
   // 지속 피해(독·출혈·화상) 설명: 맞을 때마다 걸리는 양과 규칙
   const dots = [];
-  const addD = (name, dps, dur, tick) => dots.push(`${name} 초당 ${dps} × ${dur}초 = <b>${Math.round(dps * dur * g * 10) / 10}</b> (${tick}초마다 합쳐서 적용)`);
+  const addD = (name, dps, dur, tick, n = 1) => dots.push(`${name}${n > 1 ? ` ${n}중첩` : ''} 초당 ${dps} × ${dur}초 = <b>${Math.round(dps * dur * g * 10) / 10}</b> (${tick}초마다 합쳐서 적용)`);
   for (const e of s.effects || []) if (e.type !== 'stun') addD(DOT_NAME[e.type] || '출혈', e.dps, e.dur, D.traits.venom?.tick ?? 2);
-  if (s.bound?.venom) addD('독', D.traits.venom.dps, D.traits.venom.dur, D.traits.venom.tick ?? 2);
-  if (s.bound?.bleed) addD('출혈', D.traits.bleed.dps, D.traits.bleed.dur, D.traits.bleed.tick ?? 2);
-  if (s.type === 'magic' && s.bound?.ignite) addD('화상', D.traits.ignite.dps, D.traits.ignite.dur, D.traits.ignite.tick ?? 2);
-  const dotNote = dots.length ? `<br><b>지속 피해</b> (맞힐 때마다 한 번 걸림): ${dots.join(' · ')}<br><span class="dim">고정 수치예요. 공격력·위력·치명타를 타지 않고 방어·보호막도 무시해요. 같은 종류는 맞힐 때마다 따로 쌓여 최대 ${D.traits.maxDotStacks ?? 5}중첩이고, 가득 차면 남은 시간이 가장 짧은 것의 시간만 갱신돼요. 해독(독)·응혈(출혈)·방염(화상) 저항이 있으면 줄고, 3중첩이면 면역이에요. 시간이 끝날 때 못 채운 마지막 간격의 피해는 사라져요.</span>` : '';
+  const stk = (k, n) => Math.min(n, D.traits[k].maxStack || 1);
+  if (s.bound?.venom) addD('독', D.traits.venom.dps * stk('venom', s.bound.venom), D.traits.venom.dur, D.traits.venom.tick ?? 2, stk('venom', s.bound.venom));
+  if (s.bound?.bleed) addD('출혈', D.traits.bleed.dps * stk('bleed', s.bound.bleed), D.traits.bleed.dur, D.traits.bleed.tick ?? 2, stk('bleed', s.bound.bleed));
+  if (s.type === 'magic' && s.bound?.ignite) addD('화상', D.traits.ignite.dps * stk('ignite', s.bound.ignite), D.traits.ignite.dur, D.traits.ignite.tick ?? 2, stk('ignite', s.bound.ignite));
+  const dotNote = dots.length ? `<br><b>지속 피해</b> (맞힐 때마다 한 번 걸림): ${dots.join(' · ')}<br><span class="dim">고정 수치예요. 공격력·위력·치명타를 타지 않고 방어·보호막도 무시해요. 특성이 여러 개 겹치면(예: 맹독 2중첩) 초당 피해가 중첩 수만큼 늘어요(최대 3중첩). 또 같은 종류는 맞힐 때마다 따로 쌓여 최대 ${D.traits.maxDotStacks ?? 5}중첩이고, 가득 차면 남은 시간이 가장 짧은 것의 시간만 갱신돼요. 해독(독)·응혈(출혈)·방염(화상) 저항이 있으면 줄고, 3중첩이면 면역이에요. 시간이 끝날 때 못 채운 마지막 간격의 피해는 사라져요.</span>` : '';
   const hostQ = equippedAll(D, S.body).find((q) => q.uid === s.partUid), bs = hostQ && D.parts[hostQ.id].skill;
   let cmp = '';
   if (bs) {
