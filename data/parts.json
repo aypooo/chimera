@@ -399,7 +399,7 @@
       "vit": -1
     },
     "traits": [
-      "spellpierce"
+      "barrier"
     ],
     "sockets": {
       "type": "head",
@@ -1985,7 +1985,9 @@
     "core": false
   },
   "imp_torso": {
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "name": "임프 몸통",
     "race": "imp",
     "slot": "torso",
@@ -2006,7 +2008,9 @@
     "core": false
   },
   "naga_torso": {
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "name": "나가 몸통",
     "race": "naga",
     "slot": "torso",
@@ -2406,7 +2410,8 @@
   },
   "gargoyle_head": {
     "traits": [
-      "stun"
+      "stun",
+      "barrier"
     ],
     "name": "가고일 머리",
     "race": "gargoyle",
@@ -4503,7 +4508,9 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5759,7 +5766,9 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6109,7 +6118,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,

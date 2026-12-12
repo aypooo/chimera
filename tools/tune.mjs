@@ -192,6 +192,8 @@ export function tuneAll() {
     P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
     P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
+    // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
+    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'skull_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
     for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
       const b = (u.skills || []).filter((s) => s.barrier);
       if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }
