@@ -426,7 +426,7 @@
       "name": "저주",
       "type": "magic",
       "cd": 5.2,
-      "power": 1.56,
+      "power": 1.04,
       "base": "int"
     },
     "grade": "chief",
