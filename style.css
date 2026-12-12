@@ -691,3 +691,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .pendetail.good { border-left-color: #3f7a58; background: rgba(31,58,44,.35); }
 .sock .slots { position: absolute; left: 2px; bottom: 1px; font: 700 9px/1 sans-serif; font-style: normal; color: #fff; background: rgba(0,0,0,.6); padding: 1px 3px; border-radius: 3px; }
 .sock { position: relative; }
+
+/* 환경 문양 */
+.envicon { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; background: #17121c; border: 2px solid var(--ec, #5a4a64); box-shadow: 0 0 6px color-mix(in srgb, var(--ec, #5a4a64) 45%, transparent); }
+.door { border-left: 4px solid var(--ec, transparent) !important; }
+.door .env { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 900px) { .door .env { gap: 4px; } .door .env .envicon { width: 30px !important; height: 30px !important; } .door .env .envicon svg { width: 22px; height: 22px; } }

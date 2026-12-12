@@ -299,7 +299,8 @@
           45.5
         ]
       ]
-    }
+    },
+    "envMinRankMass": 10
   },
   "skipRewardFlesh": 1,
   "skipFleshChance": 0.3,

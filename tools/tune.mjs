@@ -88,16 +88,35 @@ export function tuneAll() {
     }
   }
   // ---- 12/12 환경별 종족 출현: 환경마다 어울리는 종족 몇 개에 배수(raceWeights). 랭크별 층 가중치가 먼저 걸리므로 높은 랭크 종족은 낮은 층에서 여전히 드물다 ----
-  const ENV_RACES = {
-    cramped: { goblin: 6, kobold: 5, ratman: 5, insect: 3 }, mud: { orc: 6, ogre: 4, slime: 3, sahagin: 3 }, plague: { skeleton: 6, ghoul: 5, abomination: 3, specter: 3, vampire: 2, lich: 2 },
-    nest: { insect: 6, arachne: 5, scorpion: 4 }, cliff: { harpy: 6, wyvern: 4, griffin: 4, phoenix: 2 }, swamp: { lizard: 6, naga: 3, sahagin: 4, hydra: 3, merfolk: 3 },
-    bloody: { vampire: 5, gnoll: 4, minotaur: 3, asura: 3, orc: 2 }, dark: { beholder: 5, illithid: 4, specter: 4, shoggoth: 3 }, moonforest: { wolf: 6, fenrir: 4, dryad: 2 },
-    quarry: { golem: 6, gargoyle: 3, kobold: 2, titan: 2 }, wasteland: { manticore: 6, scorpion: 3, basilisk: 3, wyvern: 2 }, volcano: { imp: 6, ifrit: 5, phoenix: 3, dragon: 3 },
-    oldgrove: { dryad: 6, treant: 5, pixie: 4, worldtree: 3, wolf: 2 }, sunkentemple: { naga: 6, merfolk: 4, kraken: 3, leviathan: 3, sahagin: 3 }, crypt: { ghoul: 6, skeleton: 3, vampire: 3, lich: 3, specter: 2 },
-    bridge: { troll: 6, ogre: 2, gnoll: 2 }, cathedral: { gargoyle: 6, succubus: 3, specter: 3, vampire: 2 }, sporecave: { mycoid: 6, shoggoth: 3, abomination: 3, insect: 2 },
-    giantsteps: { cyclops: 6, titan: 3, behemoth: 3, ogre: 3 }, labyrinth: { minotaur: 6, basilisk: 3, cockatrice: 3, hydra: 2 }, ogrecamp: { ogre: 6, orc: 3, gnoll: 3, goblin: 2 }, slimepit: { slime: 6, abomination: 3, shoggoth: 3, mycoid: 2 },
+  const ENV_RACES = { // 환경별 후보 종족과 배수. 목록에 없는 종족은 그 환경에서 나오지 않는다(52종 모두 어딘가엔 속해야 함)
+    cramped: { goblin: 6, kobold: 5, ratman: 5, insect: 3, troll: 2, arachne: 2, hydra: 1, dragon: 1 },
+    mud: { orc: 6, sahagin: 3, lizard: 2, ogre: 4, slime: 3, troll: 3, shoggoth: 2, behemoth: 2, hydra: 2, titan: 1 },
+    plague: { skeleton: 6, ghoul: 5, ratman: 3, mycoid: 2, abomination: 3, specter: 3, shoggoth: 2, vampire: 2, lich: 2 },
+    nest: { insect: 6, scorpion: 4, arachne: 5, ratman: 2, mycoid: 1 },
+    cliff: { harpy: 6, pixie: 2, wyvern: 4, griffin: 4, phoenix: 2 },
+    swamp: { lizard: 6, sahagin: 4, merfolk: 3, naga: 3, slime: 2, hydra: 3, leviathan: 1 },
+    bloody: { gnoll: 4, orc: 2, goblin: 1, minotaur: 3, vampire: 5, asura: 3 },
+    dark: { imp: 2, ratman: 2, beholder: 5, specter: 4, shoggoth: 3, illithid: 4, vampire: 2, lich: 1 },
+    moonforest: { wolf: 6, gnoll: 2, dryad: 2, pixie: 2, treant: 2, fenrir: 4, vampire: 1 },
+    quarry: { kobold: 3, goblin: 2, golem: 6, gargoyle: 3, troll: 1, titan: 2 },
+    wasteland: { gnoll: 3, harpy: 2, wolf: 1, scorpion: 3, wyvern: 2, manticore: 6, basilisk: 3, cyclops: 1, behemoth: 2 },
+    volcano: { imp: 6, kobold: 2, wyvern: 1, ifrit: 5, phoenix: 3, dragon: 3 },
+    oldgrove: { dryad: 6, pixie: 4, wolf: 2, treant: 5, griffin: 1, worldtree: 3 },
+    sunkentemple: { naga: 6, merfolk: 4, sahagin: 3, lizard: 1, kraken: 3, leviathan: 3 },
+    crypt: { ghoul: 6, skeleton: 3, ratman: 1, specter: 2, abomination: 1, vampire: 3, lich: 3 },
+    bridge: { troll: 6, ogre: 2, gnoll: 2, goblin: 2 },
+    cathedral: { skeleton: 2, imp: 1, gargoyle: 6, succubus: 3, specter: 3, vampire: 3 },
+    sporecave: { mycoid: 6, ratman: 1, abomination: 3, insect: 2, slime: 1, shoggoth: 3 },
+    giantsteps: { orc: 2, ogre: 3, cyclops: 6, behemoth: 3, titan: 3 },
+    labyrinth: { skeleton: 2, ghoul: 1, minotaur: 6, cockatrice: 3, basilisk: 3, hydra: 2 },
+    ogrecamp: { orc: 3, gnoll: 3, goblin: 2, ogre: 6, troll: 1 },
+    slimepit: { mycoid: 2, ratman: 1, slime: 6, abomination: 3, shoggoth: 3 },
   };
+  const ENV_COLOR = { cramped: '#c9a27a', mud: '#8a6b3e', plague: '#9acd32', nest: '#e8e8f0', cliff: '#8fb4d9', swamp: '#4f9a6a', bloody: '#d62839', dark: '#9b7bd6', moonforest: '#7fd3e8', quarry: '#b0b0b8', wasteland: '#e0703a', volcano: '#ff9d1f', oldgrove: '#3fae4a', sunkentemple: '#2fb5b0', crypt: '#cbbf9a', bridge: '#b8793f', cathedral: '#f2d46a', sporecave: '#d46ac2', giantsteps: '#7a8bd8', labyrinth: '#e8c040', ogrecamp: '#e0584f', slimepit: '#6be08a' };
+  for (const [id, c] of Object.entries(ENV_COLOR)) if (env[id]) { env[id].color = c; env[id].icon = id; } // icon: art.js ENV_ICONS의 코드 SVG 키(나중에 PNG로 교체 가능)
+  cfg.grades.envMinRankMass = 10; // 층의 랭크 가중치에서 환경 후보 종족이 최소 이 %를 차지해야 그 층에 그 환경이 나온다
   for (const [id, w] of Object.entries(ENV_RACES)) if (env[id]) { env[id].raceWeights = w; delete env[id].raceBias; delete env[id].bias; }
+  { const all = new Set(Object.values(ENV_RACES).flatMap((w) => Object.keys(w))); const miss = Object.keys(en.races).filter((r) => !all.has(r)); if (miss.length) log.push('환경에 배정 안 된 종족: ' + miss.join(',')); }
   // 광란: 주는 '직접' 피해만 +20%(지속 피해·보호막 제외), 회피 -10, 시전하려는 순간 확률로 시전 실패(그 스킬 쿨타임 다시)
   Object.assign(tr.frenzy, { desc: '주는 직접 피해 +{pct}% (중첩당, 독·화상 같은 지속 피해와 보호막은 제외), 회피 -{evaLoss}. 스킬을 시전하려는 순간 {resetPct}% 확률(중첩당, 최대 {resetMax}%)로 시전에 실패하고 그 스킬의 쿨타임이 처음부터 다시 돎', resetPct: 15, resetMax: 60 });
   // ---- 12/12 리치 심장 → 라이프 베슬(핵심), 파츠 손상 규칙 개편 ----

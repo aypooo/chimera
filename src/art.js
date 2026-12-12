@@ -1143,3 +1143,39 @@ export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const body = flip ? `<g transform="translate(${W} 0) scale(-1 1)">${sized}</g>` : sized;
   return `<svg class="${cls}" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${fit}" aria-hidden="true" style="overflow:visible"><g transform="${tf}">${body}</g></svg>`;
 }
+
+
+// ── 환경 문양: 24×24 코드 SVG(모양이 환경마다 다르고 색은 보조). 나중에 ENV_IMAGES[id]에 PNG 경로를 넣으면 교체된다.
+export const ENV_IMAGES = {};
+const ENV_ICONS = {
+  cramped: '<path d="M2 3 L11 12 L2 21Z M22 3 L13 12 L22 21Z"/>',
+  mud: '<path d="M2 15 Q6 11 10 15 T18 15 T22 15 V20 H2Z"/><circle cx="8" cy="7" r="2.4"/><circle cx="15" cy="5" r="1.7"/><circle cx="17" cy="10" r="1.3"/>',
+  plague: '<path d="M12 2 C6 2 3 6 3 10 C3 13 5 14.500 6 15.500 V19 H9 V17 H11 V19 H13 V17 H15 V19 H18 V15.500 C19 14.500 21 13 21 10 C21 6 18 2 12 2Z M8 8 a2 2 0 1 0 .01 0Z M16 8 a2 2 0 1 0 .01 0Z" fill-rule="evenodd"/>',
+  nest: '<path d="M21.70 16.02 L16.02 21.70 L7.98 21.70 L2.30 16.02 L2.30 7.98 L7.98 2.30 L16.02 2.30 L21.70 7.98Z M18.93 14.87 L14.87 18.93 L9.13 18.93 L5.07 14.87 L5.07 9.13 L9.13 5.07 L14.87 5.07 L18.93 9.13Z M16.80 13.99 L13.99 16.80 L10.01 16.80 L7.20 13.99 L7.20 10.01 L10.01 7.20 L13.99 7.20 L16.80 10.01Z M14.40 12.99 L12.99 14.40 L11.01 14.40 L9.60 12.99 L9.60 11.01 L11.01 9.60 L12.99 9.60 L14.40 11.01Z" fill-rule="evenodd"/><path d="M11 2 H13 V22 H11Z M2 11 H22 V13 H2Z"/>',
+  cliff: '<path d="M2 21 V14 H6 V10 H10 V5 H14 V9 H18 V14 H22 V21Z"/>',
+  swamp: '<path d="M11 21 V8 H13 V21Z"/><rect x="9.500" y="2.500" width="5" height="9" rx="2.500"/><path d="M4 21 Q5 13 8 11 Q7 16 8 21Z M20 21 Q19 13 16 11 Q17 16 16 21Z"/>',
+  bloody: '<path d="M12 2 C12 2 5 10 5 15 A7 7 0 0 0 19 15 C19 10 12 2 12 2Z"/>',
+  dark: '<path d="M12 2 a10 10 0 1 0 .01 0Z M12 6 a6 6 0 1 1 -.01 0Z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2.800"/>',
+  moonforest: '<path d="M16 3 A9.500 9.500 0 1 0 21 17 A8 8 0 0 1 16 3Z"/>',
+  quarry: '<rect x="2" y="3" width="9" height="5"/><rect x="13" y="3" width="9" height="5"/><rect x="2" y="10" width="5" height="5"/><rect x="9" y="10" width="9" height="5"/><rect x="2" y="17" width="9" height="4"/><rect x="13" y="17" width="9" height="4"/>',
+  wasteland: '<path d="M11 22 V12 L5 6 V3 H7 V5 L11 9 V2 H13 V11 L17 7 V4 H19 V8 L13 14 V22Z"/>',
+  volcano: '<path d="M2 21 L9 8 L11 10 L12 5 L13 10 L15 8 L22 21Z"/><path d="M12 1 C14 3 14 4.500 12.500 5.500 C11 4.500 11 3 12 1Z" />',
+  oldgrove: '<path d="M12 2 L18 10 H15 L20 16 H4 L9 10 H6Z"/><rect x="10.500" y="16" width="3" height="6"/>',
+  sunkentemple: '<path d="M12 2 L22 8 H2Z"/><rect x="4" y="10" width="3.500" height="8"/><rect x="10.200" y="10" width="3.500" height="8"/><rect x="16.500" y="10" width="3.500" height="8"/><path d="M2 20 Q5 18 8 20 T14 20 T20 20 T24 20 V22 H2Z"/>',
+  crypt: '<path d="M5 22 V10 A7 7 0 0 1 19 10 V22Z M11 8 V11 H8 V13 H11 V18 H13 V13 H16 V11 H13 V8Z" fill-rule="evenodd"/>',
+  bridge: '<path d="M2 8 H22 V11 H19 V20 H15 V15.500 Q12 11.500 9 15.500 V20 H5 V11 H2Z"/><path d="M4 4 H5.500 V8 H4Z M18.500 4 H20 V8 H18.500Z"/>',
+  cathedral: '<path d="M4 22 V10 Q4 4 12 1 Q20 4 20 10 V22Z M12 7 Q9 9 9 12 V22 H15 V12 Q15 9 12 7Z" fill-rule="evenodd"/>',
+  sporecave: '<path d="M2 12 C2 6 7 3 12 3 C17 3 22 6 22 12Z"/><path d="M9.500 12 H14.500 V21 H9.500Z"/><circle cx="8" cy="8.500" r="1.200" fill="#000" fill-opacity=".35"/><circle cx="14" cy="7" r="1.600" fill="#000" fill-opacity=".35"/>',
+  giantsteps: '<ellipse cx="12" cy="16" rx="5.500" ry="6"/><circle cx="5.500" cy="9" r="2"/><circle cx="9.500" cy="5.500" r="2"/><circle cx="14.500" cy="5" r="2"/><circle cx="18.500" cy="7.500" r="2"/>',
+  labyrinth: '<path d="M3 3 H21 V21 H7 V8 H17 V17 H11 V12 H13 V15 H15 V10 H9 V19 H19 V5 H5 V21 H3Z" fill-rule="evenodd"/>',
+  ogrecamp: '<path d="M12 3 L22 21 H2Z M12 11 L8.500 21 H15.500Z" fill-rule="evenodd"/><path d="M12 1 V3" stroke-width="2"/>',
+  slimepit: '<path d="M3 20 C3 12 6 5 12 5 C18 5 21 12 21 20Z"/><circle cx="9" cy="14" r="1.700" fill="#000" fill-opacity=".45"/><circle cx="15" cy="14" r="1.700" fill="#000" fill-opacity=".45"/>',
+};
+// 환경 문양 HTML: 색 바탕 + 흰 윤곽 모양(색만으로 구분하지 않도록 모양이 다름)
+export function envIcon(D, envId, size = 36) {
+  const env = D.environments[envId]; if (!env) return '';
+  const col = env.color || '#aaa';
+  const img = ENV_IMAGES[envId];
+  const inner = img ? `<img src="${img}" width="${size}" height="${size}" alt="">` : `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${col}" stroke="#120b17" stroke-width="1" stroke-linejoin="round" aria-hidden="true">${ENV_ICONS[envId] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
+  return `<span class="envicon" style="--ec:${col};width:${size + 8}px;height:${size + 8}px" title="${env.name}">${inner}</span>`;
+}

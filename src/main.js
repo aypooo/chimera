@@ -9,7 +9,7 @@ import {
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
 import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance } from './map.js';
-import { artSvg, bakePixelArt } from './art.js';
+import { artSvg, bakePixelArt, envIcon } from './art.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -1993,8 +1993,8 @@ function renderDoors() {
     if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
     else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
-    return `<button class="door" data-door="${i}" ${busy() ? 'disabled' : ''}>
-      <div class="env">${env.name}</div>
+    return `<button class="door" data-door="${i}" style="--ec:${env.color || '#5a4a64'}" ${busy() ? 'disabled' : ''}>
+      <div class="env">${envIcon(D, d.envId, 30)}<span>${env.name}</span></div>
       <div class="dim flavor">"${env.text}"</div>
       <div class="effect">${env.effectText}</div>
       ${intel}

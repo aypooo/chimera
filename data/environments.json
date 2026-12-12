@@ -12,8 +12,14 @@
       "goblin": 6,
       "kobold": 5,
       "ratman": 5,
-      "insect": 3
-    }
+      "insect": 3,
+      "troll": 2,
+      "arachne": 2,
+      "hydra": 1,
+      "dragon": 1
+    },
+    "color": "#c9a27a",
+    "icon": "cramped"
   },
   "mud": {
     "name": "진흙탕",
@@ -24,10 +30,18 @@
     "effectText": "행동이 느려집니다.",
     "raceWeights": {
       "orc": 6,
+      "sahagin": 3,
+      "lizard": 2,
       "ogre": 4,
       "slime": 3,
-      "sahagin": 3
-    }
+      "troll": 3,
+      "shoggoth": 2,
+      "behemoth": 2,
+      "hydra": 2,
+      "titan": 1
+    },
+    "color": "#8a6b3e",
+    "icon": "mud"
   },
   "plague": {
     "name": "역병 지대",
@@ -40,11 +54,16 @@
     "raceWeights": {
       "skeleton": 6,
       "ghoul": 5,
+      "ratman": 3,
+      "mycoid": 2,
       "abomination": 3,
       "specter": 3,
+      "shoggoth": 2,
       "vampire": 2,
       "lich": 2
-    }
+    },
+    "color": "#9acd32",
+    "icon": "plague"
   },
   "nest": {
     "name": "거미줄 둥지",
@@ -56,9 +75,13 @@
     "effectText": "행동이 느려지고 몸놀림이 둔해집니다.",
     "raceWeights": {
       "insect": 6,
+      "scorpion": 4,
       "arachne": 5,
-      "scorpion": 4
-    }
+      "ratman": 2,
+      "mycoid": 1
+    },
+    "color": "#e8e8f0",
+    "icon": "nest"
   },
   "cliff": {
     "name": "벼랑 끝",
@@ -69,10 +92,13 @@
     "effectText": "몸놀림이 가벼워집니다.",
     "raceWeights": {
       "harpy": 6,
+      "pixie": 2,
       "wyvern": 4,
       "griffin": 4,
       "phoenix": 2
-    }
+    },
+    "color": "#8fb4d9",
+    "icon": "cliff"
   },
   "swamp": {
     "name": "늪지",
@@ -84,11 +110,15 @@
     "effectText": "행동은 느려지지만 회복이 좋아집니다.",
     "raceWeights": {
       "lizard": 6,
-      "naga": 3,
       "sahagin": 4,
+      "merfolk": 3,
+      "naga": 3,
+      "slime": 2,
       "hydra": 3,
-      "merfolk": 3
-    }
+      "leviathan": 1
+    },
+    "color": "#4f9a6a",
+    "icon": "swamp"
   },
   "bloody": {
     "name": "피비린내",
@@ -102,12 +132,15 @@
     },
     "effectText": "흡혈이 강해지고, 출혈로 시작합니다.",
     "raceWeights": {
-      "vampire": 5,
       "gnoll": 4,
+      "orc": 2,
+      "goblin": 1,
       "minotaur": 3,
-      "asura": 3,
-      "orc": 2
-    }
+      "vampire": 5,
+      "asura": 3
+    },
+    "color": "#d62839",
+    "icon": "bloody"
   },
   "dark": {
     "name": "칠흑의 어둠",
@@ -117,11 +150,17 @@
     },
     "effectText": "공격이 자주 빗나갑니다.",
     "raceWeights": {
+      "imp": 2,
+      "ratman": 2,
       "beholder": 5,
-      "illithid": 4,
       "specter": 4,
-      "shoggoth": 3
-    }
+      "shoggoth": 3,
+      "illithid": 4,
+      "vampire": 2,
+      "lich": 1
+    },
+    "color": "#9b7bd6",
+    "icon": "dark"
   },
   "moonforest": {
     "name": "달빛 숲",
@@ -132,9 +171,15 @@
     "effectText": "행동이 빨라집니다.",
     "raceWeights": {
       "wolf": 6,
+      "gnoll": 2,
+      "dryad": 2,
+      "pixie": 2,
+      "treant": 2,
       "fenrir": 4,
-      "dryad": 2
-    }
+      "vampire": 1
+    },
+    "color": "#7fd3e8",
+    "icon": "moonforest"
   },
   "quarry": {
     "name": "무너진 채석장",
@@ -144,11 +189,15 @@
     },
     "effectText": "몸놀림이 약간 둔해집니다.",
     "raceWeights": {
+      "kobold": 3,
+      "goblin": 2,
       "golem": 6,
       "gargoyle": 3,
-      "kobold": 2,
+      "troll": 1,
       "titan": 2
-    }
+    },
+    "color": "#b0b0b8",
+    "icon": "quarry"
   },
   "wasteland": {
     "name": "붉은 황야",
@@ -156,11 +205,18 @@
     "mods": {},
     "effectText": "특별한 효과 없음.",
     "raceWeights": {
-      "manticore": 6,
+      "gnoll": 3,
+      "harpy": 2,
+      "wolf": 1,
       "scorpion": 3,
+      "wyvern": 2,
+      "manticore": 6,
       "basilisk": 3,
-      "wyvern": 2
-    }
+      "cyclops": 1,
+      "behemoth": 2
+    },
+    "color": "#e0703a",
+    "icon": "wasteland"
   },
   "volcano": {
     "name": "화산 균열",
@@ -171,10 +227,14 @@
     "effectText": "행동이 약간 빨라집니다.",
     "raceWeights": {
       "imp": 6,
+      "kobold": 2,
+      "wyvern": 1,
       "ifrit": 5,
       "phoenix": 3,
       "dragon": 3
-    }
+    },
+    "color": "#ff9d1f",
+    "icon": "volcano"
   },
   "oldgrove": {
     "name": "고대의 숲",
@@ -185,11 +245,14 @@
     "effectText": "회복이 좋아집니다.",
     "raceWeights": {
       "dryad": 6,
-      "treant": 5,
       "pixie": 4,
-      "worldtree": 3,
-      "wolf": 2
-    }
+      "wolf": 2,
+      "treant": 5,
+      "griffin": 1,
+      "worldtree": 3
+    },
+    "color": "#3fae4a",
+    "icon": "oldgrove"
   },
   "sunkentemple": {
     "name": "가라앉은 신전",
@@ -201,10 +264,13 @@
     "raceWeights": {
       "naga": 6,
       "merfolk": 4,
+      "sahagin": 3,
+      "lizard": 1,
       "kraken": 3,
-      "leviathan": 3,
-      "sahagin": 3
-    }
+      "leviathan": 3
+    },
+    "color": "#2fb5b0",
+    "icon": "sunkentemple"
   },
   "crypt": {
     "name": "시체 안치소",
@@ -216,10 +282,14 @@
     "raceWeights": {
       "ghoul": 6,
       "skeleton": 3,
+      "ratman": 1,
+      "specter": 2,
+      "abomination": 1,
       "vampire": 3,
-      "lich": 3,
-      "specter": 2
-    }
+      "lich": 3
+    },
+    "color": "#cbbf9a",
+    "icon": "crypt"
   },
   "bridge": {
     "name": "트롤의 다리",
@@ -231,8 +301,11 @@
     "raceWeights": {
       "troll": 6,
       "ogre": 2,
-      "gnoll": 2
-    }
+      "gnoll": 2,
+      "goblin": 2
+    },
+    "color": "#b8793f",
+    "icon": "bridge"
   },
   "cathedral": {
     "name": "무너진 대성당",
@@ -242,11 +315,15 @@
     },
     "effectText": "몸놀림이 약간 둔해집니다.",
     "raceWeights": {
+      "skeleton": 2,
+      "imp": 1,
       "gargoyle": 6,
       "succubus": 3,
       "specter": 3,
-      "vampire": 2
-    }
+      "vampire": 3
+    },
+    "color": "#f2d46a",
+    "icon": "cathedral"
   },
   "sporecave": {
     "name": "포자 동굴",
@@ -257,10 +334,14 @@
     "effectText": "회복이 약해집니다.",
     "raceWeights": {
       "mycoid": 6,
-      "shoggoth": 3,
+      "ratman": 1,
       "abomination": 3,
-      "insect": 2
-    }
+      "insect": 2,
+      "slime": 1,
+      "shoggoth": 3
+    },
+    "color": "#d46ac2",
+    "icon": "sporecave"
   },
   "giantsteps": {
     "name": "거인의 발자국",
@@ -270,11 +351,14 @@
     },
     "effectText": "몸놀림이 가벼워집니다.",
     "raceWeights": {
+      "orc": 2,
+      "ogre": 3,
       "cyclops": 6,
-      "titan": 3,
       "behemoth": 3,
-      "ogre": 3
-    }
+      "titan": 3
+    },
+    "color": "#7a8bd8",
+    "icon": "giantsteps"
   },
   "labyrinth": {
     "name": "미궁",
@@ -284,11 +368,15 @@
     },
     "effectText": "몸놀림이 약간 둔해집니다.",
     "raceWeights": {
+      "skeleton": 2,
+      "ghoul": 1,
       "minotaur": 6,
-      "basilisk": 3,
       "cockatrice": 3,
+      "basilisk": 3,
       "hydra": 2
-    }
+    },
+    "color": "#e8c040",
+    "icon": "labyrinth"
   },
   "ogrecamp": {
     "name": "오우거의 야영지",
@@ -298,11 +386,14 @@
     },
     "effectText": "몸놀림이 약간 둔해집니다.",
     "raceWeights": {
-      "ogre": 6,
       "orc": 3,
       "gnoll": 3,
-      "goblin": 2
-    }
+      "goblin": 2,
+      "ogre": 6,
+      "troll": 1
+    },
+    "color": "#e0584f",
+    "icon": "ogrecamp"
   },
   "slimepit": {
     "name": "슬라임 웅덩이",
@@ -313,10 +404,13 @@
     },
     "effectText": "행동은 느려지지만 회복이 약간 좋아집니다.",
     "raceWeights": {
+      "mycoid": 2,
+      "ratman": 1,
       "slime": 6,
       "abomination": 3,
-      "shoggoth": 3,
-      "mycoid": 2
-    }
+      "shoggoth": 3
+    },
+    "color": "#6be08a",
+    "icon": "slimepit"
   }
 }

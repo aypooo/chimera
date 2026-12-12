@@ -45,8 +45,10 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
     }
     return { id: pick(r.normal.filter((id) => rankOf(id) === r.rank).length ? r.normal.filter((id) => rankOf(id) === r.rank) : r.normal), grade: 'normal' };
   };
+  let fIds = envIds.filter((id) => envFeasible(D, D.environments[id], floor, races)); // 이 층에 어울리는 환경만 문으로 나온다
+  if (fIds.length < cfg.floor.doorsPerStep) fIds = envIds;
   for (let i = 0; i < cfg.floor.doorsPerStep; i++) {
-    const envId = envIds[i % envIds.length];
+    const envId = fIds[i % fIds.length];
     const env = D.environments[envId];
     // 종족 고르기: 층별 랭크 가중치로 랭크 몫을 정하고, 그 몫을 같은 랭크 종족에 나눈 뒤 환경이 편든 종족(raceWeights)에 배수를 곱한다
     const race = pickRace(D, env, floor, races);
@@ -66,14 +68,27 @@ export function raceChances(D, env, floor, races = Object.keys(D.enemies.races))
   const rkOf = (rc) => D.enemies.races[rc].rank || 'D';
   const fl = (arr) => arr[Math.min(arr.length - 1, floor - 1)];
   const rw = (rk) => { if (!frw) return 1; const i = frw.ranks.indexOf(rk); return i < 0 ? 0 : fl(frw.rows)[i]; };
-  const cnt = {}; for (const rc of races) cnt[rkOf(rc)] = (cnt[rkOf(rc)] || 0) + 1;
-  const w = races.map((rc) => [rc, (rw(rkOf(rc)) / cnt[rkOf(rc)]) * (env?.raceWeights?.[rc] ?? 1)]);
+  // 환경에 raceWeights가 있으면 그 목록의 종족만 후보다(어울리지 않는 종족은 나오지 않는다)
+  const pool = env?.raceWeights ? races.filter((rc) => env.raceWeights[rc] != null) : races;
+  const cnt = {}; for (const rc of pool) cnt[rkOf(rc)] = (cnt[rkOf(rc)] || 0) + 1;
+  const w = pool.map((rc) => [rc, (rw(rkOf(rc)) / cnt[rkOf(rc)]) * (env?.raceWeights?.[rc] ?? 1)]);
   const tot = w.reduce((a, [, x]) => a + x, 0);
   return tot > 0 ? w.map(([rc, x]) => [rc, x / tot]) : w.map(([rc]) => [rc, 1 / w.length]);
 }
+// 그 층에서 이 환경이 나올 수 있는가: 환경 후보 종족들의 랭크가 그 층의 랭크 가중치에서 충분한 몫(envMinRankMass, %)을 차지해야 한다.
+// 예) 1층은 D랭크가 대부분이라 D랭크 종족이 없는 환경은 1층에 안 나오고, 마지막 층들은 A·S 위주라 높은 랭크 종족이 없는 환경은 안 나온다.
+export function envFeasible(D, env, floor, races) {
+  const frw = D.config.grades?.floorRankWeights;
+  if (!frw || !env?.raceWeights) return true;
+  const row = frw.rows[Math.min(frw.rows.length - 1, floor - 1)];
+  const ranks = new Set(races.filter((rc) => env.raceWeights[rc] != null).map((rc) => D.enemies.races[rc].rank || 'D'));
+  const mass = [...ranks].reduce((a, rk) => a + (row[frw.ranks.indexOf(rk)] ?? 0), 0);
+  return mass >= (D.config.grades.envMinRankMass ?? 5);
+}
 function pickRace(D, env, floor, races) {
   let r = Math.random();
-  const list = raceChances(D, env, floor, races);
+  let list = raceChances(D, env, floor, races);
+  if (!list.length) list = raceChances(D, null, floor, races); // 환경 후보 종족이 전부 잠겨 있으면 기준 분포
   for (const [rc, p] of list) { r -= p; if (r < 0) return rc; }
   return list[list.length - 1][0];
 }
