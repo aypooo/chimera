@@ -1506,7 +1506,7 @@ function unlockBoxHtml() {
   const p = meta.vault;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
-    <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(혈통 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
+    <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(고유 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
     <div class="unlock-sec"><b>업적</b>${ach}</div>
     <div class="row"><button data-act="unlock-close">닫기</button> <button data-act="test-points" class="dim">🧪 테스트: +50P</button></div>`;
 }
@@ -1607,11 +1607,11 @@ function showRacePicker(fromRestart = false) {
   document.getElementById('racepick')?.remove();
   const cards = meta.races.filter((r) => D.config.bloodlines?.[r]).map((r) => {
     const B = D.config.bloodlines[r];
-    return `<button class="racecard race-${r}" data-act="race-pick" data-startrace="${r}"><b class="rc-name">${RACE_NAMES[r]}</b><span class="rc-bl">혈통 · ${B.name}</span><span class="rc-desc">${bloodlineLines(D, r).map((l) => `<span>• ${l}</span>`).join('')}</span></button>`;
+    return `<button class="racecard race-${r}" data-act="race-pick" data-startrace="${r}"><b class="rc-name">${RACE_NAMES[r]}</b><span class="rc-bl">${B.name}</span><span class="rc-desc">${bloodlineLines(D, r).map((l) => `<span>• ${l}</span>`).join('')}</span></button>`;
   }).join('');
   const el = document.createElement('div');
   el.id = 'racepick';
-  el.innerHTML = `<div class="racepick-box"><h2>시작 종족을 고르세요</h2><p class="dim">고른 종족의 몸통은 바꿀 수 없어요. 혈통 규칙은 이 런 내내 플레이어에게만 적용돼요. 이후 파츠는 어떤 종족이든 붙일 수 있어요.</p><div class="racecards">${cards}</div><div class="title-btns"><button class="small" data-act="race-cancel">취소</button></div></div>`;
+  el.innerHTML = `<div class="racepick-box"><h2>시작 종족을 고르세요</h2><p class="dim">고른 종족의 몸통은 바꿀 수 없어요. 종족 고유 규칙은 이 런 내내 플레이어에게만 적용돼요. 이후 파츠는 어떤 종족이든 붙일 수 있어요.</p><div class="racecards">${cards}</div><div class="title-btns"><button class="small" data-act="race-cancel">취소</button></div></div>`;
   document.body.appendChild(el);
 }
 function pickStartRace(r) {
@@ -1635,7 +1635,7 @@ function showTitle() {
     <h1>Chimera</h1>
     <div class="title-tabs"><button data-act="title-tab" data-tab="normal" class="on">일반</button><button data-act="title-tab" data-tab="test">테스트</button></div>
     <div class="tab-normal">
-      <p class="dim">시작을 누르면 시작 종족(혈통)을 고릅니다.</p>
+      <p class="dim">시작을 누르면 시작 종족을 고릅니다.</p>
     </div>
     <div class="tab-test" hidden><div class="title-btns">${testSel}</div><p class="dim">종족을 고르면 그 런은 업적·포인트가 쌓이지 않아요.</p>${simPanelHtml()}</div>
     <div class="title-btns">
@@ -1955,7 +1955,7 @@ function bloodlineCardHtml(p) {
   let live = '';
   if (B.adapt) live = `<span class="bl-live ${p.bl.adapt ? 'on' : ''}">지금 ${p.bl.kinds}종 → 주는 피해 ${p.bl.adapt ? `+${Math.round(p.bl.adapt * 100)}% 켜짐` : `+0% (${B.adapt[0][0]}종부터)`}</span>`;
   if (B.durMult) live = `<span class="bl-live on">내구 ${Math.round(p.stats.dur)} (원래 대비 -${Math.round((1 - B.durMult) * 100)}%)</span>`;
-  return `<div class="blcard race-${id}"><b class="bl-name">🩸 혈통 · ${B.name}</b> <span class="dim">(${RACE_NAMES[id]})</span>${live}<div class="bl-lines">${bloodlineLines(D, id).map((l) => `<span>• ${l}</span>`).join('')}</div></div>`;
+  return `<div class="blcard race-${id}"><b class="bl-name">🩸 ${B.name}</b> <span class="dim">(${RACE_NAMES[id]})</span>${live}<div class="bl-lines">${bloodlineLines(D, id).map((l) => `<span>• ${l}</span>`).join('')}</div></div>`;
 }
 // 장비창 위 요약: 능력치·종족 보너스·특성·스킬을 한눈에 (상세는 누르거나 마우스를 올리면)
 function infoBarHtml(p) {
