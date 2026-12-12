@@ -202,7 +202,9 @@ export function tuneAll() {
       if (!sk || (sk.type !== 'phys' && sk.type !== 'magic') || sk.barrier) continue;
       if (!sk._b) sk._b = { power: sk.power, cd: sk.cd };
       const m = (RANK_M[d.rank || 'D'] ?? 1) * (GRADE_M[d.grade || 'normal'] ?? 1);
-      sk.power = +(sk._b.power * m ** 0.7).toFixed(3);
+      const dotSk = (d.traits || []).some((t) => t === 'venom' || t === 'bleed') || (sk.effects || []).some((e) => e.type === 'poison' || e.type === 'bleed'); // 맹독·출혈 스킬은 직접 피해 계수 ×0.75, 다단 히트는 1회로(12/13)
+      if (dotSk) sk.hits = 1;
+      sk.power = +(sk._b.power * m ** 0.7 * (dotSk ? 0.75 : 1)).toFixed(3);
       sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
     }
     P('goblin_torso', (p) => { p.sockets = { type: 'torso', count: 2 }; }); // 고블린 몸통 소켓 2개(12/13 요청)
