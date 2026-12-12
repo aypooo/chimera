@@ -3581,7 +3581,9 @@
     "core": true
   },
   "slime_tooth": {
-    "traits": [],
+    "traits": [
+      "lifesteal"
+    ],
     "name": "슬라임 포식낭",
     "race": "slime",
     "slot": "organ",

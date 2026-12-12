@@ -156,7 +156,8 @@ export function tuneAll() {
   }
   // 손으로 확정한 파츠 값(genraces를 다시 돌려도 유지되게 여기서 마지막에 덮어쓴다)
   if (parts.skull_head) parts.skull_head.skill.power = 1.04; // 12/12 해골 머리 저주 1.56→1.04(초반 D 파츠 최고 위력이었음)
-  if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12 이프리트 팔 출혈→점화
+  if (parts.ifrit_arm) parts.ifrit_arm.traits = ['ignite']; // 12/12
+  if (parts.slime_tooth && !(parts.slime_tooth.traits || []).includes('lifesteal')) parts.slime_tooth.traits = [...(parts.slime_tooth.traits || []), 'lifesteal']; // 12/12 슬라임 흡혈: 집어삼키기 내장(스킬 있는 내장)에 // 12/12 이프리트 팔 출혈→점화
   // 12/12 가시 주력 종족 = 트렌트: 가시는 중첩된다(파츠 수만큼, 적은 특성 배열의 개수만큼). 몸통·팔에 가시, 적은 등급마다 가시 중첩이 늘어난다.
   for (const k of ['treant_torso', 'treant_arm']) if (parts[k]) parts[k].traits = [...new Set([...(parts[k].traits || []), 'spiked'])]; // 트렌트(C랭크): 가시 파츠 2개
   { const U = en.units, TR = { treant_normal: ['regen', 'hardened', 'spiked'], treant_elite: ['regen', 'hardened', 'spiked', 'spiked'], treant_chief: ['regen', 'hardened', 'spiked', 'spiked', 'tenacity'], treant_transcend: ['regen', 'hardened', 'spiked', 'spiked', 'spiked', 'tenacity'] };
