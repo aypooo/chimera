@@ -1,7 +1,7 @@
 // 계열별 "괴물 한 마리" 몸통·팔다리(참고 그림 화풍): 감자 같은 굵은 몸통에 얼굴(아가리·눈)이 달리고,
 // 팔다리는 가늘고 길며 손발과 발톱이 크다. 음영은 3단. 원본 그림과 무관하게 새로 그렸다.
 import { mpMk, mpSet, mpGet, mpLine, mpRows } from './musclepaint.js';
-import { gpArm, gpLeg } from './gauntpaint.js';
+import { gpArm, gpLeg, gpTorso } from './gauntpaint.js';
 
 const chHs = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
 // 몸통 덩어리(감자형): 위쪽이 넓고 아래가 좁거나(pear), 배가 나온 모양
@@ -50,26 +50,41 @@ function chFringe(c, y0, kind = 'wave') { // 아래쪽 술(촉수·너덜한 천
   for (let x = 2; x < c.W - 2; x++) { const len = 3 + Math.round(2.5 * Math.sin(x * 0.9)) + (chHs(x, 1) > 0.6 ? 2 : 0); for (let k = 0; k < len; k++) if (mpGet(c, x, y0) !== '.' || k) mpSet(c, x, y0 + k, k === len - 1 ? '2' : x % 3 ? '3' : '4'); }
 }
 
+const chSpikes = (c, x0, y0, n, dx, dy, ch = 'R') => { for (let i = 0; i < n; i++) { mpSet(c, x0 + i * dx, y0 + i * dy, ch); mpSet(c, x0 + i * dx, y0 + i * dy - 1, ch); mpSet(c, x0 + i * dx + 1, y0 + i * dy, '2'); } };
+// 몸통: 팔다리와 같은 마른 괴물 몸(gpTorso)에 계열 표시 하나만 얹는다(얼굴은 머리 파츠에 맡김)
 const CH_TORSO = {
-  brute(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.52, W * 0.46, H * 0.44, { pear: -0.12, lean: 1.5 });
-    chMaw(c, W / 2, H * 0.58, W * 0.3, H * 0.17, { teeth: 6, tusk: 3 }); chEye(c, W * 0.36, H * 0.3, 2, 'y'); chEye(c, W * 0.64, H * 0.33, 2, 'y');
-    mpLine(c, 3, 8, W - 4, H * 0.42, 'k'); mpLine(c, 3, 9, W - 4, H * 0.42 + 1, 'k'); return c; },       // 가죽끈
-  beast(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.55, W * 0.4, H * 0.4, { pear: 0.08, lean: -1 }); chFur(c, 2, 3);
-    chMaw(c, W / 2, H * 0.5, W * 0.26, H * 0.2, { teeth: 7 }); chEye(c, W * 0.34, H * 0.28, 2, 'r', true); chEye(c, W * 0.66, H * 0.28, 2, 'r', true); return c; },
-  reptile(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.52, W * 0.36, H * 0.43, { pear: 0.2, pw: 2.2 });
-    for (let y = 6; y < H - 6; y += 4) { mpSet(c, W * 0.5 - 1, y, 'R'); mpSet(c, W * 0.5 - 1, y - 1, 'R'); mpSet(c, W * 0.5, y - 2, 'R'); }  // 등가시 줄
-    chStripes(c, Math.round(H * 0.5), H - 6, 3, '2'); chEye(c, W * 0.36, H * 0.2, 2, 'y', true); chEye(c, W * 0.64, H * 0.2, 2, 'y', true); mpLine(c, W * 0.38, H * 0.32, W * 0.62, H * 0.32, 'k'); return c; },
-  demon(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.58, W * 0.4, H * 0.36, { pw: 2.8 }); chHorn(c, W * 0.24, H * 0.3, -1, 7); chHorn(c, W * 0.76, H * 0.3, 1, 7);
-    chEye(c, W / 2, H * 0.45, 4, 'r'); chMaw(c, W / 2, H * 0.72, W * 0.24, H * 0.1, { teeth: 6, tongue: false }); return c; },
-  insect(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.5, W * 0.42, H * 0.42, { pw: 3 }); chStripes(c, 6, H - 6, 5, '1');
-    for (const [fx, fy] of [[0.3, 0.2], [0.5, 0.15], [0.7, 0.2], [0.4, 0.3], [0.6, 0.3]]) chEye(c, W * fx, H * fy, 1, 'r'); for (let i = 0; i < 4; i++) mpSet(c, W * 0.5 + (i - 1.5) * 4, H - 4, 'w'); return c; },
-  eldritch(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.4, W * 0.42, H * 0.34, { pw: 2.2 }); chFringe(c, Math.round(H * 0.72));
-    chEye(c, W * 0.5, H * 0.3, 4, 'v'); for (const [fx, fy] of [[0.25, 0.4], [0.75, 0.38], [0.35, 0.55], [0.65, 0.55]]) chEye(c, W * fx, H * fy, 1, 'v'); return c; },
-  undead(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.5, W * 0.34, H * 0.44, { pear: 0.18, lean: 1.2 }); chStripes(c, Math.round(H * 0.55), H - 8, 3, '2');
-    chMaw(c, W / 2, H * 0.3, W * 0.17, H * 0.14, { teeth: 4, tongue: false }); chEye(c, W * 0.38, H * 0.18, 1, 'y'); chEye(c, W * 0.62, H * 0.18, 1, 'y'); return c; },
-  fire(W, H) { const c = mpMk(W, H); chBody(c, W / 2, H * 0.58, W * 0.38, H * 0.36, {});
-    for (const [fx, h] of [[0.3, 10], [0.45, 14], [0.58, 12], [0.72, 9]]) for (let k = 0; k < h; k++) { const w = Math.max(0, Math.round((h - k) / 5)); for (let i = -w; i <= w; i++) mpSet(c, W * fx + i, H * 0.24 - k, k < h * 0.4 ? 'y' : k < h * 0.75 ? 'o' : 'O'); }
-    for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j <= 14) mpSet(c, W / 2 + i, H * 0.58 + j, Math.abs(i) + Math.abs(j) < 3 ? 'Z' : 'y'); return c; },
+  brute(W, H) { const c = gpTorso(W, H, { belly: 0.75, ribs: 0.2, hunch: 2 }); mpLine(c, 3, 8, W - 5, H * 0.55, 'k'); mpLine(c, 3, 9, W - 5, H * 0.55 + 1, 'k'); return c; },
+  beast(W, H) { const c = gpTorso(W, H, { belly: 0.1, ribs: 0.9, hunch: 2.2 }); chFur(c, 2, 3); return c; },
+  reptile(W, H) { const c = gpTorso(W, H, { belly: 0.05, ribs: 0.4, hunch: 1.2 }); for (let y = 8; y < H - 6; y += 4) { mpSet(c, 2, y, 'R'); mpSet(c, 1, y - 1, 'R'); mpSet(c, 2, y - 1, 'R'); } chStripes(c, Math.round(H * 0.5), H - 7, 3, '2'); return c; },
+  demon(W, H) { const c = gpTorso(W, H, { belly: 0.3, ribs: 0.6, hunch: 1.6 }); chHorn(c, 4, 9, -1, 4); chHorn(c, W - 5, 9, 1, 4); return c; },
+  insect(W, H) { const c = gpTorso(W, H, { belly: 0.4, ribs: 0, hunch: 1 }); chStripes(c, 6, H - 5, 4, '1'); for (let x = 3; x < W - 3; x += 5) mpSet(c, x, H - 4, 'w'); return c; },
+  eldritch(W, H) { const c = gpTorso(W, H, { belly: 0.5, ribs: 0.1, hunch: 1.2 }); chFringe(c, H - 9); chEye(c, W * 0.5, H * 0.42, 3, 'v'); return c; },
+  undead(W, H) { return gpTorso(W, H, { belly: 0.05, ribs: 1, hunch: 1.8 }); },
+  fire(W, H) { const c = gpTorso(W, H, { belly: 0.3, ribs: 0.3, hunch: 1.2 }); for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j <= 14) mpSet(c, W / 2 + i, H * 0.4 + j, Math.abs(i) + Math.abs(j) < 3 ? 'Z' : 'y'); return c; },
+};
+// 머리: 파츠 모양(칸 마스크)을 둥글게 깎아 한 덩어리로 채우고 얼굴을 얹는다
+function chHeadBase(shape, size) {
+  const rows = shape ? shape : Array.from({ length: size[1] }, () => 'X'.repeat(size[0]));
+  const cw = rows[0].length, ch = rows.length, W = cw * 15, H = ch * 15, c = mpMk(W, H);
+  const inM = (x, y) => x >= 0 && y >= 0 && x < W && y < H && rows[(y / 15) | 0][(x / 15) | 0] === 'X';
+  const keep = new Set(); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (inM(x, y)) keep.add(y * W + x);
+  for (let pass = 0; pass < 5; pass++) { const snap = new Set(keep), del = []; for (const k of snap) { const x = k % W, y = (k / W) | 0; let n = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (snap.has((y + j) * W + x + i)) n++; if (n < 6) del.push(k); } for (const k of del) keep.delete(k); }
+  let sx = 0, sy = 0, mx = 99, Mx = 0, my = 99, My = 0; for (const k of keep) { const x = k % W, y = (k / W) | 0; sx += x; sy += y; mx = Math.min(mx, x); Mx = Math.max(Mx, x); my = Math.min(my, y); My = Math.max(My, y); }
+  // 얼굴 자리 = 가장자리에서 가장 먼 점(칸 마스크가 ㄱ자여도 몸통 가운데에 얼굴이 놓인다)
+  const edge = []; for (const k of keep) { const x = k % W, y = (k / W) | 0; if (!keep.has(k - 1) || !keep.has(k + 1) || !keep.has(k - W) || !keep.has(k + W)) edge.push([x, y]); }
+  let cx = 0, cy = 0, best = -1; for (const k of keep) { const x = k % W, y = (k / W) | 0; let d = 99; for (const [ex, ey] of edge) { const dd = Math.hypot(ex - x, ey - y); if (dd < d) d = dd; } if (d > best) { best = d; cx = x; cy = y; } }
+  for (const k of keep) { const x = k % W, y = (k / W) | 0, u = ((x - cx) / (Mx - mx + 1)) * 1.6 + ((y - cy) / (My - my + 1)) * 1.1; mpSet(c, x, y, u < -0.5 ? '4' : u > 0.38 ? '2' : '3'); }
+  return { c, W, H, cx, cy, bw: Math.min(Mx - mx + 1, Math.round(best * 2.4)), bh: My - my + 1, mx, Mx, my, My: My };
+}
+const CH_HEAD = {
+  orc(h) { const { c, cx, cy, bw } = h; const s = bw * 0.2; mpLine(c, cx - s * 1.8, cy - 3, cx - 1, cy - 1, 'k'); mpLine(c, cx + s * 1.8, cy - 3, cx + 1, cy - 1, 'k'); chEye(c, cx - s, cy - 3, 2, 'y'); chEye(c, cx + s, cy - 3, 2, 'y'); chMaw(c, cx, cy + 6, bw * 0.3, 5, { teeth: 4, tusk: 3 }); },
+  beast(h) { const { c, cx, cy, bw, my } = h; const s = bw * 0.22; chEye(c, cx - s, cy - 1, 2, 'r', true); chEye(c, cx + s, cy - 1, 2, 'r', true); chMaw(c, cx, cy + 5, bw * 0.28, 4.5, { teeth: 5 }); chHorn(c, cx - bw * 0.36, my + 4, -1, 5); chHorn(c, cx + bw * 0.36, my + 4, 1, 5); chFur(c, 3, 2); },
+  reptile(h) { const { c, cx, cy, bw } = h; const s = bw * 0.2; chEye(c, cx - s, cy - 1, 2, 'y', true); chEye(c, cx + s, cy - 1, 2, 'y', true); mpLine(c, cx - bw * 0.25, cy + 4, cx + bw * 0.25, cy + 4, 'k'); for (let i = -2; i <= 2; i++) mpSet(c, cx + i * 3, cy + 5, 'w'); mpSet(c, cx - 1, cy + 1, 'k'); mpSet(c, cx + 1, cy + 1, 'k'); },
+  demon(h) { const { c, cx, cy, bw, my } = h; chHorn(c, cx - bw * 0.3, my + 4, -1, 7); chHorn(c, cx + bw * 0.3, my + 4, 1, 7); chEye(c, cx, cy - 1, 3, 'r'); chMaw(c, cx, cy + 6, bw * 0.28, 4, { teeth: 5, tongue: false }); },
+  insect(h) { const { c, cx, cy, bw } = h; for (const [dx, dy, r] of [[-5, -2, 2], [5, -2, 2], [0, -4, 1], [-2, 1, 1], [2, 1, 1]]) chEye(c, cx + dx, cy + dy, r, 'r'); for (const sg of [-1, 1]) { mpLine(c, cx + sg * 3, cy + 5, cx + sg * 5, cy + 9, 'w'); mpLine(c, cx + sg * 4, cy + 5, cx + sg * 6, cy + 8, 'n'); } },
+  eldritch(h) { const { c, cx, cy, bw, My } = h; chEye(c, cx - bw * 0.2, cy - 1, 2, 'v'); chEye(c, cx + bw * 0.2, cy - 1, 2, 'v'); for (let i = -3; i <= 3; i++) for (let k = 0; k < 5 + (Math.abs(i) % 2) * 2; k++) mpSet(c, cx + i * 2, cy + 4 + k, k % 3 === 2 ? '2' : '3'); },
+  undead(h) { const { c, cx, cy, bw } = h; for (const sg of [-1, 1]) { for (let j = -2; j <= 2; j++) for (let i = -1; i <= 1; i++) mpSet(c, cx + sg * bw * 0.2 + i, cy - 2 + j, '1'); mpSet(c, cx + sg * bw * 0.2, cy - 2, 'y'); } chMaw(c, cx, cy + 6, bw * 0.24, 5, { teeth: 4, tongue: false }); },
+  fire(h) { const { c, cx, cy, bw, my } = h; for (const [dx, hh] of [[-6, 7], [-2, 11], [3, 9], [7, 6]]) for (let k = 0; k < hh; k++) { const w = Math.max(0, Math.round((hh - k) / 4)); for (let i = -w; i <= w; i++) mpSet(c, cx + dx + i, my + 2 - k, k < hh * 0.4 ? 'y' : k < hh * 0.75 ? 'o' : 'O'); } chEye(c, cx - bw * 0.2, cy, 2, 'y'); chEye(c, cx + bw * 0.2, cy, 2, 'y'); chMaw(c, cx, cy + 5, bw * 0.26, 4, { teeth: 4, tongue: false }); },
 };
 const CH_LIMB = { // 가늘고 긴 팔다리, 계열마다 굵기·발톱만 다르게
   brute: { thick: 1.1, finger: 4, clawLen: 2 }, beast: { thick: 0.95, finger: 5, clawLen: 3 }, reptile: { thick: 0.8, finger: 5.5, clawLen: 3 },
@@ -89,6 +104,9 @@ function chPincer(H) { // 전갈 집게팔: 마디 둘 + 두 갈래 집게
   return c;
 }
 
+const CH_HEADS = [['orc_head', null, [2, 2], 'orc'], ['manticore_head', ['.XX', 'XX.'], 0, 'beast'], ['lizard_head', ['.X', '.X', 'XX'], 0, 'reptile'], ['imp_head', ['.X', '.X', 'XX'], 0, 'demon'],
+  ['scorpion_head', ['XXX', '.X.'], 0, 'insect'], ['kraken_head', ['.X', '.X', 'XX'], 0, 'eldritch'], ['ghoul_head', ['XXX', '.X.'], 0, 'undead'], ['ifrit_head', null, [2, 2], 'fire']];
+function chHead(shape, size, fam) { const h = chHeadBase(shape, size); CH_HEAD[fam](h); return h.c; }
 export const CHARS = (() => {
   const G = {}, P = (id, c) => { G[id] = mpRows(c); };
   P('orc_torso', CH_TORSO.brute(30, 30)); P('orc_arm', gpArm(45, CH_LIMB.brute)); P('orc_leg', gpLeg(45, CH_LIMB.brute));
@@ -99,5 +117,6 @@ export const CHARS = (() => {
   P('kraken_torso', CH_TORSO.eldritch(45, 45)); P('kraken_arm', chTentacle(60)); P('kraken_leg', chTentacle(45));
   P('ghoul_torso', CH_TORSO.undead(30, 45)); P('ghoul_arm', gpArm(45, CH_LIMB.undead)); P('ghoul_leg', gpLeg(45, CH_LIMB.undead));
   P('ifrit_torso', CH_TORSO.fire(30, 45)); P('ifrit_arm', gpArm(60, CH_LIMB.fire)); P('ifrit_leg', gpLeg(45, CH_LIMB.fire));
+  for (const [id, shape, size, fam] of CH_HEADS) P(id, chHead(shape, size, fam));
   return G;
 })();

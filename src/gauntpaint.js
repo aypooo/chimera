@@ -140,7 +140,7 @@ function gpTorso(W, H, o = {}) {
   return c;
 }
 
-export { gpArm, gpLeg, gpTube, gpDigit };
+export { gpArm, gpLeg, gpTube, gpDigit, gpTorso };
 export const GAUNT = (() => {
   const G = {}, out = (c) => mpRows(c);
   // 인간(꿰맨 시체): 마르고 갈비가 드러남, 붕대 허리천
