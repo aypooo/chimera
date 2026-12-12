@@ -167,7 +167,7 @@ export function tuneAll() {
   {
     const KEEP_DOT = { skeleton: 'bleed', ghoul: 'bleed', imp: 'venom', manticore: 'venom', ratman: 'venom', wyvern: 'venom' };
     const REGEN_DROP_REGEN = new Set(['ratman']); // 재생 대신 독이 컨셉인 종족은 재생을 뺀다
-    const PROTECT = { gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
+    const PROTECT = { manticore: ['frenzy'], cyclops: ['sure'], ifrit: ['ignite'], shoggoth: ['arcane'], arachne: ['venom'], basilisk: ['hardened'], gnoll: ['keen'], pixie: ['quicken'], scorpion: ['pierce'], ogre: ['stun'], griffin: ['hunter'], troll: ['clot'], treant: ['spiked'], illithid: ['spellpierce'], hydra: ['antidote'], behemoth: ['tenacity'], asura: ['execution'], titan: ['steadfast'] };
     const DROP_ORDER = ['arcane', 'quicken', 'hunter', 'keen', 'execution', 'spellpierce', 'coldblood', 'sure', 'steadfast', 'stun', 'tenacity', 'clot', 'antidote', 'pierce', 'agile', 'frenzy'];
     const rm = (list, race, x) => { for (const d of list) if (d.race === race && (d.traits || []).includes(x)) d.traits = d.traits.filter((y) => y !== x); };
     const units = Object.values(en.units), pl = Object.values(parts);
@@ -191,10 +191,18 @@ export function tuneAll() {
   { const SPEC = { // 랭크가 낮으면 특성 파츠 1개(종족 많이), C는 1~2개, A·S는 3개 다
       gnoll: ['keen', ['arm']], pixie: ['quicken', ['head']], scorpion: ['pierce', ['arm']], ogre: ['stun', ['head']], griffin: ['hunter', ['arm']],
       troll: ['clot', ['torso', 'leg']],
-      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', ['head', 'torso', 'leg']], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']] };
+      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', ['head', 'torso', 'leg']], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']],
+      manticore: ['frenzy', ['head', 'arm']], cyclops: ['sure', ['head', 'arm']], ifrit: ['ignite', ['head', 'arm']], shoggoth: ['arcane', ['head', 'torso']], arachne: ['venom', ['arm', 'head']], basilisk: ['hardened', ['torso', 'head']] }; // B랭크는 2개
     for (const [race, [tr, slots]] of Object.entries(SPEC)) {
       for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
+    } }
+  // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
+  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'torso']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
+    for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
+      const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot);
+      if (L.some((x) => (x.traits || []).includes(tr))) continue;
+      const p = L.find((x) => (x.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr];
     } }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;

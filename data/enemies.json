@@ -1869,7 +1869,8 @@
         "spi": 2
       },
       "traits": [
-        "venom"
+        "venom",
+        "frenzy"
       ],
       "skills": [
         {
@@ -1904,7 +1905,8 @@
       },
       "traits": [
         "venom",
-        "hardened"
+        "hardened",
+        "frenzy"
       ],
       "skills": [
         {
@@ -3439,7 +3441,8 @@
         "spi": 1
       },
       "traits": [
-        "frenzy"
+        "frenzy",
+        "sure"
       ],
       "skills": [
         {
@@ -3472,7 +3475,8 @@
       },
       "traits": [
         "frenzy",
-        "hardened"
+        "hardened",
+        "sure"
       ],
       "skills": [
         {
@@ -3521,7 +3525,8 @@
       },
       "traits": [
         "frenzy",
-        "hardened"
+        "hardened",
+        "sure"
       ],
       "skills": [
         {
@@ -3571,7 +3576,8 @@
       "traits": [
         "frenzy",
         "hardened",
-        "tenacity"
+        "tenacity",
+        "sure"
       ],
       "skills": [
         {
@@ -6921,7 +6927,8 @@
       "traits": [
         "regen",
         "frenzy",
-        "antidote"
+        "antidote",
+        "arcane"
       ],
       "skills": [
         {
@@ -6950,7 +6957,8 @@
       "traits": [
         "regen",
         "frenzy",
-        "antidote"
+        "antidote",
+        "arcane"
       ],
       "skills": [
         {
@@ -6990,7 +6998,8 @@
         "regen",
         "frenzy",
         "antidote",
-        "spiked"
+        "spiked",
+        "arcane"
       ],
       "skills": [
         {
@@ -7031,7 +7040,8 @@
         "frenzy",
         "antidote",
         "spiked",
-        "tenacity"
+        "tenacity",
+        "arcane"
       ],
       "skills": [
         {

@@ -1139,7 +1139,8 @@
       "int": -2
     },
     "traits": [
-      "hardened"
+      "hardened",
+      "steadfast"
     ],
     "sockets": {
       "type": "torso",
@@ -1164,7 +1165,9 @@
       "agi": -1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "steadfast"
+    ],
     "grade": "elite",
     "rank": "C",
     "core": true,
@@ -1277,7 +1280,8 @@
       "vit": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "frenzy"
     ],
     "skill": {
       "name": "포효",
@@ -2045,7 +2049,8 @@
   },
   "ghoul_claw": {
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "frenzy"
     ],
     "name": "구울 손톱팔",
     "race": "ghoul",
@@ -2290,7 +2295,8 @@
   },
   "troll_torso": {
     "traits": [
-      "clot"
+      "clot",
+      "tenacity"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -2687,7 +2693,8 @@
     "rank": "B",
     "core": true,
     "traits": [
-      "pierce"
+      "pierce",
+      "sure"
     ],
     "rectSize": [
       2,
@@ -3196,7 +3203,9 @@
     "core": true
   },
   "slime_torso": {
-    "traits": [],
+    "traits": [
+      "antidote"
+    ],
     "name": "슬라임 몸통",
     "race": "slime",
     "slot": "torso",
@@ -3393,7 +3402,8 @@
   },
   "manticore_arm": {
     "traits": [
-      "pierce"
+      "pierce",
+      "frenzy"
     ],
     "name": "맨티코어 앞발",
     "race": "manticore",
@@ -6203,7 +6213,9 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "arcane"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6227,7 +6239,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "arcane"
     ],
     "grade": "normal",
     "rank": "B",
@@ -6393,7 +6406,8 @@
       "str": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "venom"
     ],
     "grade": "normal",
     "rank": "B",
@@ -6515,7 +6529,9 @@
       "str": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "hardened"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6539,7 +6555,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "hardened"
     ],
     "grade": "normal",
     "rank": "B",
