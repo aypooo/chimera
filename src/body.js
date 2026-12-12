@@ -659,7 +659,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, traits, skills, bl, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus };
+  return { stats, ...c, traits, skills, bl, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: traits.undead ? (D.traits.undead?.heal ?? 50) / 100 : 1 };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
@@ -678,7 +678,7 @@ export function bloodlineState(D, id, races) {
   const kinds = Object.values(races || {}).filter((n) => n > 0).length; // 작동 중인 파츠(장기 포함)의 서로 다른 종족 수
   let adapt = 0;
   for (const [at, v] of B.adapt || []) if (kinds >= at) adapt = v;
-  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), healMult: B.healMult ?? 1, burst: B.burst || null, lowHp: B.lowHp || null };
+  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), burst: B.burst || null, lowHp: B.lowHp || null };
 }
 // 혈통 설명 줄(숫자는 설정값에서 만든다 — 숨은 보정 없음)
 export function bloodlineLines(D, id) {
@@ -692,7 +692,6 @@ export function bloodlineLines(D, id) {
   if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);
   if (B.tenacity) L.push(`불굴 ${B.tenacity}중첩 기본 보유 (전투마다 1회 치명상을 체력 1로 버팀)`);
   if (B.magicDmg) L.push(`주는 마법 피해 +${pc(B.magicDmg)}`);
-  if (B.healMult != null && B.healMult !== 1) L.push(`회복 효과 -${Math.round((1 - B.healMult) * 100)}% (흡혈·재생·전투 후 회복·물약. 층 클리어 완전 회복은 그대로)`);
   if (B.hpMult) L.push(`최대 체력 -${Math.round((1 - B.hpMult) * 100)}%`);
   return L;
 }

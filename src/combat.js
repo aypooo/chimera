@@ -233,7 +233,6 @@ export class Battle {
     const ign = Math.min(0.6, (s.pierce || 0) + (magic ? Math.min(nb('spellpierce'), this.T.spellpierce.max) * this.T.spellpierce.pct : Math.min(nb('pierce'), this.T.pierce.max) * this.T.pierce.pct) / 100);
     dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - fz(t)) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
-    if (magic && t.traits.undead) dmg *= 1 - Math.min(0.6, (t.traits.undead * (this.T.undead.pct || 0)) / 100); // 언데드: 마법 피해 감소
     if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
     dmg = Math.max(1, Math.round(dmg));
     { const R = this.sk(a, s); R.hits++; R.dmg += dmg; if (crit) R.crit++; if (dmg > R.max) R.max = dmg; }
@@ -269,7 +268,7 @@ export class Battle {
   }
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
-  resistOf(u, trait) { return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
+  resistOf(u, trait) { if (u.traits.undead && (trait === 'antidote' || trait === 'clot' || trait === 'coldblood')) return 1; /* 언데드: 독·출혈·흡혈 면역 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
   // 기절: 멈추지 않는다. 충전 중이던 스킬의 쿨타임만 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성은 이 효과를 막을 확률(중첩 3이면 면역).
   stunUnit(t) {
     if (t.dead) return;
@@ -310,7 +309,7 @@ export class Battle {
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
   heal(u, amt, kind = 'regen') {
     if (u.dead || amt <= 0) return;
-    amt *= (this.mods.healMult || 1) * (u.bl?.healMult ?? 1); // 혈통(스켈레톤): 회복 효과 감소
+    amt *= (this.mods.healMult || 1) * (u.traits.undead ? (this.T.undead.heal ?? 50) / 100 : 1); // 언데드: 받는 회복 감소(중첩 무관)
     const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
     u.hp += gain;
     if (gain <= 0) return;

@@ -1702,7 +1702,6 @@
     "skeleton": {
       "name": "뼈의 몸",
       "magicDmg": 0.15,
-      "healMult": 0.5,
       "hpMult": 0.9
     }
   }

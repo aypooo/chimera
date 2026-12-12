@@ -36,7 +36,7 @@ export function tuneAll() {
   tr.hardened.pct = 5;
   tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
   tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
-  tr.undead = { name: '언데드', desc: '마법 피해 -{pct}% (중첩당, 최대 60%)', pct: 10 };
+  tr.undead = { name: '언데드', desc: '독·출혈 면역, 이 몸을 흡혈로 공격해도 상대가 회복하지 못함, 받는 모든 회복 -{heal}% (중첩돼도 수치는 같음)', heal: 50 };
   delete tr.stun.dur;
 
   // ---- 파츠 ----

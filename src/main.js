@@ -313,7 +313,7 @@ function endBattle() {
   S.report = b.report();
   if (b.result === 'lose') { S.phase = 'gameover'; S.battle = null; render(); return; }
   const hpEnd = Math.max(1, Math.round(b.player.hp));
-  S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0)) * (p.bl?.healMult ?? 1)));
+  S.wounds = Math.max(0, p.maxHp - hpEnd - Math.round(p.maxHp * ((D.config.postBattleHealPct || 0) + (p.healBonus || 0)) * (p.healTaken ?? 1)));
   S.lastBattle = { hpEnd, healed: p.maxHp - S.wounds - hpEnd };
   applyPartDamage(b.player);
   S.fightIndex++;
@@ -765,7 +765,7 @@ function takeReward(i) {
     // 폰: 파츠를 쥔 채 장비창 화면으로 전환(취소하면 다시 선택 화면). 튜토리얼은 기존 흐름(스크롤)을 쓴다
     if (isNarrow() && !S.tutRun) { S.focus = 'body'; focusJump = true; }
   } else {
-    const heal = Math.round(profile().maxHp * D.config.potionHealPct * (profile().bl?.healMult ?? 1));
+    const heal = Math.round(profile().maxHp * D.config.potionHealPct * (profile().healTaken ?? 1));
     S.rewardOut = { i, kind: 'potion', snap };
     S.wounds = Math.max(0, S.wounds - heal);
     toast('물약을 마셨어요');
