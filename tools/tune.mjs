@@ -36,14 +36,14 @@ export function tuneAll() {
   tr.hardened.pct = 5;
   tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
   tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
-  tr.undead = { name: '언데드', desc: '독·출혈 면역, 이 몸을 흡혈로 공격해도 상대가 회복하지 못함, 받는 모든 회복 -{heal}% (중첩돼도 수치는 같음)', heal: 50 };
+  delete tr.undead; // 언데드 트레잇 삭제(12/12): 독·출혈 내성은 스켈레톤 종족 보너스(파츠 수)로
   delete tr.stun.dur;
 
   // ---- 파츠 ----
   const byRace = {};
   for (const [id, d] of Object.entries(parts)) { if (d && typeof d === 'object' && d.slot) (byRace[d.race || '?'] ||= []).push(id); }
   // 스켈레톤 몸통에도 언데드
-  if (parts.bone_ribcage && !parts.bone_ribcage.traits.includes('undead')) { parts.bone_ribcage.traits.push('undead'); log.push('bone_ribcage +undead'); }
+  // (스켈레톤 몸통 언데드 부여는 삭제)
   // 재생은 내장에만
   for (const [race, ids] of Object.entries(byRace)) {
     const organs = ids.filter((i) => parts[i].slot === 'organ');
@@ -192,7 +192,15 @@ export function tuneAll() {
     P('worldtree_leg', (p) => { setRect(p, 1, 5); p.traits = ['spiked']; });
     P('worldtree_heart', (p) => { p.traits = ['antidote', 'spiked']; });
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
-    P('bone_ribcage', (p) => { p.traits = ['undead', 'barrier']; }); // 스켈레톤 몸통: 가시 대신 배리어(파츠당 특성 2개 이하)
+    P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; }); // 스켈레톤 몸통: 가시 + 배리어
+    const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
+    cfg.undeadRaces = [...UND];
+    for (const d of Object.values(parts)) if (d && Array.isArray(d.traits)) d.traits = d.traits.filter((t) => t !== 'undead');
+    for (const u of Object.values(en.units)) if (Array.isArray(u.traits)) u.traits = u.traits.filter((t) => t !== 'undead');
+    cfg.raceBonus.skeleton = [ // 스켈레톤(뼈) 파츠 수 단계: 독·출혈 내성은 플레이어에게만 적용
+      { at: 2, dotResist: 0.5, text: '독·출혈 피해 -50%' },
+      { at: 4, dotImmune: true, text: '독·출혈 면역' },
+    ];
     // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
     for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'skull_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
     for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성

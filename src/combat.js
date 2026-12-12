@@ -268,7 +268,7 @@ export class Battle {
   }
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
-  resistOf(u, trait) { if (u.traits.undead && (trait === 'antidote' || trait === 'clot' || trait === 'coldblood')) return 1; /* 언데드: 독·출혈·흡혈 면역 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
+  resistOf(u, trait) { if (u.dotRes && (trait === 'antidote' || trait === 'clot')) return Math.max(u.dotRes, Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100)); /* 스켈레톤 종족 보너스: 독·출혈 내성 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
   // 기절: 멈추지 않는다. 충전 중이던 스킬의 쿨타임만 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성은 이 효과를 막을 확률(중첩 3이면 면역).
   stunUnit(t) {
     if (t.dead) return;
@@ -309,7 +309,7 @@ export class Battle {
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
   heal(u, amt, kind = 'regen') {
     if (u.dead || amt <= 0) return;
-    amt *= (this.mods.healMult || 1) * (u.traits.undead ? (this.T.undead.heal ?? 50) / 100 : 1); // 언데드: 받는 회복 감소(중첩 무관)
+    amt *= (this.mods.healMult || 1) * (u.bl?.healMult ?? 1); // 혈통(스켈레톤): 회복 효과 감소
     const gain = Math.min(u.maxHp, u.hp + amt) - u.hp;
     u.hp += gain;
     if (gain <= 0) return;
@@ -404,7 +404,7 @@ export class Battle {
       if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
     }
     if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 / 2 * dt); // 2초당 pct%
-    if (u.traits.undead && this.mods.undeadRegenPct) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
+    if (this.mods.undeadRegenPct && (this.cfg.undeadRaces || []).includes(u.race)) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
   }
 
   checkEnd() {

@@ -434,7 +434,7 @@
       "str": -1
     },
     "traits": [
-      "undead",
+      "spiked",
       "barrier"
     ],
     "sockets": {
@@ -458,8 +458,7 @@
       "dur": -1
     },
     "traits": [
-      "coldblood",
-      "undead"
+      "coldblood"
     ],
     "grade": "normal",
     "rank": "D",
@@ -478,8 +477,7 @@
       "vit": 1
     },
     "traits": [
-      "hardened",
-      "undead"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "D",
@@ -1443,7 +1441,6 @@
   },
   "skull_ember": {
     "traits": [
-      "undead",
       "arcane"
     ],
     "name": "해골 혼불",
@@ -2122,9 +2119,7 @@
     ]
   },
   "ghoul_torso": {
-    "traits": [
-      "undead"
-    ],
+    "traits": [],
     "name": "구울 몸통",
     "race": "ghoul",
     "slot": "torso",
@@ -2165,9 +2160,7 @@
     "core": false
   },
   "ghoul_brain": {
-    "traits": [
-      "undead"
-    ],
+    "traits": [],
     "name": "구울 뇌",
     "race": "ghoul",
     "slot": "organ",

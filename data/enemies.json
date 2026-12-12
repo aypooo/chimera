@@ -1005,9 +1005,7 @@
         "dur": 4,
         "spi": 4
       },
-      "traits": [
-        "undead"
-      ],
+      "traits": [],
       "skills": [
         {
           "name": "뼈 가시",
@@ -1039,7 +1037,6 @@
         "spi": 4
       },
       "traits": [
-        "undead",
         "tenacity"
       ],
       "skills": [
@@ -1523,7 +1520,6 @@
         "spi": 4
       },
       "traits": [
-        "undead",
         "tenacity"
       ],
       "skills": [
@@ -2604,8 +2600,7 @@
         "spi": 3
       },
       "traits": [
-        "lifesteal",
-        "undead"
+        "lifesteal"
       ],
       "skills": [
         {
@@ -2656,7 +2651,6 @@
       },
       "traits": [
         "lifesteal",
-        "undead",
         "frenzy"
       ],
       "skills": [
@@ -2708,7 +2702,6 @@
       },
       "traits": [
         "lifesteal",
-        "undead",
         "frenzy"
       ],
       "skills": [
@@ -3209,7 +3202,6 @@
         "spi": 4
       },
       "traits": [
-        "undead",
         "tenacity"
       ],
       "skills": [
@@ -6432,7 +6424,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "agile",
         "quicken"
       ],
@@ -6460,7 +6451,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "agile",
         "quicken",
         "venom"
@@ -6505,7 +6495,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "agile",
         "quicken",
         "venom"
@@ -6550,7 +6539,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "agile",
         "quicken",
         "venom",
@@ -8077,7 +8065,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "lifesteal"
       ],
       "skills": [
@@ -8116,7 +8103,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "lifesteal",
         "tenacity"
       ],
@@ -8495,7 +8481,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "regen",
         "arcane",
         "spellpierce",
@@ -8543,7 +8528,6 @@
       "tier": "normal",
       "stats": {},
       "traits": [
-        "undead",
         "regen",
         "arcane",
         "spellpierce",

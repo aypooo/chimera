@@ -352,14 +352,13 @@
     "skeleton": [
       {
         "at": 2,
-        "def": 1.12,
-        "text": "방어 +12%"
+        "dotResist": 0.5,
+        "text": "독·출혈 피해 -50%"
       },
       {
         "at": 4,
-        "matk": 1.08,
-        "mdef": 1.12,
-        "text": "마법 피해 +8%, 마방 +12%"
+        "dotImmune": true,
+        "text": "독·출혈 면역"
       }
     ],
     "insect": [
@@ -1702,7 +1701,15 @@
     "skeleton": {
       "name": "뼈의 몸",
       "magicDmg": 0.15,
-      "hpMult": 0.9
+      "hpMult": 0.9,
+      "healMult": 0.5
     }
-  }
+  },
+  "undeadRaces": [
+    "skeleton",
+    "ghoul",
+    "specter",
+    "vampire",
+    "lich"
+  ]
 }
