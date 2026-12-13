@@ -237,9 +237,7 @@
     "stats": {
       "vit": 1
     },
-    "traits": [
-      "scout"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -796,10 +794,7 @@
       "int": 5,
       "vit": -1
     },
-    "traits": [
-      "scout",
-      "scout"
-    ],
+    "traits": [],
     "skill": {
       "name": "괴성",
       "type": "magic",
@@ -1529,6 +1524,7 @@
   },
   "harpy_eye": {
     "traits": [
+      "scout",
       "scout"
     ],
     "name": "하피 매눈",
@@ -6336,8 +6332,7 @@
       "agi": -1
     },
     "traits": [
-      "fear",
-      "scout"
+      "fear"
     ],
     "grade": "normal",
     "rank": "C",
@@ -6448,7 +6443,9 @@
     "stats": {
       "int": 3
     },
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "grade": "elite",
     "rank": "C",
     "core": true,

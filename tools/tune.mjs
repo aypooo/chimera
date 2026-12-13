@@ -278,8 +278,12 @@ export function tuneAll() {
     P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
-    P('harpy_head', (p) => { p.traits = ['scout', 'scout']; });
-    P('specter_head', (p) => { p.traits = ['fear', 'scout']; }); // 12/13 도감 댓글: 공포는 머리, 주문 가속은 팔
+    // 12/13 도감 댓글: 정찰은 머리 소켓 장기에만 — 몸통 장기(고블린 심장)·머리 파츠에서 제거, 하피 눈 2중첩, 스펙터 뇌에 1중첩
+    P('goblin_heart', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'scout'); });
+    P('harpy_eye', (p) => { p.traits = ['scout', 'scout']; });
+    P('specter_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'scout'])]; });
+    P('harpy_head', (p) => { p.traits = []; });
+    P('specter_head', (p) => { p.traits = ['fear']; }); // 12/13 도감 댓글: 공포는 머리, 주문 가속은 팔
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
     P('lich_arm', (p) => { p.traits = ['arcane']; });
