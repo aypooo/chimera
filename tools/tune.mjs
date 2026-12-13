@@ -274,7 +274,14 @@ export function tuneAll() {
     P('goblin_hand', (p) => { p.stats = { ...p.stats, agi: 2 }; }); // 고블린 손 민첩 3→2(맹독을 빼면 스킬 계수 하향이 풀려 오히려 세져서 맹독은 유지)
     cfg.raceBonus.goblin = [{ at: 2, eva: 3, text: '회피 +3' }, { at: 4, speed: 1.05, atk: 1.03, text: '속도 +5%, 물리 피해 +3%' }]; // 회피 +5→+3, 속도 +8→+5%, 물리 +6→+3%
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; });
-    P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; }); // 12/13 도감 댓글: 건강 4→3·내구 4→3, 지능 +2(합 유지) // 스켈레톤 몸통: 가시 + 배리어
+    P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
+    // 12/13 도감 댓글: 오크 힘·건강 -1씩, 민첩 +2(팔 -1→0, 다리 +1) — 합 유지
+    P('orc_head', (p) => { p.stats = { str: 4, int: -1 }; });
+    P('orc_torso', (p) => { p.stats = { vit: 3, dur: 2, int: -1 }; });
+    P('orc_arm', (p) => { p.stats = { str: 3, vit: 2, agi: 0 }; });
+    P('orc_leg', (p) => { p.stats = { vit: 3, agi: 1 }; });
+    // 12/13 도감 댓글: 인간 보너스 단계 3/6→2/4(다른 종족과 동일), 단계가 빨라진 만큼 수치 하향(회복 +10→+7%p, 방어·마방 +10→+7%)
+    cfg.raceBonus.human = [{ at: 2, heal: 0.07, text: '전투 후 회복 +7%p' }, { at: 4, def: 1.07, mdef: 1.07, text: '방어 +7%, 마방 +7%' }]; // 12/13 도감 댓글: 건강 4→3·내구 4→3, 지능 +2(합 유지) // 스켈레톤 몸통: 가시 + 배리어
     const UND = new Set(['skeleton', 'ghoul', 'specter', 'vampire', 'lich']); // 예전 언데드 특성 종족(무덤 환경의 회복 효과용)
     cfg.undeadRaces = [...UND];
     for (const d of Object.values(parts)) if (d && Array.isArray(d.traits)) d.traits = d.traits.filter((t) => t !== 'undead');
