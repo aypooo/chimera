@@ -184,6 +184,14 @@ export function tuneAll() {
     P('fenrir_torso', (p) => { setRect(p, 2, 4); p.stats = { vit: 6, str: 4, agi: 6, int: -1 }; p.traits = ['nimble']; });
     P('fenrir_leg', (p) => { setShape(p, ['XX', '.X', '.X']); p.traits = ['hardened', 'nimble']; });
     P('fenrir_arm', (p) => { setShape(p, ['XXX', 'X..'], [0, 1, 'left']); p.stats = { str: 5, agi: 6, int: -1 }; p.traits = ['bleed', 'nimble']; });
+    // 12/13 펜리르 능력치 조정(도감 댓글): 민첩 합 33은 전 종족 최고(다음은 뱀파이어 19)라 26으로 줄이고 힘을 +2. 합계는 59→54(S 평균 72보다 낮고, 위력은 날렵함·사냥꾼·출혈 특성에서 나온다)
+    P('fenrir_torso', (p) => { p.stats = { vit: 6, str: 5, agi: 5, int: -1 }; });
+    P('fenrir_head', (p) => { p.stats = { str: 7, agi: 4, int: -1 }; });
+    P('fenrir_arm', (p) => { p.stats = { str: 5, agi: 5, int: -1 }; });
+    P('fenrir_leg', (p) => { p.stats = { agi: 7, vit: 2, int: -1 }; });
+    P('fenrir_brain', (p) => { p.stats = { agi: 5 }; });
+    // 12/13 관통 확산(도감 댓글): 스콜피온 팔 하나뿐이던 관통(방어 12% 무시, 최대 4중첩)을 물리 스킬 팔 4곳에 더 단다. 삼지창(사하긴 D)·발톱(리자드맨 D)·수라의 일격(아수라 A)·용발톱(드래곤 S)
+    for (const id of ['sahagin_arm', 'lizard_arm', 'asura_arm2', 'dragon_arm']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'pierce'])].slice(-2); });
     // 2 리치 머리: 기절 대신 마력 관통, 6 리치 뇌: 주문 가속, 7 리치 몸통: 배리어 특성
     P('lich_head', (p) => { p.traits = ['arcane', 'spellpierce']; });
     P('lich_brain', (p) => { p.traits = ['quicken']; });

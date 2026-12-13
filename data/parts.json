@@ -900,7 +900,8 @@
       "dur": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "pierce"
     ],
     "skill": {
       "name": "발톱",
@@ -4219,7 +4220,8 @@
       "int": -1
     },
     "traits": [
-      "coldblood"
+      "coldblood",
+      "pierce"
     ],
     "grade": "normal",
     "rank": "D",
@@ -8541,7 +8543,9 @@
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "pierce"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -9101,7 +9105,8 @@
       "agi": -1
     },
     "traits": [
-      "fireproof"
+      "fireproof",
+      "pierce"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9777,8 +9782,8 @@
     ],
     "stats": {
       "vit": 6,
-      "str": 4,
-      "agi": 6,
+      "str": 5,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -9802,8 +9807,8 @@
       3
     ],
     "stats": {
-      "str": 6,
-      "agi": 5,
+      "str": 7,
+      "agi": 4,
       "int": -1
     },
     "traits": [
@@ -9847,7 +9852,7 @@
     ],
     "stats": {
       "str": 5,
-      "agi": 6,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -9900,7 +9905,7 @@
       3
     ],
     "stats": {
-      "agi": 8,
+      "agi": 7,
       "vit": 2,
       "int": -1
     },
@@ -9958,7 +9963,7 @@
       1
     ],
     "stats": {
-      "agi": 8
+      "agi": 5
     },
     "traits": [
       "hunter"
