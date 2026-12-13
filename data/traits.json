@@ -18,7 +18,7 @@
   "hardened": {
     "name": "경질화",
     "desc": "받는 피해 -{pct}% (중첩당)",
-    "pct": 5
+    "pct": 10
   },
   "frenzy": {
     "name": "광란",

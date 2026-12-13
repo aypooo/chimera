@@ -33,7 +33,7 @@ export function tuneAll() {
 
   // ---- 특성 ----
   tr.regen = { ...tr.regen, desc: '2초당 최대 체력의 {pct}% 회복 (중첩당, 내장 전용)', pct: 1 };
-  tr.hardened.pct = 5;
+  tr.hardened.pct = 10; // 12/13 도감 댓글 요청: 중첩당 -5% → -10%, 대신 경질화 파츠를 38→19개로 줄임(아래 REMOVE_H). 적 유닛은 모두 1중첩이라 적도 -5%→-10%
   tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
   tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
   delete tr.undead; // 언데드 트레잇 삭제(12/12): 독·출혈 내성은 스켈레톤 종족 보너스(파츠 수)로
@@ -322,6 +322,7 @@ export function tuneAll() {
     } }
   // 12/12 다리 방어형 특성 몰아주기: 다리에는 스킬이 없으니 스킬 귀속이 아닌 방어 특성을 붙인다. 종족이 이미 가진 방어 특성을 우선(컨셉 유지), 없으면 경질화. 컨셉 규칙(종류 5개 이내·흡혈 종족은 혈액 차단 제외·가시는 가시 종족만)을 지킨다.
   {
+    const REMOVE_H = new Set(['goblin_leg', 'bone_marrow', 'harpy_talon', 'dryad_leg', 'lizard_leg', 'gnoll_leg', 'kobold_leg', 'pixie_leg', 'ratman_leg', 'merfolk_leg', 'griffin_leg', 'cockatrice_leg', 'succubus_leg', 'beholder_leg', 'manticore_leg', 'vampire_leg', 'illithid_leg', 'lich_leg', 'fenrir_leg', 'spider_shortleg']); // 12/13 경질화 파츠 줄이기(방어 컨셉 종족 골렘·가고일·오거·바실리스크·거미·아라크네·스콜피온·어보미네이션·레비아탄·아수라만 유지)
     const DEF = ['hardened', 'clot', 'antidote', 'fireproof', 'steadfast', 'spiked', 'tenacity', 'coldblood'];
     for (const race of Object.keys(en.races)) {
       const P = Object.values(parts).filter((d) => d.race === race), legs = P.filter((d) => d.slot === 'leg');
@@ -331,6 +332,7 @@ export function tuneAll() {
       const lifesteal = have.has('lifesteal');
       const ok = (x) => !(x === 'coldblood' && lifesteal) && !(x === 'spiked' && !['treant', 'skeleton', 'golem', 'gargoyle', 'abomination', 'dragon'].includes(race));
       for (const leg of legs) {
+        if (REMOVE_H.has(Object.keys(parts).find((k) => parts[k] === leg))) continue; // 경질화를 뺀 다리에는 다시 채워 넣지 않는다
         if ((leg.traits || []).some((x) => DEF.includes(x))) continue;
         if ((leg.traits || []).filter((y) => !(EXEMPT[race] || []).includes(y)).length >= TRAIT_CAP) continue;
         const room = (x) => kinds.has(x) || kinds.size < 5; // 새 종류를 늘려 5개를 넘기지 않게
@@ -340,6 +342,8 @@ export function tuneAll() {
       }
     }
   }
+  { const RM = ['goblin_leg', 'bone_marrow', 'harpy_talon', 'dryad_leg', 'lizard_leg', 'gnoll_leg', 'kobold_leg', 'pixie_leg', 'ratman_leg', 'merfolk_leg', 'griffin_leg', 'cockatrice_leg', 'succubus_leg', 'beholder_leg', 'manticore_leg', 'vampire_leg', 'illithid_leg', 'lich_leg', 'fenrir_leg', 'spider_shortleg'];
+    for (const id of RM) if (parts[id]) parts[id].traits = (parts[id].traits || []).filter((t) => t !== 'hardened'); }
   // 12/13 불굴: 파츠마다 1회. 쓰면 그 파츠가 손상(내구 1칸)돼 수리 전까지 못 쓴다. 종족당 한 파츠에만 달리고, A·S 종족만 여러 파츠에 달 수 있다(발동 횟수 = 온전한 불굴 파츠 수).
   tr.tenacity.desc = '치명상을 입으면 체력 1로 버틴다(이 파츠마다 1회). 발동하면 이 파츠가 손상(내구 1칸)돼 수리하기 전까지 다시 쓸 수 없다. 종족당 한 파츠에만 달리고, A·S 종족은 여러 파츠에 달려 그만큼 여러 번 버틴다(적은 전투마다 1회)';
   for (const id of ['troll_torso', 'cyclops_torso']) if (parts[id]) parts[id].traits = (parts[id].traits || []).filter((t) => t !== 'tenacity'); // 몸통은 고정이라 플레이어가 못 얻는다. 트롤은 다리로 옮김

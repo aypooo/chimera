@@ -219,7 +219,7 @@
     },
     "traits": [
       "agile",
-      "hardened"
+      "nimble"
     ],
     "grade": "normal",
     "rank": "D",
@@ -517,9 +517,7 @@
     "stats": {
       "vit": 1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -770,7 +768,7 @@
     "core": true,
     "traits": [
       "bleed",
-      "hardened"
+      "nimble"
     ],
     "_shape0": {
       "shape": [
@@ -1864,9 +1862,7 @@
     "core": true
   },
   "dryad_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "드라이어드 뿌리다리",
     "race": "dryad",
     "slot": "leg",
@@ -3620,9 +3616,7 @@
     ]
   },
   "beholder_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "다리 촉수",
     "race": "beholder",
     "slot": "leg",
@@ -3738,9 +3732,7 @@
     "core": true
   },
   "manticore_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "맨티코어 뒷다리",
     "race": "manticore",
     "slot": "leg",
@@ -3822,7 +3814,6 @@
   },
   "spider_shortleg": {
     "traits": [
-      "hardened",
       "nimble"
     ],
     "name": "거미 뒷다리",
@@ -3864,7 +3855,6 @@
   },
   "lizard_leg": {
     "traits": [
-      "hardened",
       "nimble"
     ],
     "name": "리자드맨 짧은 다리",
@@ -4088,9 +4078,7 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4472,7 +4460,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -4621,7 +4608,6 @@
       "str": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -4819,7 +4805,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -5020,9 +5005,7 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5607,7 +5590,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -6024,9 +6006,7 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6237,9 +6217,7 @@
       "int": 2,
       "str": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -8763,9 +8741,7 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8986,8 +8962,7 @@
       "int": -1
     },
     "traits": [
-      "spellpierce",
-      "hardened"
+      "spellpierce"
     ],
     "grade": "normal",
     "rank": "A",
@@ -9747,9 +9722,7 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -9933,7 +9906,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
