@@ -218,6 +218,8 @@ export function tuneAll() {
     P('hydra_heart', (p) => { p.traits = ['antidote', 'antidote']; });
     P('worldtree_heart', (p) => { p.traits = ['antidote', 'antidote']; });
     P('worldtree_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'spiked'])]; }); // 심장에서 밀려난 가시
+    // 12/13 기절 줄이기(도감 댓글): 26곳 → 10곳. 기절은 '때려 눕힘·석화·매혹' 컨셉의 종족에만 남긴다(오거·미노타우로스·타이탄·베히모스 팔·골렘 팔·바실리스크·코카트리스·가고일·서큐버스·나가 머리)
+    for (const id of ['orc_head', 'harpy_head', 'lizard_tail', 'manticore_head', 'naga_tail', 'mycoid_head', 'cyclops_head', 'gnoll_head', 'merfolk_head', 'abomination_head', 'specter_head', 'shoggoth_head', 'arachne_head', 'leviathan_head', 'asura_head', 'illithid_head']) P(id, (p) => { p.traits = (p.traits || []).filter((t) => t !== 'stun'); });
     // 12/13 맨티코어 광란 4곳→2곳(머리·팔 유지, 심장·뇌에서 제거): 심장은 응혈, 뇌는 예리함으로 채움
     P('manticore_heart', (p) => { p.traits = ['clot']; });
     P('manticore_brain', (p) => { p.traits = ['keen']; });

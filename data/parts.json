@@ -294,9 +294,7 @@
       "str": 5,
       "int": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "sockets": {
       "type": "head",
       "count": 1
@@ -794,9 +792,7 @@
       "int": 5,
       "vit": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "skill": {
       "name": "괴성",
       "type": "magic",
@@ -856,9 +852,7 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
@@ -1448,7 +1442,6 @@
       "vit": -1
     },
     "traits": [
-      "stun",
       "frenzy"
     ],
     "skill": {
@@ -1915,7 +1908,6 @@
   },
   "naga_tail": {
     "traits": [
-      "stun",
       "drench"
     ],
     "name": "나가 꼬리",
@@ -2811,9 +2803,7 @@
     "core": false
   },
   "mycoid_head": {
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "name": "마이코니드 갓머리",
     "race": "mycoid",
     "slot": "head",
@@ -2974,8 +2964,7 @@
   },
   "cyclops_head": {
     "traits": [
-      "sure",
-      "stun"
+      "sure"
     ],
     "name": "사이클롭스 머리",
     "race": "cyclops",
@@ -3981,9 +3970,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4933,9 +4920,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5104,9 +5089,7 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6339,7 +6322,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "quicken"
     ],
     "grade": "normal",
@@ -6873,7 +6855,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "arcane"
     ],
     "grade": "normal",
@@ -7064,7 +7045,6 @@
       "str": -1
     },
     "traits": [
-      "stun",
       "venom"
     ],
     "grade": "normal",
@@ -7667,7 +7647,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "keen"
     ],
     "grade": "normal",
@@ -8452,7 +8431,6 @@
       "int": -1
     },
     "traits": [
-      "stun",
       "execution"
     ],
     "grade": "normal",
@@ -8869,7 +8847,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "spellpierce"
     ],
     "grade": "normal",
