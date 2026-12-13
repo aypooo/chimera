@@ -105,6 +105,7 @@ export class Battle {
     let s = u.speed * (this.mods.speedMult || 1);
     s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
     if (u.bl?.burst && this.time < u.bl.burst.sec) s *= 1 + u.bl.burst.speed; // 혈통(고블린 기습): 전투 초반 충전 속도
+    if (u.bl?.rage) s *= 1 + Math.min(u.bl.rage.cap, Math.floor((u.taken || 0) / (u.maxHp * u.bl.rage.step)) * u.bl.rage.speed); // 혈통(오크): 이번 전투에서 받은 피해에 비례해 충전 속도 증가
     if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
     if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 침수: 충전 속도 감소 = 쿨타임이 길어짐
     return s;
@@ -334,6 +335,7 @@ export class Battle {
     }
     { const real = Math.min(amt, Math.max(0, u.hp)); if (u.side === 'player') { this.stats.taken += real; if (cls === 'reflect') this.stats.reflectTaken += real; } else { this.stats.dealt += real; if (cls === 'reflect') this.stats.reflectDealt += real; } }
     u.hp -= amt;
+    if (u.side === 'player' && cls !== 'reflect') u.taken = (u.taken || 0) + Math.max(0, Math.min(amt, u.hp + amt)); // 이번 전투에서 받은 체력 피해(오크 혈통)
     if (u.side === 'player' && cls !== 'dot' && cls !== 'reflect') u.hitsTaken = (u.hitsTaken || 0) + 1; // 파츠 손상 굴림용
     if (!noFloat) this.emit('float', { u, text: Math.round(amt), cls });
     if (u.side === 'player' && u.hp > 0) this.lowHp(u); // 체력이 임계 아래로 처음 내려가면 파츠 손상 기록

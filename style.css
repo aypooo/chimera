@@ -766,3 +766,10 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .blcard .bl-live { margin-left: 8px; padding: 1px 7px; border-radius: 10px; background: #2a2025; color: #aaa; }
 .blcard .bl-live.on { background: #5a2a3a; color: #ffd0dc; font-weight: 700; }
 .blcard .bl-lines { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; color: #d8c8cc; }
+/* 인간 성장: 단련 Lv6·7 */
+.part.lv6 { --lvc: #ff9a4a; } .part.lv7 { --lvc: #ff5a7a; } .sock.lv6 { --lvc: #ff9a4a; } .sock.lv7 { --lvc: #ff5a7a; }
+.part.lv6, .part.lv7 { box-shadow: 0 0 0 2px var(--lvc), 0 0 10px var(--lvc); }
+.part.lv6 .lv, .part.lv7 .lv { background: var(--lvc); color: #101010; text-shadow: none; border-radius: 4px; padding: 0 3px; }
+.part.shaped.lv6, .part.shaped.lv7 { box-shadow: none; }
+.part.shaped.lv6 .pc, .part.shaped.lv7 .pc { border-color: var(--lvc); box-shadow: 0 0 8px var(--lvc); }
+.sock.lv6, .sock.lv7 { border-color: var(--lvc); box-shadow: 0 0 0 2px var(--lvc), 0 0 8px var(--lvc); }

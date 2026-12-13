@@ -5,7 +5,7 @@ import {
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
-  evaEffective, bloodlineLines,
+  evaEffective, bloodlineLines, skillCdMult,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
@@ -188,6 +188,7 @@ function nextFloor() {
 }
 function floorFight() { return S.plan.slice(0, S.step + 1).filter((k) => k === 'fight').length; }
 function stepKind() { return S.plan[S.step]; }
+const maxLv = () => D.config.maxPartLevel + (D.config.bloodlines?.[blOf()]?.levelCap || 0); // 혈통(인간)은 단련 최대 레벨이 더 높다
 const blOf = () => (S && !S.tutRun && !S.startRace && S.race ? S.race : null); // 혈통은 일반 런의 시작 종족에만(튜토리얼·테스트 제외)
 function profile() { return computePlayer(D, S.body, { bloodline: blOf() }); }
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
@@ -363,7 +364,7 @@ function sameKind(p, q) {
 }
 function canAbsorb(p, q) {
   const a = D.parts[p.id], b = D.parts[q.id];
-  return p !== q && a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel;
+  return p !== q && a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < maxLv();
 }
 
 // 몸 판에서 그 자리에 놓으면 몸통에 이어지는지
@@ -431,7 +432,7 @@ function planDrop(g, x, y) {
   const q = occupancy(D, G)[y]?.[x];
   if (!S.held) return null;
   if (q && canAbsorb(S.held, q)) return { type: 'absorb', q };
-  if (q && sameKind(S.held, q) && q.level >= D.config.maxPartLevel) return { type: 'maxed', q }; // 최대 레벨: 교체하지 않는다
+  if (q && sameKind(S.held, q) && q.level >= maxLv()) return { type: 'maxed', q }; // 최대 레벨: 교체하지 않는다
   if (isOrgan(D, S.held) && q) return socketType(D, q) ? { type: 'socket', q } : null; // 장기는 소켓에, 빈 곳이면 바닥에 내려놓기
   // 몸통은 몸통 자리에 놓으면 교체: 몸통 칸이 새 몸통 크기에 맞춰 바뀐다
   if (g === 'body' && D.parts[S.held.id].slot === 'torso') {
@@ -490,7 +491,7 @@ function cellClick(g, x, y) {
     const plan = planDrop(g, x, y);
     if (!plan) { toast(isOrgan(D, S.held) ? '장기는 몸통·머리 파츠의 소켓이나 몸 밖 바닥에 놓아요' : '여기에는 놓을 수 없어요'); return; }
     if (plan.type === 'absorb') { absorbInto(S.held, plan.q); return; }
-    if (plan.type === 'maxed') { toast(`${D.parts[plan.q.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
+    if (plan.type === 'maxed') { toast(`${D.parts[plan.q.id].name}은(는) 이미 최대 레벨(Lv${maxLv()})이라 더 강화할 수 없어요`); return; }
     if (plan.type === 'socket') { socketInsert(plan.q, plan.q.organs.length); return; }
     if (plan.type === 'place') { placeAt(g, S.held, plan.fit); S.held = null; render(); return; }
     if (plan.type === 'torso' || plan.type === 'torso-poor') { swapTorso(S.held, plan.q); return; } // 살점이 모자라도 일단 교체(모자란 칸은 진행할 때 값을 치러야 함)
@@ -609,7 +610,7 @@ function socketInsert(host, i) {
     host.organs.push(S.held); S.held = null; render(); return;
   }
   if (canAbsorb(S.held, cur)) { absorbInto(S.held, cur); return; }
-  if (sameKind(S.held, cur)) { toast(`${D.parts[cur.id].name}은(는) 이미 최대 레벨(Lv${D.config.maxPartLevel})이라 더 강화할 수 없어요`); return; }
+  if (sameKind(S.held, cur)) { toast(`${D.parts[cur.id].name}은(는) 이미 최대 레벨(Lv${maxLv()})이라 더 강화할 수 없어요`); return; }
   if (socketFree(D, S.body, host) + organSlots(D, cur) < need) { toast(`이 장기는 소켓 ${need}칸이 필요해서 이 자리에 들어가지 않아요`); return; }
   host.organs[i] = S.held;
   if (stashPart(cur)) { S.held = null; toast(`${D.parts[cur.id].name}을(를) 몸 밖에 내려놓았어요`); }
@@ -743,12 +744,19 @@ function levelPick(q) {
   const live = connectedSet(D, S.body);
   const host = S.body.parts.find((h) => h === q || h.organs.includes(q));
   if (!host || !live.has(host)) { toast('몸통에 직접 닿은(작동하는) 파츠를 고르세요'); return; }
-  if (q.level >= D.config.maxPartLevel) { toast('이미 최대 레벨이에요'); return; }
+  if (q.level >= maxLv()) { toast('이미 최대 레벨이에요'); return; }
+  if (q === S.lvFirst) { toast('이번엔 다른 파츠를 고르세요'); return; }
   q.level++; ev('a', 'lv', q.id + ':L' + q.level);
   toast(`단련: ${D.parts[q.id].name} Lv${q.level}`);
+  const need = D.config.bloodlines?.[blOf()]?.levelPicks || 1;
+  S.lvDone = (S.lvDone || 0) + 1;
+  const more = [...live].some((h) => [h, ...h.organs].some((o) => o !== q && o !== S.lvFirst && o.level < maxLv()));
+  if (S.lvDone < need && more) { S.lvFirst = q; toast(`단련 ${S.lvDone}/${need}: 다른 파츠를 하나 더 고르세요`); render(); return; }
+  S.lvDone = 0; S.lvFirst = null;
   commitLoose();
   nextStep();
 }
+function levelFinish() { if (S.lvDone > 0) { S.lvDone = 0; S.lvFirst = null; S.levelPick = false; commitLoose(); nextStep(); } else { S.levelPick = false; render(); } }
 
 function removeAnywhere(p) {
   if (S.held === p) { S.held = null; return true; }
@@ -901,7 +909,7 @@ function swapDiffHtml(oldQ, newQ) {
   const info = (q) => {
     const d = D.parts[q.id], lv = q.level || 1;
     const ps = partStats(D, { id: q.id, level: lv, q: q.q || 0, uid: q.uid, dmg: dmgOf(q) });
-    const sk = d.skill ? { name: d.skill.name, pow: Math.round(d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) * (D.config.gradeSkillPow?.[d.grade || 'normal'] ?? 1) * 100), cd: d.skill.cd, magic: d.skill.type === 'magic', barrier: d.skill.barrier } : null;
+    const sk = d.skill ? { name: d.skill.name, pow: Math.round(d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) * (D.config.gradeSkillPow?.[d.grade || 'normal'] ?? 1) * 100), cd: Math.round(d.skill.cd * skillCdMult(D, lv) * 100) / 100, magic: d.skill.type === 'magic', barrier: d.skill.barrier } : null;
     const tc = {}; for (const t of [...defTraits(D, q.id), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
     return { d, lv, ps, sk, tc, cells: partCells(D, q).length };
   };
@@ -1946,7 +1954,7 @@ function renderBody() {
     : editable && S.flesh > 0 && !S.levelPick
       ? `<div class="flesh-bar flesh-ov${needUse ? ' need' : ''}" title="${needUse ? `넘어가기 전에 ${needUse}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`}">🥩 살점 <b>${S.flesh}</b>${needUse ? ` <span class="warnc">(${needUse}개 사용 필요)</span>` : ''} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button></div>`
       : '';
-  const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">취소</button></div></div>` : '';
+  const digest = S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">${S.lvDone ? '그만 올리기' : '취소'}</button></div></div>` : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
   const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.barrier ? `마법 보호막(${s.barrier}초)` : s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(D.config.accuracy.max ?? 100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
@@ -2070,7 +2078,7 @@ function partCard(q, extraCls = '') {
   const skPow = d.skill ? d.skill.power * (1 + D.config.levelSkillBonus * (lv - 1)) * (D.config.gradeSkillPow?.[d.grade || 'normal'] ?? 1) * Math.max(0, 1 - (D.config.partDamage?.skillLossPerStep ?? 0) * dmgOf(q)) : 0;
   const tc = {}; for (const t of [...defTraits(D, q.id ?? q), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
   const traits = Object.entries(tc).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
-  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${d.skill.cd}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
+  const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${Math.round(d.skill.cd * skillCdMult(D, lv) * 100) / 100}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
@@ -2156,7 +2164,7 @@ function renderAltar() {
         <div class="env">살점</div><div class="effect">살점 ${D.config.altarFlesh ?? 2}개. 아무 때나 몸 바깥으로 한 칸씩 이어 붙여요</div>
       </button>
       <button class="door ${S.levelPick ? 'sel' : ''}" data-act="levelup" ${busy() ? 'disabled' : ''}>
-        <div class="env">단련</div><div class="effect">몸에 붙은 파츠나 장기 하나를 골라 레벨 +1 (레벨마다 양수 스탯 +${D.config.levelFlatBonus ?? 1}, 스킬 위력 +${Math.round(D.config.levelSkillBonus * 100)}%)</div>
+        <div class="env">단련</div><div class="effect">몸에 붙은 파츠나 장기 ${D.config.bloodlines?.[blOf()]?.levelPicks || 1}개를 골라 레벨 +1 (최대 Lv${maxLv()}). 레벨마다 양수 스탯 +${D.config.levelFlatBonus ?? 1}, 스킬 위력 +${Math.round(D.config.levelSkillBonus * 100)}%${(D.config.levelSkillCd || []).map(([lv, r]) => `, Lv${lv}부터 쿨타임 -${Math.round(r * 100)}%`).join('')}</div>
       </button>
     </div>`;
 }
@@ -2358,6 +2366,7 @@ function updateBattleDom() {
     const burn = u.dots.filter((d) => d.kind === 'burn').length;
     if (burn) st.push(`<span class="st burn">화상×${burn}</span>`);
     if (u.buffs.length) st.push('<span class="st buff">강화</span>');
+    if (u.bl?.rage) { const n = Math.min(u.bl.rage.cap, Math.floor((u.taken || 0) / (u.maxHp * u.bl.rage.step)) * u.bl.rage.speed); if (n > 0) st.push(`<span class="st buff">전투광기 충전 +${Math.round(n * 100)}%</span>`); }
     if (u.bl?.lowHp && u.hp <= u.maxHp * u.bl.lowHp.at) st.push(`<span class="st buff">전투광기 +${Math.round(u.bl.lowHp.dmg * 100)}%</span>`);
     if (u.bl?.burst && S.battle && S.battle.time < u.bl.burst.sec) st.push(`<span class="st buff">기습 ${Math.ceil(u.bl.burst.sec - S.battle.time)}초</span>`);
     if (u.tenacityUsed && u.traits.tenacity) st.push('<span class="st dim">불굴 소진</span>');
@@ -2621,7 +2630,7 @@ function bindEvents() {
         'event-leave': leaveEvent,
         reroll: rerollRewards,
         levelup: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (!looseGuard()) return; S.levelPick = true; render(); },
-        'level-cancel': () => { S.levelPick = false; render(); },
+        'level-cancel': () => levelFinish(),
         flesh: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh > 0) { S.unlockMode = 'multi'; render(); } },
         'flesh-done': () => { S.unlockMode = false; render(); },
         'altar-flesh': () => { if (busy() || !looseGuard() || !fleshGate()) return; S.flesh += D.config.altarFlesh ?? 2; fleshEv(D.config.altarFlesh ?? 2, 'altar'); ev('a', 'fl'); toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
@@ -2831,7 +2840,7 @@ function bindEvents() {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'r' || e.key === 'R') rotateHeld();
     if (e.key === 'f' || e.key === 'F') flipHeld();
-    if (e.key === 'Escape') { if (S.held) stashHeld(); else if (S.levelPick) { S.levelPick = false; render(); } }
+    if (e.key === 'Escape') { if (S.held) stashHeld(); else if (S.levelPick) levelFinish(); }
     if (S.phase === 'battle') {
       if (e.key === ' ') { e.preventDefault(); S.paused = !S.paused; renderStageControls(); }
       const n = Number(e.key);
@@ -2866,6 +2875,7 @@ function confirmRestart() {
     D = await loadData();
     // 파츠 그림을 도트로 굽는다(실패하면 벡터 그림 그대로)
     globalThis.__chimeraSend = (r) => autoSend(r); // 디버그: 기록 전송 확인용
+    globalThis.__chimeraGoto = (n) => { S.step = n; prepareStep(); render(); }; // 디버그: 지정 단계로 이동
     globalThis.__chimeraArt = { D, artSvg, partShape }; // 디버그·그림 확인용
     const css = getComputedStyle(document.documentElement);
     try { await bakePixelArt(D, (race) => css.getPropertyValue(`--${race}`).trim() || '#999'); } catch { /* 벡터로 */ }

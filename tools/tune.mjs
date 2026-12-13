@@ -276,6 +276,10 @@ export function tuneAll() {
     cfg.raceBonus.goblin = [{ at: 2, eva: 3, text: '회피 +3' }, { at: 4, speed: 1.05, atk: 1.03, text: '속도 +5%, 물리 피해 +3%' }]; // 회피 +5→+3, 속도 +8→+5%, 물리 +6→+3%
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; });
     P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
+    // 12/13 혈통 규칙 개편: 인간=성장(단련 최대 Lv 5→7, 한 번에 2개, Lv3·5·7부터 스킬 쿨타임 -10%씩 누적), 오크=맞을수록 충전 가속(전투광기의 체력 30% 이하 피해 보너스는 대체)
+    cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
+    cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
+    cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
     // 12/13 도감 댓글: 정찰은 머리 소켓 장기에만 — 몸통 장기(고블린 심장)·머리 파츠에서 제거, 하피 눈 2중첩, 스펙터 뇌에 1중첩

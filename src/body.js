@@ -484,6 +484,12 @@ export function gradeMult(D, def) {
   if (!G) return 1;
   return (G.partRankMult?.[def.rank || 'D'] ?? 1) * (G.partMult?.[def.grade || 'normal'] ?? 1);
 }
+// 단련 단계별 스킬 쿨타임 감소(누적): config.levelSkillCd = [[레벨, 감소율], ...]
+export function skillCdMult(D, level) {
+  let m = 1;
+  for (const [lv, r] of D.config.levelSkillCd || []) if ((level || 1) >= lv) m *= 1 - r;
+  return m;
+}
 // 레벨을 반영한 파츠 하나의 스탯: 양수 스탯마다 레벨당 +levelFlatBonus, 거기에 비율 보너스(levelStatBonus)
 export function partStats(D, p) {
   const cfg = D.config, def = D.parts[p.id], up = (p.level || 1) - 1;
@@ -586,7 +592,7 @@ export function computePlayer(D, body, opts = {}) {
     if (def.slot === 'arm') arms++;
     if (def.skill) {
       const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p));
-      skills.push({ ...def.skill, power, partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
+      skills.push({ ...def.skill, power, cd: def.skill.cd * skillCdMult(D, p.level), partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
     }
   }
   // 흡혈·독: 그 파츠(와 소켓 장기)의 스킬에만 적용
@@ -688,7 +694,7 @@ export function bloodlineState(D, id, races) {
   const kinds = Object.values(races || {}).filter((n) => n > 0).length; // 작동 중인 파츠(장기 포함)의 서로 다른 종족 수
   let adapt = 0;
   for (const [at, v] of B.adapt || []) if (kinds >= at) adapt = v;
-  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), healMult: B.healMult ?? 1, burst: B.burst || null, lowHp: B.lowHp || null };
+  return { id, name: B.name, kinds, dmgMult: 1 + adapt, adapt, magicMult: 1 + (B.magicDmg || 0), healMult: B.healMult ?? 1, burst: B.burst || null, lowHp: B.lowHp || null, rage: B.rage || null, levelCap: B.levelCap || 0, levelPicks: B.levelPicks || 1 };
 }
 // 혈통 설명 줄(숫자는 설정값에서 만든다 — 숨은 보정 없음)
 export function bloodlineLines(D, id) {
@@ -699,6 +705,8 @@ export function bloodlineLines(D, id) {
   if (B.adapt) L.push(`작동 중인 파츠의 종족이 ${B.adapt.map(([at, v]) => `${at}종 이상이면 주는 피해 +${pc(v)}`).join(', ')} (같은 종족은 한 종으로 셈, 합산 아님)`);
   if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
   if (B.lowHp) L.push(`체력 ${Math.round(B.lowHp.at * 100)}% 이하일 때 주는 직접 피해 +${Math.round(B.lowHp.dmg * 100)}% (광란 트레잇과는 별개, 회복 효과는 그대로)`);
+  if (B.rage) L.push(`이번 전투에서 최대 체력의 ${pc(B.rage.step)}만큼 피해를 받을 때마다 스킬 충전 속도 +${pc(B.rage.speed)} (최대 +${pc(B.rage.cap)})`);
+  if (B.levelCap) L.push(`단련 최대 레벨 +${B.levelCap}, 단련 한 번에 서로 다른 파츠 ${B.levelPicks}개를 올림`);
   if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);
   if (B.tenacity) L.push(`불굴 ${B.tenacity}중첩 기본 보유 (전투마다 1회 치명상을 체력 1로 버팀)`);
   if (B.magicDmg) L.push(`주는 마법 피해 +${pc(B.magicDmg)}`);
