@@ -9835,7 +9835,8 @@
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "hunter"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9988,7 +9989,9 @@
     "stats": {
       "agi": 8
     },
-    "traits": [],
+    "traits": [
+      "hunter"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,

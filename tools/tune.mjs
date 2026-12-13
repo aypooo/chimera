@@ -177,7 +177,9 @@ export function tuneAll() {
     const setRect = (p, w, h) => { delete p.shape; delete p.rectSize; delete p.attach; p.size = [w, h]; };
     // 1 펜리르: 머리 = 2×2에 한 칸을 위로 얹은 귀 모양(5칸), 몸통 2×4, 다리 4칸 ㄱ자, 팔은 끝의 1칸에서 연결. 회피·민첩·출혈 특화(힘 일부를 민첩으로)
     P('fenrir_heart', (p) => { p.traits = [...new Set([...(p.traits || []), 'nimble'])]; }); // 12/13 도감 댓글 요청: 건강 +7 장기에 날렵함
+    P('fenrir_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'hunter'])]; });
     P('fenrir_head', (p) => { setShape(p, ['X.', 'XX', 'XX']); p.stats = { str: 6, agi: 5, int: -1 }; p.traits = ['bleed']; });
+    P('fenrir_head', (p) => { p.traits = [...new Set([...(p.traits || []), 'hunter'])]; }); // 12/13 도감 댓글 요청: 펜리르 사냥꾼(머리+뇌 2중첩 = 체력 50% 이하 적에게 +30%)
     P('fenrir_torso', (p) => { setRect(p, 2, 4); p.stats = { vit: 6, str: 4, agi: 6, int: -1 }; p.traits = ['nimble']; });
     P('fenrir_leg', (p) => { setShape(p, ['XX', '.X', '.X']); p.traits = ['hardened', 'nimble']; });
     P('fenrir_arm', (p) => { setShape(p, ['XXX', 'X..'], [0, 1, 'left']); p.stats = { str: 5, agi: 6, int: -1 }; p.traits = ['bleed', 'nimble']; });
