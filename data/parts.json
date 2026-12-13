@@ -2794,7 +2794,7 @@
   },
   "mycoid_leg": {
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "name": "마이코니드 다리",
     "race": "mycoid",
@@ -3479,9 +3479,7 @@
     "core": true
   },
   "slime_torso": {
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "name": "슬라임 몸통",
     "race": "slime",
     "slot": "torso",
@@ -6964,7 +6962,7 @@
       "agi": -1
     },
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "B",
@@ -8216,9 +8214,7 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8241,9 +8237,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8316,7 +8310,7 @@
       "agi": -1
     },
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8391,6 +8385,7 @@
       "vit": 5
     },
     "traits": [
+      "antidote",
       "antidote"
     ],
     "grade": "normal",
@@ -9596,7 +9591,7 @@
     },
     "traits": [
       "antidote",
-      "spiked"
+      "antidote"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9615,7 +9610,9 @@
     "stats": {
       "spi": 8
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,

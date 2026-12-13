@@ -213,6 +213,11 @@ export function tuneAll() {
     // 12/13 크라켄 침수 3곳(도감 댓글): 팔(기존)·머리·뇌. 머리 스킬은 머리+뇌 2중첩, 팔 스킬은 1중첩. 머리는 기절 대신 침수(칸 2개 한도)
     P('kraken_head', (p) => { p.traits = ['spellpierce', 'drench']; });
     P('kraken_brain', (p) => { p.traits = ['barrier', 'drench']; });
+    // 12/13 해독은 장기에만(도감 댓글): 팔다리·몸통·머리의 해독을 빼고, 고등급(A·S) 장기는 해독을 2중첩(같은 장기에 2칸)으로 단다. 2중첩은 독 피해 -70%, 3중첩부터 면역이라 면역에는 못 미친다
+    for (const [id, d] of Object.entries(parts)) if (d.slot !== 'organ' && (d.traits || []).includes('antidote')) d.traits = d.traits.filter((t) => t !== 'antidote');
+    P('hydra_heart', (p) => { p.traits = ['antidote', 'antidote']; });
+    P('worldtree_heart', (p) => { p.traits = ['antidote', 'antidote']; });
+    P('worldtree_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'spiked'])]; }); // 심장에서 밀려난 가시
     // 12/13 맨티코어 광란 4곳→2곳(머리·팔 유지, 심장·뇌에서 제거): 심장은 응혈, 뇌는 예리함으로 채움
     P('manticore_heart', (p) => { p.traits = ['clot']; });
     P('manticore_brain', (p) => { p.traits = ['keen']; });
@@ -322,7 +327,7 @@ export function tuneAll() {
   { const SPEC = { // 랭크가 낮으면 특성 파츠 1개(종족 많이), C는 1~2개, A·S는 3개 다
       gnoll: ['keen', ['arm']], pixie: ['quicken', ['head']], scorpion: ['pierce', ['arm']], ogre: ['stun', ['head']], griffin: ['hunter', ['arm']],
       troll: ['clot', ['torso', 'leg']],
-      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', ['head', 'torso', 'leg']], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']],
+      illithid: ['spellpierce', ['head', 'torso', 'leg']], hydra: ['antidote', []], behemoth: ['tenacity', ['torso', 'leg', 'head']], asura: ['execution', ['head', 'arm', 'torso']], titan: ['steadfast', ['torso', 'arm', 'leg']],
       manticore: ['frenzy', ['head', 'arm']], cyclops: ['sure', ['head', 'arm']], ifrit: ['ignite', ['head', 'arm']], shoggoth: ['arcane', ['head', 'torso']], arachne: ['venom', ['arm', 'head']], basilisk: ['hardened', ['torso', 'head']] }; // B랭크는 2개
     for (const [race, [tr, slots]] of Object.entries(SPEC)) {
       for (const slot of slots) { const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot); if (L.some((x) => (x.traits || []).includes(tr))) continue; const p = L.find((x) => cnt(x, race) < TRAIT_CAP); if (p) p.traits = [...(p.traits || []), tr]; } // 종족·부위의 첫 파츠(고정 순서)에만
@@ -333,7 +338,7 @@ export function tuneAll() {
   for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
-  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'leg']], ghoul: [['frenzy', 'arm']], slime: [['antidote', 'torso'], ['clot', 'leg']] };
+  { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'leg']], ghoul: [['frenzy', 'arm']], slime: [['clot', 'leg']] };
     for (const [race, list] of Object.entries(BONUS)) for (const [tr, slot] of list) {
       const L = Object.values(parts).filter((x) => x.race === race && x.slot === slot);
       if (L.some((x) => (x.traits || []).includes(tr))) continue;
@@ -342,7 +347,7 @@ export function tuneAll() {
   // 12/12 다리 방어형 특성 몰아주기: 다리에는 스킬이 없으니 스킬 귀속이 아닌 방어 특성을 붙인다. 종족이 이미 가진 방어 특성을 우선(컨셉 유지), 없으면 경질화. 컨셉 규칙(종류 5개 이내·흡혈 종족은 혈액 차단 제외·가시는 가시 종족만)을 지킨다.
   {
     const REMOVE_H = new Set(['goblin_leg', 'bone_marrow', 'harpy_talon', 'dryad_leg', 'lizard_leg', 'gnoll_leg', 'kobold_leg', 'pixie_leg', 'ratman_leg', 'merfolk_leg', 'griffin_leg', 'cockatrice_leg', 'succubus_leg', 'beholder_leg', 'manticore_leg', 'vampire_leg', 'illithid_leg', 'lich_leg', 'fenrir_leg', 'spider_shortleg']); // 12/13 경질화 파츠 줄이기(방어 컨셉 종족 골렘·가고일·오거·바실리스크·거미·아라크네·스콜피온·어보미네이션·레비아탄·아수라만 유지)
-    const DEF = ['hardened', 'clot', 'antidote', 'fireproof', 'steadfast', 'spiked', 'tenacity', 'coldblood'];
+    const DEF = ['hardened', 'clot', 'fireproof', 'steadfast', 'spiked', 'tenacity', 'coldblood'];
     for (const race of Object.keys(en.races)) {
       const P = Object.values(parts).filter((d) => d.race === race), legs = P.filter((d) => d.slot === 'leg');
       if (!legs.length) continue;
