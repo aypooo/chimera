@@ -180,6 +180,7 @@ export function tuneAll() {
     P('fenrir_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'hunter'])]; });
     P('fenrir_head', (p) => { setShape(p, ['X.', 'XX', 'XX']); p.stats = { str: 6, agi: 5, int: -1 }; p.traits = ['bleed']; });
     P('fenrir_head', (p) => { p.traits = [...new Set([...(p.traits || []), 'hunter'])]; }); // 12/13 도감 댓글 요청: 펜리르 사냥꾼(머리+뇌 2중첩 = 체력 50% 이하 적에게 +30%)
+    P('wolf_claw', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'lifesteal'); }); // 12/13 도감 댓글 요청: 웨어울프 팔에서 흡혈 제거
     P('fenrir_torso', (p) => { setRect(p, 2, 4); p.stats = { vit: 6, str: 4, agi: 6, int: -1 }; p.traits = ['nimble']; });
     P('fenrir_leg', (p) => { setShape(p, ['XX', '.X', '.X']); p.traits = ['hardened', 'nimble']; });
     P('fenrir_arm', (p) => { setShape(p, ['XXX', 'X..'], [0, 1, 'left']); p.stats = { str: 5, agi: 6, int: -1 }; p.traits = ['bleed', 'nimble']; });
