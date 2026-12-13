@@ -461,8 +461,9 @@
       3
     ],
     "stats": {
-      "vit": 4,
-      "dur": 4,
+      "vit": 3,
+      "dur": 3,
+      "int": 2,
       "str": -1
     },
     "traits": [
