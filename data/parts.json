@@ -1484,7 +1484,7 @@
       "dur": -1
     },
     "traits": [
-      "frenzy"
+      "clot"
     ],
     "grade": "normal",
     "rank": "B",
@@ -1603,7 +1603,7 @@
   },
   "manticore_brain": {
     "traits": [
-      "frenzy"
+      "keen"
     ],
     "name": "맨티코어 뇌",
     "race": "manticore",

@@ -210,6 +210,9 @@ export function tuneAll() {
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
     P('orc_torso', (p) => { setRect(p, 2, 3); }); // 오크 몸통 3×3 → 2×3(12/13 요청, 능력치·소켓은 그대로)
     P('bone_arm', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'bleed'); }); // 스켈레톤 팔 출혈 제거(12/13 요청)
+    // 12/13 맨티코어 광란 4곳→2곳(머리·팔 유지, 심장·뇌에서 제거): 심장은 응혈, 뇌는 예리함으로 채움
+    P('manticore_heart', (p) => { p.traits = ['clot']; });
+    P('manticore_brain', (p) => { p.traits = ['keen']; });
     // 12/13 임프 머리: 배리어·맹독 제거(요청). 맹독이 빠지면 스킬 계수 하향(×0.75)이 풀려 세지므로, 기본 스킬을 D 우두머리 수준(해골 머리 0.25)에 맞게 낮춰 최종 초당 위력을 0.25로 둔다
     P('imp_head', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'venom' && t !== 'barrier'); if (p.skill) { p.skill._b = { power: 0.8, cd: 4 }; p.skill.hits = 1; } });
     // 12/13 공포(적중마다 적 공격·방어 -8%, 최대 3중첩): 스킬 귀속이라 위압감 있는 종족의 스킬 파츠 4곳에. 거인의 일갈(타이탄 머리)·뼈 창(리치 팔)·냉기 손길(스펙터 팔)·박치기(오거 머리)
