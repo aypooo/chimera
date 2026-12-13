@@ -9645,7 +9645,7 @@
       "agi": -1
     },
     "traits": [
-      "arcane",
+      "fear",
       "spellpierce"
     ],
     "grade": "normal",
@@ -9687,7 +9687,7 @@
       "agi": -1
     },
     "traits": [
-      "fear"
+      "arcane"
     ],
     "grade": "normal",
     "rank": "S",
