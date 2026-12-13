@@ -210,6 +210,9 @@ export function tuneAll() {
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
     P('orc_torso', (p) => { setRect(p, 2, 3); }); // 오크 몸통 3×3 → 2×3(12/13 요청, 능력치·소켓은 그대로)
     P('bone_arm', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'bleed'); }); // 스켈레톤 팔 출혈 제거(12/13 요청)
+    // 12/13 크라켄 침수 3곳(도감 댓글): 팔(기존)·머리·뇌. 머리 스킬은 머리+뇌 2중첩, 팔 스킬은 1중첩. 머리는 기절 대신 침수(칸 2개 한도)
+    P('kraken_head', (p) => { p.traits = ['spellpierce', 'drench']; });
+    P('kraken_brain', (p) => { p.traits = ['barrier', 'drench']; });
     // 12/13 맨티코어 광란 4곳→2곳(머리·팔 유지, 심장·뇌에서 제거): 심장은 응혈, 뇌는 예리함으로 채움
     P('manticore_heart', (p) => { p.traits = ['clot']; });
     P('manticore_brain', (p) => { p.traits = ['keen']; });
@@ -326,7 +329,7 @@ export function tuneAll() {
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
     } }
   // 12/12 침수(물 속성 스킬 특성: 적 충전 속도↓=쿨타임↑): 물 종족의 스킬 있는 파츠에. 인어(D)·나가(C)·크라켄(A)·리바이어던(A)
-  tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 중첩 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
+  tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 이 특성을 가진 파츠 수만큼 중첩, 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
   for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.

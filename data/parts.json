@@ -8083,8 +8083,8 @@
       "agi": -1
     },
     "traits": [
-      "stun",
-      "spellpierce"
+      "spellpierce",
+      "drench"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8193,7 +8193,8 @@
       "int": 6
     },
     "traits": [
-      "barrier"
+      "barrier",
+      "drench"
     ],
     "grade": "elite",
     "rank": "A",
