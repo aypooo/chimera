@@ -2075,7 +2075,7 @@ function partCard(q, extraCls = '') {
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 이 파츠를 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
-    <div>${traits}${d.scout ? '<span class="trait scout" title="갈림길에서 적 정보를 정찰">정찰</span>' : ''}</div>
+    <div>${traits}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
 }
@@ -2120,8 +2120,8 @@ function renderDoors() {
     const env = D.environments[d.envId];
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
-    else if (p.scout) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span></div>`;
-    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 파츠가 있으면 누군지 보임)</span></div>`;
+    else if (p.scout >= 1) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span>${p.scout >= 2 ? `<div class="dim">${[...new Set(d.enemyIds.flatMap((id) => D.enemies.units[id].traits || []))].map((t) => D.traits[t]?.name || t).join(', ')}</div>` : ''}</div>`;
+    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 특성이 있으면 누군지 보임)</span></div>`;
     return `<button class="door" data-door="${i}" style="--ec:${env.color || '#5a4a64'}" ${busy() ? 'disabled' : ''}>
       <div class="env">${envIcon(D, d.envId, 30)}<span>${env.name}</span></div>
       <div class="dim flavor">"${env.text}"</div>

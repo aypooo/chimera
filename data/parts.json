@@ -142,8 +142,7 @@
       "str": -1
     },
     "traits": [
-      "venom",
-      "keen"
+      "venom"
     ],
     "skill": {
       "name": "할퀴기",
@@ -200,8 +199,9 @@
     "stats": {
       "int": 1
     },
-    "traits": [],
-    "scout": true,
+    "traits": [
+      "scout"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -237,7 +237,9 @@
     "stats": {
       "vit": 1
     },
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -794,7 +796,10 @@
       "int": 5,
       "vit": -1
     },
-    "traits": [],
+    "traits": [
+      "scout",
+      "scout"
+    ],
     "skill": {
       "name": "괴성",
       "type": "magic",
@@ -1036,7 +1041,6 @@
       "plunder",
       "agile"
     ],
-    "scout": true,
     "sockets": {
       "type": "head",
       "count": 2
@@ -1505,7 +1509,9 @@
     "core": false
   },
   "spider_eyes": {
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "name": "거미 겹눈",
     "race": "insect",
     "slot": "organ",
@@ -1517,13 +1523,14 @@
     "stats": {
       "int": 2
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
   },
   "harpy_eye": {
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "name": "하피 매눈",
     "race": "harpy",
     "slot": "organ",
@@ -1535,7 +1542,6 @@
     "stats": {
       "int": 1
     },
-    "scout": true,
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -1561,7 +1567,8 @@
   },
   "wolf_nose": {
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "scout"
     ],
     "name": "늑대인간 후각",
     "race": "wolf",
@@ -1574,7 +1581,6 @@
     "stats": {
       "agi": 1
     },
-    "scout": true,
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -2738,7 +2744,8 @@
   },
   "gargoyle_eye": {
     "traits": [
-      "quicken"
+      "quicken",
+      "scout"
     ],
     "name": "가고일 보석눈",
     "race": "gargoyle",
@@ -2752,7 +2759,6 @@
       "int": 2,
       "spi": 4
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
@@ -3046,7 +3052,8 @@
   },
   "cyclops_eye": {
     "traits": [
-      "keen"
+      "keen",
+      "scout"
     ],
     "name": "거인의 외눈",
     "race": "cyclops",
@@ -3061,7 +3068,6 @@
       "dur": 1,
       "agi": -1
     },
-    "scout": true,
     "grade": "chief",
     "rank": "B",
     "core": true
@@ -3230,7 +3236,8 @@
   },
   "minotaur_brain": {
     "traits": [
-      "hunter"
+      "hunter",
+      "scout"
     ],
     "name": "미궁의 뇌",
     "race": "minotaur",
@@ -3243,7 +3250,6 @@
     "stats": {
       "vit": 2
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
@@ -6324,7 +6330,8 @@
       "agi": -1
     },
     "traits": [
-      "quicken"
+      "fear",
+      "scout"
     ],
     "grade": "normal",
     "rank": "C",
@@ -6361,7 +6368,7 @@
       "agi": -1
     },
     "traits": [
-      "fear"
+      "quicken"
     ],
     "grade": "normal",
     "rank": "C",

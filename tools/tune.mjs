@@ -33,6 +33,7 @@ export function tuneAll() {
 
   // ---- 특성 ----
   tr.regen = { ...tr.regen, desc: '2초당 최대 체력의 {pct}% 회복 (중첩당, 내장 전용)', pct: 1 };
+  tr.scout = { name: '정찰', desc: '갈림길에서 적의 종족과 등급을 미리 본다. 2중첩: 적의 특성도 본다' };
   tr.hardened.pct = 10; // 12/13 도감 댓글 요청: 중첩당 -5% → -10%, 대신 경질화 파츠를 38→19개로 줄임(아래 REMOVE_H). 적 유닛은 모두 1중첩이라 적도 -5%→-10%
   tr.stun.desc = '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 스킬 충전을 처음부터 다시 시작시킴 (적은 멈추지 않음, 쿨타임이 길다)';
   tr.steadfast = { ...tr.steadfast, desc: '기절(쿨타임 초기화)을 막을 확률 {pct}% (중첩당, 3중첩이면 면역)' };
@@ -275,6 +276,11 @@ export function tuneAll() {
     cfg.raceBonus.goblin = [{ at: 2, eva: 3, text: '회피 +3' }, { at: 4, speed: 1.05, atk: 1.03, text: '속도 +5%, 물리 피해 +3%' }]; // 회피 +5→+3, 속도 +8→+5%, 물리 +6→+3%
     P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; });
     P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
+    // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
+    for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
+    P('harpy_head', (p) => { p.traits = ['scout', 'scout']; });
+    P('specter_head', (p) => { p.traits = ['fear', 'scout']; }); // 12/13 도감 댓글: 공포는 머리, 주문 가속은 팔
+    P('specter_arm', (p) => { p.traits = ['quicken']; });
     // 12/13 도감 댓글: 오크 힘·건강 -1씩, 민첩 +2(팔 -1→0, 다리 +1) — 합 유지
     P('orc_head', (p) => { p.stats = { str: 4, int: -1 }; });
     P('orc_torso', (p) => { p.stats = { vit: 3, dur: 2, int: -1 }; });
