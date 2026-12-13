@@ -283,6 +283,8 @@ export function tuneAll() {
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
     P('lich_arm', (p) => { p.traits = ['arcane']; });
+    // 12/13 도감 댓글: 칸이 큰(중량) 팔·다리에 괴력 추가 — 6개→11개
+    for (const id of ['troll_arm', 'ogre_leg', 'abomination_arm', 'treant_arm', 'shoggoth_arm']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'might'])]; });
     // 12/13 도감 댓글: 오크 힘·건강 -1씩, 민첩 +2(팔 -1→0, 다리 +1) — 합 유지
     P('orc_head', (p) => { p.stats = { str: 4, int: -1 }; });
     P('orc_torso', (p) => { p.stats = { vit: 3, dur: 2, int: -1 }; });

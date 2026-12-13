@@ -2397,7 +2397,9 @@
     "core": false
   },
   "troll_arm": {
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "name": "트롤 팔",
     "race": "troll",
     "slot": "arm",
@@ -3350,7 +3352,8 @@
   },
   "ogre_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "might"
     ],
     "name": "오우거 다리",
     "race": "ogre",
@@ -5132,7 +5135,9 @@
       "vit": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5753,7 +5758,8 @@
       "agi": -1
     },
     "traits": [
-      "spiked"
+      "spiked",
+      "might"
     ],
     "grade": "normal",
     "rank": "C",
@@ -6900,7 +6906,9 @@
       "vit": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
