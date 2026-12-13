@@ -705,6 +705,9 @@ export function bloodlineLines(D, id) {
   if (B.adapt) L.push(`작동 중인 파츠의 종족이 ${B.adapt.map(([at, v]) => `${at}종 이상이면 주는 피해 +${pc(v)}`).join(', ')} (같은 종족은 한 종으로 셈, 합산 아님)`);
   if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
   if (B.lowHp) L.push(`체력 ${Math.round(B.lowHp.at * 100)}% 이하일 때 주는 직접 피해 +${Math.round(B.lowHp.dmg * 100)}% (광란 트레잇과는 별개, 회복 효과는 그대로)`);
+  if (B.rewardExtra) L.push(`전투 보상 선택지 +${B.rewardExtra}개`);
+  if (B.freeRerolls) L.push(`보상마다 무료 다시 뽑기 ${B.freeRerolls}회까지(약탈 특성·정예 보너스와 합산하지 않고 큰 쪽만, 그 뒤엔 살점 1개씩)`);
+  if (B.floorHeal != null) L.push(`층을 돌파할 때 체력 회복 ${Math.round(B.floorHeal * 100)}% (기본 100%)`);
   if (B.rage) L.push(`이번 전투에서 최대 체력의 ${pc(B.rage.step)}만큼 피해를 받을 때마다 스킬 충전 속도 +${pc(B.rage.speed)} (최대 +${pc(B.rage.cap)})`);
   if (B.levelCap) L.push(`단련 최대 레벨 +${B.levelCap}, 단련 한 번에 서로 다른 파츠 ${B.levelPicks}개를 올림`);
   if (B.durMult) L.push(`내구 -${Math.round((1 - B.durMult) * 100)}%`);

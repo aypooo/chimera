@@ -1696,13 +1696,10 @@
       "levelPicks": 2
     },
     "goblin": {
-      "name": "기습",
-      "burst": {
-        "sec": 7,
-        "speed": 0.4,
-        "eva": 5,
-        "str": -0.1
-      }
+      "name": "약탈",
+      "rewardExtra": 1,
+      "freeRerolls": 3,
+      "floorHeal": 0.5
     },
     "orc": {
       "name": "전투광기",

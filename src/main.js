@@ -181,7 +181,7 @@ function nextFloor() {
   S.floor++;
   S.step = 0;
   S.plan = buildPlan(D);
-  S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * (D.config.floorClearHealPct ?? 1)));
+  S.wounds = Math.max(0, S.wounds - Math.round(profile().maxHp * floorHealPct()));
   S.flesh += D.config.floorClearFlesh ?? 0; fleshEv(D.config.floorClearFlesh ?? 0, 'floor');
   prepareStep();
   render();
@@ -189,6 +189,7 @@ function nextFloor() {
 function floorFight() { return S.plan.slice(0, S.step + 1).filter((k) => k === 'fight').length; }
 function stepKind() { return S.plan[S.step]; }
 const maxLv = () => D.config.maxPartLevel + (D.config.bloodlines?.[blOf()]?.levelCap || 0); // 혈통(인간)은 단련 최대 레벨이 더 높다
+const floorHealPct = () => (D.config.floorClearHealPct ?? 1) * (D.config.bloodlines?.[blOf()]?.floorHeal ?? 1); // 혈통(고블린): 층 돌파 회복 감소
 const blOf = () => (S && !S.tutRun && !S.startRace && S.race ? S.race : null); // 혈통은 일반 런의 시작 종족에만(튜토리얼·테스트 제외)
 function profile() { return computePlayer(D, S.body, { bloodline: blOf() }); }
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
@@ -335,8 +336,9 @@ function endBattle() {
   if (meta && !S.tutRun && !S.startRace && S.door.enemyIds.some((id) => D.enemies.units[id].grade === 'transcend')) { meta.flags.transcend = true; saveMeta(); }
   // 선택지는 항상 rewardChoices개. 약탈 특성·정예 처치는 선택지 대신 무료 다시 뽑기를 준다
   const plunder = Math.min(2, p.traits.plunder || 0);
-  S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0);
-  S.rewards = generateRewards(D, S.door.enemyIds, 0, allowedRaces());
+  const BLc = D.config.bloodlines?.[blOf()] || {};
+  S.freeRerolls = Math.max(plunder + (S.door.tier === 'elite' ? 1 : 0), BLc.freeRerolls || 0); // 혈통(고블린): 보상마다 무료 다시 뽑기 최대 N회(약탈·정예 횟수와 합치지 않음)
+  S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces()); // 혈통(고블린): 선택지 +1
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
   if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal')) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
@@ -819,7 +821,7 @@ function rerollRewards() {
   if (!S.freeRerolls && S.flesh < cost) { toast('살점이 모자라요'); return; }
   if (S.rewardOut) revertReward(true);
   if (S.freeRerolls) S.freeRerolls--; else { S.flesh -= cost; fleshEv(-cost, 'reroll'); }
-  S.rewards = generateRewards(D, S.door.enemyIds, 0, allowedRaces());
+  S.rewards = generateRewards(D, S.door.enemyIds, D.config.bloodlines?.[blOf()]?.rewardExtra || 0, allowedRaces());
   S.rerolls = (S.rerolls || 0) + 1;
   toast('전리품을 다시 뽑았어요');
   render();
@@ -2410,7 +2412,7 @@ function flashSkill(u, s) {
 }
 
 function renderFloorClear() {
-  const heal = Math.round((D.config.floorClearHealPct ?? 1) * 100), fl = D.config.floorClearFlesh ?? 0;
+  const heal = Math.round(floorHealPct() * 100), fl = D.config.floorClearFlesh ?? 0;
   return `<div class="end">
     <h2>${S.floor}층 돌파!</h2>
     <p>${S.floor + 1}층으로 오르는 계단이 열렸다. 올라가면 체력 ${heal}% 회복${fl ? `, 살점 +${fl}` : ''}.</p>

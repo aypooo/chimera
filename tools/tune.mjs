@@ -279,6 +279,7 @@ export function tuneAll() {
     // 12/13 혈통 규칙 개편: 인간=성장(단련 최대 Lv 5→7, 한 번에 2개, Lv3·5·7부터 스킬 쿨타임 -10%씩 누적), 오크=맞을수록 충전 가속(전투광기의 체력 30% 이하 피해 보너스는 대체)
     cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
     cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
+    cfg.bloodlines.goblin = { name: '약탈', rewardExtra: 1, freeRerolls: 3, floorHeal: 0.5 }; // 고블린: 기습(전투 초반 충전·회피)을 보상 규칙으로 교체
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
