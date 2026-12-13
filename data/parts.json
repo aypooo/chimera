@@ -137,13 +137,12 @@
       2
     ],
     "stats": {
-      "agi": 3,
+      "agi": 2,
       "vit": 1,
       "str": -1
     },
     "traits": [
-      "venom",
-      "keen"
+      "venom"
     ],
     "skill": {
       "name": "할퀴기",
@@ -200,8 +199,9 @@
     "stats": {
       "int": 1
     },
-    "traits": [],
-    "scout": true,
+    "traits": [
+      "scout"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -219,7 +219,7 @@
     },
     "traits": [
       "agile",
-      "hardened"
+      "nimble"
     ],
     "grade": "normal",
     "rank": "D",
@@ -237,7 +237,9 @@
     "stats": {
       "vit": 1
     },
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -253,7 +255,7 @@
     "stats": {
       "str": 3,
       "vit": 2,
-      "agi": -1
+      "agi": 0
     },
     "traits": [
       "frenzy",
@@ -291,12 +293,10 @@
       2
     ],
     "stats": {
-      "str": 5,
+      "str": 4,
       "int": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "sockets": {
       "type": "head",
       "count": 1
@@ -329,7 +329,7 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 3,
       "dur": 2,
       "int": -1
     },
@@ -351,7 +351,8 @@
       3
     ],
     "stats": {
-      "vit": 3
+      "vit": 3,
+      "agi": 1
     },
     "traits": [
       "clot"
@@ -430,9 +431,7 @@
       "int": 3,
       "vit": -1
     },
-    "traits": [
-      "barrier"
-    ],
+    "traits": [],
     "sockets": {
       "type": "head",
       "count": 1
@@ -465,8 +464,9 @@
       3
     ],
     "stats": {
-      "vit": 4,
-      "dur": 4,
+      "vit": 3,
+      "dur": 3,
+      "int": 2,
       "str": -1
     },
     "traits": [
@@ -519,9 +519,7 @@
     "stats": {
       "vit": 1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -772,7 +770,7 @@
     "core": true,
     "traits": [
       "bleed",
-      "hardened"
+      "nimble"
     ],
     "_shape0": {
       "shape": [
@@ -799,7 +797,8 @@
       "vit": -1
     },
     "traits": [
-      "stun"
+      "scout",
+      "scout"
     ],
     "skill": {
       "name": "괴성",
@@ -860,9 +859,7 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "skill": {
       "name": "꼬리치기",
       "type": "phys",
@@ -904,7 +901,8 @@
       "dur": -1
     },
     "traits": [
-      "keen"
+      "keen",
+      "pierce"
     ],
     "skill": {
       "name": "발톱",
@@ -1043,7 +1041,6 @@
       "plunder",
       "agile"
     ],
-    "scout": true,
     "sockets": {
       "type": "head",
       "count": 2
@@ -1081,7 +1078,6 @@
       "int": -1
     },
     "traits": [
-      "lifesteal",
       "bleed"
     ],
     "skill": {
@@ -1452,7 +1448,6 @@
       "vit": -1
     },
     "traits": [
-      "stun",
       "frenzy"
     ],
     "skill": {
@@ -1488,7 +1483,7 @@
       "dur": -1
     },
     "traits": [
-      "frenzy"
+      "clot"
     ],
     "grade": "normal",
     "rank": "B",
@@ -1514,7 +1509,9 @@
     "core": false
   },
   "spider_eyes": {
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "name": "거미 겹눈",
     "race": "insect",
     "slot": "organ",
@@ -1526,13 +1523,14 @@
     "stats": {
       "int": 2
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
   },
   "harpy_eye": {
-    "traits": [],
+    "traits": [
+      "scout"
+    ],
     "name": "하피 매눈",
     "race": "harpy",
     "slot": "organ",
@@ -1544,7 +1542,6 @@
     "stats": {
       "int": 1
     },
-    "scout": true,
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -1570,7 +1567,8 @@
   },
   "wolf_nose": {
     "traits": [
-      "lifesteal"
+      "lifesteal",
+      "scout"
     ],
     "name": "늑대인간 후각",
     "race": "wolf",
@@ -1583,7 +1581,6 @@
     "stats": {
       "agi": 1
     },
-    "scout": true,
     "grade": "normal",
     "rank": "D",
     "core": false
@@ -1607,7 +1604,7 @@
   },
   "manticore_brain": {
     "traits": [
-      "frenzy"
+      "keen"
     ],
     "name": "맨티코어 뇌",
     "race": "manticore",
@@ -1675,9 +1672,7 @@
     "core": false
   },
   "imp_head": {
-    "traits": [
-      "venom"
-    ],
+    "traits": [],
     "name": "임프 머리",
     "race": "imp",
     "slot": "head",
@@ -1698,10 +1693,10 @@
       "name": "불씨 저주",
       "type": "magic",
       "cd": 3.74,
-      "power": 0.842,
+      "power": 0.935,
       "base": "int",
       "_b": {
-        "power": 0.96,
+        "power": 0.8,
         "cd": 4
       },
       "hits": 1
@@ -1865,9 +1860,7 @@
     "core": true
   },
   "dryad_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "드라이어드 뿌리다리",
     "race": "dryad",
     "slot": "leg",
@@ -1923,7 +1916,6 @@
   },
   "naga_tail": {
     "traits": [
-      "stun",
       "drench"
     ],
     "name": "나가 꼬리",
@@ -2405,7 +2397,9 @@
     "core": false
   },
   "troll_arm": {
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "name": "트롤 팔",
     "race": "troll",
     "slot": "arm",
@@ -2752,7 +2746,8 @@
   },
   "gargoyle_eye": {
     "traits": [
-      "quicken"
+      "quicken",
+      "scout"
     ],
     "name": "가고일 보석눈",
     "race": "gargoyle",
@@ -2766,7 +2761,6 @@
       "int": 2,
       "spi": 4
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
@@ -2802,7 +2796,7 @@
   },
   "mycoid_leg": {
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "name": "마이코니드 다리",
     "race": "mycoid",
@@ -2819,9 +2813,7 @@
     "core": false
   },
   "mycoid_head": {
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "name": "마이코니드 갓머리",
     "race": "mycoid",
     "slot": "head",
@@ -2982,8 +2974,7 @@
   },
   "cyclops_head": {
     "traits": [
-      "sure",
-      "stun"
+      "sure"
     ],
     "name": "사이클롭스 머리",
     "race": "cyclops",
@@ -3063,7 +3054,8 @@
   },
   "cyclops_eye": {
     "traits": [
-      "keen"
+      "keen",
+      "scout"
     ],
     "name": "거인의 외눈",
     "race": "cyclops",
@@ -3078,7 +3070,6 @@
       "dur": 1,
       "agi": -1
     },
-    "scout": true,
     "grade": "chief",
     "rank": "B",
     "core": true
@@ -3247,7 +3238,8 @@
   },
   "minotaur_brain": {
     "traits": [
-      "hunter"
+      "hunter",
+      "scout"
     ],
     "name": "미궁의 뇌",
     "race": "minotaur",
@@ -3260,7 +3252,6 @@
     "stats": {
       "vit": 2
     },
-    "scout": true,
     "grade": "normal",
     "rank": "C",
     "core": false
@@ -3361,7 +3352,8 @@
   },
   "ogre_leg": {
     "traits": [
-      "hardened"
+      "hardened",
+      "might"
     ],
     "name": "오우거 다리",
     "race": "ogre",
@@ -3404,7 +3396,8 @@
   },
   "ogre_head": {
     "traits": [
-      "stun"
+      "stun",
+      "fear"
     ],
     "name": "오우거 머리",
     "race": "ogre",
@@ -3486,9 +3479,7 @@
     "core": true
   },
   "slime_torso": {
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "name": "슬라임 몸통",
     "race": "slime",
     "slot": "torso",
@@ -3621,9 +3612,7 @@
     ]
   },
   "beholder_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "다리 촉수",
     "race": "beholder",
     "slot": "leg",
@@ -3739,9 +3728,7 @@
     "core": true
   },
   "manticore_leg": {
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "name": "맨티코어 뒷다리",
     "race": "manticore",
     "slot": "leg",
@@ -3823,7 +3810,6 @@
   },
   "spider_shortleg": {
     "traits": [
-      "hardened",
       "nimble"
     ],
     "name": "거미 뒷다리",
@@ -3865,7 +3851,6 @@
   },
   "lizard_leg": {
     "traits": [
-      "hardened",
       "nimble"
     ],
     "name": "리자드맨 짧은 다리",
@@ -3996,9 +3981,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4089,9 +4072,7 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4233,7 +4214,8 @@
       "int": -1
     },
     "traits": [
-      "coldblood"
+      "coldblood",
+      "pierce"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4473,7 +4455,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -4622,7 +4603,6 @@
       "str": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -4820,7 +4800,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -4952,9 +4931,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5021,9 +4998,7 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5125,9 +5100,7 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [
-      "stun"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5162,7 +5135,9 @@
       "vit": 1,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -5608,7 +5583,6 @@
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -5784,7 +5758,8 @@
       "agi": -1
     },
     "traits": [
-      "spiked"
+      "spiked",
+      "might"
     ],
     "grade": "normal",
     "rank": "C",
@@ -6025,9 +6000,7 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6238,9 +6211,7 @@
       "int": 2,
       "str": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6365,8 +6336,8 @@
       "agi": -1
     },
     "traits": [
-      "stun",
-      "quicken"
+      "fear",
+      "scout"
     ],
     "grade": "normal",
     "rank": "C",
@@ -6402,7 +6373,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "quicken"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -6897,7 +6870,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "arcane"
     ],
     "grade": "normal",
@@ -6934,7 +6906,9 @@
       "vit": 3,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "might"
+    ],
     "grade": "normal",
     "rank": "B",
     "core": false,
@@ -6986,7 +6960,7 @@
       "agi": -1
     },
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "B",
@@ -7088,7 +7062,6 @@
       "str": -1
     },
     "traits": [
-      "stun",
       "venom"
     ],
     "grade": "normal",
@@ -7691,7 +7664,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "keen"
     ],
     "grade": "normal",
@@ -8058,7 +8030,9 @@
     "stats": {
       "int": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -8103,8 +8077,8 @@
       "agi": -1
     },
     "traits": [
-      "stun",
-      "spellpierce"
+      "spellpierce",
+      "drench"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8212,7 +8186,10 @@
     "stats": {
       "int": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier",
+      "drench"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -8233,9 +8210,7 @@
       "dur": 2,
       "agi": -1
     },
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8258,9 +8233,7 @@
       "int": 2,
       "agi": -1
     },
-    "traits": [
-      "antidote"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8333,7 +8306,7 @@
       "agi": -1
     },
     "traits": [
-      "antidote"
+      "hardened"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8408,6 +8381,7 @@
       "vit": 5
     },
     "traits": [
+      "antidote",
       "antidote"
     ],
     "grade": "normal",
@@ -8474,7 +8448,6 @@
       "int": -1
     },
     "traits": [
-      "stun",
       "execution"
     ],
     "grade": "normal",
@@ -8565,7 +8538,9 @@
       "agi": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "pierce"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8764,9 +8739,7 @@
       "vit": 3,
       "int": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -8891,7 +8864,6 @@
       "agi": -1
     },
     "traits": [
-      "stun",
       "spellpierce"
     ],
     "grade": "normal",
@@ -8987,8 +8959,7 @@
       "int": -1
     },
     "traits": [
-      "spellpierce",
-      "hardened"
+      "spellpierce"
     ],
     "grade": "normal",
     "rank": "A",
@@ -9043,7 +9014,9 @@
     "stats": {
       "spi": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -9128,7 +9101,8 @@
       "agi": -1
     },
     "traits": [
-      "fireproof"
+      "fireproof",
+      "pierce"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9376,7 +9350,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "fear"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9610,7 +9585,7 @@
     },
     "traits": [
       "antidote",
-      "spiked"
+      "antidote"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9629,7 +9604,9 @@
     "stats": {
       "spi": 8
     },
-    "traits": [],
+    "traits": [
+      "spiked"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,
@@ -9676,7 +9653,7 @@
       "agi": -1
     },
     "traits": [
-      "arcane",
+      "fear",
       "spellpierce"
     ],
     "grade": "normal",
@@ -9717,7 +9694,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "arcane"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -9748,9 +9727,7 @@
       "spi": 3,
       "agi": -1
     },
-    "traits": [
-      "hardened"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -9788,7 +9765,8 @@
       "int": 8
     },
     "traits": [
-      "quicken"
+      "quicken",
+      "barrier"
     ],
     "grade": "elite",
     "rank": "S",
@@ -9806,8 +9784,8 @@
     ],
     "stats": {
       "vit": 6,
-      "str": 4,
-      "agi": 6,
+      "str": 5,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -9831,12 +9809,13 @@
       3
     ],
     "stats": {
-      "str": 6,
-      "agi": 5,
+      "str": 7,
+      "agi": 4,
       "int": -1
     },
     "traits": [
-      "bleed"
+      "bleed",
+      "hunter"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9875,7 +9854,7 @@
     ],
     "stats": {
       "str": 5,
-      "agi": 6,
+      "agi": 5,
       "int": -1
     },
     "traits": [
@@ -9928,12 +9907,11 @@
       3
     ],
     "stats": {
-      "agi": 8,
+      "agi": 7,
       "vit": 2,
       "int": -1
     },
     "traits": [
-      "hardened",
       "nimble"
     ],
     "grade": "normal",
@@ -9969,7 +9947,9 @@
     "stats": {
       "vit": 7
     },
-    "traits": [],
+    "traits": [
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -9985,9 +9965,11 @@
       1
     ],
     "stats": {
-      "agi": 8
+      "agi": 5
     },
-    "traits": [],
+    "traits": [
+      "hunter"
+    ],
     "grade": "elite",
     "rank": "S",
     "core": true,

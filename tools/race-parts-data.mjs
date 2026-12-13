@@ -27,7 +27,7 @@ const parts = Object.entries(D.parts).filter(([k, v]) => !k.startsWith('_') && v
     socket: def.sockets ? `${D.body.socketNames?.[def.sockets.type] || def.sockets.type} ${def.sockets.count}칸` : (def.socket ? `${D.body.socketNames?.[def.socket] || def.socket}에 넣음` : ''),
     stats: Object.entries(real).map(([k, v]) => [ST[k] || k, Math.round(v * 10) / 10, def.stats[k]]),
     traits: traits.map((t) => D.traits[t]?.name || t), traitIds: traits,
-    scout: !!def.scout, taken: Math.round((B.sizeBonus(D, id).taken || 0) * 100),
+    scout: 0, taken: Math.round((B.sizeBonus(D, id).taken || 0) * 100),
     skill: sk ? { name: sk.name, type: sk.type === 'magic' ? '마법' : sk.type === 'phys' ? '물리' : sk.type === 'buff' ? '강화' : sk.type, base: BASE[sk.base] || '', cd: sk.cd, power: sk.power, hits: sk.hits || 1, acc: sk.acc ?? null, sure: !!sk.sure, desc: sk.desc || '' } : null,
   };
 });

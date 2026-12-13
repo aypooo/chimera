@@ -576,7 +576,7 @@ export function computePlayer(D, body, opts = {}) {
   const stats = { ...cfg.statBase };
   const traits = {};
   const skills = [];
-  let hasLegs = false, scout = false, arms = 0, legs = 0, mobile = 0;
+  let hasLegs = false, arms = 0, legs = 0, mobile = 0;
   for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
@@ -584,7 +584,6 @@ export function computePlayer(D, body, opts = {}) {
     if (def.slot === 'leg') { hasLegs = true; legs++; }
     if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
-    if (def.scout) scout = true;
     if (def.skill) {
       const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p));
       skills.push({ ...def.skill, power, partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
@@ -670,7 +669,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, traits, skills, bl, hasLegs, scout, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, traits, skills, bl, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

@@ -249,7 +249,7 @@ export class Battle {
       s._fxDone = true;
       const RR = this.sk(a, s);
       if (venomN) this.addDot(t, 'poison', this.T.venom.dps * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
-      if (this.T.drench && nb('drench')) this.addChill(t);
+      if (this.T.drench && nb('drench')) this.addChill(t, nb('drench')); // 침수 파츠 수만큼 한 번에 중첩
       if (this.T.fear && nb('fear')) this.addFear(t);
       if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
       if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
@@ -278,11 +278,11 @@ export class Battle {
     this.emit('float', { u: t, text: any ? '쿨 초기화' : '기절', cls: 'status' });
   }
   // 침수(물 속성): 맞은 쪽의 충전 속도를 pct%씩(중첩 max) dur초 동안 늦춘다. 다시 맞으면 시간이 갱신된다.
-  addChill(u) {
+  addChill(u, n = 1) {
     if (u.dead) return;
     const T = this.T.drench;
     if (rnd() < this.resistOf(u, 'steadfast') || rnd() < this.resistOf(u, 'waterproof')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; } // 방수: 침수 저항
-    const st = Math.min(T.max, (u.chill && u.chill.left > 0 ? u.chill.stacks : 0) + 1);
+    const st = Math.min(T.max, (u.chill && u.chill.left > 0 ? u.chill.stacks : 0) + n);
     u.chill = { stacks: st, left: T.dur };
     this.emit('float', { u, text: `침수 ${st}`, cls: 'status' });
   }
