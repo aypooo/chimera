@@ -9968,7 +9968,9 @@
     "stats": {
       "vit": 7
     },
-    "traits": [],
+    "traits": [
+      "nimble"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
