@@ -337,7 +337,7 @@ function endBattle() {
   // 선택지는 항상 rewardChoices개. 약탈 특성·정예 처치는 선택지 대신 무료 다시 뽑기를 준다
   const plunder = Math.min(2, p.traits.plunder || 0);
   const BLc = D.config.bloodlines?.[blOf()] || {};
-  S.freeRerolls = Math.max(plunder + (S.door.tier === 'elite' ? 1 : 0), BLc.freeRerolls || 0); // 혈통(고블린): 보상마다 무료 다시 뽑기 최대 N회(약탈·정예 횟수와 합치지 않음)
+  S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0); // 고블린은 약탈 특성을 기본으로 가진다(혈통 traits)
   S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces()); // 혈통(고블린): 선택지 +1
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
   if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal')) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }

@@ -1698,7 +1698,9 @@
     "goblin": {
       "name": "약탈",
       "rewardExtra": 1,
-      "freeRerolls": 3,
+      "traits": {
+        "plunder": 2
+      },
       "floorHeal": 0.5
     },
     "orc": {

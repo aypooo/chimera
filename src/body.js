@@ -621,6 +621,7 @@ export function computePlayer(D, body, opts = {}) {
   if (BLC) {
     if (BLC.frenzy) traits.frenzy = (traits.frenzy || 0) + BLC.frenzy;
     if (BLC.tenacity) traits.tenacity = (traits.tenacity || 0) + BLC.tenacity;
+    for (const [t, n] of Object.entries(BLC.traits || {})) traits[t] = (traits[t] || 0) + n; // 혈통이 기본으로 주는 특성
     if (BLC.durMult) stats.dur *= BLC.durMult;
   }
   const c = deriveCombat(D, stats);
@@ -706,7 +707,7 @@ export function bloodlineLines(D, id) {
   if (B.burst) L.push(`전투 시작 후 ${B.burst.sec}초 동안 스킬 충전 속도 +${pc(B.burst.speed)}, 회피 +${B.burst.eva}%p, 힘 ${B.burst.str < 0 ? '-' : '+'}${pc(B.burst.str)}(물리 스킬 피해)`);
   if (B.lowHp) L.push(`체력 ${Math.round(B.lowHp.at * 100)}% 이하일 때 주는 직접 피해 +${Math.round(B.lowHp.dmg * 100)}% (광란 트레잇과는 별개, 회복 효과는 그대로)`);
   if (B.rewardExtra) L.push(`전투 보상 선택지 +${B.rewardExtra}개`);
-  if (B.freeRerolls) L.push(`보상마다 무료 다시 뽑기 ${B.freeRerolls}회까지(약탈 특성·정예 보너스와 합산하지 않고 큰 쪽만, 그 뒤엔 살점 1개씩)`);
+  if (B.traits) for (const [t, n] of Object.entries(B.traits)) L.push(`${D.traits[t]?.name || t} ${n}중첩 기본 보유`);
   if (B.floorHeal != null) L.push(`층을 돌파할 때 체력 회복 ${Math.round(B.floorHeal * 100)}% (기본 100%)`);
   if (B.rage) L.push(`이번 전투에서 최대 체력의 ${pc(B.rage.step)}만큼 피해를 받을 때마다 스킬 충전 속도 +${pc(B.rage.speed)} (최대 +${pc(B.rage.cap)})`);
   if (B.levelCap) L.push(`단련 최대 레벨 +${B.levelCap}, 단련 한 번에 서로 다른 파츠 ${B.levelPicks}개를 올림`);

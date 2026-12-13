@@ -35,4 +35,4 @@ const races = Object.entries(D.enemies.races).map(([id, r]) => ({ id, name: r.na
 if (!races.find((r) => r.id === 'human')) races.unshift({ id: 'human', name: '인간', rank: 'D', bonus: (D.config.raceBonus.human || []).map((b) => `${b.at}개: ${b.text}`) });
 const traits = [...used].map((t) => ({ id: t, name: D.traits[t]?.name || t, desc: D.traits[t] ? fill(D.traits[t]) : '' }));
 const at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST';
-console.log(JSON.stringify({ at, commit: sh('git rev-parse --short HEAD'), version: 'v' + sh('git rev-list --count HEAD'), races, parts, traits }));
+console.log(JSON.stringify({ at, commit: sh('git rev-parse --short HEAD'), version: 'v' + readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim(), races, parts, traits }));

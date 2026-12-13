@@ -13,7 +13,7 @@ const D = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'e
 const sh = (c) => { try { return execSync(c, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
 const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 const dirty = sh('git status --porcelain -- src data') ? ' (+커밋 안 한 변경 포함)' : '';
-const head = (title, note = '') => `# ${title}\n\n> 자동 생성 문서 — 직접 고치지 마세요. 생성: ${kst} KST · 커밋 ${sh('git rev-parse --short HEAD') || 'local'} (v${sh('git rev-list --count HEAD') || '?'})${dirty}\n> 다시 만들기: \`node tools/gen-docs.mjs\`${note ? `\n> ${note}` : ''}\n\n`;
+const head = (title, note = '') => `# ${title}\n\n> 자동 생성 문서 — 직접 고치지 마세요. 생성: ${kst} KST · 커밋 ${sh('git rev-parse --short HEAD') || 'local'} (v${readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim()})${dirty}\n> 다시 만들기: \`node tools/gen-docs.mjs\`${note ? `\n> ${note}` : ''}\n\n`;
 const write = (f, s) => writeFileSync(`${out}${f}`, s);
 const tbl = (cols, rows) => `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map((c) => String(c ?? '').replace(/\|/g, '/')).join(' | ')} |`).join('\n')}\n`;
 const pct = (x) => `${Math.round(x * 100)}%`;
