@@ -1671,10 +1671,7 @@
     "core": false
   },
   "imp_head": {
-    "traits": [
-      "venom",
-      "barrier"
-    ],
+    "traits": [],
     "name": "임프 머리",
     "race": "imp",
     "slot": "head",
@@ -1695,10 +1692,10 @@
       "name": "불씨 저주",
       "type": "magic",
       "cd": 3.74,
-      "power": 0.842,
+      "power": 0.935,
       "base": "int",
       "_b": {
-        "power": 0.96,
+        "power": 0.8,
         "cd": 4
       },
       "hits": 1
@@ -3399,7 +3396,8 @@
   },
   "ogre_head": {
     "traits": [
-      "stun"
+      "stun",
+      "fear"
     ],
     "name": "오우거 머리",
     "race": "ogre",
@@ -6380,7 +6378,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "fear"
+    ],
     "grade": "normal",
     "rank": "C",
     "core": false,
@@ -8036,7 +8036,9 @@
     "stats": {
       "int": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -8190,7 +8192,9 @@
     "stats": {
       "int": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -9020,7 +9024,9 @@
     "stats": {
       "spi": 6
     },
-    "traits": [],
+    "traits": [
+      "barrier"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -9354,7 +9360,8 @@
       "agi": -1
     },
     "traits": [
-      "stun"
+      "stun",
+      "fear"
     ],
     "grade": "normal",
     "rank": "S",
@@ -9695,7 +9702,9 @@
       "spi": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "fear"
+    ],
     "grade": "normal",
     "rank": "S",
     "core": false,
@@ -9764,7 +9773,8 @@
       "int": 8
     },
     "traits": [
-      "quicken"
+      "quicken",
+      "barrier"
     ],
     "grade": "elite",
     "rank": "S",

@@ -210,6 +210,10 @@ export function tuneAll() {
     P('dryad_head', (p) => { delete p.skill; p.traits = [...new Set([...(p.traits || []), 'barrier'])]; });
     P('orc_torso', (p) => { setRect(p, 2, 3); }); // 오크 몸통 3×3 → 2×3(12/13 요청, 능력치·소켓은 그대로)
     P('bone_arm', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'bleed'); }); // 스켈레톤 팔 출혈 제거(12/13 요청)
+    // 12/13 임프 머리: 배리어·맹독 제거(요청). 맹독이 빠지면 스킬 계수 하향(×0.75)이 풀려 세지므로, 기본 스킬을 D 우두머리 수준(해골 머리 0.25)에 맞게 낮춰 최종 초당 위력을 0.25로 둔다
+    P('imp_head', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'venom' && t !== 'barrier'); if (p.skill) { p.skill._b = { power: 0.8, cd: 4 }; p.skill.hits = 1; } });
+    // 12/13 공포(적중마다 적 공격·방어 -8%, 최대 3중첩): 스킬 귀속이라 위압감 있는 종족의 스킬 파츠 4곳에. 거인의 일갈(타이탄 머리)·뼈 창(리치 팔)·냉기 손길(스펙터 팔)·박치기(오거 머리)
+    for (const id of ['titan_head', 'lich_arm', 'specter_arm', 'ogre_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'fear'])].slice(-2); });
     // 파츠 스킬을 랭크·등급이 오를수록 강하게(12/13): 초당 피해 배수 = 랭크 × 등급. 위력(power)에 m^0.7, 쿨타임(cd)에 m^-0.3로 나눠 반영.
     // 되풀이 실행해도 겹치지 않게 처음 값을 skill._b에 저장해 두고 항상 그 값에서 계산한다.
     const RANK_M = { D: 1, C: 1.2, B: 1.45, A: 1.7, S: 2 }, GRADE_M = { normal: 1, elite: 1.12, chief: 1.25, transcend: 1.4 };
@@ -266,7 +270,7 @@ export function tuneAll() {
       { at: 4, dotImmune: true, text: '독·출혈 면역' },
     ];
     // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
-    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'imp_head', 'gargoyle_head']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
+    for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'gargoyle_head', 'lich_brain', 'phoenix_brain', 'kraken_brain', 'illithid_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });
     for (const u of Object.values(en.units)) { // 적도 배리어 스킬 → 특성
       const b = (u.skills || []).filter((s) => s.barrier);
       if (b.length) { u.skills = u.skills.filter((s) => !s.barrier); u.traits = [...new Set([...(u.traits || []), 'barrier'])]; }
