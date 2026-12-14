@@ -214,9 +214,9 @@ export class Battle {
     const hits = s.hits || 1;
     s._fxDone = false;
     for (let i = 0; i < hits && !target.dead && !u.dead; i++) this.hit(u, target, s);
-    if (u.tail && !s.fromTail && !target.dead && !u.dead) { // 꼬리치기: 매 공격마다 살아 있는 꼬리 중 무작위 하나가 추가타
+    if (u.tail && !s.fromTail && !target.dead && !u.dead) { // 꼬리치기: 매 공격마다 살아 있는 꼬리가 각각 추가타
       const alive = u.tail.tails.filter((x) => !u.tailCuts?.has(x.uid));
-      if (alive.length) this.tailHit(u, target, alive[Math.floor(rnd() * alive.length)]);
+      for (const tl of alive) { if (target.dead || u.dead) break; this.tailHit(u, target, tl); } // 꼬리마다 각각 추가타(합치지 않고 따로 표시)
     }
   }
 

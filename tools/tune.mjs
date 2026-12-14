@@ -297,7 +297,7 @@ export function tuneAll() {
       for (const [id, pw] of Object.entries({ behemoth_normal: 1.148, behemoth_boss: 1.262 })) { const sk = en.units[id]?.skills?.find((x) => x.name === '뿔 들이받기'); if (sk) sk.power = pw; } }
     cfg.skillGap = 0.3; // 12/14 스킬 발동 간격: 쿨타임이 끝난 순서대로 대기, 스킬을 쓰면 0.3초 뒤 다음 스킬
     cfg.tail = { statRatio: 0.03, cutHpPct: 0.30 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 3%), 꼬리자르기=체력이 최대 체력의 30% 아래로 떨어지게 하는 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
-    tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
+    tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리마다 각각 추가타(합치지 않고 따로 표시). 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
     tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
