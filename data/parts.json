@@ -148,7 +148,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.31,
-      "power": 0.142,
+      "power": 0.189,
       "hits": 1,
       "_b": {
         "power": 0.162,
@@ -586,7 +586,7 @@
       "name": "독니",
       "type": "phys",
       "cd": 2.08,
-      "power": 0.151,
+      "power": 0.201,
       "hits": 1,
       "_b": {
         "power": 0.177,
@@ -756,7 +756,7 @@
       "name": "발톱 할퀴기",
       "type": "phys",
       "cd": 2.13,
-      "power": 0.169,
+      "power": 0.225,
       "hits": 1,
       "_b": {
         "power": 0.208,
@@ -1071,7 +1071,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.68,
-      "power": 0.212,
+      "power": 0.283,
       "hits": 1,
       "_b": {
         "power": 0.242,
@@ -1165,7 +1165,7 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 3.2,
-      "power": 0.286,
+      "power": 0.381,
       "hits": 1,
       "_b": {
         "power": 0.381,
@@ -2295,7 +2295,7 @@
       "name": "게걸스러운 물기",
       "type": "phys",
       "cd": 3.4,
-      "power": 0.199,
+      "power": 0.265,
       "hits": 1,
       "_b": {
         "power": 0.265,
@@ -3245,7 +3245,7 @@
       "name": "독침",
       "type": "phys",
       "cd": 2.01,
-      "power": 0.288,
+      "power": 0.384,
       "hits": 1,
       "_b": {
         "power": 0.312,
@@ -3998,7 +3998,7 @@
       "name": "물어뜯기",
       "type": "phys",
       "cd": 2,
-      "power": 0.225,
+      "power": 0.3,
       "base": "str",
       "hits": 1,
       "_b": {
@@ -4154,7 +4154,7 @@
       "name": "날카로운 이빨",
       "type": "phys",
       "cd": 4.6,
-      "power": 0.75,
+      "power": 1,
       "base": "str",
       "_b": {
         "power": 1,
@@ -4507,7 +4507,7 @@
       "name": "가루 뿌리기",
       "type": "magic",
       "cd": 4.6,
-      "power": 0.9,
+      "power": 1.2,
       "base": "int",
       "_b": {
         "power": 1.2,
@@ -4693,7 +4693,7 @@
       "name": "역병 숨결",
       "type": "magic",
       "cd": 5.8,
-      "power": 0.99,
+      "power": 1.32,
       "base": "int",
       "_b": {
         "power": 1.32,
@@ -5481,7 +5481,7 @@
       "name": "급강하 발톱",
       "type": "phys",
       "cd": 2.27,
-      "power": 0.307,
+      "power": 0.409,
       "base": "str",
       "hits": 1,
       "_b": {
@@ -7006,7 +7006,7 @@
       "name": "실 토하기",
       "type": "magic",
       "cd": 4.65,
-      "power": 1.366,
+      "power": 1.821,
       "base": "int",
       "acc": 80,
       "_b": {
@@ -7041,7 +7041,7 @@
       "name": "독 바늘",
       "type": "phys",
       "cd": 1.97,
-      "power": 0.321,
+      "power": 0.428,
       "base": "str",
       "hits": 1,
       "_b": {
@@ -7203,7 +7203,7 @@
       "name": "독니 물기",
       "type": "phys",
       "cd": 2.68,
-      "power": 0.876,
+      "power": 1.167,
       "base": "str",
       "_b": {
         "power": 0.9,
@@ -9450,7 +9450,7 @@
       "name": "뿌리 채찍",
       "type": "phys",
       "cd": 2.27,
-      "power": 0.512,
+      "power": 0.682,
       "base": "str",
       "hits": 1,
       "_b": {
@@ -9737,7 +9737,7 @@
       "name": "신의 아귀",
       "type": "phys",
       "cd": 4.22,
-      "power": 1.754,
+      "power": 2.339,
       "base": "str",
       "acc": 80,
       "_b": {
@@ -9777,7 +9777,7 @@
       "name": "사슬 끊는 발톱",
       "type": "phys",
       "cd": 1.79,
-      "power": 0.268,
+      "power": 0.357,
       "base": "str",
       "hits": 1,
       "_b": {

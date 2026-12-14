@@ -173,7 +173,8 @@ export function tuneAll() {
       tr[k].maxStack = 4;
       tr[k].desc = tr[k].desc.replace(', 중첩돼도 수치는 같음)', ', 중첩당 초당 피해 +{dps}, 최대 {maxStack}중첩)');
     }
-    for (const k of ['bleed', 'venom', 'ignite']) { tr[k].tick = 2; if (!tr[k].desc.includes('{tick}')) tr[k].desc = tr[k].desc.replace('{dur}초,', '{dur}초, {tick}초마다 모아서 적용,'); }
+    for (const k of ['bleed', 'venom', 'ignite']) { tr[k].tick = 1.5; // 12/14: 틱 2초→1.5초
+      if (!tr[k].desc.includes('{tick}')) tr[k].desc = tr[k].desc.replace('{dur}초,', '{dur}초, {tick}초마다 모아서 적용,'); }
     tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
     tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
     tr.barrier = { name: '배리어', desc: '전투 시작과 {cd}초마다 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, {dur}초 지속, 최대 체력의 60%까지). 독·출혈 같은 지속 피해는 막지 못함', coef: 1.6, cd: 12, dur: 8 };
@@ -241,9 +242,9 @@ export function tuneAll() {
       if (!sk || (sk.type !== 'phys' && sk.type !== 'magic') || sk.barrier) continue;
       if (!sk._b) sk._b = { power: sk.power, cd: sk.cd };
       const m = (RANK_M[d.rank || 'D'] ?? 1) * (GRADE_M[d.grade || 'normal'] ?? 1);
-      const dotSk = (d.traits || []).some((t) => t === 'venom' || t === 'bleed') || (sk.effects || []).some((e) => e.type === 'poison' || e.type === 'bleed'); // 맹독·출혈 스킬은 직접 피해 계수 ×0.75, 다단 히트는 1회로(12/13)
+      const dotSk = (d.traits || []).some((t) => t === 'venom' || t === 'bleed') || (sk.effects || []).some((e) => e.type === 'poison' || e.type === 'bleed'); // 맹독·출혈 스킬은 다단 히트를 1회로(12/13). 직접 피해 ×0.75 감쇠는 12/14 폐지
       if (dotSk) sk.hits = 1;
-      sk.power = +(sk._b.power * m ** 0.7 * (dotSk ? 0.75 : 1)).toFixed(3);
+      sk.power = +(sk._b.power * m ** 0.7).toFixed(3); // 12/14: 독·출혈 스킬의 위력 ×0.75 감쇠는 폐지(지속 피해가 위력에 비례하게 바뀌어 이중 감쇠가 됨)
       sk.cd = +Math.max(0.8, sk._b.cd * m ** -0.3).toFixed(2);
     }
     // 머리: 4칸짜리 꺾인 모양·세로 막대는 2×2로 통일(12/13 요청). 칸 수가 같아 능력치·무게 규칙은 그대로. 5칸 이상 큰 머리(펜리르·드래곤·베히모스·베홀더·티탄)는 무게 페널티가 의도라 그대로 둔다.
