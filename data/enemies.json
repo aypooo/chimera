@@ -7491,14 +7491,14 @@
           "name": "대지 강타",
           "type": "phys",
           "cd": 3.9,
-          "power": 1.02,
+          "power": 0.867,
           "base": "str"
         },
         {
           "name": "뿔 들이받기",
           "type": "phys",
           "cd": 5.2,
-          "power": 1.35,
+          "power": 1.148,
           "base": "str"
         }
       ],
@@ -7530,14 +7530,14 @@
           "name": "대지 강타",
           "type": "phys",
           "cd": 3,
-          "power": 1.122,
+          "power": 0.954,
           "base": "str"
         },
         {
           "name": "뿔 들이받기",
           "type": "phys",
           "cd": 4.1,
-          "power": 1.485,
+          "power": 1.262,
           "base": "str"
         }
       ],
@@ -8331,7 +8331,7 @@
           "name": "거인의 주먹",
           "type": "phys",
           "cd": 3.9,
-          "power": 1.02,
+          "power": 0.867,
           "base": "str"
         },
         {
@@ -8371,7 +8371,7 @@
           "name": "거인의 주먹",
           "type": "phys",
           "cd": 3,
-          "power": 1.122,
+          "power": 0.954,
           "base": "str"
         },
         {
