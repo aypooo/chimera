@@ -226,7 +226,9 @@ export class Battle {
     let dmg = a.atk * tl.power * (this.cfg.skillBase?.str?.mult ?? 1) * this.dmgMultOf(a) * (1 - fzv) * this.cfg.defConstant / (this.cfg.defConstant + t.def) * this.takenMultOf(t);
     dmg = Math.max(1, Math.round(dmg));
     const R = this.sk(a, { name: '꼬리 추가타', type: 'phys' }); R.uses++; R.hits++; R.dmg += dmg; if (dmg > R.max) R.max = dmg;
-    this.damage(t, dmg, a, '');
+    this.damage(t, dmg, a, '', true); // 숫자는 아래에서 '꼬리 N'으로 따로 띄운다(일반 공격과 구분)
+    this.emit('float', { u: t, text: `꼬리 ${dmg}`, cls: 'tail' });
+    this.say(`${a.name}의 꼬리 추가타 → ${t.name} ${dmg}`, 'tail');
   }
 
   hit(a, t, s) {

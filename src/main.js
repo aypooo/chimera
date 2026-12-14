@@ -2407,7 +2407,7 @@ function spawnFloat(u, text, cls) {
   el.style.left = cls.startsWith('heal') ? `${6 + Math.random() * 24}%` : `${20 + Math.random() * 60}%`; // 회복 숫자는 왼쪽·아래에 띄워 피해 숫자와 안 겹치게
   host.appendChild(el);
   setTimeout(() => el.remove(), 900);
-  if (side === 'player' && typeof text === 'number') {
+  if (side === 'player' && (typeof text === 'number' || cls === 'tail')) {
     const card = document.getElementById('u-player-0');
     card?.classList.remove('hit'); void card?.offsetWidth; card?.classList.add('hit');
   }
