@@ -286,7 +286,8 @@ export function tuneAll() {
     cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
     cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
     cfg.bloodlines.goblin = { name: '약탈', rewardExtra: 1, traits: { plunder: 2 }, floorHeal: 0.5 }; // 고블린: 기습(전투 초반 충전·회피)을 보상 규칙으로 교체
-    cfg.grades.enemyMult.transcend = 2.0; // 12/14 사용자 요청: 초월 적 능력치 배수 2.6→2.0 (체력·공격 모두 같은 배수라 보스 체력도 같이 내려감)
+    cfg.grades.enemyMult.transcend = 2.2; // 12/14: 2.6→2.0→2.2(사용자 요청, 리치는 아래에서 따로 하향)
+    { const L = { lich_normal: 1.469, lich_boss: 1.616 }; for (const [id, pw] of Object.entries(L)) { const sk = en.units[id]?.skills?.find((x) => x.name === '죽음의 마법'); if (sk) sk.power = pw; } } // 리치 '죽음의 마법' 위력 ×0.85(1.728→1.469, 1.901→1.616): 9층 한 방이 체력의 34%로 가장 큼
     cfg.tail = { statRatio: 0.04, cutHpPct: 0.25 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 4%), 꼬리자르기=한 번에 최대 체력 25% 이상 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
     tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 4 };
     tr.tailcut = { name: '꼬리자르기', desc: '한 번에 최대 체력의 {hp}% 이상 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 25 };

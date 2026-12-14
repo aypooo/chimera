@@ -8506,7 +8506,7 @@
           "name": "죽음의 마법",
           "type": "magic",
           "cd": 5.9,
-          "power": 1.728,
+          "power": 1.469,
           "base": "int",
           "acc": 80
         }
@@ -8553,7 +8553,7 @@
           "name": "죽음의 마법",
           "type": "magic",
           "cd": 4.6,
-          "power": 1.901,
+          "power": 1.616,
           "base": "int",
           "acc": 80
         }
