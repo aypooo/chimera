@@ -773,3 +773,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 .part.shaped.lv6, .part.shaped.lv7 { box-shadow: none; }
 .part.shaped.lv6 .pc, .part.shaped.lv7 .pc { border-color: var(--lvc); box-shadow: 0 0 8px var(--lvc); }
 .sock.lv6, .sock.lv7 { border-color: var(--lvc); box-shadow: 0 0 0 2px var(--lvc), 0 0 8px var(--lvc); }
+
+/* 보관함(여러 개): 파츠 그림을 눌러 꺼냄 */
+.vart.vitem { pointer-events: auto; cursor: pointer; }
+div.vslot.vgridbtn { cursor: pointer; }

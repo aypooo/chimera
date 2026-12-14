@@ -780,7 +780,7 @@ function takeReward(i) {
     revertReward(true);
   }
   // 꺼내기 직전 상태를 통째로 저장해 두고, 다시 누르면 그대로 되돌린다
-  const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh, vault: meta?.vault ?? null }); // 보관함도 같이 저장: 보상을 꺼낸 채 보관함을 써도 되돌리면 같이 돌아온다
+  const snap = structuredClone({ body: S.body, held: S.held, wounds: S.wounds, flesh: S.flesh, vault: meta?.vault ?? [] }); // 보관함도 같이 저장: 보상을 꺼낸 채 보관함을 써도 되돌리면 같이 돌아온다
   if (r.kind === 'part') {
     if (S.held && !stashPart(S.held)) { toast('손에 든 파츠를 먼저 내려놓으세요'); return; }
     S.held = makePart(r.id, r.level || 1, r.q || 0);
@@ -803,7 +803,7 @@ function revertReward(quiet = false) {
   if (!ro) return;
   if (!quiet) S.rwRevert = (S.rwRevert || 0) + 1;
   const snap = structuredClone(ro.snap);
-  if (meta && 'vault' in snap) { meta.vault = snap.vault; saveMeta(); } else if (ro.vaulted && meta?.vault?.uid === ro.uid) { meta.vault = null; saveMeta(); }
+  if (meta && 'vault' in snap) { meta.vault = normVault(snap.vault); saveMeta(); } else if (ro.vaulted && meta?.vault?.some((x) => x.uid === ro.uid)) { meta.vault = meta.vault.filter((x) => x.uid !== ro.uid); saveMeta(); }
   S.body = snap.body; S.held = snap.held; S.wounds = snap.wounds; S.flesh = snap.flesh;
   S.unlockMode = false;
   S.rewardOut = null;
@@ -1337,7 +1337,7 @@ const META_KEY = 'chimera.meta';
 const META_VER = 2;
 let meta = null;
 let metaDoc = null, metaTimer = 0;
-function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: null, points: 0, earned: 0, races: [...D.config.meta.startRaces], raceRev: 2, vaultCells: [[0, 0]], fleshCarry: 0 }; }
+function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: [], points: 0, earned: 0, races: [...D.config.meta.startRaces], raceRev: 2, vaultCells: [[0, 0]], fleshCarry: 0 }; }
 function normalizeMeta(o) {
   try {
     if (!o || o.v !== META_VER) return null;
@@ -1347,8 +1347,11 @@ function normalizeMeta(o) {
     m.races = [...new Set([...D.config.meta.startRaces, ...(o.raceRev === 2 ? (o.races || []) : [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
     m.fleshCarry = Math.max(0, Math.min(D.config.meta.fleshCarryCosts.length, Number(o.fleshCarry) || 0));
     m.vaultCells = validVaultCells(o.vaultCells) || VAULT_PRESETS[Math.max(0, Math.min(VAULT_PRESETS.length - 1, Number(o.vaultLv) || 0))];
-    const p = o.vault;
-    if (p && D.parts[p.id] && (p.organs || []).every((x) => D.parts[x.id])) m.vault = p; // 없어진 파츠는 조용히 버림
+    m.vault = normVault(o.vault); // 보관함은 여러 개(테트리스). 예전 저장(파츠 하나)은 배열로 옮김, 없어진 파츠는 조용히 버림
+    { const placed = []; for (const p of m.vault) { // 자리(vcells)가 없거나 맞지 않으면 다시 맞춘다
+        const f = (Array.isArray(p.vcells) && p.vcells.length && p.vcells.every(([x, y]) => m.vaultCells.some((c) => c[0] === x && c[1] === y)) && !p.vcells.some((c) => placed.some((q) => q.vcells.some((d) => d[0] === c[0] && d[1] === c[1])))) ? { rot: rotOf(p), cells: p.vcells } : vaultFit(p, m.vaultCells, placed);
+        if (f) { p.vcells = f.cells; if (!isOrgan(D, p)) p.rot = f.rot; placed.push(p); } }
+      m.vault = placed; }
     return m;
   } catch { return null; }
 }
@@ -1376,8 +1379,13 @@ function validVaultCells(c) {
 const vaultShape = () => meta.vaultCells;
 const vaultCells = (p) => (isOrgan(D, p) ? organSlots(D, p) : partShape(D, p.id, 0).cells.length);
 // 보관 소켓 칸 모양에 파츠를 맞춘다: 지금 방향을 먼저, 안 되면 회전·반전해 본다. 맞으면 {rot, cells(소켓 좌표)}
-function vaultFit(p) {
-  const cap = new Set(vaultShape().map((c) => c.join(',')));
+function normVault(v) {
+  const arr = Array.isArray(v) ? v : v ? [v] : [];
+  return arr.filter((p) => p && D.parts[p.id] && (p.organs || []).every((x) => D.parts[x.id]));
+}
+function vaultFit(p, shape = vaultShape(), items = meta.vault) {
+  const cap = new Set(shape.map((c) => c.join(',')));
+  for (const q of items) if (q !== p && q.uid !== p.uid) for (const c of q.vcells || []) cap.delete(c.join(',')); // 이미 들어 있는 파츠가 차지한 칸은 뺀다
   const organ = isOrgan(D, p), n = organ ? organSlots(D, p) : 0;
   const cur = organ ? 0 : rotOf(p);
   const rots = organ ? [0, 1] : [cur, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((r) => r !== cur)];
@@ -1464,59 +1472,58 @@ function checkAchievements() {
 }
 // 보관함에 넣어 둔 채로 층이 끝나면 그 파츠는 썩어서 사라진다(런이 끝나고 다음 런으로 넘어오는 건 괜찮고, 그 런의 첫 층이 끝날 때까지가 기한)
 function rotVault() {
-  if (!meta?.vault) return;
-  const p = meta.vault;
-  meta.vault = null; saveMeta();
-  toast(`보관함의 ${D.parts[p.id].name}이(가) 층이 끝나 썩어서 사라졌어요`);
+  if (!meta?.vault?.length) return;
+  const names = meta.vault.map((p) => D.parts[p.id].name).join(', ');
+  meta.vault = []; saveMeta();
+  toast(`보관함의 ${names}이(가) 층이 끝나 썩어서 사라졌어요`);
 }
 function vaultUsable() { return S.phase !== 'battle' && S.phase !== 'gameover' && S.phase !== 'victory' && !S.tutRun && !S.unlockMode && !S.levelPick; }
-function vaultTap() {
+function vaultTap(uid = null) {
   if (!vaultUsable()) { toast(S.rewardOut ? '다른 보상을 꺼낸 상태에서는 보관함을 쓸 수 없어요. 먼저 놓거나 취소하세요' : '지금은 보관함을 쓸 수 없어요'); return; }
-  const cur = meta.vault;
-  if (S.held) {
-    if (!vaultFits(S.held)) { toast('이 파츠는 보관 소켓 모양에 들어가지 않아요(회전·반전해도). 시작 화면의 해금 창에서 포인트로 늘려요'); return; }
-    const out = cur ? structuredClone(cur) : null; // 보관함에 이미 있으면 손에 든 파츠와 맞바꾼다
-    if (out) delete out.vcells;
-    meta.vault = structuredClone(S.held);
-    { const f = vaultFit(S.held); if (f && !isOrgan(D, S.held)) meta.vault.rot = f.rot; meta.vault.vcells = f.cells; } // 칸 모양 안에서의 자리(회전·반전 포함)를 같이 저장
+  if (S.held) { // 빈 자리 중 처음 맞는 곳에 자동 배치(회전·반전 포함)
+    const f = vaultFit(S.held);
+    if (!f) { toast('보관함에 이 파츠가 들어갈 빈 자리가 없어요(회전·반전해도). 다른 파츠를 꺼내거나 시작 화면의 해금 창에서 칸을 늘려요'); return; }
+    const item = structuredClone(S.held);
+    item.vcells = f.cells; if (!isOrgan(D, S.held)) item.rot = f.rot;
     if (S.rewardOut && S.rewardOut.uid === S.held.uid) S.rewardOut = { ...S.rewardOut, vaulted: true }; // 보상을 보관함으로: 카드를 다시 누르면 되돌린다
-    if (out && S.rewardOut?.vaulted && S.rewardOut.uid === out.uid) S.rewardOut = { ...S.rewardOut, vaulted: false };
-    toast(out ? `${D.parts[S.held.id].name}을(를) 보관하고 ${D.parts[out.id].name}을(를) 꺼냈어요` : `${D.parts[S.held.id].name}을(를) 보관했어요. 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
-    S.held = out; saveMeta(); render(); return;
+    meta.vault.push(item);
+    toast(`${D.parts[item.id].name}을(를) 보관했어요(${meta.vault.length}개). 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
+    S.held = null; saveMeta(); render(); return;
   }
-  if (!cur) { toast('보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
-  const p = structuredClone(cur);
+  const i = uid == null ? -1 : meta.vault.findIndex((p) => p.uid === uid);
+  if (i < 0) { toast(meta.vault.length ? '꺼낼 파츠를 누르세요' : '보관함이 비었어요. 파츠를 들고 누르면 보관해요'); return; }
+  const p = structuredClone(meta.vault[i]);
   delete p.vcells;
-  meta.vault = null; S.held = p; saveMeta();
+  meta.vault.splice(i, 1); S.held = p; saveMeta();
   if (S.rewardOut?.vaulted && S.rewardOut.uid === p.uid) S.rewardOut = { ...S.rewardOut, vaulted: false };
   toast(`${D.parts[p.id].name}을(를) 꺼냈어요`);
   render();
 }
 function vaultHtml() {
   if (!meta) return '';
-  const p = meta.vault;
-  const nc = vaultNextCost(), next = nc != null ? `확장: 시작 화면 해금 창(${nc}포인트)` : '최대 크기';
+  const items = meta.vault, nc = vaultNextCost(), next = nc != null ? `확장: 시작 화면 해금 창(${nc}포인트)` : '최대 크기';
   const cells = vaultShape(), on = new Set(cells.map((c) => c.join(',')));
   const w = Math.max(...cells.map((c) => c[0])) + 1, h = Math.max(...cells.map((c) => c[1])) + 1, CS = 30;
-  const fit = p ? (p.vcells ? { cells: p.vcells, rot: rotOf(p) } : vaultFit(p)) : S.held ? vaultFit(S.held) : null;
-  const fill = new Set((fit?.cells || []).map((c) => c.join(',')));
-  const big = !p && S.held && !fit;
+  const used = new Set(items.flatMap((p) => (p.vcells || []).map((c) => c.join(','))));
+  const fit = S.held ? vaultFit(S.held) : null;
+  const pv = new Set((fit?.cells || []).map((c) => c.join(',')));
+  const big = S.held && !fit;
   let g = '';
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const k = `${x},${y}`;
-    g += `<i class="vcell${on.has(k) ? ' on' : ' off'}${p && fill.has(k) ? ' full' : ''}${!p && S.held && fill.has(k) ? ' pv' : ''}${big && on.has(k) ? ' bad' : ''}"></i>`;
+    g += `<i class="vcell${on.has(k) ? ' on' : ' off'}${used.has(k) ? ' full' : ''}${pv.has(k) ? ' pv' : ''}${big && on.has(k) && !used.has(k) ? ' bad' : ''}"></i>`;
   }
   let art = '';
-  if (p && fit) {
-    const xs = fit.cells.map((c) => c[0]), ys = fit.cells.map((c) => c[1]);
+  for (const p of items) {
+    const cs = p.vcells || []; if (!cs.length) continue;
+    const xs = cs.map((c) => c[0]), ys = cs.map((c) => c[1]);
     const x0 = Math.min(...xs), y0 = Math.min(...ys), bw = Math.max(...xs) - x0 + 1, bh = Math.max(...ys) - y0 + 1;
-    art = `<span class="vart" style="left:${x0 * (CS + 2)}px;top:${y0 * (CS + 2)}px;width:${bw * (CS + 2) - 2}px;height:${bh * (CS + 2) - 2}px">${artSvg(D, p.id, isOrgan(D, p) ? 0 : fit.rot, 'vart-svg', 'xMidYMid meet')}</span>`;
+    art += `<span class="vart vitem race-${D.parts[p.id].race}" data-vitem="${p.uid}" title="${D.parts[p.id].name} Lv${p.level} — 누르면 꺼내요" style="left:${x0 * (CS + 2)}px;top:${y0 * (CS + 2)}px;width:${bw * (CS + 2) - 2}px;height:${bh * (CS + 2) - 2}px">${artSvg(D, p.id, isOrgan(D, p) ? 0 : rotOf(p), 'vart-svg', 'xMidYMid meet')}</span>`;
   }
-  const d = p ? D.parts[p.id] : null;
-  const label = p ? `<b>${d.name}</b> <span>Lv${p.level} · ${vaultCells(p)}칸 · 누르면 꺼내요</span>`
-    : big ? `✕ 이 모양은 안 들어가요 (${vaultCells(S.held)}칸, 회전·반전해도)` : S.held ? '✔ 들어가요. 누르면 보관(자동으로 회전·반전해서 맞춰요)' : `빈 소켓 · ${cells.length}칸 모양`;
-  const slot = `<button class="vslot vgridbtn ${p ? 'full race-' + d.race : S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0"><span class="vgrid" style="grid-template-columns:repeat(${w},${CS}px);grid-auto-rows:${CS}px">${g}${art}</span><span class="vlabel">${label}</span></button>`;
-  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 하나 · 칸 모양에 맞아야 해요 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
+  const label = big ? `✕ 빈 자리가 없어요 (${vaultCells(S.held)}칸, 회전·반전해도)` : S.held ? '✔ 들어가요. 누르면 빈 자리에 보관(자동으로 회전·반전해서 맞춰요)'
+    : items.length ? items.map((p) => `<b>${D.parts[p.id].name}</b> Lv${p.level}(${vaultCells(p)}칸)`).join(' · ') + ' — 파츠를 누르면 꺼내요' : `빈 보관함 · ${cells.length}칸`;
+  const slot = `<div class="vslot vgridbtn ${items.length ? 'full' : S.held && !big ? 'armed' : ''} ${S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0"><span class="vgrid" style="grid-template-columns:repeat(${w},${CS}px);grid-auto-rows:${CS}px">${g}${art}</span><span class="vlabel">${label}</span></div>`;
+  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 여러 개 · 칸 모양을 맞춰 테트리스처럼 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
 }
 function unlockBoxHtml() {
   const M = D.config.meta;
@@ -1528,12 +1535,11 @@ function unlockBoxHtml() {
   const fc = fleshCarry(), fcCost = D.config.meta.fleshCarryCosts[fc];
   const flesh = `<div class="achrow"><span>🥩</span><div><b>살점 보관</b><div class="dim">살점은 얻으면 그 자리에서 써야 해요. 해금하면 다음 방으로 들고 갈 수 있어요 · 지금 ${fc}개까지</div></div>${fcCost == null ? '<span class="dim">최대</span>' : `<button data-act="unlock-flesh" ${meta.points < fcCost ? 'disabled' : ''}>${fcCost}P → ${fc + 1}개</button>`}</div>`;
   const nc = vaultNextCost();
-  const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 하나만 보관 · 파츠는 회전·반전해서 이 모양 안에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
+  const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 여러 개 보관(칸이 남는 만큼, 테트리스처럼) · 파츠는 회전·반전해서 이 모양 안의 빈 자리에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
     <div class="vedit-wrap">${vaultEditorHtml()}<div class="dim">${nc == null ? `최대 크기(${D.config.meta.vaultBox}×${D.config.meta.vaultBox})예요.` : `+ 칸을 눌러 이어 붙여요 · 다음 칸 ${nc}P(칸마다 비싸져요) · 가로·세로 최대 ${D.config.meta.vaultBox}칸 · 한 번 붙이면 되돌릴 수 없어요`}</div></div>`;
-  const p = meta.vault;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
-    <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(고유 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${p ? `${D.parts[p.id].name} Lv${p.level}` : '비어 있음'}</p></div>
+    <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(고유 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${meta.vault.length ? meta.vault.map((p) => `${D.parts[p.id].name} Lv${p.level}`).join(', ') : '비어 있음'}</p></div>
     <div class="unlock-sec"><b>업적</b>${ach}</div>
     <div class="row"><button data-act="unlock-close">닫기</button> <button data-act="test-points" class="dim">🧪 테스트: +50P</button></div>`;
 }
@@ -2692,6 +2698,8 @@ function bindEvents() {
     }
     const wrap = t.closest('.gridwrap');
     if (wrap) { gridTap(e, wrap); return; }
+    const vi = t.closest('[data-vitem]');
+    if (vi) { vaultTap(Number(vi.dataset.vitem)); return; }
     const vs = t.closest('[data-vault]');
     if (vs) { vaultTap(); return; }
     const door = t.closest('[data-door]');
