@@ -77,6 +77,8 @@ export class Battle {
     this.time = 0; this.result = null; this.target = 0;
     this.log = [];
     this.stats = { skills: {}, dots: { player: {}, enemy: {} }, heal: { player: { steal: 0, regen: 0 }, enemy: { steal: 0, regen: 0 } }, dealt: 0, taken: 0, blocked: 0, reflectTaken: 0, reflectDealt: 0, events: [] }; // 전투 결산용 집계
+    const pre = Math.min(3, this.player.traits?.preempt || 0); // 선제: 전투 시작 때 무작위 스킬 중첩 수만큼 즉시 발동
+    if (pre) { const pool = this.player.skills.filter((s) => !s.manual); for (let i = 0; i < pre && pool.length; i++) { const s = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; s.t = s.cd; } }
     if (this.mods.startBleed) for (const u of this.all()) this.addDot(u, 'bleed', this.mods.startBleed.dps, this.mods.startBleed.dur);
   }
 
@@ -349,7 +351,7 @@ export class Battle {
       if (u.shield <= 0) u.shield = 0;
       if (amt <= 0) return;
     }
-    if (u.tail?.cutters.length && u.side === 'player' && cls !== 'dot' && cls !== 'reflect' && amt >= u.maxHp * u.tail.cutPct) { // 꼬리자르기: 한 번에 큰 피해는 살아 있는 꼬리 하나(무작위)가 대신 받는다(전부 무효). 그 꼬리는 이 전투에서 추가타·스킬 중단, 다음 전투에 복구
+    if (u.tail?.cutters.length && u.side === 'player' && cls !== 'dot' && cls !== 'reflect' && u.hp > u.maxHp * u.tail.cutPct && u.hp - amt < u.maxHp * u.tail.cutPct) { // 꼬리자르기: 한 번에 큰 피해는 살아 있는 꼬리 하나(무작위)가 대신 받는다(전부 무효). 그 꼬리는 이 전투에서 추가타·스킬 중단, 다음 전투에 복구
       const alive = u.tail.cutters.filter((x) => !u.tailCuts?.has(x.uid));
       if (alive.length) {
         const tl = alive[Math.floor(rnd() * alive.length)];

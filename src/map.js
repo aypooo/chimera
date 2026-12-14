@@ -109,7 +109,7 @@ function weightedOrder(ids, w) {
 
 // 전리품: 잡은 적의 최고 등급에 맞춰 보장 1개(그 등급 파츠, 종족에 없으면 가장 높은 등급) + 높은 등급이 더 자주 나오게 가중.
 // 등급 파츠가 부족한 종족은 chief·초월을 잡으면 파츠가 더 높은 레벨(rewardLevelBonus)로 나온다.
-export function generateRewards(D, enemyIds, extra, allowed = null) {
+export function generateRewards(D, enemyIds, extra, allowed = null, luck = 0) {
   const cfg = D.config;
   const all = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
   const open = allowed ? all.filter((id) => allowed.has(D.parts[id].race)) : all;
@@ -122,7 +122,7 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   const topGrade = Object.keys(GI)[topIdx];
   const gi = (id) => GI[D.parts[id].grade || 'normal'];
   const bonus = cfg.rewardLevelBonus?.[topGrade] || 0;
-  const mk = (id) => ({ kind: 'part', id, q: rollQuality(D, topGrade), level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
+  const mk = (id) => ({ kind: 'part', id, q: rollQuality(D, topGrade, luck), level: Math.min(cfg.maxPartLevel || 5, 1 + (gi(id) >= 1 ? bonus : 0)) });
   const isTorso = (id) => D.parts[id]?.slot === 'torso';
   const torsos = pool.filter(isTorso);
   // 몸통은 시작 종족에 고정(12/12 혈통 규칙): 전리품에 나오지 않는다
@@ -137,7 +137,7 @@ export function generateRewards(D, enemyIds, extra, allowed = null) {
   }
   const potion = out.length < n && Math.random() < cfg.potionChance;
   const wts = cfg.rewardGradeWeight || { normal: 1, elite: 3, chief: 6, transcend: 10 };
-  for (const id of weightedOrder(base.filter((id) => !used.has(id)), (id) => wts[D.parts[id].grade || 'normal'] ?? 1)) {
+  for (const id of weightedOrder(base.filter((id) => !used.has(id)), (id) => (wts[D.parts[id].grade || 'normal'] ?? 1) * (gi(id) >= 1 ? 1 + luck * (D.traits.lucky?.pct || 0) / 100 : 1))) { // 행운: 정예 이상 등급 파츠가 더 자주 나온다
     if (out.length >= n - (potion ? 1 : 0)) break;
     out.push(mk(id));
   }

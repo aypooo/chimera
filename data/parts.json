@@ -1191,7 +1191,8 @@
       "vit": 1
     },
     "traits": [
-      "clot"
+      "clot",
+      "preempt"
     ],
     "grade": "normal",
     "rank": "D",
@@ -4429,7 +4430,9 @@
     "stats": {
       "vit": 1
     },
-    "traits": [],
+    "traits": [
+      "lucky"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4616,7 +4619,9 @@
     "stats": {
       "int": 1
     },
-    "traits": [],
+    "traits": [
+      "lucky"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4816,7 +4821,9 @@
     "stats": {
       "vit": 1
     },
-    "traits": [],
+    "traits": [
+      "preempt"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -4834,7 +4841,9 @@
     "stats": {
       "int": 2
     },
-    "traits": [],
+    "traits": [
+      "lucky"
+    ],
     "grade": "elite",
     "rank": "D",
     "core": true,
@@ -5386,7 +5395,9 @@
     "stats": {
       "agi": 3
     },
-    "traits": [],
+    "traits": [
+      "preempt"
+    ],
     "grade": "elite",
     "rank": "C",
     "core": true,
@@ -6032,7 +6043,9 @@
     "stats": {
       "int": 3
     },
-    "traits": [],
+    "traits": [
+      "preempt"
+    ],
     "grade": "elite",
     "rank": "C",
     "core": true,
@@ -6588,7 +6601,9 @@
     "stats": {
       "dur": 3
     },
-    "traits": [],
+    "traits": [
+      "preempt"
+    ],
     "grade": "elite",
     "rank": "C",
     "core": true,

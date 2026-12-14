@@ -34,6 +34,8 @@ export function tuneAll() {
   // ---- 특성 ----
   tr.regen = { ...tr.regen, desc: '2초당 최대 체력의 {pct}% 회복 (중첩당, 내장 전용)', pct: 1 };
   tr.scout = { name: '정찰', desc: '갈림길에서 적의 종족과 등급을 미리 본다. 2중첩: 적의 특성도 본다' };
+  tr.lucky = { name: '행운', desc: '전리품에서 정예 이상 등급 파츠가 나올 가중치 +{pct}%, 파츠가 고품질(+1)로 나올 확률 +{qpct}%p (중첩당, 최대 3)', pct: 40, qpct: 10 };
+  tr.preempt = { name: '선제', desc: '전투가 시작되면 무작위 스킬 1개가 쿨타임 없이 즉시 발동 (중첩당 1개, 최대 3)' };
   // 12/14 사용자 결정: 독·출혈·점화 피해를 능력치 고정값(초당 2·2·3)이 아니라 그 스킬의 (공격 능력치 × 위력) 비율로. 중첩당 같은 양 추가
   for (const [k, pct, nm, what] of [['venom', 20, '맹독', '독을'], ['bleed', 20, '출혈', '출혈을'], ['ignite', 20, '점화', '화상을']]) {
     delete tr[k].dps; tr[k].pct = pct;
@@ -293,9 +295,9 @@ export function tuneAll() {
     { const L = { lich_normal: ['죽음의 마법', 1.469], lich_boss: ['죽음의 마법', 1.616], titan_normal: ['거인의 주먹', 0.867], titan_boss: ['거인의 주먹', 0.954], behemoth_normal: ['대지 강타', 0.867], behemoth_boss: ['대지 강타', 0.954] };
       for (const [id, [nm, pw]] of Object.entries(L)) { const sk = en.units[id]?.skills?.find((x) => x.name === nm); if (sk) sk.power = pw; }
       for (const [id, pw] of Object.entries({ behemoth_normal: 1.148, behemoth_boss: 1.262 })) { const sk = en.units[id]?.skills?.find((x) => x.name === '뿔 들이받기'); if (sk) sk.power = pw; } }
-    cfg.tail = { statRatio: 0.04, cutHpPct: 0.25 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 4%), 꼬리자르기=한 번에 최대 체력 25% 이상 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
-    tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 4 };
-    tr.tailcut = { name: '꼬리자르기', desc: '한 번에 최대 체력의 {hp}% 이상 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 25 };
+    cfg.tail = { statRatio: 0.03, cutHpPct: 0.30 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 3%), 꼬리자르기=체력이 최대 체력의 30% 아래로 떨어지게 하는 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
+    tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
+    tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
@@ -306,6 +308,9 @@ export function tuneAll() {
     P('specter_brain', (p) => { p.traits = [...new Set([...(p.traits || []), 'scout'])]; });
     P('harpy_head', (p) => { p.traits = []; });
     P('specter_head', (p) => { p.traits = ['fear']; }); // 12/13 도감 댓글: 공포는 머리, 주문 가속은 팔
+    // 12/14 능력치와 무관한 장기 능력: 행운(전리품 등급·품질), 선제(전투 시작 즉발). 시작 장기에는 달지 않는다.
+    for (const id of ['pixie_heart', 'kobold_heart', 'ratman_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'lucky'])]; });
+    for (const id of ['wolf_heart', 'scorpion_brain', 'ratman_heart', 'wyvern_brain', 'cockatrice_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'preempt'])]; });
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
     P('lich_arm', (p) => { p.traits = ['arcane']; });

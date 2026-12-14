@@ -338,7 +338,7 @@ function endBattle() {
   const plunder = Math.min(2, p.traits.plunder || 0);
   const BLc = D.config.bloodlines?.[blOf()] || {};
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0); // 고블린은 약탈 특성을 기본으로 가진다(혈통 traits)
-  S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces()); // 혈통(고블린): 선택지 +1
+  S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces(), Math.min(3, p.traits.lucky || 0)); // 혈통(고블린): 선택지 +1
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
   if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal')) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
@@ -821,7 +821,7 @@ function rerollRewards() {
   if (!S.freeRerolls && S.flesh < cost) { toast('살점이 모자라요'); return; }
   if (S.rewardOut) revertReward(true);
   if (S.freeRerolls) S.freeRerolls--; else { S.flesh -= cost; fleshEv(-cost, 'reroll'); }
-  S.rewards = generateRewards(D, S.door.enemyIds, D.config.bloodlines?.[blOf()]?.rewardExtra || 0, allowedRaces());
+  S.rewards = generateRewards(D, S.door.enemyIds, D.config.bloodlines?.[blOf()]?.rewardExtra || 0, allowedRaces(), Math.min(3, profile().traits.lucky || 0));
   S.rerolls = (S.rerolls || 0) + 1;
   toast('전리품을 다시 뽑았어요');
   render();

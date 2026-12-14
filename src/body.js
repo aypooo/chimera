@@ -7,9 +7,10 @@ export function makePart(id, level = 1, q = 0) {
 }
 
 // 품질: 파츠가 나올 때마다 -2~+2 보정이 붙는다(폐품 -2·저열 -1·정예 +1·영웅 +2, 0은 태그 없음). 확률은 config.quality.chance.
-export function rollQuality(D, enemyGrade) {
+export function rollQuality(D, enemyGrade, luck = 0) {
   const Q = D.config.quality;
   if (!Q) return 0;
+  if (luck && Math.random() < luck * (D.traits.lucky?.qpct || 0) / 100) return 1; // 행운: 중첩당 확률로 고품질(+1)
   // 정예 이상 적을 잡았을 때만 확률(chance)로 +품질(정예 +1·영웅 +2·초월 +3)이 붙고, 비율(mix)은 적 등급별 표를 따른다.
   const T = Q.byEnemyGrade?.[enemyGrade];
   if (T && Math.random() < T.chance) {
@@ -684,7 +685,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, bleedRes, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, bleedRes, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

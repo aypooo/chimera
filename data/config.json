@@ -1741,7 +1741,7 @@
     ]
   ],
   "tail": {
-    "statRatio": 0.04,
-    "cutHpPct": 0.25
+    "statRatio": 0.03,
+    "cutHpPct": 0.3
   }
 }
