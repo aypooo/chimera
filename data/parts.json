@@ -168,8 +168,8 @@
       2
     ],
     "stats": {
-      "int": 5,
-      "vit": 1,
+      "int": 3,
+      "vit": 3,
       "dur": -1
     },
     "traits": [
@@ -1188,7 +1188,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "traits": [
       "clot",
@@ -4428,7 +4428,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "traits": [
       "lucky"
@@ -4617,7 +4617,7 @@
       1
     ],
     "stats": {
-      "int": 1
+      "int": 2
     },
     "traits": [
       "lucky"
@@ -4819,7 +4819,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "vit": 2
     },
     "traits": [
       "preempt"
@@ -4839,7 +4839,7 @@
       1
     ],
     "stats": {
-      "int": 2
+      "int": 3
     },
     "traits": [
       "lucky"
@@ -5393,7 +5393,7 @@
       1
     ],
     "stats": {
-      "agi": 3
+      "agi": 4
     },
     "traits": [
       "preempt"
@@ -6041,7 +6041,7 @@
       1
     ],
     "stats": {
-      "int": 3
+      "int": 4
     },
     "traits": [
       "preempt"
@@ -6599,7 +6599,7 @@
       1
     ],
     "stats": {
-      "dur": 3
+      "dur": 4
     },
     "traits": [
       "preempt"

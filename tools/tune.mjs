@@ -312,6 +312,9 @@ export function tuneAll() {
     // 12/14 능력치와 무관한 장기 능력: 행운(전리품 등급·품질), 선제(전투 시작 즉발). 시작 장기에는 달지 않는다.
     for (const id of ['pixie_heart', 'kobold_heart', 'ratman_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'lucky'])]; });
     for (const id of ['wolf_heart', 'scorpion_brain', 'ratman_heart', 'wyvern_brain', 'cockatrice_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'preempt'])]; });
+    // 12/14 행운·선제 장기는 주 능력치 +1(절대값으로 지정해 다시 돌려도 같다), 고블린 머리는 지능 5→3·건강 1→3
+    for (const [id, st] of Object.entries({ pixie_heart: { int: 2 }, kobold_heart: { vit: 2 }, ratman_brain: { int: 3 }, wolf_heart: { vit: 2 }, scorpion_brain: { dur: 4 }, ratman_heart: { vit: 2 }, wyvern_brain: { agi: 4 }, cockatrice_brain: { int: 4 } })) P(id, (p) => { p.stats = { ...p.stats, ...st }; });
+    P('goblin_head', (p) => { p.stats = { ...p.stats, int: 3, vit: 3 }; });
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
     P('lich_arm', (p) => { p.traits = ['arcane']; });
