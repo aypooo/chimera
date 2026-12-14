@@ -149,15 +149,26 @@ export class Battle {
       if (u.dead) continue;
       if (u.stun > 0) { u.stun -= dt; continue; }
       const sp = this.speedOf(u);
+      // 스킬은 쿨타임이 끝난 순서대로 대기열에 서고, 한 스킬을 쓰면 skillGap초 뒤에 다음 스킬이 나간다.
+      u.gcd = (u.gcd || 0) - dt;
       for (const s of u.skills) {
-        if (s.ready) continue;
+        if (s.ready || s.queued) continue;
         s.t += dt * sp * (s.type === 'magic' ? 1 + ((u.traits.quicken || 0) * this.T.quicken.pct) / 100 : 1); // 주문 가속: 마법 스킬만
         if (s.t >= s.cd) {
+          const over = (s.t - s.cd) / Math.max(0.01, sp); // 이번 틱에서 쿨타임이 끝난 뒤 지난 시간(같은 틱에 끝난 스킬의 순서를 가르는 데 쓴다)
           s.t = s.cd;
           if (s.manual) { s.ready = true; this.emit('ready', { u, s }); }
-          else this.useSkill(u, s);
+          else { s.queued = true; s.doneAt = this.time - over; (u.queue ??= []).push(s); }
         }
-        if (this.result || u.dead) break;
+      }
+      if (u.queue?.length) {
+        u.queue.sort((a, b) => a.doneAt - b.doneAt);
+        const gap = this.cfg.skillGap ?? 0;
+        while (u.queue.length && u.gcd <= 0 && !this.result && !u.dead) {
+          const s = u.queue.shift(); s.queued = false;
+          this.useSkill(u, s);
+          u.gcd = Math.max(u.gcd, -dt) + gap;
+        }
       }
       if (this.result) return;
     }
@@ -172,7 +183,7 @@ export class Battle {
   }
 
   useSkill(u, s) {
-    s.t = 0; s.ready = false;
+    s.t = 0; s.ready = false; s.queued = false;
     if (s.fromTail && u.tailCuts?.has(s.partUid)) return; // 잘린 꼬리의 스킬은 그 전투에서 못 쓴다
     const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 시전하려는 순간 확률로 집중이 흐트러져 그 스킬의 쿨타임이 처음부터 다시 돈다(시전 실패)
     if (fz && FZ.resetPct && rnd() * 100 < Math.min(FZ.resetMax ?? 60, fz * FZ.resetPct)) {
@@ -293,7 +304,8 @@ export class Battle {
     if (t.dead) return;
     if (rnd() < this.resistOf(t, 'steadfast')) { this.emit('float', { u: t, text: '저항', cls: 'status' }); return; }
     let any = false;
-    for (const s of t.skills) if (!s.ready && s.t > 0) { s.t = 0; any = true; }
+    for (const s of t.skills) if (!s.ready && s.t > 0) { s.t = 0; s.queued = false; any = true; }
+    if (t.queue) t.queue = t.queue.filter((s) => s.queued);
     this.emit('float', { u: t, text: any ? '쿨 초기화' : '기절', cls: 'status' });
   }
   // 침수(물 속성): 맞은 쪽의 충전 속도를 pct%씩(중첩 max) dur초 동안 늦춘다. 다시 맞으면 시간이 갱신된다.

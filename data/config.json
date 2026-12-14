@@ -1743,5 +1743,6 @@
   "tail": {
     "statRatio": 0.03,
     "cutHpPct": 0.3
-  }
+  },
+  "skillGap": 0.3
 }

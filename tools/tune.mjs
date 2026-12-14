@@ -285,7 +285,7 @@ export function tuneAll() {
     P('bone_ribcage', (p) => { p.traits = ['barrier']; }); // 12/14: 가시 제거
     P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
     // 12/14: 스켈레톤 팔(뼈 가시)을 마법→물리로. 능력치 합 유지(지능 3→0, 힘 -1→2), 직접 피해는 기존 마법 팔과 비슷하게(위력 0.353→0.545)
-    P('bone_arm', (p) => { p.stats = { agi: 2, str: 2 }; if (p.skill) { p.skill.type = 'phys'; p.skill.base = 'str'; p.skill.power = 0.545; p.skill._b = { power: 0.545, cd: 2.2 }; } });
+    P('bone_arm', (p) => { p.stats = { agi: 2, str: 2 }; if (p.skill) { p.skill.type = 'magic'; p.skill.base = 'int'; p.skill.power = 0.28; p.skill._b = { power: 0.28, cd: 2.2 }; } }); // 12/14 팔은 다시 마법 스킬(위력 0.353→0.28), 능력치는 그대로(민첩 2·힘 2)
     // 12/13 혈통 규칙 개편: 인간=성장(단련 최대 Lv 5→7, 한 번에 2개, Lv3·5·7부터 스킬 쿨타임 -10%씩 누적), 오크=맞을수록 충전 가속(전투광기의 체력 30% 이하 피해 보너스는 대체)
     cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
     cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
@@ -295,6 +295,7 @@ export function tuneAll() {
     { const L = { lich_normal: ['죽음의 마법', 1.469], lich_boss: ['죽음의 마법', 1.616], titan_normal: ['거인의 주먹', 0.867], titan_boss: ['거인의 주먹', 0.954], behemoth_normal: ['대지 강타', 0.867], behemoth_boss: ['대지 강타', 0.954] };
       for (const [id, [nm, pw]] of Object.entries(L)) { const sk = en.units[id]?.skills?.find((x) => x.name === nm); if (sk) sk.power = pw; }
       for (const [id, pw] of Object.entries({ behemoth_normal: 1.148, behemoth_boss: 1.262 })) { const sk = en.units[id]?.skills?.find((x) => x.name === '뿔 들이받기'); if (sk) sk.power = pw; } }
+    cfg.skillGap = 0.3; // 12/14 스킬 발동 간격: 쿨타임이 끝난 순서대로 대기, 스킬을 쓰면 0.3초 뒤 다음 스킬
     cfg.tail = { statRatio: 0.03, cutHpPct: 0.30 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 3%), 꼬리자르기=체력이 최대 체력의 30% 아래로 떨어지게 하는 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
     tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
     tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };

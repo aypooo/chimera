@@ -401,13 +401,13 @@
     "traits": [],
     "skill": {
       "name": "뼈 가시",
-      "type": "phys",
+      "type": "magic",
       "cd": 2.2,
-      "power": 0.545,
+      "power": 0.28,
       "hits": 2,
-      "base": "str",
+      "base": "int",
       "_b": {
-        "power": 0.545,
+        "power": 0.28,
         "cd": 2.2
       }
     },
