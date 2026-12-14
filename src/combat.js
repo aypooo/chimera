@@ -260,14 +260,15 @@ export class Battle {
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
     }
+    const dotBase = stat * s.power; // 지속 피해(독·출혈·점화)의 바탕: 그 스킬의 공격 능력치 × 위력(방어·치명타·전체 피해 배수는 안 탐)
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       const RR = this.sk(a, s);
-      if (venomN) this.addDot(t, 'poison', this.T.venom.dps * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
+      if (venomN) this.addDot(t, 'poison', dotBase * (this.T.venom.pct / 100) * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
       if (this.T.drench && nb('drench')) this.addChill(t, nb('drench')); // 침수 파츠 수만큼 한 번에 중첩
       if (this.T.fear && nb('fear')) this.addFear(t);
-      if (magic && nb('ignite')) this.addDot(t, 'burn', this.T.ignite.dps * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
-      if (s.bound?.bleed) this.addDot(t, 'bleed', this.T.bleed.dps * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', dotBase * (this.T.ignite.pct / 100) * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
+      if (s.bound?.bleed) this.addDot(t, 'bleed', dotBase * (this.T.bleed.pct / 100) * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);
