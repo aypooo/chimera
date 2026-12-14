@@ -352,13 +352,13 @@
     "skeleton": [
       {
         "at": 2,
-        "dotResist": 0.5,
-        "text": "독·출혈 피해 -50%"
+        "bleedResist": 0.5,
+        "text": "출혈 피해 -50%"
       },
       {
         "at": 4,
-        "dotImmune": true,
-        "text": "독·출혈 면역"
+        "bleedImmune": true,
+        "text": "출혈 면역"
       }
     ],
     "insect": [

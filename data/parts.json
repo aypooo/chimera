@@ -396,19 +396,18 @@
     ],
     "stats": {
       "agi": 2,
-      "int": 3,
-      "str": -1
+      "str": 2
     },
     "traits": [],
     "skill": {
       "name": "뼈 가시",
-      "type": "magic",
+      "type": "phys",
       "cd": 2.2,
-      "power": 0.353,
+      "power": 0.545,
       "hits": 2,
-      "base": "int",
+      "base": "str",
       "_b": {
-        "power": 0.353,
+        "power": 0.545,
         "cd": 2.2
       }
     },
@@ -468,7 +467,6 @@
       "str": -1
     },
     "traits": [
-      "spiked",
       "barrier"
     ],
     "sockets": {

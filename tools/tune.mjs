@@ -280,8 +280,10 @@ export function tuneAll() {
     P('skull_head', (p) => { p.traits = (p.traits || []).filter((t) => t !== 'barrier'); }); // 스켈레톤 시작 배리어 2중첩 → 1중첩(몸통만). 배리어 파츠 수 유지를 위해 위 목록에 임프 머리로 대체
     P('goblin_hand', (p) => { p.stats = { ...p.stats, agi: 2 }; }); // 고블린 손 민첩 3→2(맹독을 빼면 스킬 계수 하향이 풀려 오히려 세져서 맹독은 유지)
     cfg.raceBonus.goblin = [{ at: 2, eva: 3, text: '회피 +3' }, { at: 4, speed: 1.05, atk: 1.03, text: '속도 +5%, 물리 피해 +3%' }]; // 회피 +5→+3, 속도 +8→+5%, 물리 +6→+3%
-    P('bone_ribcage', (p) => { p.traits = ['spiked', 'barrier']; });
+    P('bone_ribcage', (p) => { p.traits = ['barrier']; }); // 12/14: 가시 제거
     P('bone_ribcage', (p) => { p.stats = { vit: 3, dur: 3, int: 2, str: -1 }; });
+    // 12/14: 스켈레톤 팔(뼈 가시)을 마법→물리로. 능력치 합 유지(지능 3→0, 힘 -1→2), 직접 피해는 기존 마법 팔과 비슷하게(위력 0.353→0.545)
+    P('bone_arm', (p) => { p.stats = { agi: 2, str: 2 }; if (p.skill) { p.skill.type = 'phys'; p.skill.base = 'str'; p.skill.power = 0.545; p.skill._b = { power: 0.545, cd: 2.2 }; } });
     // 12/13 혈통 규칙 개편: 인간=성장(단련 최대 Lv 5→7, 한 번에 2개, Lv3·5·7부터 스킬 쿨타임 -10%씩 누적), 오크=맞을수록 충전 가속(전투광기의 체력 30% 이하 피해 보너스는 대체)
     cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
     cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
@@ -321,8 +323,8 @@ export function tuneAll() {
     for (const d of Object.values(parts)) if (d && Array.isArray(d.traits)) d.traits = d.traits.filter((t) => t !== 'undead');
     for (const u of Object.values(en.units)) if (Array.isArray(u.traits)) u.traits = u.traits.filter((t) => t !== 'undead');
     cfg.raceBonus.skeleton = [ // 스켈레톤(뼈) 파츠 수 단계: 독·출혈 내성은 플레이어에게만 적용
-      { at: 2, dotResist: 0.5, text: '독·출혈 피해 -50%' },
-      { at: 4, dotImmune: true, text: '독·출혈 면역' },
+      { at: 2, bleedResist: 0.5, text: '출혈 피해 -50%' }, // 12/14: 독 내성 제거, 출혈만
+      { at: 4, bleedImmune: true, text: '출혈 면역' },
     ];
     // 배리어 파츠 확대(마법·정령 계열 몸통/머리 7개 추가, 파츠당 특성 2개 이하 유지)
     for (const id of ['specter_torso', 'naga_torso', 'imp_torso', 'merfolk_torso', 'ifrit_torso', 'gargoyle_head', 'lich_brain', 'phoenix_brain', 'kraken_brain', 'illithid_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'barrier'])].slice(-2); });

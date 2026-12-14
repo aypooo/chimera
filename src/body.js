@@ -660,7 +660,7 @@ export function computePlayer(D, body, opts = {}) {
   // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
   const races = raceCounts(D, body);
   const rb = raceBonuses(D, races);
-  let dotRes = 0;
+  let dotRes = 0, bleedRes = 0;
   for (const b of rb.filter((x) => x.on)) {
     for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
     if (b.atk) c.dex = Math.round(c.dex * b.atk); // 공격 보너스는 연타(민첩 공격)에도
@@ -668,6 +668,8 @@ export function computePlayer(D, body, opts = {}) {
     if (b.eva) c.eva = Math.min(D.config.derive.evaCap, c.eva + b.eva);
     if (b.dotResist) dotRes = Math.max(dotRes, b.dotResist); // 독·출혈 피해 감소(플레이어 전용)
     if (b.dotImmune) dotRes = 1;
+    if (b.bleedResist) bleedRes = Math.max(bleedRes, b.bleedResist); // 출혈만 감소(플레이어 전용)
+    if (b.bleedImmune) bleedRes = 1;
   }
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
@@ -682,7 +684,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, bleedRes, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

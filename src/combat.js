@@ -284,7 +284,8 @@ export class Battle {
   }
 
   // 저항 특성: 중첩당 해당 상태이상의 피해(초당 수치)를 pct% 줄이고 3중첩이면 사실상 면역. 독=해독, 출혈=응혈, 화상=방염
-  resistOf(u, trait) { if (u.dotRes && (trait === 'antidote' || trait === 'clot')) return Math.max(u.dotRes, Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100)); /* 스켈레톤 종족 보너스: 독·출혈 내성 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
+  resistOf(u, trait) { if (u.bleedRes && trait === 'clot') return Math.max(u.bleedRes, u.dotRes || 0, Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100)); /* 스켈레톤 종족 보너스: 출혈만 내성 */
+    if (u.dotRes && (trait === 'antidote' || trait === 'clot')) return Math.max(u.dotRes, Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100)); /* 스켈레톤 종족 보너스: 독·출혈 내성 */ return Math.min(1, ((u.traits[trait] || 0) * (this.T[trait]?.pct || 0)) / 100); }
   // 기절: 멈추지 않는다. 충전 중이던 스킬의 쿨타임만 처음부터 다시(준비 완료된 수동 스킬은 유지). 부동 특성은 이 효과를 막을 확률(중첩 3이면 면역).
   stunUnit(t) {
     if (t.dead) return;
