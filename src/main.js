@@ -1331,7 +1331,7 @@ function showCodeBox(mode) { // mode: 'export' | 'import'
 }
 // ---------- 로그라이트 메타: 업적 → 보관 소켓 ----------
 // 보관 소켓은 하나뿐이고 파츠(또는 장기) 하나만 넣을 수 있다. 처음엔 1칸 크기 이하만, 업적을 달성할 때마다 담을 수 있는 크기가 커진다.
-// 넣어 둔 파츠는 런이 끝나도 남는다. 넣어 둔 채 층이 끝나면 썩어서 사라진다(꺼내서 몸에 붙인 파츠는 그대로).
+// 넣어 둔 파츠는 그 판 안에서만 쓴다(새 판을 시작하면 비운다). 넣어 둔 채 층이 끝나면 썩어서 사라진다(꺼내서 몸에 붙인 파츠는 그대로).
 // 저장은 런 저장과 별개이며 바로 기록한다.
 const META_KEY = 'chimera.meta';
 const META_VER = 2;
@@ -1487,7 +1487,7 @@ function vaultTap(uid = null) {
     item.vcells = f.cells; if (!isOrgan(D, S.held)) item.rot = f.rot;
     if (S.rewardOut && S.rewardOut.uid === S.held.uid) S.rewardOut = { ...S.rewardOut, vaulted: true }; // 보상을 보관함으로: 카드를 다시 누르면 되돌린다
     meta.vault.push(item);
-    toast(`${D.parts[item.id].name}을(를) 보관했어요(${meta.vault.length}개). 런이 끝나도 남지만, 넣어 둔 채 층이 끝나면 썩어요`);
+    toast(`${D.parts[item.id].name}을(를) 보관했어요(${meta.vault.length}개). 새 판에는 넘어가지 않고, 넣어 둔 채 층이 끝나면 썩어요`);
     S.held = null; saveMeta(); render(); return;
   }
   const i = uid == null ? -1 : meta.vault.findIndex((p) => p.uid === uid);
@@ -1523,7 +1523,7 @@ function vaultHtml() {
   const label = big ? `✕ 빈 자리가 없어요 (${vaultCells(S.held)}칸, 회전·반전해도)` : S.held ? '✔ 들어가요. 누르면 빈 자리에 보관(자동으로 회전·반전해서 맞춰요)'
     : items.length ? items.map((p) => `<b>${D.parts[p.id].name}</b> Lv${p.level}(${vaultCells(p)}칸)`).join(' · ') + ' — 파츠를 누르면 꺼내요' : `빈 보관함 · ${cells.length}칸`;
   const slot = `<div class="vslot vgridbtn ${items.length ? 'full' : S.held && !big ? 'armed' : ''} ${S.held && !big ? 'armed' : ''} ${big ? 'toobig' : ''}" data-vault="0"><span class="vgrid" style="grid-template-columns:repeat(${w},${CS}px);grid-auto-rows:${CS}px">${g}${art}</span><span class="vlabel">${label}</span></div>`;
-  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 여러 개 · 칸 모양을 맞춰 테트리스처럼 · 런이 끝나도 남아요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
+  return `<div class="vault"><div class="vhead"><b>보관함</b> <span class="dim">파츠 여러 개 · 칸 모양을 맞춰 테트리스처럼 · 이 판 안에서만 쓰고 새 판을 시작하면 비워져요 · 넣어 둔 채 층이 끝나면 사라져요 · ${next}</span></div><div class="vslots">${slot}</div></div>`;
 }
 function unlockBoxHtml() {
   const M = D.config.meta;
@@ -1535,7 +1535,7 @@ function unlockBoxHtml() {
   const fc = fleshCarry(), fcCost = D.config.meta.fleshCarryCosts[fc];
   const flesh = `<div class="achrow"><span>🥩</span><div><b>살점 보관</b><div class="dim">살점은 얻으면 그 자리에서 써야 해요. 해금하면 다음 방으로 들고 갈 수 있어요 · 지금 ${fc}개까지</div></div>${fcCost == null ? '<span class="dim">최대</span>' : `<button data-act="unlock-flesh" ${meta.points < fcCost ? 'disabled' : ''}>${fcCost}P → ${fc + 1}개</button>`}</div>`;
   const nc = vaultNextCost();
-  const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 여러 개 보관(칸이 남는 만큼, 테트리스처럼) · 파츠는 회전·반전해서 이 모양 안의 빈 자리에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
+  const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 이 판 안에서 여러 개 보관(칸이 남는 만큼, 테트리스처럼) · 새 판을 시작하면 비워져요 · 파츠는 회전·반전해서 이 모양 안의 빈 자리에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>
     <div class="vedit-wrap">${vaultEditorHtml()}<div class="dim">${nc == null ? `최대 크기(${D.config.meta.vaultBox}×${D.config.meta.vaultBox})예요.` : `+ 칸을 눌러 이어 붙여요 · 다음 칸 ${nc}P(칸마다 비싸져요) · 가로·세로 최대 ${D.config.meta.vaultBox}칸 · 한 번 붙이면 되돌릴 수 없어요`}</div></div>`;
   return `<b>해금</b> <span class="pts">${meta.points} 포인트</span>
     <p class="dim">업적, 도달한 층, 이긴 전투로 포인트를 모아 종족과 보관 소켓을 해금해요. 해금한 종족은 시작 화면에서 골라 그 몸으로 시작할 수 있어요(장기는 1개씩만 들고 시작).</p>
@@ -1651,6 +1651,7 @@ function pickStartRace(r) {
   if (!raceUnlocked(r)) return;
   document.getElementById('racepick')?.remove();
   clearSave(); lastSaved = ''; saveOn = true;
+  if (meta && meta.vault.length) { meta.vault = []; saveMeta(); } // 보관함은 그 판 안에서만: 새 판을 시작하면 비운다
   document.getElementById('title')?.remove();
   startRace = 'human'; unlockedRace = 'human';
   curRace = r;
