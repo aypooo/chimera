@@ -854,18 +854,10 @@
       "agi": 3,
       "int": -1
     },
-    "traits": [],
-    "skill": {
-      "name": "꼬리치기",
-      "type": "phys",
-      "cd": 3.74,
-      "power": 0.554,
-      "hits": 2,
-      "_b": {
-        "power": 0.474,
-        "cd": 4
-      }
-    },
+    "traits": [
+      "tailstrike",
+      "tailcut"
+    ],
     "_note": "꼬리: 균형을 잡아 체형(팔·다리 개수) 페널티를 절반으로. 여러 개 달아도 한 번만",
     "grade": "chief",
     "rank": "D",
@@ -1361,19 +1353,9 @@
       "dur": -1
     },
     "traits": [
-      "venom"
+      "tailstrike",
+      "tailcut"
     ],
-    "skill": {
-      "name": "독침",
-      "type": "phys",
-      "cd": 2.51,
-      "power": 0.384,
-      "hits": 1,
-      "_b": {
-        "power": 0.338,
-        "cd": 3
-      }
-    },
     "_note": "꼬리: 체형 페널티 30% 감소 + 독침",
     "grade": "chief",
     "rank": "B",
@@ -1912,7 +1894,8 @@
   },
   "naga_tail": {
     "traits": [
-      "drench"
+      "tailstrike",
+      "tailcut"
     ],
     "name": "나가 꼬리",
     "race": "naga",
@@ -1937,17 +1920,6 @@
       "vit": 3,
       "agi": -1
     },
-    "skill": {
-      "name": "휘감기",
-      "type": "magic",
-      "cd": 3.98,
-      "power": 0.956,
-      "base": "int",
-      "_b": {
-        "power": 0.72,
-        "cd": 4.5
-      }
-    },
     "_note": "꼬리: 체형 페널티 40% 감소",
     "grade": "chief",
     "rank": "C",
@@ -1968,8 +1940,8 @@
   },
   "naga_arm": {
     "traits": [
-      "arcane",
-      "drench"
+      "drench",
+      "tailcut"
     ],
     "name": "나가 팔",
     "race": "naga",
@@ -2006,7 +1978,7 @@
   "naga_head": {
     "traits": [
       "stun",
-      "spellpierce"
+      "tailcut"
     ],
     "name": "나가 머리",
     "race": "naga",
@@ -4269,7 +4241,8 @@
       "int": -1
     },
     "traits": [
-      "coldblood"
+      "tailstrike",
+      "tailcut"
     ],
     "grade": "chief",
     "rank": "D",
@@ -4283,17 +4256,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "꼬리 후려치기",
-      "type": "phys",
-      "cd": 2.81,
-      "power": 0.877,
-      "base": "str",
-      "_b": {
-        "power": 0.75,
-        "cd": 3
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -4816,7 +4778,10 @@
       "vit": 1,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "tailstrike",
+      "tailcut"
+    ],
     "grade": "chief",
     "rank": "D",
     "core": true,
@@ -4829,17 +4794,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "꼬리 채찍",
-      "type": "phys",
-      "cd": 2.81,
-      "power": 0.877,
-      "base": "str",
-      "_b": {
-        "power": 0.75,
-        "cd": 3
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -4994,7 +4948,10 @@
       "vit": 2,
       "int": -1
     },
-    "traits": [],
+    "traits": [
+      "tailstrike",
+      "tailcut"
+    ],
     "grade": "normal",
     "rank": "D",
     "core": false,
@@ -5372,8 +5329,8 @@
       "int": -1
     },
     "traits": [
-      "venom",
-      "fireproof"
+      "tailstrike",
+      "tailcut"
     ],
     "grade": "chief",
     "rank": "C",
@@ -5388,18 +5345,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "독침",
-      "type": "phys",
-      "cd": 2.66,
-      "power": 0.374,
-      "base": "str",
-      "hits": 1,
-      "_b": {
-        "power": 0.375,
-        "cd": 3
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -6586,7 +6531,8 @@
       "agi": -1
     },
     "traits": [
-      "venom"
+      "tailstrike",
+      "tailcut"
     ],
     "grade": "chief",
     "rank": "C",
@@ -6601,18 +6547,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "치명 독침",
-      "type": "phys",
-      "cd": 2.83,
-      "power": 0.398,
-      "base": "str",
-      "hits": 1,
-      "_b": {
-        "power": 0.4,
-        "cd": 3.2
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -7260,8 +7194,7 @@
       "agi": -1
     },
     "traits": [
-      "venom",
-      "hunter"
+      "venom"
     ],
     "grade": "normal",
     "rank": "B",
@@ -7353,7 +7286,10 @@
       "vit": 2,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tailstrike",
+      "tailcut"
+    ],
     "grade": "chief",
     "rank": "B",
     "core": true,
@@ -7367,17 +7303,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "꼬리 후려치기",
-      "type": "phys",
-      "cd": 2.84,
-      "power": 1.289,
-      "base": "str",
-      "_b": {
-        "power": 0.85,
-        "cd": 3.4
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -7760,7 +7685,8 @@
       "agi": -1
     },
     "traits": [
-      "drench"
+      "tailstrike",
+      "tailcut"
     ],
     "grade": "chief",
     "rank": "A",
@@ -7775,17 +7701,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "꼬리 쓸기",
-      "type": "phys",
-      "cd": 2.87,
-      "power": 1.525,
-      "base": "str",
-      "_b": {
-        "power": 0.9,
-        "cd": 3.6
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -7811,7 +7726,9 @@
     "stats": {
       "vit": 5
     },
-    "traits": [],
+    "traits": [
+      "tailcut"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7829,7 +7746,9 @@
     "stats": {
       "dur": 6
     },
-    "traits": [],
+    "traits": [
+      "tailcut"
+    ],
     "grade": "elite",
     "rank": "A",
     "core": true,
@@ -8327,7 +8246,10 @@
       "vit": 5,
       "agi": -1
     },
-    "traits": [],
+    "traits": [
+      "tailstrike",
+      "tailcut"
+    ],
     "grade": "chief",
     "rank": "A",
     "core": true,
@@ -8341,17 +8263,6 @@
       0,
       "up"
     ],
-    "skill": {
-      "name": "꼬리 후려치기",
-      "type": "phys",
-      "cd": 2.71,
-      "power": 1.441,
-      "base": "str",
-      "_b": {
-        "power": 0.85,
-        "cd": 3.4
-      }
-    },
     "gen": true,
     "_shape0": {
       "shape": [
@@ -9195,7 +9106,8 @@
       "int": -1
     },
     "traits": [
-      "fireproof"
+      "tailstrike",
+      "tailcut"
     ],
     "grade": "normal",
     "rank": "S",

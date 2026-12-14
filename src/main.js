@@ -5,7 +5,7 @@ import {
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
   partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
-  evaEffective, bloodlineLines, skillCdMult,
+  evaEffective, bloodlineLines, skillCdMult, gradeMult,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
@@ -2081,10 +2081,11 @@ function partCard(q, extraCls = '') {
   const tc = {}; for (const t of [...defTraits(D, q.id ?? q), ...(q.extraTraits || [])]) tc[t] = (tc[t] || 0) + 1;
   const traits = Object.entries(tc).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
   const sk = d.skill ? `<div class="pc-sk">스킬 <b>${d.skill.name}</b> <span class="dim">${skBase(d.skill)} 기반 ${d.skill.barrier ? `마법 보호막(${d.skill.barrier}초)` : d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(skPow * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${Math.round(d.skill.cd * skillCdMult(D, lv) * 100) / 100}s${tc.sure ? '' : d.skill.acc < 100 ? ` · 명중 ${d.skill.acc}%` : ''}${(d.skill.effects || []).map(effText).join('')}${d.skill.pierce ? ` · 방어 ${Math.round(d.skill.pierce * 100)}% 무시` : ''}</span></div>` : '';
+  const tailLine = '';
   return `<div class="pcard race-${d.race} ${extraCls}">
     <span class="thumb race-${d.race}">${artSvg(D, q.id ?? q, 0, 'thumb-art', 'xMidYMid meet')}</span>
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
-    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 이 파츠를 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}
+    <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 이 파츠를 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}${tailLine}
     <div>${traits}</div>
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;

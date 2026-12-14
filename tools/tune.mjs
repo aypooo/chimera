@@ -280,6 +280,10 @@ export function tuneAll() {
     cfg.levelSkillCd = [[3, 0.1], [5, 0.1], [7, 0.1]];
     cfg.bloodlines.human = { name: '성장', levelCap: 2, levelPicks: 2 };
     cfg.bloodlines.goblin = { name: '약탈', rewardExtra: 1, traits: { plunder: 2 }, floorHeal: 0.5 }; // 고블린: 기습(전투 초반 충전·회피)을 보상 규칙으로 교체
+    cfg.tail = { statRatio: 0.04, cutHpPct: 0.25 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 4%), 꼬리자르기=한 번에 최대 체력 25% 이상 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
+    tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리 중 하나(무작위)가 추가타. 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 4 };
+    tr.tailcut = { name: '꼬리자르기', desc: '한 번에 최대 체력의 {hp}% 이상 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 25 };
+    for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
@@ -364,7 +368,7 @@ export function tuneAll() {
     } }
   // 12/12 침수(물 속성 스킬 특성: 적 충전 속도↓=쿨타임↑): 물 종족의 스킬 있는 파츠에. 인어(D)·나가(C)·크라켄(A)·리바이어던(A)
   tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 이 특성을 가진 파츠 수만큼 중첩, 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
-  for (const k of ['merfolk_arm', 'naga_arm', 'naga_tail', 'kraken_arm', 'leviathan_arm', 'leviathan_sp']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
+  for (const k of ['merfolk_arm', 'naga_arm', 'kraken_arm', 'leviathan_arm']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
   { const BONUS = { golem: [['steadfast', 'torso'], ['steadfast', 'leg']], troll: [['tenacity', 'leg']], ghoul: [['frenzy', 'arm']], slime: [['clot', 'leg']] };

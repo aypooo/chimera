@@ -171,6 +171,7 @@ export class Battle {
 
   useSkill(u, s) {
     s.t = 0; s.ready = false;
+    if (s.fromTail && u.tailCuts?.has(s.partUid)) return; // 잘린 꼬리의 스킬은 그 전투에서 못 쓴다
     const fz = u.traits.frenzy || 0, FZ = this.T.frenzy; // 광란의 대가: 시전하려는 순간 확률로 집중이 흐트러져 그 스킬의 쿨타임이 처음부터 다시 돈다(시전 실패)
     if (fz && FZ.resetPct && rnd() * 100 < Math.min(FZ.resetMax ?? 60, fz * FZ.resetPct)) {
       this.sk(u, s).fail++;
@@ -200,6 +201,19 @@ export class Battle {
     const hits = s.hits || 1;
     s._fxDone = false;
     for (let i = 0; i < hits && !target.dead && !u.dead; i++) this.hit(u, target, s);
+    if (u.tail && !s.fromTail && !target.dead && !u.dead) { // 꼬리치기: 매 공격마다 살아 있는 꼬리 중 무작위 하나가 추가타
+      const alive = u.tail.tails.filter((x) => !u.tailCuts?.has(x.uid));
+      if (alive.length) this.tailHit(u, target, alive[Math.floor(rnd() * alive.length)]);
+    }
+  }
+
+  // 꼬리 추가타: 항상 명중, 치명타 없음, 위력 = 그 꼬리의 칸 수 × 등급 × 칸당 위력(config.tail)
+  tailHit(a, t, tl) {
+    const fzv = a.fear && a.fear.left > 0 && this.T.fear ? Math.min(0.6, (a.fear.stacks * this.T.fear.pct) / 100) : 0;
+    let dmg = a.atk * tl.power * (this.cfg.skillBase?.str?.mult ?? 1) * this.dmgMultOf(a) * (1 - fzv) * this.cfg.defConstant / (this.cfg.defConstant + t.def) * this.takenMultOf(t);
+    dmg = Math.max(1, Math.round(dmg));
+    const R = this.sk(a, { name: '꼬리 추가타', type: 'phys' }); R.uses++; R.hits++; R.dmg += dmg; if (dmg > R.max) R.max = dmg;
+    this.damage(t, dmg, a, '');
   }
 
   hit(a, t, s) {
@@ -332,6 +346,17 @@ export class Battle {
       if (ab > 0 && !noFloat) this.emit('float', { u, text: `막음 ${Math.round(ab)}`, cls: 'status' });
       if (u.shield <= 0) u.shield = 0;
       if (amt <= 0) return;
+    }
+    if (u.tail?.cutters.length && u.side === 'player' && cls !== 'dot' && cls !== 'reflect' && amt >= u.maxHp * u.tail.cutPct) { // 꼬리자르기: 한 번에 큰 피해는 살아 있는 꼬리 하나(무작위)가 대신 받는다(전부 무효). 그 꼬리는 이 전투에서 추가타·스킬 중단, 다음 전투에 복구
+      const alive = u.tail.cutters.filter((x) => !u.tailCuts?.has(x.uid));
+      if (alive.length) {
+        const tl = alive[Math.floor(rnd() * alive.length)];
+        (u.tailCuts ??= new Set()).add(tl.uid); this.stats.tailCuts = (this.stats.tailCuts || 0) + 1;
+        this.note(`꼬리자르기! ${tl.name}이(가) ${Math.round(amt)} 피해를 대신 받음`);
+        this.say(`${u.name}: 꼬리자르기! (${tl.name}이(가) ${Math.round(amt)} 피해를 대신 받음)`, 'buff');
+        if (!noFloat) this.emit('float', { u, text: '꼬리자르기', cls: 'status' });
+        return;
+      }
     }
     { const real = Math.min(amt, Math.max(0, u.hp)); if (u.side === 'player') { this.stats.taken += real; if (cls === 'reflect') this.stats.reflectTaken += real; } else { this.stats.dealt += real; if (cls === 'reflect') this.stats.reflectDealt += real; } }
     u.hp -= amt;

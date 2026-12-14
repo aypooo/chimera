@@ -582,17 +582,23 @@ export function computePlayer(D, body, opts = {}) {
   const stats = { ...cfg.statBase };
   const traits = {};
   const skills = [];
+  const tails = [], cutters = [];
   let hasLegs = false, arms = 0, legs = 0, mobile = 0;
   for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
-    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t) && !(t === 'tenacity' && dmgOf(p) > 0)) traits[t] = (traits[t] || 0) + 1; // 손상된 파츠의 불굴은 수리 전까지 못 쓴다 // 흡혈·독은 파츠 귀속(스킬별)
+    for (const t of partTraits(D, p)) if (!SKILL_TRAITS.includes(t) && t !== 'tailstrike' && t !== 'tailcut' && !(t === 'tenacity' && dmgOf(p) > 0)) traits[t] = (traits[t] || 0) + 1; // 손상된 파츠의 불굴은 수리 전까지 못 쓴다 // 흡혈·독은 파츠 귀속(스킬별)
     if (def.slot === 'leg') { hasLegs = true; legs++; }
     if (def.slot === 'leg' || def.slot === 'wing' || def.slot === 'tail') { hasLegs = true; mobile++; } // 다리·날개·꼬리 중 하나라도 있으면 이동 부위가 있는 것
     if (def.slot === 'arm') arms++;
+    if (cfg.tail && !isBroken(D, p)) { // 꼬리 트레잇(꼬리치기·꼬리자르기)은 그 파츠 단위로 동작 — 전역 중첩에 넣지 않는다
+      const pt = partTraits(D, p), st = partStats(D, p);
+      if (pt.includes('tailstrike')) tails.push({ uid: p.uid, name: def.name, power: Object.values(st).reduce((a, v) => a + v, 0) * cfg.tail.statRatio }); // 추가타 위력 = 그 꼬리 능력치 합 × 비율
+      if (pt.includes('tailcut')) cutters.push({ uid: p.uid, name: def.name });
+    }
     if (def.skill) {
       const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p));
-      skills.push({ ...def.skill, power, cd: def.skill.cd * skillCdMult(D, p.level), partUid: p.uid, level: p.level, fromArm: def.slot === 'arm' });
+      skills.push({ ...def.skill, power, cd: def.skill.cd * skillCdMult(D, p.level), partUid: p.uid, level: p.level, fromArm: def.slot === 'arm', fromTail: def.slot === 'tail' });
     }
   }
   // 흡혈·독: 그 파츠(와 소켓 장기)의 스킬에만 적용
@@ -676,7 +682,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, traits, skills, bl, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
