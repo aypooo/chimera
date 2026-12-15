@@ -61,10 +61,12 @@ function buildBody(D, side, ids) {
     dist = Math.hypot(center[0] - tmx, center[1] - tmy);
     el.style.transformOrigin = `${pivot[0]}px ${pivot[1]}px`;
     inner.append(el);
-    const part = { p, el, pivot, dist, center: [(center[0] - minx) * C, (center[1] - miny) * C], right: center[0] > tmx, slot: D.parts[p.id].slot, clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, off: 0, kind: pickKind(D, p), skill: D.parts[p.id].skill };
+    const part = { p, el, pivot, dist, center: [(center[0] - minx) * C, (center[1] - miny) * C], right: center[0] > tmx, slot: D.parts[p.id].slot, clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, rest: 0, off: 0, kind: pickKind(D, p), skill: D.parts[p.id].skill };
     el.addEventListener('pointerdown', () => fire(B, part));
     B.parts.push(part);
   }
+  // 대각선 기본 자세: 팔은 어깨에서 아래 바깥으로 내리고, 다리는 고관절에서 벌리고, 머리는 살짝 기울인다(10° 단위)
+  for (const q of B.parts) { const sg = q.right ? 1 : -1; q.rest = q.slot === 'arm' ? 50 * sg : q.slot === 'leg' ? -10 * sg : q.slot === 'head' ? 10 : 0; q.ph = Math.random() * 6; }
   B.tor = B.parts.find((x) => x.p === tor);
   return B;
 }
@@ -83,14 +85,14 @@ function fire(B, part) {
   const label = part.skill?.name || KIND_NAME[k];
   note(`${B.side === 'L' ? '내' : '적'} ${D.parts[part.p.id].name} · ${label} → ${KIND_NAME[k]}`);
   if (k === 'swing') {
-    const rot = track([[0, 0], [0.26, -55 * s, 'out'], [0.38, 70 * s, 'in'], [0.52, 62 * s, 'out'], [1, 0, 'io']]);
+    const rot = track([[0, 0], [0.26, -100 * s, 'out'], [0.38, 35 * s, 'in'], [0.52, 28 * s, 'out'], [1, 0, 'io']]);
     clip(part.clips, 0.9, (u) => ({ rot: rot(u), sx: 1 + 0.06 * Math.sin(u * 3.1) }));
     const lunge = track([[0, 0], [0.26, -8, 'out'], [0.38, 46, 'in'], [0.55, 40], [1, 0, 'io']]);
     clip(B.clips, 0.9, (u) => ({ dx: lunge(u) }));
     at(0.9 * 0.38, () => impact(B, foe, dmg, part, 0.9, { rotKick: true }));
   } else if (k === 'stomp') {
     const lift = track([[0, 0], [0.3, -16, 'out'], [0.42, 6, 'in'], [0.55, 2], [1, 0, 'io']]);
-    const rot = track([[0, 0], [0.3, -20 * s, 'out'], [0.42, 8 * s, 'in'], [1, 0, 'io']]);
+    const rot = track([[0, 0], [0.3, -30 * s, 'out'], [0.42, 14 * s, 'in'], [1, 0, 'io']]);
     clip(part.clips, 0.9, (u) => ({ dy: lift(u), rot: rot(u), sy: 1 - 0.1 * (u > 0.4 && u < 0.6 ? 1 : 0) }));
     const bob = track([[0, 0], [0.3, -5, 'out'], [0.42, 6, 'in'], [1, 0, 'io']]);
     clip(B.clips, 0.9, (u) => ({ dy: bob(u), dx: 12 * Math.sin(u * 3) }));
@@ -201,11 +203,12 @@ function step(dt) {
     }
     if (!show) continue;
     const bo = evalClips(B.clips, stepped);
-    B.inner.style.transform = `translate(${bo.dx.toFixed(1)}px,${bo.dy.toFixed(1)}px)`;
+    B.inner.style.transform = `translate(${bo.dx.toFixed(1)}px,${bo.dy.toFixed(1)}px) rotate(${(S.snap ? 4 : 4 + Math.sin(S.T * 2) * 0.6) + (bo.rot || 0)}deg)`;
     for (const p of B.parts) {
       const o = evalClips(p.clips, stepped);
-      let rot = o.rot + p.sp.r; if (S.snap) rot = Math.round(rot / 10) * 10;
-      p.el.style.transform = `translate(${(o.dx + p.sp.x).toFixed(1)}px,${(o.dy + p.sp.y).toFixed(1)}px) rotate(${rot}deg) scale(${o.sx.toFixed(3)},${o.sy.toFixed(3)})`;
+      let rot = o.rot + p.sp.r; if (S.snap) rot = Math.round(rot / 10) * 10; rot += p.rest;
+      const idle = Math.sin(S.T * 2.2 + p.ph) * 1.2; if (!S.snap) rot += idle * 1.5;
+      p.el.style.transform = `translate(${(o.dx + p.sp.x).toFixed(1)}px,${(o.dy + p.sp.y + (S.fps ? Math.round(idle) : idle)).toFixed(1)}px) rotate(${rot}deg) scale(${o.sx.toFixed(3)},${o.sy.toFixed(3)})`;
       const f = [];
       if (o.white > 0.01) f.push(`brightness(${1 + 2.4 * o.white}) saturate(${1 - o.white})`);
       if (o.glow > 0.01) f.push(`brightness(${1 + 0.6 * o.glow}) drop-shadow(0 0 ${6 * o.glow}px ${o.glowC})`);

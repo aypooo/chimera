@@ -14,7 +14,7 @@ header{padding:10px 14px;border-bottom:1px solid #2c2438}header b{font-size:15px
 #stage{position:relative;margin:10px auto;max-width:900px;height:min(62vw,360px);min-height:290px;background:linear-gradient(#1d1729,#241a30);border:1px solid #2c2438;border-radius:10px;overflow:hidden;touch-action:manipulation}
 #stage:after{content:'';position:absolute;left:0;right:0;bottom:36px;height:2px;background:#3a2f4a}
 .slot{position:absolute;bottom:38px;width:45%;display:flex;justify-content:center}#slotL{left:2%}#slotR{right:2%}
-.bodybox{position:relative}.bodyin{position:absolute;inset:0}.mirror{transform:scaleX(-1)}
+.bodybox{position:relative}.bodyin{position:absolute;inset:0;transform-origin:50% 100%}.mirror{transform:scaleX(-1)}
 .part{position:absolute;cursor:pointer;will-change:transform}.part:hover{outline:1px dashed #ffffff40}
 .pa{width:100%;height:100%;display:block;overflow:visible;image-rendering:pixelated;pointer-events:none}
 .bar{position:absolute;top:10px;width:38%;height:10px;background:#0006;border:1px solid #3a2f4a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;transition:width .2s;background:linear-gradient(90deg,#d9534f,#ef8f6b)}
