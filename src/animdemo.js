@@ -4,6 +4,7 @@
 import { loadData } from './data.js';
 import { createBody, partShape, mainTorso } from './body.js';
 import { artSvg, bakePixelArt } from './art.js';
+import { view34Sprites } from './view34.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -70,6 +71,32 @@ function buildBody(D, side, ids) {
   B.tor = B.parts.find((x) => x.p === tor);
   return B;
 }
+// 45도 시점 몸: 칸 배치 대신 그리기 순서와 어깨·고관절 회전축을 직접 정한다(먼 쪽 팔다리는 뒤에서 어둡게)
+function buildBody34(D, side) {
+  const K = S.cell / 15 * 1.15, sp = (S.sp34 ||= view34Sprites());
+  const lay = [ // [이름, 슬롯, 스프라이트, x, y(스프라이트 픽셀), 회전축(스프라이트 픽셀), z, 어둡게, 휴식각]
+    ['far_arm', 'arm', 'arm', 26, 31, [8, 4], 1, 0.7, 6], ['far_leg', 'leg', 'leg', 25, 64, [7, 4], 2, 0.7, -4],
+    ['torso', 'torso', 'torso', 15, 26, [15, 20], 3, 1, 0], ['near_leg', 'leg', 'leg', 18, 64, [7, 4], 4, 1, 6],
+    ['head', 'head', 'head', 17, -2, [14, 26], 6, 1, 0], ['near_arm', 'arm', 'arm', 19, 32, [8, 4], 5, 1, 8],
+  ];
+  const box = document.createElement('div'); box.className = 'bodybox';
+  box.style.width = 62 * K + 'px'; box.style.height = 108 * K + 'px';
+  const inner = document.createElement('div'); inner.className = 'bodyin'; box.append(inner);
+  const B = { side, D, box, inner, parts: [], clips: [], hp: 100, maxhp: 100, v34: true };
+  const tc = [15 + 15, 26 + 22];
+  for (const [name, slot, spr, x, y, pv, z, dark, rest] of lay) {
+    const im = sp[spr], el = document.createElement('div'); el.className = 'part'; el.style.cssText = `left:${x * K}px;top:${y * K}px;width:${im.w * K}px;height:${im.h * K}px;z-index:${z}`;
+    el.innerHTML = `<img class="pa" src="${im.url}" style="image-rendering:pixelated;${dark < 1 ? 'filter:brightness(' + dark + ')' : ''}">`;
+    el.style.transformOrigin = `${pv[0] * K}px ${pv[1] * K}px`; el.dataset.dark = dark;
+    const hd = { arm: 'human_arm', leg: 'human_leg', head: 'human_head', torso: 'human_torso' }[slot];
+    const cx = x + im.w / 2, cy = y + im.h / 2, part = { p: { id: hd }, name, el, pivot: pv, dist: Math.hypot(cx - tc[0], cy - tc[1]) / 22, center: [cx * K, cy * K], right: false, slot, clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, rest, ph: Math.random() * 6, dark, kind: pickKind(D, { id: hd }), skill: D.parts[hd].skill };
+    if (name.startsWith('far')) part.kind = 'none';
+    el.addEventListener('pointerdown', () => fire(B, part));
+    inner.append(el); B.parts.push(part);
+  }
+  B.tor = B.parts.find((q) => q.name === 'torso');
+  return B;
+}
 function partShapeAbs(D, p) { return partShape(D, p.id, p.rot & 7).cells.map(([dx, dy]) => [p.x + dx, p.y + dy]); }
 
 // ── 재생 ──
@@ -77,7 +104,7 @@ const at = (t, fn) => S.events.push({ t: S.T + t, fn });
 const clip = (list, dur, fn, delay = 0) => list.push({ t0: S.T + delay, dur, fn });
 
 function fire(B, part) {
-  if (part.busy) return;
+  if (part.busy || part.kind === 'none') return;
   const foe = S.bodies.find((b) => b !== B), D = B.D, k = part.kind, dir = 1;
   part.busy = true; at(1.2, () => { part.busy = false; });
   const s = part.right ? 1 : -1, glowC = part.skill?.type === 'magic' ? '#b070ff' : '#ffd070';
@@ -85,14 +112,14 @@ function fire(B, part) {
   const label = part.skill?.name || KIND_NAME[k];
   note(`${B.side === 'L' ? '내' : '적'} ${D.parts[part.p.id].name} · ${label} → ${KIND_NAME[k]}`);
   if (k === 'swing') {
-    const rot = track([[0, 0], [0.26, -100 * s, 'out'], [0.38, 35 * s, 'in'], [0.52, 28 * s, 'out'], [1, 0, 'io']]);
+    const rot = B.v34 ? track([[0, 0], [0.26, 50, 'out'], [0.38, -105, 'in'], [0.52, -95, 'out'], [1, 0, 'io']]) : track([[0, 0], [0.26, -100 * s, 'out'], [0.38, 35 * s, 'in'], [0.52, 28 * s, 'out'], [1, 0, 'io']]);
     clip(part.clips, 0.9, (u) => ({ rot: rot(u), sx: 1 + 0.06 * Math.sin(u * 3.1) }));
     const lunge = track([[0, 0], [0.26, -8, 'out'], [0.38, 46, 'in'], [0.55, 40], [1, 0, 'io']]);
     clip(B.clips, 0.9, (u) => ({ dx: lunge(u) }));
     at(0.9 * 0.38, () => impact(B, foe, dmg, part, 0.9, { rotKick: true }));
   } else if (k === 'stomp') {
     const lift = track([[0, 0], [0.3, -16, 'out'], [0.42, 6, 'in'], [0.55, 2], [1, 0, 'io']]);
-    const rot = track([[0, 0], [0.3, -30 * s, 'out'], [0.42, 14 * s, 'in'], [1, 0, 'io']]);
+    const rot = B.v34 ? track([[0, 0], [0.3, -45, 'out'], [0.42, 6, 'in'], [1, 0, 'io']]) : track([[0, 0], [0.3, -30 * s, 'out'], [0.42, 14 * s, 'in'], [1, 0, 'io']]);
     clip(part.clips, 0.9, (u) => ({ dy: lift(u), rot: rot(u), sy: 1 - 0.1 * (u > 0.4 && u < 0.6 ? 1 : 0) }));
     const bob = track([[0, 0], [0.3, -5, 'out'], [0.42, 6, 'in'], [1, 0, 'io']]);
     clip(B.clips, 0.9, (u) => ({ dy: bob(u), dx: 12 * Math.sin(u * 3) }));
@@ -100,7 +127,7 @@ function fire(B, part) {
   } else if (k === 'bite') {
     const back = track([[0, 0], [0.28, -12, 'out'], [0.4, 30, 'in'], [0.5, 26], [1, 0, 'io']]);
     const sq = track([[0, 1], [0.28, 0.9, 'out'], [0.4, 1.18, 'in'], [0.5, 0.86], [0.62, 1.05], [1, 1, 'io']]);
-    const rot = track([[0, 0], [0.28, -12 * s, 'out'], [0.4, 10 * s, 'in'], [1, 0, 'io']]);
+    const rot = track([[0, 0], [0.28, B.v34 ? -10 : -12 * s, 'out'], [0.4, B.v34 ? 14 : 10 * s, 'in'], [1, 0, 'io']]);
     clip(part.clips, 0.85, (u) => ({ dx: back(u), sx: sq(u), sy: 2 - sq(u), rot: rot(u) }));
     clip(B.clips, 0.85, (u) => ({ dx: back(u) * 0.5 }));
     at(0.85 * 0.4, () => impact(B, foe, dmg, part, 1, {}));
@@ -239,11 +266,19 @@ async function main() {
   try { await bakePixelArt(D, () => '#999'); } catch { /* 벡터로 */ }
   const resize = () => { S.cell = clamp(Math.floor((Math.min(innerWidth, 900) - 40) / 2 / 8), 16, 30); };
   resize();
-  const L = buildBody(D, 'L', null);
-  const R = buildBody(D, 'R', { head: 'skull_head', torso: 'bone_ribcage', arm: 'bone_arm', leg: 'bone_leg' });
-  S.bodies = [L, R];
-  const sl = $('#slotL'), sr = $('#slotR');
-  sl.append(L.box); sr.append(R.box); R.box.classList.add('mirror');
+  const setup = () => {
+    for (const b of S.bodies) b.box.remove();
+    S.events.length = 0; document.querySelectorAll('.fx').forEach((e) => e.remove());
+    const v34 = $('#view').value === '34';
+    const L = v34 ? buildBody34(D, 'L') : buildBody(D, 'L', null);
+    const R = v34 ? buildBody34(D, 'R') : buildBody(D, 'R', { head: 'skull_head', torso: 'bone_ribcage', arm: 'bone_arm', leg: 'bone_leg' });
+    S.bodies = [L, R]; $('#slotL').append(L.box); $('#slotR').append(R.box); R.box.classList.add('mirror');
+    if (v34) R.box.style.filter = 'hue-rotate(200deg) saturate(.6) brightness(1.1)';
+    window.__demo = { S, fire, hit, L, R };
+    return L;
+  };
+  S.bodies = []; let L = setup();
+  $('#view').onchange = () => { L = setup(); };
   // 컨트롤
   $('#fps').onchange = (e) => { S.fps = +e.target.value; };
   $('#spd').onchange = (e) => { S.speed = +e.target.value; };
@@ -254,6 +289,5 @@ async function main() {
   setInterval(autoTick, 1100);
   requestAnimationFrame((t) => { prev = t; loop(t); });
   setTimeout(() => fire(L, L.parts.find((p) => p.kind === 'swing')), 600);
-  window.__demo = { S, fire, hit, L, R };
 }
 main();

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const data = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, JSON.parse(read(`data/${f}.json`))]));
-const js = ['data', 'body', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint', 'bonepaint', 'symbolpaint', 'charpaint', 'handparts', 'art', 'animdemo']
+const js = ['data', 'body', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint', 'bonepaint', 'symbolpaint', 'charpaint', 'handparts', 'art', 'view34', 'animdemo']
   .map((m) => read(`src/${m}.js`).replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '').replace(/^export\s+/gm, ''))
   .join('\n');
 const css = `
@@ -31,7 +31,7 @@ header{padding:10px 14px;border-bottom:1px solid #2c2438}header b{font-size:15px
 const body = `<header><b>키메라 · 전투 연출 시범</b><span>게임의 파츠 그림과 배치 그대로, 파츠가 따로 움직입니다. 파츠를 눌러 그 파츠의 스킬 연출을 볼 수 있어요.</span></header>
 <div id="stage"><div class="bar" id="barL"><i id="hpL" style="width:100%"></i></div><div class="bar" id="barR"><i id="hpR" style="width:100%"></i></div><div class="slot" id="slotL"></div><div class="slot" id="slotR"></div></div>
 <div id="note">파츠를 눌러 보세요</div>
-<div class="ctl"><label><input type="checkbox" id="auto" checked> 자동 전투</label>
+<div class="ctl"><label>시점 <select id="view"><option value="34" selected>45도(새 그림)</option><option value="front">정면(게임 그림)</option></select></label><label><input type="checkbox" id="auto" checked> 자동 전투</label>
 <label><input type="checkbox" id="snap" checked> 회전 10°씩 끊기</label>
 <label>프레임 <select id="fps"><option value="12" selected>12fps(도트 느낌)</option><option value="24">24fps</option><option value="0">부드럽게</option></select></label>
 <label>속도 <select id="spd"><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label>
