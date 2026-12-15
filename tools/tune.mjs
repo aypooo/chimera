@@ -315,7 +315,7 @@ export function tuneAll() {
     // 12/14 행운·선제 장기는 주 능력치 +1(절대값으로 지정해 다시 돌려도 같다), 고블린 머리는 지능 5→3·건강 1→3
     for (const [id, st] of Object.entries({ pixie_heart: { int: 2 }, kobold_heart: { vit: 2 }, ratman_brain: { int: 3 }, wolf_heart: { vit: 2 }, scorpion_brain: { dur: 4 }, ratman_heart: { vit: 2 }, wyvern_brain: { agi: 4 }, cockatrice_brain: { int: 4 } })) P(id, (p) => { p.stats = { ...p.stats, ...st }; });
     P('goblin_head', (p) => { p.stats = { ...p.stats, int: 3, vit: 3 }; });
-    P('goblin_hand', (p) => { if (p.skill) p.skill.power = 0.23; }); // 12/15 고블린 손 맹독 스킬 위력 0.189→0.23(약 +22%, 맹독 스킬 직접 피해 ×0.75 너프 이후 상향 시험, 절대값이라 다시 돌려도 같다)
+    P('goblin_hand', (p) => { if (p.skill) { p.skill.power = 0.189; p.skill.hits = 2; } }); // 12/15 고블린 손 맹독 스킬 위력 0.189→0.23(약 +22%, 맹독 스킬 직접 피해 ×0.75 너프 이후 상향 시험, 절대값이라 다시 돌려도 같다)
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
     P('lich_arm', (p) => { p.traits = ['arcane']; });
