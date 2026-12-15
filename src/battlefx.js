@@ -113,7 +113,7 @@ function fxDie(v, instant = false) {
   for (const q of v.parts) {
     q.clips.length = 0; q.pre = null; q.sp.x = q.sp.y = q.sp.r = q.sp.vx = q.sp.vy = q.sp.vr = 0;
     // 바닥에 닿을 때까지 떨어진 뒤 그 자리에 눕는다(몸통에서 먼 파츠일수록 늦게·멀리 떨어짐)
-    const land = Math.max(0, v.H - (q.top + q.hgt)) - Math.random() * 3;
+    const land = Math.max(0, v.gnd - (q.top + q.hgt)) - Math.random() * 3;
     q.fall = { t0: FX.T + (instant ? -9 : q.dist * 0.05 + Math.random() * 0.12), dur: instant ? 0.01 : 0.7, dx: (q.right ? 1 : -1) * (6 + Math.random() * 16) * (q.slot === 'torso' ? 0.3 : 1) - 8, dy: land, rot: (q.right ? 1 : -1) * (q.slot === 'torso' ? 14 : 50 + Math.random() * 60) };
   }
   v.wrap.classList.add('fallen');
@@ -142,7 +142,19 @@ function fxOrb(v, tv, q, color) {
 // ── 몸 그림(파츠를 노드로) ──
 function fxBuildView(D, body, unit, opt) {
   const C = FX.cell, live = connectedSet(D, body), tor = mainTorso(D, body);
-  const items = body.parts.filter((p) => live.has(p)).map((p) => { const sh = partShape(D, p.id, rotOf(p)); return { p, sh, cells: sh.cells.map(([dx, dy]) => [p.x + dx, p.y + dy]) }; });
+  let items = body.parts.filter((p) => live.has(p)).map((p) => { const sh = partShape(D, p.id, rotOf(p)); return { p, vr: rotOf(p), sh, cells: sh.cells.map(([dx, dy]) => [p.x + dx, p.y + dy]) }; });
+  // 서는 방향: 다리가 몸통 아래에 있으면 그대로, 아래엔 없고 옆(오른쪽·왼쪽)이나 위에 붙었으면 그 다리가 바닥으로 가도록 몸 전체를 90°씩 돌린다
+  const tI = items.find((i) => i.p === tor), tc = [tI.cells.reduce((a, c) => a + c[0] + 0.5, 0) / tI.cells.length, tI.cells.reduce((a, c) => a + c[1] + 0.5, 0) / tI.cells.length];
+  const dirOf = (i) => { const cx = i.cells.reduce((a, c) => a + c[0] + 0.5, 0) / i.cells.length - tc[0], cy = i.cells.reduce((a, c) => a + c[1] + 0.5, 0) / i.cells.length - tc[1]; return Math.abs(cy) >= Math.abs(cx) ? (cy >= 0 ? 'b' : 't') : (cx > 0 ? 'r' : 'l'); };
+  const legs = items.filter((i) => D.parts[i.p.id].slot === 'leg' && !isBroken(D, i.p)), cnt = { b: 0, r: 0, l: 0, t: 0 };
+  for (const i of legs) cnt[dirOf(i)]++;
+  const stand = cnt.b ? 'b' : ['r', 'l', 't'].sort((a, b2) => cnt[b2] - cnt[a])[0], turn = !legs.length || cnt[stand] === 0 ? 0 : { b: 0, r: 1, t: 2, l: 3 }[stand];
+  const standing = new Set(legs.filter((i) => dirOf(i) === (turn ? stand : 'b')).map((i) => i.p));
+  if (turn) items = items.map((i) => { // 시계 방향 90° × turn: (x,y)→(-y,x), 파츠 그림도 같은 만큼 돌린다
+    let cells = i.cells; for (let t = 0; t < turn; t++) cells = cells.map(([x, y]) => [-y, x]);
+    const vr = (i.vr & 4) | (((i.vr & 3) + turn) & 3);
+    return { p: i.p, vr, sh: partShape(D, i.p.id, vr), cells };
+  });
   const tcells = new Set(items.find((i) => i.p === tor).cells.map((c) => `${c[0]},${c[1]}`));
   const xs = items.flatMap((i) => i.cells.map((c) => c[0])), ys = items.flatMap((i) => i.cells.map((c) => c[1]));
   const minx = Math.min(...xs), miny = Math.min(...ys), W = (Math.max(...xs) - minx + 1) * C, H = (Math.max(...ys) - miny + 1) * C;
@@ -150,13 +162,14 @@ function fxBuildView(D, body, unit, opt) {
   const wrap = document.createElement('div'), boxEl = document.createElement('div'), inner = document.createElement('div');
   wrap.className = 'fxwrap'; boxEl.className = 'fxbox'; inner.className = 'fxin';
   boxEl.style.width = W + 'px'; boxEl.style.height = H + 'px'; boxEl.append(inner); wrap.append(boxEl);
-  const v = { unit, body, wrap, box: boxEl, inner, W, H, parts: [], byUid: new Map(), clips: [], dead: false, side: opt.side, mirror: !!opt.mirror, stage: opt.stage, hpSeen: 0, advX: 0, lunge: 0, hold: 0, advOn: false };
+  const legB = Math.max(0, ...items.filter((i) => standing.has(i.p)).map((i) => (Math.max(...i.cells.map((c) => c[1])) + 1 - miny) * C));
+  const v = { unit, body, wrap, box: boxEl, inner, W, H, gnd: legB || H, turn, parts: [], byUid: new Map(), clips: [], dead: false, side: opt.side, mirror: !!opt.mirror, stage: opt.stage, hpSeen: 0, advX: 0, lunge: 0, hold: 0, advOn: false };
   const topRow = Math.min(...[...tcells].map((k) => +k.split(',')[1]));
-  for (const { p, sh, cells } of items) {
+  for (const { p, sh, cells, vr } of items) {
     const el = document.createElement('div'); el.className = 'fxpart' + (isBroken(D, p) ? ' broken' : '');
     const px = (Math.min(...cells.map((c) => c[0])) - minx) * C, py = (Math.min(...cells.map((c) => c[1])) - miny) * C;
     el.style.cssText = `left:${px}px;top:${py}px;width:${sh.w * C}px;height:${sh.h * C}px`;
-    el.innerHTML = artSvg(D, p.id, rotOf(p), 'fxart', 'none');
+    el.innerHTML = artSvg(D, p.id, vr, 'fxart', 'none');
     let pivot = [sh.w * C / 2, 0], found = false;
     const x0 = Math.min(...cells.map((c) => c[0])), y0 = Math.min(...cells.map((c) => c[1]));
     outer: for (const [cx, cy] of cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -222,7 +235,7 @@ export function mountBattleFx(D, b, body) {
   const k = Math.min(1.1, ...list.map((it) => Math.min(it.aw / it.v.W, it.ah / it.v.H)));
   for (const it of list) {
     const v = it.v;
-    v.k = k; v.box.style.transform = `scale(${k})`; v.wrap.style.width = v.W * k + 'px'; v.wrap.style.height = v.H * k + 'px';
+    v.k = k; v.box.style.transform = `scale(${k})`; v.wrap.style.width = v.W * k + 'px'; v.wrap.style.height = v.gnd * k + 'px'; // 서 있는 다리 끝이 바닥(래퍼 아래)
     if (it.mirror) v.wrap.classList.add('mirror');
     if (it.side === 'enemy') v.wrap.dataset.target = it.idx;
     it.host.append(v.wrap); FX.views.push(v);
