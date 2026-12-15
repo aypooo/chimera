@@ -808,3 +808,6 @@ div.vslot.vgridbtn { cursor: pointer; }
 .unit .uportrait { display: none; } /* 전투 연출 화면이 대신 보여 줌 */
 @media (max-width: 899px) { .fxstage { height: 190px; } }
 @media (prefers-reduced-motion: reduce) { .fxfog { animation: none; } }
+.fxpart .fxj { position: absolute; inset: 0; }
+.fx-spark { background: #ff7a5a; box-shadow: 0 0 6px #ff2a2a; }
+.fx-slash { width: 86px; height: 5px; background: linear-gradient(90deg, #ff303000, #ffffff, #ff3030 70%, #ff303000); box-shadow: 0 0 8px #ff2a2a; transform-origin: 50% 50%; }
