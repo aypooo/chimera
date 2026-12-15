@@ -11,6 +11,7 @@ import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
 import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance } from './map.js';
 import { artSvg, bakePixelArt, envIcon } from './art.js';
+import { mountBattleFx, battleFxEvent, updateBattleFx, envBackdrop } from './battlefx.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -242,6 +243,7 @@ function frame(now) {
   lastFrame = now;
   if (!S.paused && !S.battle.result) S.battle.update(dt);
   updateBattleDom();
+  updateBattleFx(S.battle);
   if (S.battle.result && !S.battle.endHandled) {
     S.battle.endHandled = true;
     setTimeout(endBattle, 900);
@@ -350,6 +352,7 @@ function endBattle() {
 function onBattleEvent(type, data) {
   if (type === 'float') spawnFloat(data.u, data.text, data.cls);
   if (type === 'skill') flashSkill(data.u, data.s);
+  battleFxEvent(S.battle, type, data); // 전투 연출(파츠 움직임)
 }
 
 // ---------- 그리드 조작 ----------
@@ -2126,7 +2129,7 @@ function renderStage() {
   if (S.phase === 'map') st.innerHTML = renderDoors();
   else if (S.phase === 'altar') st.innerHTML = renderAltar();
   else if (S.phase === 'reward') st.innerHTML = renderRewards();
-  else if (S.phase === 'battle') st.innerHTML = renderBattle();
+  else if (S.phase === 'battle') { st.innerHTML = renderBattle(); mountBattleFx(D, S.battle, S.body); }
   else if (S.phase === 'gameover' || S.phase === 'victory') st.innerHTML = renderEnd();
   else if (S.phase === 'floorclear') st.innerHTML = renderFloorClear();
 }
@@ -2341,6 +2344,7 @@ function renderBattle() {
   const env = b.env;
   return `<div class="battle">
     <div class="envbar"><b>${env.name}</b> · ${env.effectText}</div>
+    <div class="fxstage" id="fxstage" data-env="${S.door?.envId || ''}">${envBackdrop(D, S.door?.envId)}<div class="fxside l"></div><div class="fxside r"></div></div>
     <div class="arena">
       <div class="side">${unitHtml(b.player, 0)}</div>
       <div class="side enemies">${b.enemies.map((e, i) => unitHtml(e, i)).join('')}</div>
