@@ -148,7 +148,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.31,
-      "power": 0.189,
+      "power": 0.23,
       "hits": 1,
       "_b": {
         "power": 0.162,
