@@ -4,7 +4,6 @@
 import { loadData } from './data.js';
 import { createBody, partShape, mainTorso } from './body.js';
 import { artSvg, bakePixelArt } from './art.js';
-import { view34Sprites } from './view34.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -21,17 +20,25 @@ function track(keys) {
 }
 
 const S = { T: 0, speed: 1, fps: 12, snap: true, auto: true, events: [], bodies: [], cell: 28, last: 0, shown: -1 };
-const KIND_NAME = { swing: '휘두르기', stomp: '내려찍기', bite: '박치기·물기', cast: '주문', buff: '강화', bump: '몸통 박치기' };
+const KIND_NAME = { flap: '날갯짓 돌풍', whip: '꼬리치기', swing: '휘두르기', stomp: '내려찍기', bite: '박치기·물기', cast: '주문', buff: '강화', bump: '몸통 박치기' };
+
+// 키메라 두 마리: 몸통에 팔·다리·머리·날개·꼬리를 여러 개씩 단 배치(게임 신체 그리드와 같은 [파츠, x, y, 회전])
+const LAYOUT_A = [['human_torso', 0, 0, 0], ['orc_head', 0, -2, 0], ['manticore_wing', -3, -1, 0], ['manticore_wing', 2, -1, 4],
+  ['orc_arm', -3, 1, 1], ['lizard_arm', -2, 2, 1], ['manticore_arm', 2, 1, 3], ['scorpion_arm', 2, 2, 3],
+  ['orc_leg', 0, 3, 0], ['manticore_leg', 1, 3, 0], ['kraken_leg', -1, 3, 0], ['lizard_tail', 2, 3, 0]];
+const LAYOUT_B = [['bone_ribcage', 0, 0, 0], ['skull_head', 0, -2, 0], ['imp_wing', -2, -1, 0], ['imp_wing', 2, -1, 4],
+  ['bone_arm', -3, 1, 1], ['dryad_arm', -3, 2, 1], ['bone_arm', 2, 1, 3], ['ifrit_arm', 2, 2, 3],
+  ['bone_leg', 0, 3, 0], ['bone_leg', 1, 3, 0], ['ghoul_leg', -1, 3, 0], ['scorpion_sp', 2, 3, 0]];
 
 function pickKind(D, p) {
   const d = D.parts[p.id], slot = d.slot, ty = d.skill?.type;
   if (ty === 'magic') return 'cast';
   if (ty === 'buff') return 'buff';
-  return { arm: 'swing', leg: 'stomp', head: 'bite', torso: 'bump' }[slot] || 'buff';
+  return { arm: 'swing', leg: 'stomp', head: 'bite', torso: 'bump', wing: 'flap', tail: 'whip' }[slot] || 'buff';
 }
 
-function buildBody(D, side, ids) {
-  const mapped = D.body.startingParts.map((s) => ({ ...s, id: ids ? ids[D.parts[s.id].slot] : s.id, organs: [] }));
+function buildBody(D, side, layout) {
+  const mapped = layout.map(([id, x, y, rot]) => ({ id, x, y, rot, organs: [] }));
   const D2 = { ...D, body: { ...D.body, startingParts: mapped } };
   const body = createBody(D2);
   const tor = mainTorso(D2, body);
@@ -44,9 +51,10 @@ function buildBody(D, side, ids) {
   box.className = 'bodybox';
   box.style.width = (maxx - minx + 1) * C + 'px'; box.style.height = (maxy - miny + 1) * C + 'px';
   const inner = document.createElement('div'); inner.className = 'bodyin'; box.append(inner);
+  const tmx0 = [...tcells].reduce((a, k) => a + +k.split(',')[0] + 0.5, 0) / tcells.size, tmy0 = [...tcells].reduce((a, k) => a + +k.split(',')[1] + 0.5, 0) / tcells.size;
   const tcx = [...tcells].map((k) => +k.split(',')[0]), tcy = [...tcells].map((k) => +k.split(',')[1]);
   const tmx = (Math.min(...tcx) + Math.max(...tcx) + 1) / 2, tmy = (Math.min(...tcy) + Math.max(...tcy) + 1) / 2;
-  const B = { side, D, body, box, inner, parts: [], clips: [], hp: 100, maxhp: 100, ids };
+  const B = { side, D, body, box, inner, parts: [], clips: [], hp: 100, maxhp: 100 };
   for (const { p, cells } of items) {
     const sh = partShape(D, p.id, p.rot & 7);
     const el = document.createElement('div'); el.className = 'part'; el.dataset.slot = D.parts[p.id].slot;
@@ -54,9 +62,14 @@ function buildBody(D, side, ids) {
     el.style.cssText = `left:${px}px;top:${py}px;width:${sh.w * C}px;height:${sh.h * C}px`;
     el.innerHTML = artSvg(D, p.id, p.rot & 7, 'pa', 'none');
     // 회전축: 이 파츠 칸과 몸통 칸이 맞닿는 변의 가운데(없으면 위쪽 가운데)
-    let pivot = [sh.w * C / 2, 0], dist = 0;
+    let pivot = [sh.w * C / 2, 0], dist = 0, found = false;
     outer: for (const [cx, cy] of cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      if (tcells.has(`${cx + dx},${cy + dy}`) && p !== tor) { pivot = [(cx + (dx > 0 ? 1 : dx < 0 ? 0 : 0.5) - Math.min(...cells.map((c) => c[0]))) * C, (cy + (dy > 0 ? 1 : dy < 0 ? 0 : 0.5) - Math.min(...cells.map((c) => c[1]))) * C]; break outer; }
+      if (tcells.has(`${cx + dx},${cy + dy}`) && p !== tor) { found = true; pivot = [(cx + (dx > 0 ? 1 : dx < 0 ? 0 : 0.5) - Math.min(...cells.map((c) => c[0]))) * C, (cy + (dy > 0 ? 1 : dy < 0 ? 0 : 0.5) - Math.min(...cells.map((c) => c[1]))) * C]; break outer; }
+    }
+    if (!found) { // 몸통에 직접 닿지 않으면(꼬리 등) 몸통 중심에 가장 가까운 칸의 그쪽 변을 축으로
+      let bc = cells[0], bd = 1e9; for (const c of cells) { const d = Math.hypot(c[0] + 0.5 - tmx0, c[1] + 0.5 - tmy0); if (d < bd) { bd = d; bc = c; } }
+      const ddx = tmx0 - (bc[0] + 0.5), ddy = tmy0 - (bc[1] + 0.5), ax = Math.abs(ddx) > Math.abs(ddy);
+      pivot = [(bc[0] + (ax ? (ddx > 0 ? 1 : 0) : 0.5) - Math.min(...cells.map((c) => c[0]))) * C, (bc[1] + (ax ? 0.5 : (ddy > 0 ? 1 : 0)) - Math.min(...cells.map((c) => c[1]))) * C];
     }
     const center = [cells.reduce((a, c) => a + c[0] + 0.5, 0) / cells.length, cells.reduce((a, c) => a + c[1] + 0.5, 0) / cells.length];
     dist = Math.hypot(center[0] - tmx, center[1] - tmy);
@@ -66,35 +79,14 @@ function buildBody(D, side, ids) {
     el.addEventListener('pointerdown', () => fire(B, part));
     B.parts.push(part);
   }
-  // 대각선 기본 자세: 팔은 어깨에서 아래 바깥으로 내리고, 다리는 고관절에서 벌리고, 머리는 살짝 기울인다(10° 단위)
-  for (const q of B.parts) { const sg = q.right ? 1 : -1; q.rest = q.slot === 'arm' ? 50 * sg : q.slot === 'leg' ? -10 * sg : q.slot === 'head' ? 10 : 0; q.ph = Math.random() * 6; }
-  B.tor = B.parts.find((x) => x.p === tor);
-  return B;
-}
-// 45도 시점 몸: 칸 배치 대신 그리기 순서와 어깨·고관절 회전축을 직접 정한다(먼 쪽 팔다리는 뒤에서 어둡게)
-function buildBody34(D, side) {
-  const K = S.cell / 15 * 1.15, sp = (S.sp34 ||= view34Sprites());
-  const lay = [ // [이름, 슬롯, 스프라이트, x, y(스프라이트 픽셀), 회전축(스프라이트 픽셀), z, 어둡게, 휴식각]
-    ['far_arm', 'arm', 'arm', 26, 31, [8, 4], 1, 0.7, 6], ['far_leg', 'leg', 'leg', 25, 64, [7, 4], 2, 0.7, -4],
-    ['torso', 'torso', 'torso', 15, 26, [15, 20], 3, 1, 0], ['near_leg', 'leg', 'leg', 18, 64, [7, 4], 4, 1, 6],
-    ['head', 'head', 'head', 17, -2, [14, 26], 6, 1, 0], ['near_arm', 'arm', 'arm', 19, 32, [8, 4], 5, 1, 8],
-  ];
-  const box = document.createElement('div'); box.className = 'bodybox';
-  box.style.width = 62 * K + 'px'; box.style.height = 108 * K + 'px';
-  const inner = document.createElement('div'); inner.className = 'bodyin'; box.append(inner);
-  const B = { side, D, box, inner, parts: [], clips: [], hp: 100, maxhp: 100, v34: true };
-  const tc = [15 + 15, 26 + 22];
-  for (const [name, slot, spr, x, y, pv, z, dark, rest] of lay) {
-    const im = sp[spr], el = document.createElement('div'); el.className = 'part'; el.style.cssText = `left:${x * K}px;top:${y * K}px;width:${im.w * K}px;height:${im.h * K}px;z-index:${z}`;
-    el.innerHTML = `<img class="pa" src="${im.url}" style="image-rendering:pixelated;${dark < 1 ? 'filter:brightness(' + dark + ')' : ''}">`;
-    el.style.transformOrigin = `${pv[0] * K}px ${pv[1] * K}px`; el.dataset.dark = dark;
-    const hd = { arm: 'human_arm', leg: 'human_leg', head: 'human_head', torso: 'human_torso' }[slot];
-    const cx = x + im.w / 2, cy = y + im.h / 2, part = { p: { id: hd }, name, el, pivot: pv, dist: Math.hypot(cx - tc[0], cy - tc[1]) / 22, center: [cx * K, cy * K], right: false, slot, clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, rest, ph: Math.random() * 6, dark, kind: pickKind(D, { id: hd }), skill: D.parts[hd].skill };
-    if (name.startsWith('far')) part.kind = 'none';
-    el.addEventListener('pointerdown', () => fire(B, part));
-    inner.append(el); B.parts.push(part);
+  // 기본 자세: 팔은 줄마다 더 많이 벌려 부채꼴로, 다리는 바깥쪽일수록 더 벌리고, 날개는 위로 들고, 머리는 살짝 기울인다(10° 단위)
+  const topRow = Math.min(...[...tcells].map((k) => +k.split(',')[1]));
+  for (const q of B.parts) {
+    const sg = q.right ? 1 : -1, row = Math.round((q.center[1] / C + miny) - topRow - 0.5);
+    q.rest = q.slot === 'arm' ? (10 + 20 * clamp(row, 0, 3)) * sg : q.slot === 'leg' ? -10 * Math.round((q.center[0] / C + minx) - tmx0) : q.slot === 'wing' ? -20 * sg : q.slot === 'head' ? 0 : 0;
+    q.ph = Math.random() * 6;
   }
-  B.tor = B.parts.find((q) => q.name === 'torso');
+  B.tor = B.parts.find((x) => x.p === tor);
   return B;
 }
 function partShapeAbs(D, p) { return partShape(D, p.id, p.rot & 7).cells.map(([dx, dy]) => [p.x + dx, p.y + dy]); }
@@ -136,6 +128,16 @@ function fire(B, part) {
     clip(part.clips, 1.1, (u) => ({ dy: rise(u), glow: u < 0.65 ? clamp(u / 0.35, 0, 1) : clamp((1 - u) / 0.35, 0, 1), glowC, rot: 6 * s * Math.sin(u * 6) }));
     clip(B.clips, 1.1, (u) => ({ dy: rise(u) * 0.5 }));
     at(0.4, () => orb(B, foe, part, glowC, () => impact(B, foe, dmg, part, 0.9, { magic: glowC })));
+  } else if (k === 'flap') {
+    const rot = track([[0, 0], [0.22, -55 * s, 'out'], [0.42, 30 * s, 'in'], [0.62, -45 * s, 'out'], [0.82, 20 * s, 'in'], [1, 0, 'io']]);
+    clip(part.clips, 1.0, (u) => ({ rot: rot(u), sy: 1 + 0.1 * Math.sin(u * 12) }));
+    clip(B.clips, 1.0, (u) => ({ dy: -10 * Math.sin(u * Math.PI) }));
+    at(0.35, () => orb(B, foe, part, '#bfe6ff', () => impact(B, foe, Math.round(dmg * 0.8), part, 0.8, { magic: '#bfe6ff' })));
+  } else if (k === 'whip') {
+    const rot = track([[0, 0], [0.28, 40 * s, 'out'], [0.44, -75 * s, 'in'], [0.6, -60 * s, 'out'], [1, 0, 'io']]);
+    clip(part.clips, 0.85, (u) => ({ rot: rot(u) }));
+    clip(B.clips, 0.85, (u) => ({ dx: 18 * Math.sin(u * Math.PI) }));
+    at(0.85 * 0.44, () => impact(B, foe, dmg, part, 1, { rotKick: true }));
   } else {
     clip(part.clips, 0.7, (u) => ({ sx: 1 + 0.16 * Math.sin(u * Math.PI), sy: 1 + 0.16 * Math.sin(u * Math.PI), glow: Math.sin(u * Math.PI), glowC: '#7dffb0' }));
     clip(B.clips, 0.7, (u) => ({ dy: -4 * Math.sin(u * Math.PI) }));
@@ -235,6 +237,8 @@ function step(dt) {
       const o = evalClips(p.clips, stepped);
       let rot = o.rot + p.sp.r; if (S.snap) rot = Math.round(rot / 10) * 10; rot += p.rest;
       const idle = Math.sin(S.T * 2.2 + p.ph) * 1.2; if (!S.snap) rot += idle * 1.5;
+      if (p.slot === 'wing') rot += Math.round(Math.sin(S.T * 3 + p.ph) * 8 / 5) * 5 * (p.right ? 1 : -1);
+      if (p.slot === 'tail') rot += Math.round(Math.sin(S.T * 2 + p.ph) * 12 / 5) * 5;
       p.el.style.transform = `translate(${(o.dx + p.sp.x).toFixed(1)}px,${(o.dy + p.sp.y + (S.fps ? Math.round(idle) : idle)).toFixed(1)}px) rotate(${rot}deg) scale(${o.sx.toFixed(3)},${o.sy.toFixed(3)})`;
       const f = [];
       if (o.white > 0.01) f.push(`brightness(${1 + 2.4 * o.white}) saturate(${1 - o.white})`);
@@ -253,32 +257,27 @@ function loop(ts) {
 }
 
 // ── 자동 전투 ──
+function comboFire(B) { // 달린 파츠가 차례로 연달아 공격
+  const order = B.parts.filter((p) => p.kind !== 'none' && p.slot !== 'torso').sort((a, b) => a.center[1] - b.center[1] || a.center[0] - b.center[0]);
+  order.forEach((p, i) => at(i * 0.2, () => fire(B, p)));
+}
 let autoT = 0;
 function autoTick() {
   if (!S.auto) return;
   const B = S.bodies[Math.random() < 0.5 ? 0 : 1];
-  const ready = B.parts.filter((p) => !p.busy && !p.broken && p.slot !== 'torso' && p.slot !== 'leg' || (p.slot === 'leg' && Math.random() < 0.3));
-  if (ready.length) fire(B, ready[(Math.random() * ready.length) | 0]);
+  const ready = B.parts.filter((p) => !p.busy && !p.broken && p.slot !== 'torso');
+  const n = 1 + (Math.random() < 0.4 ? 1 : 0) + (Math.random() < 0.15 ? 1 : 0);
+  for (let i = 0; i < n && ready.length; i++) { const p = ready.splice((Math.random() * ready.length) | 0, 1)[0]; at(i * 0.22, () => fire(B, p)); }
 }
 
 async function main() {
   const D = await loadData();
   try { await bakePixelArt(D, () => '#999'); } catch { /* 벡터로 */ }
-  const resize = () => { S.cell = clamp(Math.floor((Math.min(innerWidth, 900) - 40) / 2 / 8), 16, 30); };
+  const resize = () => { S.cell = clamp(Math.floor((Math.min(innerWidth, 900) - 40) / 2 / 8.4), 14, 28); };
   resize();
-  const setup = () => {
-    for (const b of S.bodies) b.box.remove();
-    S.events.length = 0; document.querySelectorAll('.fx').forEach((e) => e.remove());
-    const v34 = $('#view').value === '34';
-    const L = v34 ? buildBody34(D, 'L') : buildBody(D, 'L', null);
-    const R = v34 ? buildBody34(D, 'R') : buildBody(D, 'R', { head: 'skull_head', torso: 'bone_ribcage', arm: 'bone_arm', leg: 'bone_leg' });
-    S.bodies = [L, R]; $('#slotL').append(L.box); $('#slotR').append(R.box); R.box.classList.add('mirror');
-    if (v34) R.box.style.filter = 'hue-rotate(200deg) saturate(.6) brightness(1.1)';
-    window.__demo = { S, fire, hit, L, R };
-    return L;
-  };
-  S.bodies = []; let L = setup();
-  $('#view').onchange = () => { L = setup(); };
+  const L = buildBody(D, 'L', LAYOUT_A), R = buildBody(D, 'R', LAYOUT_B);
+  S.bodies = [L, R]; $('#slotL').append(L.box); $('#slotR').append(R.box); R.box.classList.add('mirror');
+  window.__demo = { S, fire, hit, L, R };
   // 컨트롤
   $('#fps').onchange = (e) => { S.fps = +e.target.value; };
   $('#spd').onchange = (e) => { S.speed = +e.target.value; };
@@ -288,6 +287,7 @@ async function main() {
   $('#bBreak').onclick = () => { const F = S.bodies[1], c = F.parts.filter((p) => p.slot !== 'torso'); const t = c[(Math.random() * c.length) | 0]; hit(F, t, 30, 1.4, {}); breakPart(F, t); };
   setInterval(autoTick, 1100);
   requestAnimationFrame((t) => { prev = t; loop(t); });
-  setTimeout(() => fire(L, L.parts.find((p) => p.kind === 'swing')), 600);
+  $('#bCombo').onclick = () => comboFire(S.bodies[0]);
+  setTimeout(() => comboFire(L), 700);
 }
 main();

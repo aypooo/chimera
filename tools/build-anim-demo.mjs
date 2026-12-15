@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const data = Object.fromEntries(['config', 'body', 'parts', 'traits', 'enemies', 'environments'].map((f) => [f, JSON.parse(read(`data/${f}.json`))]));
-const js = ['data', 'body', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint', 'bonepaint', 'symbolpaint', 'charpaint', 'handparts', 'art', 'view34', 'animdemo']
+const js = ['data', 'body', 'sprites', 'pixelparts', 'musclepaint', 'gauntpaint', 'bonepaint', 'symbolpaint', 'charpaint', 'handparts', 'art', 'animdemo']
   .map((m) => read(`src/${m}.js`).replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '').replace(/^export\s+/gm, ''))
   .join('\n');
 const css = `
@@ -28,15 +28,15 @@ header{padding:10px 14px;border-bottom:1px solid #2c2438}header b{font-size:15px
 .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;padding:8px 12px;max-width:900px;margin:0 auto}
 .ctl button,.ctl select{background:#2a2036;color:#eee;border:1px solid #453a58;border-radius:8px;padding:7px 12px;font:inherit}.ctl label{display:flex;align-items:center;gap:6px}
 .help{max-width:900px;margin:6px auto;padding:0 14px;color:#a59bb8;font-size:12px}`;
-const body = `<header><b>키메라 · 전투 연출 시범</b><span>게임의 파츠 그림과 배치 그대로, 파츠가 따로 움직입니다. 파츠를 눌러 그 파츠의 스킬 연출을 볼 수 있어요.</span></header>
+const body = `<header><b>키메라 · 전투 연출 시범</b><span>게임의 파츠 그림과 배치 그대로, 정면 몸통에 팔·다리·날개·꼬리를 여러 개 단 키메라 둘이 싸웁니다. 파츠를 눌러 그 파츠의 연출을 볼 수 있어요.</span></header>
 <div id="stage"><div class="bar" id="barL"><i id="hpL" style="width:100%"></i></div><div class="bar" id="barR"><i id="hpR" style="width:100%"></i></div><div class="slot" id="slotL"></div><div class="slot" id="slotR"></div></div>
 <div id="note">파츠를 눌러 보세요</div>
-<div class="ctl"><label>시점 <select id="view"><option value="34" selected>45도(새 그림)</option><option value="front">정면(게임 그림)</option></select></label><label><input type="checkbox" id="auto" checked> 자동 전투</label>
+<div class="ctl"><label><input type="checkbox" id="auto" checked> 자동 전투</label>
 <label><input type="checkbox" id="snap" checked> 회전 10°씩 끊기</label>
 <label>프레임 <select id="fps"><option value="12" selected>12fps(도트 느낌)</option><option value="24">24fps</option><option value="0">부드럽게</option></select></label>
 <label>속도 <select id="spd"><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label>
-<button id="bHit">피격만</button><button id="bBreak">파츠 파손</button></div>
-<div class="help">연출 종류: 팔=휘두르기, 다리=내려찍기, 머리=박치기·물기, 마법 스킬=주문(구슬 발사), 강화=파동. 피격은 몸 흔들림·번쩍임에 몸통에서 먼 파츠일수록 늦게 흔들리는 스프링을 더했습니다.</div>`;
+<button id="bCombo">연속 공격</button><button id="bHit">피격만</button><button id="bBreak">파츠 파손</button></div>
+<div class="help">연출 종류: 팔=휘두르기, 다리=내려찍기, 머리=박치기·물기, 날개=날갯짓 돌풍, 꼬리=꼬리치기, 마법 스킬=주문(구슬 발사). '연속 공격'은 몸에 달린 파츠가 차례로 공격합니다. 피격은 몸 흔들림·번쩍임에 몸통에서 먼 파츠일수록 늦게 흔들리는 스프링을 더했습니다.</div>`;
 const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>키메라 · 전투 연출 시범</title><meta name="claude:search" content="몬스터 신체 부위를 이어 붙인 캐릭터 두 명이 서로 공격하는 도트 전투 연출 시범 페이지. 파츠를 누르면 휘두르기, 내려찍기, 박치기, 주문 같은 동작이 나오고 피격 때는 몸이 흔들리고 번쩍이며 파츠가 시간차로 떨린다. 어두운 배경의 2D 도트 오토배틀러 연출 프로토타입."><style>${css}</style></head><body>${body}<script>globalThis.CHIMERA_DATA=${JSON.stringify(data)};</script><script type="module">\n${js}\n</script></body></html>`;
 const out = process.argv[2] || new URL('chimera-anim-demo.html', root).pathname;
 writeFileSync(out, html);
