@@ -1939,8 +1939,7 @@
   },
   "naga_arm": {
     "traits": [
-      "drench",
-      "tailcut"
+      "drench"
     ],
     "name": "나가 팔",
     "race": "naga",
@@ -1976,8 +1975,7 @@
   },
   "naga_head": {
     "traits": [
-      "stun",
-      "tailcut"
+      "stun"
     ],
     "name": "나가 머리",
     "race": "naga",
@@ -3614,7 +3612,7 @@
     "socket": "head",
     "grade": "transcend",
     "rank": "C",
-    "slots": 2,
+    "slots": 1,
     "core": true
   },
   "beholder_brain": {
@@ -7739,9 +7737,7 @@
     "stats": {
       "vit": 5
     },
-    "traits": [
-      "tailcut"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -7759,9 +7755,7 @@
     "stats": {
       "dur": 6
     },
-    "traits": [
-      "tailcut"
-    ],
+    "traits": [],
     "grade": "elite",
     "rank": "A",
     "core": true,

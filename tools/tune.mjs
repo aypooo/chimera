@@ -300,6 +300,7 @@ export function tuneAll() {
     tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리마다 각각 추가타(합치지 않고 따로 표시). 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
     tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
+    for (const p of Object.values(parts)) if (p.slot !== 'tail' && p.traits) p.traits = p.traits.filter((x) => x !== 'tailstrike' && x !== 'tailcut'); // 12/15 꼬리치기·꼬리자르기는 꼬리 전용(나가 팔·머리, 레비아탄 장기에서 제거)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
@@ -315,6 +316,7 @@ export function tuneAll() {
     // 12/14 행운·선제 장기는 주 능력치 +1(절대값으로 지정해 다시 돌려도 같다), 고블린 머리는 지능 5→3·건강 1→3
     for (const [id, st] of Object.entries({ pixie_heart: { int: 2 }, kobold_heart: { vit: 2 }, ratman_brain: { int: 3 }, wolf_heart: { vit: 2 }, scorpion_brain: { dur: 4 }, ratman_heart: { vit: 2 }, wyvern_brain: { agi: 4 }, cockatrice_brain: { int: 4 } })) P(id, (p) => { p.stats = { ...p.stats, ...st }; });
     P('goblin_head', (p) => { p.stats = { ...p.stats, int: 3, vit: 3 }; });
+    P('beholder_eye', (p) => { p.slots = 1; }); // 12/15 비홀더의 눈 소켓 2칸→1칸(요청)
     P('goblin_hand', (p) => { if (p.skill) p.skill.power = 0.23; }); // 12/15 고블린 손 맹독 스킬 위력 0.189→0.23(약 +22%, 맹독 스킬 직접 피해 ×0.75 너프 이후 상향 시험, 절대값이라 다시 돌려도 같다)
     P('specter_arm', (p) => { p.traits = ['quicken']; });
     P('lich_head', (p) => { p.traits = ['fear', 'spellpierce']; }); // 12/13 도감 댓글: 공포는 머리, 비전 증폭은 팔
