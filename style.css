@@ -115,7 +115,7 @@ h2 { margin: 0 0 6px; font-size: 18px; }
 .mt input { margin: 0 3px 0 0; vertical-align: middle; }
 .floats { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .float { position: absolute; top: 30%; font-weight: 800; font-size: 18px; color: #fff; text-shadow: 0 1px 3px #000; animation: rise .9s forwards; }
-.float.crit { color: #ffcf4a; font-size: 22px; } .float.miss { color: var(--dim); } .float.dot { color: #c58cff; font-size: 14px; } .float.status { color: #f0b860; } .float.reflect { color: #8ad0ff; font-size: 14px; } .float.tail { color: #7fe0c8; font-size: 15px; top: 42%; } .log .tail { color: #7fe0c8; }
+.float.crit { color: #ffcf4a; font-size: 22px; } .float.miss { color: var(--dim); } .float.dot { color: #c58cff; font-size: 14px; } .float.status { color: #f0b860; } .float.reflect { color: #8ad0ff; font-size: 14px; } .float.tail { color: #7fe0c8; font-size: 15px; top: 42%; } .log .tail { color: #7fe0c8; } .log .dot { color: #c58cff; }
 @keyframes rise { to { transform: translateY(-40px); opacity: 0; } }
 .controls { display: flex; gap: 6px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
 .log { background: #0f0d11; border-radius: 6px; padding: 6px 10px; height: 220px; overflow: hidden; font-size: 12px; }

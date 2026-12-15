@@ -434,12 +434,12 @@ export class Battle {
     if (u.shield > 0 && (u.shieldLeft -= dt) <= 0) { u.shield = 0; u.shieldLeft = 0; }
     for (const b of u.buffs) b.left -= dt;
     u.buffs = u.buffs.filter((b) => b.left > 0);
-    let dot = 0;
+    let dot = 0; const dotKinds = {}; // 이번에 들어간 지속 피해(독·출혈·점화)를 종류별로 모아 전투 기록에 남긴다
     for (const d of u.dots) {
       const step = Math.min(dt, d.left);
       d.acc += d.dps * step; d.timer += step; // 피해는 tick초마다 모아서 한 번에 준다(끝날 때 못 채운 간격의 피해는 사라진다)
       if (d.timer >= d.tick - 1e-9) {
-        dot += d.acc; if (d.R) d.R.dot += d.acc;
+        dot += d.acc; dotKinds[d.kind] = (dotKinds[d.kind] || 0) + d.acc; if (d.R) d.R.dot += d.acc;
         { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.acc; }
         d.acc = 0; d.timer = 0;
       }
@@ -449,6 +449,7 @@ export class Battle {
     if (dot > 0) {
       u.dotAcc = (u.dotAcc || 0) + dot;
       if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
+      if (u.side === 'player') for (const [k, v] of Object.entries(dotKinds)) { const n = Math.round(v); if (n > 0) this.say(`${u.name}: ${{ poison: '독', bleed: '출혈', burn: '점화' }[k] || k} 피해 ${n}`, 'dot'); }
     }
     if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 / 2 * dt); // 2초당 pct%
     if (this.mods.undeadRegenPct && (this.cfg.undeadRaces || []).includes(u.race)) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
