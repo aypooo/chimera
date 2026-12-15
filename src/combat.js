@@ -32,6 +32,8 @@ function raceProfile(D, race) {
   if (!m[race]) m[race] = computePlayer(D, createRaceBody(D, race), { noPenalties: true });
   return m[race];
 }
+// 전투 연출용: 그 종족의 시작 몸(그림만 쓴다. 스킬·수치는 raceProfile 쪽)
+export const raceBodyOf = (D, race) => createRaceBody(D, race);
 export function stageMult(D, ctx) {
   // 단일 조정점: config.difficulty.floors (층별 hp·atk·def 배수, 층 안에서 첫→마지막 전투로 보간) + early(런 초반 완화)
   const T = D.config.difficulty, n = T.fightsPerFloor;

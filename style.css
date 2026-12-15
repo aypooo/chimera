@@ -777,3 +777,37 @@ body.dragging, body.dragging * { cursor: grabbing !important; user-select: none;
 /* 보관함(여러 개): 파츠 그림을 눌러 꺼냄 */
 .vart.vitem { pointer-events: auto; cursor: pointer; }
 div.vslot.vgridbtn { cursor: pointer; }
+
+/* ---- 전투 연출(battlefx): 내 몸과 적 몸이 마주 보고, 환경 배경을 깐다 ---- */
+.fxstage { position: relative; height: 230px; margin-bottom: 10px; border-radius: 8px; overflow: hidden; background: #111; border: 1px solid #00000066; }
+.fxbg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.fxfog { position: absolute; inset: 0; background: linear-gradient(to top, #ffffff14, transparent 45%); pointer-events: none; animation: fxfog 9s ease-in-out infinite alternate; }
+@keyframes fxfog { from { opacity: .5; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+.fxside { position: absolute; bottom: 8px; display: flex; align-items: flex-end; justify-content: space-around; width: 49%; height: 88%; }
+.fxside.l { left: 0; padding-left: 2%; }
+.fxside.r { right: 0; padding-right: 2%; }
+.fxwrap { position: relative; flex: none; cursor: default; }
+.fxwrap[data-target] { cursor: pointer; }
+.fxwrap.mirror .fxbox { transform-origin: 0 0; }
+.fxwrap.mirror { transform: scaleX(-1); }
+.fxbox { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fxin { position: relative; width: 100%; height: 100%; }
+.fxpart { position: absolute; will-change: transform; }
+.fxpart.broken { opacity: .45; filter: grayscale(1); }
+.fxpart .fxart { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+.fxwrap::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -3px; height: 8px; border-radius: 50%; background: #0000006e; filter: blur(2px); z-index: -1; }
+.fxwrap.targeted::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) scaleX(var(--fxmir, 1)); color: #ffd070; font-size: 14px; text-shadow: 0 0 6px #000; animation: fxbob 1s ease-in-out infinite; }
+.fxwrap.mirror.targeted { --fxmir: -1; }
+@keyframes fxbob { 50% { margin-top: -4px; } }
+.fx { position: absolute; pointer-events: none; z-index: 5; }
+.fx-spark { width: 6px; height: 6px; background: #fff3b0; box-shadow: 0 0 6px #ffb347; }
+.fx-flash { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(#fff, #ffffff00 70%); }
+.fx-dust { width: 10px; height: 10px; border-radius: 50%; background: #c9b79a99; }
+.fx-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; }
+.fx-orb { width: 14px; height: 14px; border-radius: 50%; }
+.unit .uportrait { display: none; } /* 전투 연출 화면이 대신 보여 줌 */
+@media (max-width: 899px) { .fxstage { height: 190px; } }
+@media (prefers-reduced-motion: reduce) { .fxfog { animation: none; } }
+.fxpart .fxj { position: absolute; inset: 0; }
+.fx-spark { background: #ff7a5a; box-shadow: 0 0 6px #ff2a2a; }
+.fx-slash { width: 86px; height: 5px; background: linear-gradient(90deg, #ff303000, #ffffff, #ff3030 70%, #ff303000); box-shadow: 0 0 8px #ff2a2a; transform-origin: 50% 50%; }
