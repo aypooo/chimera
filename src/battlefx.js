@@ -188,7 +188,7 @@ function fxBuildView(D, body, unit, opt) {
     inner.append(el);
     const cx = cells.reduce((a, c) => a + c[0] + 0.5, 0) / cells.length, cy = cells.reduce((a, c) => a + c[1] + 0.5, 0) / cells.length;
     const slot = D.parts[p.id].slot, right = cx > tm[0], row = Math.round(cy - topRow - 0.5);
-    const part = { p, el, lo, bend: 0, prevRot: 0, slot, right, top: py, hgt: sh.h * C, fall: null, dist: Math.hypot(cx - tm[0], cy - tm[1]), center: [(cx - minx) * C, (cy - miny) * C], kind: fxKind(D, p), clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, pre: null, ph: Math.random() * 6,
+    const part = { p, el, lo, jb: 0, jv: 0, jTarget: 0, prevRot: 0, slot, right, top: py, hgt: sh.h * C, fall: null, dist: Math.hypot(cx - tm[0], cy - tm[1]), center: [(cx - minx) * C, (cy - miny) * C], kind: fxKind(D, p), clips: [], sp: { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }, pre: null, ph: Math.random() * 6,
       rest: slot === 'arm' ? (10 + 20 * fxClamp(row, 0, 3)) * (right ? 1 : -1) : slot === 'leg' ? -10 * Math.round(cx - tm[0]) : slot === 'wing' ? -20 * (right ? 1 : -1) : 0, skill: D.parts[p.id].skill };
     v.parts.push(part); v.byUid.set(p.uid, part);
   }
@@ -288,6 +288,7 @@ export function updateBattleFx(b) {
     for (const q of v.parts) {
       const sp = q.sp, k = 90, c = 9; // 감쇠 스프링(전투 시계 기준)
       const n = Math.max(1, Math.ceil(dt / 0.016)), h = dt / n;
+      if (q.lo) for (let i = 0; i < n; i++) { q.jv += (-62 * (q.jb - (q.jTarget || 0)) - 5.5 * q.jv) * h; q.jb += q.jv * h; q.jb = fxClamp(q.jb, -60, 60); }
       for (let i = 0; i < n; i++) { sp.vx += (-k * sp.x - c * sp.vx) * h; sp.x += sp.vx * h; sp.vy += (-k * sp.y - c * sp.vy) * h; sp.y += sp.vy * h; sp.vr += (-k * 1.4 * sp.r - c * 0.7 * sp.vr) * h; sp.r += sp.vr * h; }
     }
     if (frame === fxShown && dt > 0) continue;
@@ -300,11 +301,11 @@ export function updateBattleFx(b) {
       let rot = Math.round((o.rot + q.sp.r) / 10) * 10 + (q.fall ? q.rest * 0.2 : q.rest); // 도트가 뭉개지지 않게 회전은 10° 단위
       if (q.slot === 'wing' && !q.fall) rot += Math.round(Math.sin(FX.T * 3 + q.ph) * 8 / 5) * 5 * (q.right ? 1 : -1);
       if (q.slot === 'tail' && !q.fall) rot += Math.round(Math.sin(FX.T * 2 + q.ph) * 12 / 5) * 5;
-      if (q.lo) { // 관절: 위 마디의 움직임에 아랫마디가 늦게 따라오며 최대 30°까지 꺾인다
-        const sg = q.right ? 1 : -1, w = (rot - q.prevRot) * FX.fps; q.prevRot = rot;
-        let tb = q.fall ? 20 * sg : (q.slot === 'arm' ? 14 * sg : -10 * sg) - fxClamp(w * 0.04, -22, 22) + 0.15 * (rot - q.rest);
-        q.bend += (fxClamp(tb, -30, 30) - q.bend) * 0.6;
-        q.lo.style.transform = `rotate(${Math.round(q.bend / 5) * 5}deg)`;
+      if (q.lo) { // 관절: 위 마디가 움직이면 아랫마디가 늦게 따라오고, 스프링으로 출렁이며 가라앉는다(항상 ±30° 안쪽)
+        const sg = q.right ? 1 : -1, dRot = rot - q.prevRot; q.prevRot = rot;
+        q.jv -= dRot * 7; // 위 마디가 돌아간 만큼 아랫마디는 반대로 밀린다(관성)
+        q.jTarget = q.fall ? 20 * sg : (q.slot === 'arm' ? 14 * sg : -10 * sg) + 0.15 * (rot - q.rest) + Math.sin(FX.T * 2.1 + q.ph) * 3; // 평소 자세 + 느린 잔 흔들림
+        q.lo.style.transform = `rotate(${(Math.round(30 * Math.tanh(q.jb / 30) / 2.5) * 2.5).toFixed(1)}deg)`; // 30°에 가까워질수록 부드럽게 눌러 막는다
       }
       q.el.style.transform = `translate(${(o.dx + q.sp.x).toFixed(1)}px,${(o.dy + q.sp.y + (q.fall ? 0 : Math.round(Math.sin(FX.T * 2.2 + q.ph) * 1.2))).toFixed(1)}px) rotate(${rot}deg) scale(${o.sx.toFixed(3)},${o.sy.toFixed(3)})`;
       const f = [];
