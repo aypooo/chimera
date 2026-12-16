@@ -2038,7 +2038,7 @@ function raceHtml(p) {
 function balanceHtml(p) {
   const hv = p.balance.heavy;
   const heavy = p.takenBonus ? `<div class="warnc">받는 피해 +${Math.round(p.takenBonus * 100)}%${hv && hv.taken ? ` (큰 파츠 ${Math.round(hv.taken * 100)}%)` : ''}</div>` : '';
-  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계, 예: ${o.baseCells + 1}~${o.baseCells + o.cellsPerStack}칸 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
+  const o = D.config.overgrowth, ogLine = `<div class="${p.overgrowth ? 'warnc' : 'dim'}">비대화: 장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}${p.overgrowth ? ` · ${p.overgrowth}단계 → ${overgrowthText(p.overgrowth)}` : ` · 없음 (${p.ogBase ?? o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계, 예: ${o.baseCells + 1}~${o.baseCells + o.cellsPerStack}칸 1단계: 1단계 ${overgrowthText(1)} / 2단계 ${overgrowthText(2)} / 3단계 ${overgrowthText(3)} (누적))`}</div>`;
   const sbn = D.config.smallBonus, smallTxt = (n) => { const e = smallEffect(D, n); return `민첩 +${e.agi}, 회피 +${e.eva}%`; }, smallLine = sbn ? `<div class="dim">소형화: ${p.smallDeficit ? `${smallStacks(D, p.smallDeficit)}단계 (${sbn.stepCells}칸당 1단계, ${p.smallDeficit}칸 부족) → ${smallTxt(smallStacks(D, p.smallDeficit))}` : `없음 (장기 제외 ${sbn.below}칸 미만일 때, ${sbn.stepCells}칸당 1단계, 예: ${sbn.below - sbn.stepCells}~${sbn.below - 1}칸 1단계: 1단계 ${smallTxt(1)} / 2단계 ${smallTxt(2)} / 3단계 ${smallTxt(3)})`}</div>` : '';
   const F = D.config.structFlaw, flawTxt = (n) => { const e = structFlawEffect(D, n); return `내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}`; };
   const flawLine = F ? `<div class="${p.structFlaw ? 'warnc' : 'dim'}">구조적 결함: 작동 파츠 ${p.partCount}/${F.max}개(장기 제외)${p.structFlaw ? ` · ${p.structFlaw}단계 → ${flawTxt(p.structFlaw)}` : ` · 없음 (${F.max}개 초과 1개마다 1단계: 1단계 ${flawTxt(1)} / 2단계 ${flawTxt(2)} / 3단계 ${flawTxt(3)} (누적))`}</div>` : '';
@@ -2050,7 +2050,7 @@ function balanceHtml(p) {
 function penaltyList(p) {
   const out = [];
   const o = D.config.overgrowth, F = D.config.structFlaw, hv = p.balance.heavy;
-  if (p.overgrowth) out.push({ k: 'og', name: `비대화 ${p.overgrowth}단계`, d: `장착 칸 ${p.equippedCells}/${o.baseCells ?? 30}(장기·몸통 제외, ${o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계). 효과: ${overgrowthText(p.overgrowth)}, 충전 속도 ×${Math.pow(0.8, p.overgrowth).toFixed(2)} 안팎. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.` });
+  if (p.overgrowth) out.push({ k: 'og', name: `비대화 ${p.overgrowth}단계`, d: `장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}(장기·몸통 제외, ${p.ogBase ?? o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계). 효과: ${overgrowthText(p.overgrowth)}, 충전 속도 ×${Math.pow(0.8, p.overgrowth).toFixed(2)} 안팎. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.` });
   if (p.structFlaw) { const e = structFlawEffect(D, p.structFlaw); out.push({ k: 'flaw', name: `구조적 결함 ${p.structFlaw}단계`, d: `작동 파츠 ${p.partCount}/${F.max}개(장기 제외)로 한도를 넘었어요. 효과: 내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}. 안 쓰는 파츠를 떼면 풀려요.` }); }
   if (!p.hasLegs) out.push({ k: 'immobile', name: '이동불가', d: traitDesc('immobile') });
   if ((p.armPow ?? 0) > 0 || (p.armAcc ?? 0) > 0) out.push({ k: 'tangle', name: '손꼬임', d: `팔이 너무 많아요. 팔 스킬 명중 -${Math.round(p.armAcc || 0)}%p, 스킬 위력 -${Math.round((p.armPow || 0) * 100)}%. 팔을 줄이면 풀려요.` });

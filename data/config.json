@@ -68,7 +68,12 @@
       "dragon": 56,
       "titan": 62,
       "worldtree": 62
-    }
+    },
+    "levelRelief": [
+      3,
+      5,
+      7
+    ]
   },
   "levelFlatBonus": 0.5,
   "levelStatBonus": 0,

@@ -361,9 +361,19 @@ export function structFlawEffect(D, n) {
   }
   return t;
 }
-export function overgrowthStacks(D, body) {
+// 비대화 기준 칸: 종족 기준 + 강화(단련) 보너스. 장착 칸에 세는 파츠(장기·관절 제외)가 레벨 3·5·7(config.overgrowth.levelRelief)에 닿을 때마다 기준 +1칸 (12/16)
+export function overgrowthBase(D, body) {
   const o = D.config.overgrowth, tr = mainTorso(D, body);
-  const base = (tr && o.raceBaseCells?.[D.parts[tr.id].race]) || (o.baseCells ?? 30); // 거인 종족(드래곤·타이탄·세계수)은 기준 칸이 따로 있다
+  let base = (tr && o.raceBaseCells?.[D.parts[tr.id].race]) || (o.baseCells ?? 30); // 거인 종족(드래곤·타이탄·세계수)은 기준 칸이 따로 있다
+  for (const p of connectedSet(D, body)) {
+    const slot = D.parts[p.id].slot;
+    if (slot === 'organ' || slot === 'joint') continue;
+    for (const lv of o.levelRelief || []) if ((p.level || 1) >= lv) base += 1;
+  }
+  return base;
+}
+export function overgrowthStacks(D, body) {
+  const o = D.config.overgrowth, base = overgrowthBase(D, body);
   return Math.ceil(Math.max(0, equippedCells(D, body) - base) / o.cellsPerStack); // 기준 초과 1~3칸 → 1단계, 4~6칸 → 2단계
 }
 // 소형화: 장기를 뺀 칸 합이 smallBonus.below 미만이면 모자란 칸마다 민첩·회피 보너스
@@ -717,7 +727,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, ogBase: overgrowthBase(D, body), bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
