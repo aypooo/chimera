@@ -434,9 +434,8 @@ export class Battle {
     if (u.chill) { u.chill.left -= dt; if (u.chill.left <= 0) u.chill = null; }
     if (u.fear) { u.fear.left -= dt; if (u.fear.left <= 0) u.fear = null; }
     if (u.traits.barrier && this.T.barrier && !u.dead) { // 배리어(특성): 전투 시작과 cd초마다 자신에게 보호막. 양 = 마공(지능) × 계수 × 중첩
-      u.barrierT = (u.barrierT ?? 0) - dt;
-      if (u.barrierT <= 0) {
-        const B = this.T.barrier; u.barrierT = B.cd;
+      if (!u.barrierDone) { // 전투 시작 때 한 번만(깨져도 다시 만들지 않음)
+        const B = this.T.barrier; u.barrierDone = true;
         const amt = Math.round(u.matk * B.coef * u.traits.barrier * (u.side === 'player' ? (this.cfg.skillBase?.int?.mult ?? 1) : 1) * this.cfg.globalDamageMult);
         const cap = Math.round(u.maxHp * (this.cfg.barrierCapPct ?? 0.6));
         const R = this.sk(u, { name: '배리어(특성)', type: 'magic' }); R.shield += amt;
