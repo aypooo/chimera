@@ -305,7 +305,7 @@ export function tuneAll() {
     parts.relay_bar = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (직선)', race: 'neutral', slot: 'joint', size: [1, 3], attach: [0, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
     parts.relay_bend = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (ㄱ자 3칸)', race: 'neutral', slot: 'joint', shape: ['X.', 'XX'], attach: [0, 0], ports: [[1, 1]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
     parts.relay_zig = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (번개 4칸)', race: 'neutral', slot: 'joint', shape: ['.X', 'XX', 'X.'], attach: [1, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
-    cfg.joint = { chance: 0.1, parts: ['relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(요청 10%)
+    cfg.joint = { chance: 0.05, parts: ['relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }

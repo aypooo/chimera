@@ -1746,7 +1746,7 @@
   },
   "skillGap": 0.5,
   "joint": {
-    "chance": 0.1,
+    "chance": 0.05,
     "parts": [
       "relay_bar",
       "relay_bend",
