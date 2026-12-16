@@ -325,11 +325,17 @@ export function extraCells(body) {
 
 // 비대화: 몸에 장착해 작동 중인 파츠(몸통·장기 제외)가 차지한 칸 수가 기준(baseCells)을 넘은 만큼.
 // 넘은 칸 cellsPerStack개마다 1단계. 살점으로 늘린 칸 수와는 상관없다.
+// 강화로 줄어드는 계산 칸: 파츠 레벨이 levelCellCut(3·5·7)에 닿을 때마다 1칸씩, 파츠당 최대 levelCellCutMax칸, 최소 1칸 (12/16)
+export function countedCells(D, p) {
+  const o = D.config.overgrowth || {}, n = partCells(D, p).length;
+  const cut = Math.min(o.levelCellCutMax ?? 3, (o.levelCellCut || []).filter((lv) => (p.level || 1) >= lv).length);
+  return Math.max(1, n - cut);
+}
 export function equippedCells(D, body) {
   let n = 0;
   for (const p of connectedSet(D, body)) {
     const slot = D.parts[p.id].slot;
-    if (slot !== 'organ' && slot !== 'joint') n += partCells(D, p).length; // 비대화·소형화 기준: 장기를 뺀 모든 파츠(몸통 포함)
+    if (slot !== 'organ' && slot !== 'joint') n += countedCells(D, p); // 비대화·소형화 기준: 장기를 뺀 모든 파츠(몸통 포함)
   }
   return n;
 }
@@ -361,14 +367,13 @@ export function structFlawEffect(D, n) {
   }
   return t;
 }
-// 비대화 기준 칸: 종족 기준 + 강화(단련) 보너스. 장착 칸에 세는 파츠(장기·관절 제외)가 레벨 3·5·7(config.overgrowth.levelRelief)에 닿을 때마다 기준 +1칸 (12/16)
+// 비대화 기준 칸(종족별). 12/16: 강화 보너스는 기준이 아니라 파츠가 차지하는 칸 수를 줄이는 쪽(cellsOf)으로 옮김
 export function overgrowthBase(D, body) {
   const o = D.config.overgrowth, tr = mainTorso(D, body);
   let base = (tr && o.raceBaseCells?.[D.parts[tr.id].race]) || (o.baseCells ?? 30); // 거인 종족(드래곤·타이탄·세계수)은 기준 칸이 따로 있다
   for (const p of connectedSet(D, body)) {
     const slot = D.parts[p.id].slot;
     if (slot === 'organ' || slot === 'joint') continue;
-    for (const lv of o.levelRelief || []) if ((p.level || 1) >= lv) base += 1;
   }
   return base;
 }
@@ -385,7 +390,7 @@ export function smallEffect(D, n) {
   const l = T[T.length - 1], m = n - T.length;
   return { agi: l.agi + X.agi * m, eva: l.eva + X.eva * m };
 }
-export const smallStacks = (D, def) => Math.ceil(def / (D.config.smallBonus?.stepCells || 3)); // 기준 미달 1~3칸 → 1단계, 4~6칸 → 2단계
+export const smallStacks = (D, def) => Math.min(D.config.smallBonus?.maxStacks ?? 99, Math.ceil(def / (D.config.smallBonus?.stepCells || 3))); // 기준 미달 1~3칸 → 1단계, 4~6칸 → 2단계
 export function smallDeficit(D, body) {
   const s = D.config.smallBonus;
   return s ? Math.max(0, s.below - equippedCells(D, body)) : 0;

@@ -180,7 +180,7 @@ export function tuneAll() {
     tr.fear = { name: '공포', desc: '이 파츠(와 소켓 장기)의 스킬이 맞힌 적의 공격력·방어력을 {pct}%씩 깎음 (적중마다 중첩, 최대 {max}중첩, {dur}초, 다시 맞으면 시간 갱신)', pct: 8, max: 3, dur: 5 };
     tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
     tr.barrier = { name: '배리어', desc: '전투 시작 때 한 번 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, 최대 체력의 60%까지). 깨질 때까지 유지되고 다시 생기지 않음. 독·출혈 같은 지속 피해는 막지 못함', coef: 2.4, cd: 9999, dur: 9999 }; // 12/16: 시작 때 1회·깨질 때까지 유지(재생 없음), 계수 1.6→2.4
-    cfg.overgrowth.levelRelief = [3, 5, 7]; // 12/16: 파츠 강화 레벨 3·5·7에 닿을 때마다 비대화 기준 칸 +1
+    delete cfg.overgrowth.levelRelief; cfg.overgrowth.levelCellCut = [3, 5, 7]; cfg.overgrowth.levelCellCutMax = 3; cfg.smallBonus.maxStacks = 4; // 12/16: 강화 레벨 3·5·7마다 그 파츠의 계산 칸 -1(파츠당 최대 -3, 최소 1칸), 소형화 상한 4단계
     tr.waterproof = { name: '방수', desc: '침수에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
     const P = (id, f) => { if (parts[id]) f(parts[id], id); };
     const setShape = (p, shape, attach) => { delete p.shape; delete p.rectSize; delete p.attach; if (shape) { p.shape = shape; p.size = [Math.max(...shape.map((r) => r.length)), shape.length]; } if (attach) p.attach = attach; };
