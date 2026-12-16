@@ -167,7 +167,8 @@ function newRun(raceArg) {
 
 // 층 클리어 → 다음 층: 체력 회복과 살점을 받고 1번 칸부터 다시
 // 살점은 얻으면 그 자리에서 써야 한다. 해금한 보관 칸 수(meta.fleshCarry)까지만 다음으로 들고 갈 수 있다.
-const fleshCarry = () => meta?.fleshCarry || 0;
+const fleshUnlocked = () => meta?.fleshCarry || 0; // 해금으로 늘린 보관 수(0~)
+const fleshCarry = () => (D.config.meta.fleshCarryBase ?? 0) + fleshUnlocked(); // 기본 보관 + 해금 보관
 function fleshGate() {
   if (S.tutRun) return true;
   const cap = fleshCarry();
@@ -1443,10 +1444,10 @@ function unlockRace(r) {
 }
 // 해금 창에서 보관 소켓 칸을 하나씩 골라 붙인다(살점으로 몸을 넓히는 것과 같은 방식). 칸은 이어져야 하고, 한 번 정하면 되돌릴 수 없다.
 function unlockFleshCarry() {
-  const c = D.config.meta.fleshCarryCosts[fleshCarry()];
+  const c = D.config.meta.fleshCarryCosts[fleshUnlocked()];
   if (c == null) return;
   if (meta.points < c) { toast(`포인트가 모자라요(${meta.points}/${c})`); return; }
-  meta.points -= c; meta.fleshCarry++; saveMeta(); toast(`살점을 ${meta.fleshCarry}개까지 들고 갈 수 있어요`); refreshUnlockBox();
+  meta.points -= c; meta.fleshCarry++; saveMeta(); toast(`살점을 ${fleshCarry()}개까지 들고 갈 수 있어요`); refreshUnlockBox();
 }
 function addVaultCell(x, y) {
   const c = vaultNextCost();
@@ -1551,7 +1552,7 @@ function unlockBoxHtml() {
     const rk = D.enemies.races[r]?.rank || 'D', open = raceUnlocked(r), c = racePrice(r);
     return `<div class="achrow ${open ? 'done' : ''}"><span>${open ? '✔' : '🔒'}</span><div><b>${RACE_NAMES[r]}</b> <span class="dim">${rk}랭크</span></div>${open ? '<span class="dim">해금됨</span>' : `<button data-act="unlock-race" data-race="${r}" ${meta.points < c ? 'disabled' : ''}>${c}P 해금</button>`}</div>`;
   }).join('');
-  const fc = fleshCarry(), fcCost = D.config.meta.fleshCarryCosts[fc];
+  const fc = fleshCarry(), fcCost = D.config.meta.fleshCarryCosts[fleshUnlocked()];
   const flesh = `<div class="achrow"><span>🥩</span><div><b>살점 보관</b><div class="dim">살점은 얻으면 그 자리에서 써야 해요. 해금하면 다음 방으로 들고 갈 수 있어요 · 지금 ${fc}개까지</div></div>${fcCost == null ? '<span class="dim">최대</span>' : `<button data-act="unlock-flesh" ${meta.points < fcCost ? 'disabled' : ''}>${fcCost}P → ${fc + 1}개</button>`}</div>`;
   const nc = vaultNextCost();
   const vault = flesh + `<div class="achrow"><span>📦</span><div><b>보관 소켓</b><div class="dim">지금 ${vaultIcon()} ${vaultShape().length}칸 · 이 판 안에서 여러 개 보관(칸이 남는 만큼, 테트리스처럼) · 새 판을 시작하면 비워져요 · 파츠는 회전·반전해서 이 모양 안의 빈 자리에 들어가야 해요 · 넣어 둔 채 층이 끝나면 사라져요</div></div></div>

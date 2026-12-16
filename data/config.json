@@ -1251,7 +1251,8 @@
       "lich",
       "fenrir"
     ],
-    "_encounterNote": "적·전리품으로 나오는 종족(예전에 전부 해금이던 목록). 시작 종족 해금(startRaces)과는 별개다."
+    "_encounterNote": "적·전리품으로 나오는 종족(예전에 전부 해금이던 목록). 시작 종족 해금(startRaces)과는 별개다.",
+    "fleshCarryBase": 1
   },
   "noStartArms": [
     "harpy",
