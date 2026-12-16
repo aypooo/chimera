@@ -1749,7 +1749,8 @@
     "chance": 0.1,
     "parts": [
       "relay_bar",
-      "relay_bend"
+      "relay_bend",
+      "relay_zig"
     ]
   }
 }

@@ -447,7 +447,8 @@ function relayJoint(pts, W, H) {
 }
 export const ART = {
   relay_bar: (W, H) => relayJoint([[50, 40], [50, 250]], W, H),
-  relay_bend: (W, H) => relayJoint([[50, 40], [50, 250], [150, 250]], W, H),
+  relay_bend: (W, H) => relayJoint([[50, 40], [50, 150], [150, 150]], W, H),
+  relay_zig: (W, H) => relayJoint([[150, 40], [150, 150], [50, 150], [50, 250]], W, H),
   human_head: (W, H) => head(W, H),
   human_arm: (W, H) => arm(W, H),
   human_torso: (W, H) => torso(W, H),
