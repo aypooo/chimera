@@ -2097,6 +2097,7 @@ function partCard(q, extraCls = '') {
     <div class="pc-title">${d.name}${lv > 1 ? ` Lv${lv}` : ''}${qv ? ` <span class="qtag q${qv > 0 ? 'p' : 'm'}${Math.abs(qv)}">${qualityName(D, qv)}</span>` : ''}${d.rank && d.rank !== 'D' ? ` <span class="grade g-${d.rank}">${d.rank}급</span>` : ''} <span class="dim">${RACE_NAMES[d.race]} · ${d.slot === 'organ' ? `${D.body.socketNames[d.socket]} · ${d.slots || 1}칸` : `${D.body.zoneNames[d.slot]} · ${d.shape ? `꺾인 모양 ${partShape(D, q.id ?? q, 0).cells.length}칸` : `${d.size[0]}×${d.size[1]}`}`}${d.sockets ? ` · ${D.body.socketNames[d.sockets.type]} ${d.sockets.count}` : ''}</span></div>
     <div class="pc-stats">${stats || '<span class="dim">스탯 없음</span>'}</div>${dmgOf(q) ? `<div class="warn">${isBroken(D, q) ? '✖ 파손: 기능이 멈췄어요' : `⚠ 손상 ${dmgOf(q)}칸: 양수 능력치 -${Math.round(dmgOf(q) * (D.config.partDamage?.statLossPerStep ?? 0) * 100)}%, 스킬 위력 -${Math.round(dmgOf(q) * (D.config.partDamage?.skillLossPerStep ?? 0) * 100)}%`}. 살점 ${D.config.partDamage?.repairFlesh ?? 1}개로 이 파츠를 수리</div>` : ''}${sizeText(q.id ?? q)}${modsText(d.mods)}${sk}${tailLine}
     <div>${traits}</div>
+    ${d.note ? `<div class="dim">${d.note}</div>` : ''}
     ${q.organs?.length ? `<div class="dim">장기: ${q.organs.map((o) => D.parts[o.id].name + (o.level > 1 ? ` Lv${o.level}` : '')).join(', ')}</div>` : ''}
   </div>`;
 }

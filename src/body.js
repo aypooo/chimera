@@ -45,17 +45,20 @@ export function partShape(D, id, rot) {
   }
   // 연결점 칸: 이 칸들 중 하나가 어느 방향으로든 몸통에 닿으면 작동한다
   let at = attachOf(def, w, h);
+  let ports = def.ports ? def.ports.map(([x, y]) => [x, y]) : null; // 중계 관절의 포트 칸(파츠를 받는 끝 칸)
   if (def.shape && !def.attach && at) { const ok = new Set(cells.map((c) => c.join(','))); const f = at.filter(([x, y]) => ok.has(x + ',' + y)); at = f.length ? f : [cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])[0]]; } // 모양 파츠의 연결점은 실제 칸 위에
   if (rot & 4) { // 좌우 반전
     cells = cells.map(([x, y]) => [w - 1 - x, y]);
     if (at) at = at.map(([x, y]) => [w - 1 - x, y]);
+    if (ports) ports = ports.map(([x, y]) => [w - 1 - x, y]);
   }
   for (let i = 0; i < (rot & 3); i++) { // 시계 방향 90°: (x,y) → (h-1-y, x)
     cells = cells.map(([x, y]) => [h - 1 - y, x]);
     if (at) at = at.map(([x, y]) => [h - 1 - y, x]);
+    if (ports) ports = ports.map(([x, y]) => [h - 1 - y, x]);
     [w, h] = [h, w];
   }
-  const out = { w, h, cells, bent: !!def.shape, attach: at };
+  const out = { w, h, cells, bent: !!def.shape, attach: at, ports };
   shapeCache.set(key, out);
   return out;
 }
@@ -326,7 +329,7 @@ export function equippedCells(D, body) {
   let n = 0;
   for (const p of connectedSet(D, body)) {
     const slot = D.parts[p.id].slot;
-    if (slot !== 'organ') n += partCells(D, p).length; // 비대화·소형화 기준: 장기를 뺀 모든 파츠(몸통 포함)
+    if (slot !== 'organ' && slot !== 'joint') n += partCells(D, p).length; // 비대화·소형화 기준: 장기를 뺀 모든 파츠(몸통 포함)
   }
   return n;
 }
@@ -345,7 +348,7 @@ export function overgrowthEffect(D, n) {
 // 구조적 결함: 작동 중인 그리드 파츠(장기 제외) 개수가 structFlaw.max를 넘은 만큼 단계가 쌓여 내구·정신이 깎인다.
 export function gridPartCount(D, body) {
   let n = 0;
-  for (const p of connectedSet(D, body)) if (D.parts[p.id].slot !== 'organ') n++;
+  for (const p of connectedSet(D, body)) if (D.parts[p.id].slot !== 'organ' && D.parts[p.id].slot !== 'joint') n++;
   return n;
 }
 export function structFlawEffect(D, n) {
@@ -397,7 +400,28 @@ export function connectedSet(D, body) {
     if (p === t || isOrgan(D, p) || !onBody(body, D, p)) continue;
     if (attachTouches(D, p, occ, t)) seen.add(p);
   }
+  // 중계 관절: 몸통에 닿은 관절의 포트 칸에 연결점이 닿은 파츠도 작동한다(한 단계만, 관절끼리는 이어지지 않는다)
+  const joints = [...seen].filter((p) => isJoint(D, p));
+  if (joints.length) for (const p of body.parts) {
+    if (seen.has(p) || isOrgan(D, p) || isJoint(D, p) || !onBody(body, D, p)) continue;
+    if (touchesPort(D, p, occ, joints)) seen.add(p);
+  }
   return seen;
+}
+export const isJoint = (D, p) => D.parts[p.id].slot === 'joint';
+// 연결점 칸이 관절의 포트 칸에 변으로 닿으면 true
+export function touchesPort(D, p, occ, joints) {
+  const at = partShape(D, p.id, rotOf(p)).attach;
+  if (!at || p.x === null) return false;
+  for (const j of joints) {
+    const ports = partShape(D, j.id, rotOf(j)).ports || [];
+    for (const [ax, ay] of at)
+      for (const [ox, oy] of DIRS) {
+        const nx = p.x + ax + ox, ny = p.y + ay + oy;
+        if (ports.some(([qx, qy]) => j.x + qx === nx && j.y + qy === ny)) return true;
+      }
+  }
+  return false;
 }
 // 연결점 칸 중 하나라도 상하좌우로 몸통 파츠에 닿으면 true (방향 무관)
 export function attachTouches(D, p, occ, torso = null) {
@@ -527,7 +551,7 @@ function heavyTaken(S, cells) {
 export function sizeBonus(D, id) {
   const def = D.parts[id], S = D.config.sizeBonus;
   const none = { cells: 1, stat: null, amount: 0, heavy: 0, speedMult: 1, evaSub: 0, dmg: 0, taken: 0 };
-  if (!S || def.slot === 'organ') return none;
+  if (!S || def.slot === 'organ' || def.slot === 'joint') return none; // 중계 관절은 크기 보너스·무게 없음
   const bodySlot = def.slot === 'torso' || def.slot === 'head'; // 몸통·머리는 크기 보너스 없이 크기 페널티만
   const from = def.slot === 'torso' ? (S.torsoHeavyFrom ?? 6) : def.slot === 'head' ? (S.headHeavyFrom ?? 4) : S.heavyFrom;
   const cells = partShape(D, id, 0).cells.length;

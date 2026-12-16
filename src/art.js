@@ -417,7 +417,20 @@ function chain(D, id, o = {}) {
 }
 
 // 파츠 id → 그리기 함수 (W, H는 회전 전 기준 크기, 칸당 100)
+// 중계 관절: 뼈대 막대 + 몸통에 끼우는 접합 구슬(호박색) + 끝의 포트 고리(청록, 세 변에 걸쇠)
+function relayJoint(pts, W, H) {
+  const [a, ...rest] = pts, e = pts[pts.length - 1], line = pts.map(([x, y]) => `${x},${y}`).join(' ');
+  const nubs = [[-1, 0], [1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const p = pts[pts.length - 2]; return !(Math.sign(p[0] - e[0]) === dx && Math.sign(p[1] - e[1]) === dy); })
+    .map(([dx, dy]) => `<rect x="${e[0] + dx * 38 - 9}" y="${e[1] + dy * 38 - 9}" width="18" height="18" rx="4" fill="#5fd0c4" stroke="#1d5a54" stroke-width="4"/>`).join('');
+  const bands = pts.slice(0, -1).map(([x, y], i) => { const [x2, y2] = pts[i + 1], n = Math.round(Math.hypot(x2 - x, y2 - y) / 70); return Array.from({ length: n - 1 }, (_, k) => { const t = (k + 1) / n, cx = x + (x2 - x) * t, cy = y + (y2 - y) * t; return x === x2 ? `<line x1="${cx - 12}" y1="${cy}" x2="${cx + 12}" y2="${cy}" stroke="#3d444d" stroke-width="5"/>` : `<line x1="${cx}" y1="${cy - 12}" x2="${cx}" y2="${cy + 12}" stroke="#3d444d" stroke-width="5"/>`; }).join(''); }).join('');
+  return `<polyline points="${line}" fill="none" stroke="#3d444d" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<polyline points="${line}" fill="none" stroke="#9aa3ad" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>${bands}`
+    + `<circle cx="${a[0]}" cy="${a[1]}" r="22" fill="#e0b050" stroke="#6a4a14" stroke-width="6"/>`
+    + `<circle cx="${e[0]}" cy="${e[1]}" r="28" fill="#2c333b" stroke="#5fd0c4" stroke-width="10"/>${nubs}`;
+}
 export const ART = {
+  relay_bar: (W, H) => relayJoint([[50, 40], [50, 250]], W, H),
+  relay_bend: (W, H) => relayJoint([[50, 40], [50, 250], [150, 250]], W, H),
   human_head: (W, H) => head(W, H),
   human_arm: (W, H) => arm(W, H),
   human_torso: (W, H) => torso(W, H),

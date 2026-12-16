@@ -301,6 +301,10 @@ export function tuneAll() {
     tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
     for (const p of Object.values(parts)) if (p.slot !== 'tail' && p.traits) p.traits = p.traits.filter((x) => x !== 'tailstrike' && x !== 'tailcut'); // 12/15 꼬리치기·꼬리자르기는 꼬리 전용(나가 팔·머리, 레비아탄 장기에서 제거)
+    // 12/16 중계 관절: 능력치 없이 중계만 한다. 접합부(attach) 1칸이 몸통에 닿으면 작동하고, 끝 칸(ports)의 노출된 세 변에 연결점이 닿은 파츠도 작동한다. 어느 종족에도 속하지 않고 전투 보상에서 나온다(config.joint).
+    parts.relay_bar = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (직선)', race: 'neutral', slot: 'joint', size: [1, 3], attach: [0, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_bend = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (ㄱ자)', race: 'neutral', slot: 'joint', shape: ['X.', 'X.', 'XX'], attach: [0, 0], ports: [[1, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
+    cfg.joint = { chance: 0.1, parts: ['relay_bar', 'relay_bend'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(요청 10%)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
