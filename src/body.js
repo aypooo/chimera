@@ -685,7 +685,7 @@ export function computePlayer(D, body, opts = {}) {
   // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
   const races = raceCounts(D, body);
   const rb = raceBonuses(D, races);
-  let dotRes = 0, bleedRes = 0;
+  let dotRes = 0, bleedRes = 0, multiHit = 0; const fx = {}; // fx: 종족 보너스의 특수 효과(플레이어 전용)
   for (const b of rb.filter((x) => x.on)) {
     for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
     if (b.atk) c.dex = Math.round(c.dex * b.atk); // 공격 보너스는 연타(민첩 공격)에도
@@ -695,7 +695,15 @@ export function computePlayer(D, body, opts = {}) {
     if (b.dotImmune) dotRes = 1;
     if (b.bleedResist) bleedRes = Math.max(bleedRes, b.bleedResist); // 출혈만 감소(플레이어 전용)
     if (b.bleedImmune) bleedRes = 1;
+    if (b.preempt) traits.preempt = (traits.preempt || 0) + b.preempt; // 선제: 전투 시작 때 스킬 즉발(장기 특성과 중첩)
+    if (b.bleedBurst) fx.bleedBurst = Math.max(fx.bleedBurst || 0, b.bleedBurst);
+    if (b.igniteDouble) fx.igniteDouble = Math.max(fx.igniteDouble || 0, b.igniteDouble);
+    if (b.venomMult) fx.venomMult = (fx.venomMult || 0) + b.venomMult;
+    if (b.fleshMult) fx.fleshMult = Math.max(fx.fleshMult || 1, b.fleshMult);
+    if (b.multiHit) multiHit += b.multiHit;
   }
+  // 연타(종족 보너스): 쿨타임이 가장 짧은 공격 스킬이 N타 더 치되, 총 위력은 +20%(타당 위력은 그만큼 나눠 줄인다)
+  if (multiHit && skills.some((s) => !s.barrier)) { const s = skills.filter((x) => !x.barrier).sort((x, y) => x.cd - y.cd)[0], h = s.hits || 1; s.power *= (h * 1.2) / (h + multiHit); s.hits = h + multiHit; }
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 손꼬임: 팔이 기준(armFree)을 넘은 개수만큼 단계표로 팔 스킬 위력·명중이 누적 감소
@@ -709,7 +717,7 @@ export function computePlayer(D, body, opts = {}) {
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, bleedRes, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

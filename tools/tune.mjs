@@ -305,7 +305,16 @@ export function tuneAll() {
     parts.relay_bar = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (직선)', race: 'neutral', slot: 'joint', size: [1, 3], attach: [0, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
     parts.relay_bend = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (ㄱ자 3칸)', race: 'neutral', slot: 'joint', shape: ['X.', 'XX'], attach: [0, 0], ports: [[1, 1]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
     parts.relay_zig = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (번개 4칸)', race: 'neutral', slot: 'joint', shape: ['.X', 'XX', 'X.'], attach: [1, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
-    cfg.joint = { chance: 0.05, parts: ['relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%)
+    // 12/16 종족 보너스 특수 효과(요청): 숫자 보너스는 그대로 두고 규칙을 바꾸는 효과를 해당 단계에 더한다(글자가 이미 있으면 다시 붙이지 않는다)
+    { const addFx = (race, at, extra, text) => { const tier = cfg.raceBonus[race]?.find((x) => x.at === at); if (!tier) return; Object.assign(tier, extra); tier.text = tier.text.replace(/, 출혈 4중첩이 되는 순간[^,]*$/, ''); if (!tier.text.includes(text)) tier.text += `, ${text}`; };
+      addFx('wolf', 4, { bleedBurst: 0.7 }, '출혈이 4번 쌓이는 순간 남은 출혈 피해의 70%를 한꺼번에 입히고 출혈 해제');
+      addFx('ghoul', 4, { fleshMult: 1.5 }, '전투 승리 때 살점을 얻을 확률 ×1.5');
+      addFx('ratman', 2, { preempt: 1 }, '전투 시작 때 스킬 1개 즉시 발동');
+      addFx('harpy', 2, { multiHit: 1 }, '쿨타임이 가장 짧은 스킬이 한 타 더(총 위력 +20%)');
+      addFx('arachne', 2, { venomMult: 0.25 }, '독 피해 +25%');
+      addFx('insect', 4, { venomMult: 0.2 }, '독 피해 +20%');
+      addFx('ifrit', 4, { igniteDouble: 0.5 }, '점화가 틱마다 두 번 피해(두 번째는 50%)'); }
+    cfg.joint = { chance: 0.1, parts: ['relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%→다시 10%)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }
@@ -317,9 +326,10 @@ export function tuneAll() {
     P('specter_head', (p) => { p.traits = ['fear']; }); // 12/13 도감 댓글: 공포는 머리, 주문 가속은 팔
     // 12/14 능력치와 무관한 장기 능력: 행운(전리품 등급·품질), 선제(전투 시작 즉발). 시작 장기에는 달지 않는다.
     for (const id of ['pixie_heart', 'kobold_heart', 'ratman_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'lucky'])]; });
-    for (const id of ['wolf_heart', 'scorpion_brain', 'ratman_heart', 'wyvern_brain', 'cockatrice_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'preempt'])]; });
+    for (const id of ['wolf_heart', 'scorpion_brain', 'wyvern_brain', 'cockatrice_brain']) P(id, (p) => { p.traits = [...new Set([...(p.traits || []), 'preempt'])]; });
     // 12/14 행운·선제 장기는 주 능력치 +1(절대값으로 지정해 다시 돌려도 같다), 고블린 머리는 지능 5→3·건강 1→3
     for (const [id, st] of Object.entries({ pixie_heart: { int: 2 }, kobold_heart: { vit: 2 }, ratman_brain: { int: 3 }, wolf_heart: { vit: 2 }, scorpion_brain: { dur: 4 }, ratman_heart: { vit: 2 }, wyvern_brain: { agi: 4 }, cockatrice_brain: { int: 4 } })) P(id, (p) => { p.stats = { ...p.stats, ...st }; });
+    P('ratman_heart', (p) => { p.traits = (p.traits || []).filter((x) => x !== 'preempt'); }); // 12/16 래트맨 2개 보너스로 선제를 올려서 심장의 선제는 뺀다
     P('goblin_head', (p) => { p.stats = { ...p.stats, int: 3, vit: 3 }; });
     P('beholder_eye', (p) => { p.slots = 1; }); // 12/15 비홀더의 눈 소켓 2칸→1칸(요청)
     P('goblin_hand', (p) => { if (p.skill) p.skill.power = 0.23; }); // 12/15 고블린 손 맹독 스킬 위력 0.189→0.23(약 +22%, 맹독 스킬 직접 피해 ×0.75 너프 이후 상향 시험, 절대값이라 다시 돌려도 같다)

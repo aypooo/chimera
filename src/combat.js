@@ -281,11 +281,11 @@ export class Battle {
     if (!s._fxDone) { // 다단 히트: 독·출혈·기절은 스킬 한 번에 한 번만
       s._fxDone = true;
       const RR = this.sk(a, s);
-      if (venomN) this.addDot(t, 'poison', dotBase * (this.T.venom.pct / 100) * Math.min(venomN, this.T.venom.maxStack || 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
+      if (venomN) this.addDot(t, 'poison', dotBase * (this.T.venom.pct / 100) * Math.min(venomN, this.T.venom.maxStack || 1) * (a.side === 'player' ? 1 + (a.fx?.venomMult || 0) : 1), this.T.venom.dur, RR); // 맹독 중첩: 초당 피해 × 중첩(최대 maxStack)
       if (this.T.drench && nb('drench')) this.addChill(t, nb('drench')); // 침수 파츠 수만큼 한 번에 중첩
       if (this.T.fear && nb('fear')) this.addFear(t);
-      if (magic && nb('ignite')) this.addDot(t, 'burn', dotBase * (this.T.ignite.pct / 100) * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR); // 점화: 마법 전용 화상
-      if (s.bound?.bleed) this.addDot(t, 'bleed', dotBase * (this.T.bleed.pct / 100) * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR);
+      if (magic && nb('ignite')) this.addDot(t, 'burn', dotBase * (this.T.ignite.pct / 100) * Math.min(nb('ignite'), this.T.ignite.maxStack || 1), this.T.ignite.dur, RR, a.side === 'player' ? { dbl: a.fx?.igniteDouble || 0 } : null); // 점화: 마법 전용 화상
+      if (s.bound?.bleed) this.addDot(t, 'bleed', dotBase * (this.T.bleed.pct / 100) * Math.min(s.bound.bleed, this.T.bleed.maxStack || 1), this.T.bleed.dur, RR, a.side === 'player' ? { burst: a.fx?.bleedBurst || 0, by: a } : null);
       if (s.bound?.stun) this.stunUnit(t);
       for (const e of s.effects || []) {
         if (e.type === 'stun') this.stunUnit(t);
@@ -330,15 +330,26 @@ export class Battle {
     u.fear = { stacks: st, left: T.dur };
     this.emit('float', { u, text: `공포 ${st}`, cls: 'status' });
   }
-  addDot(u, kind, dps, dur, R = null) {
+  addDot(u, kind, dps, dur, R = null, X = null) {
     if (u.dead) return;
     const res = this.resistOf(u, { poison: 'antidote', bleed: 'clot', burn: 'fireproof' }[kind]);
     if (res >= 1) return;
     dps *= 1 - res;
     const same = u.dots.filter((d) => d.kind === kind);
-    if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; return; }
+    if (same.length >= this.T.maxDotStacks) { same.sort((a, b) => a.left - b.left)[0].left = dur; if (!(kind === 'bleed' && X?.burst)) return; }
+    if (kind === 'bleed' && X?.burst && same.length >= 3) { // 출혈 폭발(종족 보너스): 네 번째 출혈이 쌓이는 순간 남은 출혈 피해의 burst 비율을 즉시 입히고 출혈을 해제
+      const cur = [...same, { dps: dps * this.cfg.globalDamageMult, left: dur }];
+      const total = cur.reduce((n, d) => n + d.dps * d.left, 0) * X.burst, n = Math.max(1, Math.round(total));
+      u.dots = u.dots.filter((d) => d.kind !== 'bleed');
+      this.say(`${X.by.name}: 출혈 폭발! ${u.name}에게 ${n}`, 'big');
+      this.emit('float', { u, text: `출혈 폭발 ${n}`, cls: 'crit' });
+      if (R) { R.dot += n; }
+      { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk.bleed = (dk.bleed || 0) + n; }
+      this.damage(u, n, X.by, 'dot', true);
+      return;
+    }
     const tick = this.T[{ poison: 'venom', bleed: 'bleed', burn: 'ignite' }[kind]]?.tick || 1; // 트레잇에 적힌 피해 간격(초)
-    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R, tick, timer: 0, acc: 0 });
+    u.dots.push({ kind, dps: dps * this.cfg.globalDamageMult, left: dur, R, tick, timer: 0, acc: 0, dbl: X?.dbl || 0 });
   }
 
   // kind: 'steal'(흡혈, 타격마다 숫자) | 'regen'(재생·언데드 등 지속 회복은 1 이상 모일 때마다 숫자)
@@ -441,8 +452,9 @@ export class Battle {
       const step = Math.min(dt, d.left);
       d.acc += d.dps * step; d.timer += step; // 피해는 tick초마다 모아서 한 번에 준다(끝날 때 못 채운 간격의 피해는 사라진다)
       if (d.timer >= d.tick - 1e-9) {
-        dot += d.acc; dotKinds[d.kind] = (dotKinds[d.kind] || 0) + d.acc; if (d.R) d.R.dot += d.acc;
-        { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + d.acc; }
+        const hitAcc = d.acc * (1 + (d.dbl || 0)); // 점화 두 번 타(종족 보너스): 틱마다 한 번 더, 두 번째는 dbl 비율
+        dot += hitAcc; dotKinds[d.kind] = (dotKinds[d.kind] || 0) + hitAcc; if (d.R) d.R.dot += hitAcc;
+        { const dk = this.stats.dots[u.side === 'player' ? 'player' : 'enemy']; dk[d.kind] = (dk[d.kind] || 0) + hitAcc; }
         d.acc = 0; d.timer = 0;
       }
       d.left -= dt;

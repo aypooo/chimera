@@ -342,7 +342,7 @@ function endBattle() {
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0); // 고블린은 약탈 특성을 기본으로 가진다(혈통 traits)
   S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces(), Math.min(3, p.traits.lucky || 0)); // 혈통(고블린): 선택지 +1
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
-  if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal')) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
+  if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal', p.fx?.fleshMult || 1)) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
   S.phase = 'reward';
   S.battle = null;

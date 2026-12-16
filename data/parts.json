@@ -4819,9 +4819,7 @@
     "stats": {
       "vit": 2
     },
-    "traits": [
-      "preempt"
-    ],
+    "traits": [],
     "grade": "normal",
     "rank": "D",
     "core": false,
