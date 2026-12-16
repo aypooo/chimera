@@ -181,7 +181,7 @@ export function tuneAll() {
     tr.might = { name: '괴력', desc: '힘 +{pct}% (배율, 중첩당)', pct: 10 };
     tr.barrier = { name: '배리어', desc: '전투 시작 때 한 번 보호막을 만듦 (양 = 마공(지능) × {coef} × 중첩, 최대 체력의 60%까지). 깨질 때까지 유지되고 다시 생기지 않음. 독·출혈 같은 지속 피해는 막지 못함', coef: 2.4, cd: 9999, dur: 9999 }; // 12/16: 시작 때 1회·깨질 때까지 유지(재생 없음), 계수 1.6→2.4
     delete cfg.overgrowth.levelRelief; cfg.overgrowth.levelCellCut = [3, 5, 7]; cfg.overgrowth.levelCellCutMax = 3; cfg.smallBonus.maxStacks = 4; // 12/16: 강화 레벨 3·5·7마다 그 파츠의 계산 칸 -1(파츠당 최대 -3, 최소 1칸), 소형화 상한 4단계
-    cfg.fleshUpgrade = { costs: [1, 1, 2, 2, 3, 3, 3], _comment: '12/16: 살점으로 파츠 강화. 현재 레벨 1·2는 1개, 3·4는 2개, 5·6·7은 3개(그 이상 레벨도 3개)' };
+    cfg.fleshUpgrade = { costs: [1, 2, 2, 3, 3, 4], _comment: '12/16: 살점으로 파츠 강화. 1→2는 1개, 2→3·3→4는 2개, 4→5·5→6은 3개, 6→7은 4개(그 이상도 4개)' };
     tr.waterproof = { name: '방수', desc: '침수에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
     const P = (id, f) => { if (parts[id]) f(parts[id], id); };
     const setShape = (p, shape, attach) => { delete p.shape; delete p.rectSize; delete p.attach; if (shape) { p.shape = shape; p.size = [Math.max(...shape.map((r) => r.length)), shape.length]; } if (attach) p.attach = attach; };
