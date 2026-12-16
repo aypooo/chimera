@@ -417,28 +417,31 @@ function chain(D, id, o = {}) {
 }
 
 // 파츠 id → 그리기 함수 (W, H는 회전 전 기준 크기, 칸당 100)
-// 중계 관절: 살점이 이어진 힘줄 덩어리. 접합부는 뼈 마디가 튀어나온 절단면, 포트는 이빨 같은 뼈 돌기가 난 벌어진 구멍
+// 중계 관절: 살점이 이어진 힘줄 덩어리. 몸체는 곧은 막대가 아니라 구불구불 휘고 혹이 불거진다.
+// 접합부는 뼈 마디가 튀어나온 절단면, 포트는 이빨 몇 개가 삐뚤게 난 벌어진 구멍(포트의 세 변은 규칙이고 그림은 꼭 세 방향일 필요 없다)
 function relayJoint(pts, W, H) {
-  const a = pts[0], e = pts[pts.length - 1], line = pts.map(([x, y]) => `${x},${y}`).join(' ');
-  const prev = pts[pts.length - 2];
-  // 살점 덩어리: 경로를 따라 크기가 다른 혹을 박아 울퉁불퉁하게
-  const lumps = []; let k = 0;
+  const a = pts[0], e = pts[pts.length - 1];
+  // 경로를 잘게 나누고 수직 방향으로 출렁이게: 시작·끝은 제자리에 둬서 접합부·포트 위치는 안 움직인다
+  const path = []; let acc = 0;
   for (let s = 0; s < pts.length - 1; s++) {
-    const [x, y] = pts[s], [x2, y2] = pts[s + 1], n = Math.max(2, Math.round(Math.hypot(x2 - x, y2 - y) / 45));
-    for (let m = 0; m <= n; m++, k++) {
-      const t = m / n, cx = x + (x2 - x) * t, cy = y + (y2 - y) * t, vert = x === x2, side = k % 2 ? 1 : -1, r = 13 + ((k * 7) % 5) * 2;
-      lumps.push(`<circle cx="${cx + (vert ? side * (9 + (k % 3) * 3) : 0)}" cy="${cy + (vert ? 0 : side * (9 + (k % 3) * 3))}" r="${r}" fill="${k % 3 ? '#a04a52' : '#b8606a'}" stroke="#4a1a22" stroke-width="4"/>`);
+    const [x, y] = pts[s], [x2, y2] = pts[s + 1], len = Math.hypot(x2 - x, y2 - y), n = Math.max(4, Math.round(len / 14));
+    const nx = -(y2 - y) / len, ny = (x2 - x) / len;
+    for (let m = s ? 1 : 0; m <= n; m++) {
+      const t = m / n, edge = Math.min(1, Math.min(t * len, (1 - t) * len) / 40), w = 15 * edge * Math.sin((acc + t * len) / 38) + 7 * edge * Math.sin((acc + t * len) / 15 + 1);
+      path.push([x + (x2 - x) * t + nx * w, y + (y2 - y) * t + ny * w]);
     }
+    acc += len;
   }
-  // 근섬유(진한 줄)와 핏줄(보라색 줄), 꿰맨 자국
-  const fibres = `<polyline points="${line}" fill="none" stroke="#6b2430" stroke-width="3" stroke-dasharray="14 9" stroke-linecap="round" transform="translate(-7 0)"/>`
-    + `<polyline points="${line}" fill="none" stroke="#5a3a7a" stroke-width="3" stroke-dasharray="22 11" stroke-linecap="round" transform="translate(8 3)"/>`;
-  const stitches = pts.slice(0, -1).map(([x, y], s) => { const [x2, y2] = pts[s + 1], n = Math.round(Math.hypot(x2 - x, y2 - y) / 60); return Array.from({ length: n }, (_, m) => { const t = (m + 0.5) / n, cx = x + (x2 - x) * t, cy = y + (y2 - y) * t; return x === x2 ? `<g stroke="#e8d8b8" stroke-width="3"><line x1="${cx - 12}" y1="${cy - 4}" x2="${cx + 12}" y2="${cy + 4}"/><line x1="${cx - 12}" y1="${cy + 4}" x2="${cx + 12}" y2="${cy - 4}"/></g>` : `<g stroke="#e8d8b8" stroke-width="3"><line x1="${cx - 4}" y1="${cy - 12}" x2="${cx + 4}" y2="${cy + 12}"/><line x1="${cx + 4}" y1="${cy - 12}" x2="${cx - 4}" y2="${cy + 12}"/></g>`; }).join(''); }).join('');
-  // 포트: 이빨(뼈 돌기)이 난 벌어진 구멍 — 막힌 쪽(들어오는 쪽)을 뺀 세 변
-  const teeth = [[-1, 0], [1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => !(Math.sign(prev[0] - e[0]) === dx && Math.sign(prev[1] - e[1]) === dy))
-    .map(([dx, dy]) => `<polygon points="${[[dx * 24 - dy * 9, dy * 24 + dx * 9], [dx * 24 + dy * 9, dy * 24 - dx * 9], [dx * 42, dy * 42]].map(([px, py]) => `${e[0] + px},${e[1] + py}`).join(' ')}" fill="#e8dcc0" stroke="#5a4a38" stroke-width="3"/>`).join('');
+  const line = path.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  // 살점 덩어리: 굵기가 들쭉날쭉한 혹
+  const lumps = path.filter((_, m) => m % 3 === 1).map(([x, y], m) => `<circle cx="${(x + (m % 2 ? 8 : -8)).toFixed(1)}" cy="${y.toFixed(1)}" r="${12 + ((m * 7) % 5) * 2}" fill="${m % 3 ? '#a04a52' : '#b8606a'}" stroke="#4a1a22" stroke-width="4"/>`).join('');
+  const fibres = `<polyline points="${line}" fill="none" stroke="#6b2430" stroke-width="3" stroke-dasharray="14 9" stroke-linecap="round" transform="translate(-6 0)"/>`
+    + `<polyline points="${line}" fill="none" stroke="#5a3a7a" stroke-width="3" stroke-dasharray="22 11" stroke-linecap="round" transform="translate(7 2)"/>`;
+  const stitches = path.filter((_, m) => m % 7 === 4).map(([x, y]) => `<g stroke="#e8d8b8" stroke-width="3"><line x1="${(x - 11).toFixed(1)}" y1="${(y - 4).toFixed(1)}" x2="${(x + 11).toFixed(1)}" y2="${(y + 4).toFixed(1)}"/><line x1="${(x - 11).toFixed(1)}" y1="${(y + 4).toFixed(1)}" x2="${(x + 11).toFixed(1)}" y2="${(y - 4).toFixed(1)}"/></g>`).join('');
+  // 포트: 이빨은 일부만, 각도를 비틀어서 삐뚤게
+  const teeth = [[0.5, 1], [2.1, 0.8], [3.9, 1.1]].map(([ang, sc]) => { const dx = Math.cos(ang), dy = Math.sin(ang), px = -dy, py = dx; return `<polygon points="${[[dx * 25 - px * 8, dy * 25 - py * 8], [dx * 25 + px * 8, dy * 25 + py * 8], [dx * (25 + 17 * sc), dy * (25 + 17 * sc)]].map(([qx, qy]) => `${(e[0] + qx).toFixed(1)},${(e[1] + qy).toFixed(1)}`).join(' ')}" fill="#e8dcc0" stroke="#5a4a38" stroke-width="3"/>`; }).join('');
   return `<polyline points="${line}" fill="none" stroke="#4a1a22" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<polyline points="${line}" fill="none" stroke="#8a3a44" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>${lumps.join('')}${fibres}${stitches}`
+    + `<polyline points="${line}" fill="none" stroke="#8a3a44" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>${lumps}${fibres}${stitches}`
     + `<circle cx="${a[0]}" cy="${a[1]}" r="24" fill="#6b2430" stroke="#4a1a22" stroke-width="6"/><circle cx="${a[0]}" cy="${a[1]}" r="12" fill="#e8dcc0" stroke="#5a4a38" stroke-width="4"/>`
     + `<circle cx="${e[0]}" cy="${e[1]}" r="30" fill="#b8606a" stroke="#4a1a22" stroke-width="6"/><circle cx="${e[0]}" cy="${e[1]}" r="19" fill="#2a0c12" stroke="#7a2a36" stroke-width="5"/>${teeth}`;
 }
