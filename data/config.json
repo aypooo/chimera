@@ -1763,6 +1763,8 @@
   "joint": {
     "chance": 0.1,
     "parts": [
+      "relay_dot",
+      "relay_two",
       "relay_bar",
       "relay_bend",
       "relay_zig"

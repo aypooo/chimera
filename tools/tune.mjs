@@ -305,9 +305,11 @@ export function tuneAll() {
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
     for (const p of Object.values(parts)) if (p.slot !== 'tail' && p.traits) p.traits = p.traits.filter((x) => x !== 'tailstrike' && x !== 'tailcut'); // 12/15 꼬리치기·꼬리자르기는 꼬리 전용(나가 팔·머리, 레비아탄 장기에서 제거)
     // 12/16 중계 관절: 능력치 없이 중계만 한다. 접합부(attach) 1칸이 몸통에 닿으면 작동하고, 끝 칸(ports)의 노출된 세 변에 연결점이 닿은 파츠도 작동한다. 어느 종족에도 속하지 않고 전투 보상에서 나온다(config.joint).
-    parts.relay_bar = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (직선)', race: 'neutral', slot: 'joint', size: [1, 3], attach: [0, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
-    parts.relay_bend = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (ㄱ자 3칸)', race: 'neutral', slot: 'joint', shape: ['X.', 'XX'], attach: [0, 0], ports: [[1, 1]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
-    parts.relay_zig = { note: '중계 전용(능력치 없음). 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.', name: '중계 관절 (번개 4칸)', race: 'neutral', slot: 'joint', shape: ['.X', 'XX', 'X.'], attach: [1, 0], ports: [[0, 2]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_dot = { note: '중계가 주 역할. 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요. 건강은 칸 수 −1(1칸 0, 2칸 +1, 3칸 +2, 4칸 +3).', name: '중계 관절 (1칸)', race: 'neutral', slot: 'joint', size: [1, 1], attach: [0, 0], ports: [[0, 0]], stats: {}, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_two = { note: '중계가 주 역할. 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요. 건강은 칸 수 −1(1칸 0, 2칸 +1, 3칸 +2, 4칸 +3).', name: '중계 관절 (2칸)', race: 'neutral', slot: 'joint', size: [1, 2], attach: [0, 0], ports: [[0, 1]], stats: { vit: 1 }, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_bar = { note: '중계가 주 역할. 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요. 건강은 칸 수 −1(1칸 0, 2칸 +1, 3칸 +2, 4칸 +3).', name: '중계 관절 (직선 3칸)', race: 'neutral', slot: 'joint', size: [1, 3], attach: [0, 0], ports: [[0, 2]], stats: { vit: 2 }, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_bend = { note: '중계가 주 역할. 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요. 건강은 칸 수 −1(1칸 0, 2칸 +1, 3칸 +2, 4칸 +3).', name: '중계 관절 (ㄱ자 3칸)', race: 'neutral', slot: 'joint', shape: ['X.', 'XX'], attach: [0, 0], ports: [[1, 1]], stats: { vit: 2 }, traits: [], grade: 'normal', rank: 'D', core: false };
+    parts.relay_zig = { note: '중계가 주 역할. 호박색 접합부를 몸통에 붙이면 작동하고, 끝의 청록 포트(세 변)에 연결점이 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요. 건강은 칸 수 −1(1칸 0, 2칸 +1, 3칸 +2, 4칸 +3).', name: '중계 관절 (번개 4칸)', race: 'neutral', slot: 'joint', shape: ['.X', 'XX', 'X.'], attach: [1, 0], ports: [[0, 2]], stats: { vit: 3 }, traits: [], grade: 'normal', rank: 'D', core: false };
     // 12/16 종족 보너스 특수 효과(요청): 숫자 보너스는 그대로 두고 규칙을 바꾸는 효과를 해당 단계에 더한다(글자가 이미 있으면 다시 붙이지 않는다)
     { const addFx = (race, at, extra, text) => { const tier = cfg.raceBonus[race]?.find((x) => x.at === at); if (!tier) return; Object.assign(tier, extra); tier.text = tier.text.replace(/, 출혈 4중첩이 되는 순간[^,]*$/, ''); if (!tier.text.includes(text)) tier.text += `, ${text}`; };
       addFx('wolf', 4, { bleedBurst: 0.7 }, '출혈이 4번 쌓이는 순간 남은 출혈 피해의 70%를 한꺼번에 입히고 출혈 해제');
@@ -317,7 +319,7 @@ export function tuneAll() {
       addFx('arachne', 2, { venomMult: 0.25 }, '독 피해 +25%');
       addFx('insect', 4, { venomMult: 0.2 }, '독 피해 +20%');
       addFx('ifrit', 4, { igniteDouble: 0.5 }, '점화가 틱마다 두 번 피해(두 번째는 50%)'); }
-    cfg.joint = { chance: 0.1, parts: ['relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%→다시 10%)
+    cfg.joint = { chance: 0.1, parts: ['relay_dot', 'relay_two', 'relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%→다시 10%)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시
     for (const p of Object.values(parts)) if (p.scout) { delete p.scout; p.traits = [...new Set([...(p.traits || []), 'scout'])]; }

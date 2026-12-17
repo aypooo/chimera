@@ -446,6 +446,8 @@ function relayJoint(pts, W, H) {
     + `<circle cx="${e[0]}" cy="${e[1]}" r="30" fill="#b8606a" stroke="#4a1a22" stroke-width="6"/><circle cx="${e[0]}" cy="${e[1]}" r="19" fill="#2a0c12" stroke="#7a2a36" stroke-width="5"/>${teeth}`;
 }
 export const ART = {
+  relay_dot: (W, H) => relayJoint([[50, 28], [50, 72]], W, H),
+  relay_two: (W, H) => relayJoint([[50, 36], [50, 164]], W, H),
   relay_bar: (W, H) => relayJoint([[50, 40], [50, 250]], W, H),
   relay_bend: (W, H) => relayJoint([[50, 40], [50, 150], [150, 150]], W, H),
   relay_zig: (W, H) => relayJoint([[150, 40], [150, 150], [50, 150], [50, 250]], W, H),
