@@ -742,7 +742,7 @@
     "slot": "leg",
     "size": [
       1,
-      4
+      3
     ],
     "stats": {
       "agi": 3,
@@ -778,7 +778,7 @@
         "up"
       ]
     },
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -962,7 +962,7 @@
     "slot": "arm",
     "size": [
       1,
-      4
+      3
     ],
     "unique": true,
     "stats": {
@@ -996,7 +996,7 @@
       ],
       "attach": null
     },
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "goblin_crown": {
     "name": "고블린 대왕의 왕관 머리",
@@ -1045,7 +1045,7 @@
     "slot": "arm",
     "size": [
       1,
-      4
+      3
     ],
     "stats": {
       "agi": 3,
@@ -1076,7 +1076,7 @@
       ],
       "attach": null
     },
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "wolf_leg": {
     "name": "늑대인간 뒷다리",
@@ -2222,7 +2222,7 @@
     "slot": "arm",
     "size": [
       1,
-      4
+      3
     ],
     "stats": {
       "str": 2,
@@ -2243,7 +2243,7 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "ghoul_leg": {
     "traits": [
@@ -3091,7 +3091,7 @@
     "slot": "arm",
     "size": [
       1,
-      4
+      3
     ],
     "stats": {
       "str": 4,
@@ -3120,7 +3120,7 @@
       ],
       "attach": null
     },
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "minotaur_leg": {
     "traits": [
@@ -3259,7 +3259,7 @@
     "slot": "arm",
     "size": [
       1,
-      4
+      3
     ],
     "stats": {
       "agi": 3,
@@ -3284,7 +3284,7 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shapeId": "4-1"
+    "shapeId": "3-1"
   },
   "web_gland": {
     "name": "거미줄샘",
@@ -3776,7 +3776,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 5,
@@ -3786,11 +3786,7 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "dryad_sap": {
     "traits": [
@@ -6717,7 +6713,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 4,
@@ -6732,7 +6728,7 @@
     "rank": "B",
     "core": false,
     "gen": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "ifrit_heart": {
     "name": "이프리트 심장",
@@ -6895,7 +6891,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -6916,7 +6912,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "shoggoth_heart": {
     "name": "쇼고스 심장",
@@ -7024,7 +7020,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 4,
@@ -7051,11 +7047,7 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "arachne_leg": {
     "name": "아라크네 다리",
@@ -7063,7 +7055,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 5,
@@ -7077,7 +7069,7 @@
     "rank": "B",
     "core": false,
     "gen": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "arachne_heart": {
     "name": "아라크네 심장",
@@ -7189,7 +7181,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "str": 5,
@@ -7222,7 +7214,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "basilisk_leg": {
     "name": "바실리스크 다리",
@@ -7230,7 +7222,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 4,
@@ -7251,7 +7243,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "basilisk_sp": {
     "name": "바실리스크 꼬리",
@@ -7457,7 +7449,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -7478,7 +7470,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "behemoth_heart": {
     "name": "베히모스 심장",
@@ -7623,7 +7615,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -7637,11 +7629,7 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "leviathan_sp": {
     "name": "레비아탄 꼬리",
@@ -7791,7 +7779,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "int": 6,
@@ -7815,11 +7803,7 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "phoenix_leg": {
     "name": "피닉스 다리",
@@ -7827,7 +7811,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 5,
@@ -7841,11 +7825,7 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "phoenix_sp": {
     "name": "피닉스 불꽃 날개",
@@ -8029,7 +8009,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -8043,7 +8023,7 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "kraken_heart": {
     "name": "크라켄 심장",
@@ -8189,7 +8169,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -8203,11 +8183,7 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "hydra_sp": {
     "name": "히드라 꼬리",
@@ -8361,8 +8337,8 @@
     "race": "asura",
     "slot": "arm",
     "size": [
-      1,
-      4
+      2,
+      3
     ],
     "stats": {
       "str": 7,
@@ -8404,7 +8380,12 @@
       0,
       0
     ],
-    "shapeId": "4-1"
+    "shapeId": "4-4",
+    "shape": [
+      "X.",
+      "XX",
+      ".X"
+    ]
   },
   "asura_arm2": {
     "name": "아수라 윗팔",
@@ -8453,7 +8434,7 @@
     "race": "asura",
     "slot": "leg",
     "size": [
-      1,
+      2,
       3
     ],
     "stats": {
@@ -8468,11 +8449,28 @@
     "rank": "A",
     "core": false,
     "gen": true,
+    "shapeId": "4-3",
     "rectSize": [
       1,
-      3
+      4
     ],
-    "shapeId": "3-1"
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".X",
+        ".X"
+      ],
+      "attach": null
+    },
+    "attach": [
+      1,
+      0
+    ],
+    "shape": [
+      ".X",
+      ".X",
+      "XX"
+    ]
   },
   "asura_heart": {
     "name": "아수라 심장",
@@ -8581,7 +8579,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 6,
@@ -8608,7 +8606,7 @@
       }
     },
     "gen": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "vampire_leg": {
     "name": "뱀파이어 다리",
@@ -8616,7 +8614,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 5,
@@ -8628,11 +8626,7 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "vampire_sp": {
     "name": "뱀파이어 박쥐 날개",
@@ -8838,7 +8832,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -8859,7 +8853,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "illithid_heart": {
     "name": "일리시드 심장",
@@ -8969,7 +8963,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "str": 8,
@@ -9003,7 +8997,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "dragon_leg": {
     "name": "드래곤 다리",
@@ -9594,7 +9588,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "vit": 7,
@@ -9606,7 +9600,7 @@
     "rank": "S",
     "core": false,
     "gen": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "lich_heart": {
     "name": "리치 라이프 베슬",
