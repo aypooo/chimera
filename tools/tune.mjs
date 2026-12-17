@@ -473,6 +473,12 @@ export function tuneAll() {
   if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
   // 12/12 회피를 모으기 어렵게: 소프트캡(evaSoft) 적용, 표시 회피 상한 90→80, 명중 최소치 30→40(명중이 너무 낮아져 아무것도 못 맞히는 것 방지). 필중 스킬은 그대로 회피를 무시한다.
   cfg.evaSoft = 0; cfg.derive.evaCap = 80; cfg.accuracy.min = 40; cfg.derive.evaPerAgi = 0.9; // 소프트캡은 끔(회피율 자체를 건드리지 않고 쌓이는 원천을 줄인다): 민첩당 회피 1→0.7
+  // ---- 12/17 등급이 높은(정예 이상) 3칸 팔·다리는 4칸 직선으로 늘린다(사용자 요청). 능력치는 그대로, 4칸이 되면 크기 페널티(받는 피해 +3%)가 붙는다. 시작 종족 파츠(오크 팔)는 시작 몸이 바뀌지 않게 뺀다.
+  for (const [id, d] of Object.entries(parts)) {
+    if (!d || !['arm', 'leg'].includes(d.slot) || !['elite', 'chief', 'transcend'].includes(d.grade) || id === 'orc_arm' || !d.size) continue;
+    const n = d.shape ? d.shape.join('').replace(/\./g, '').length : d.size[0] * d.size[1];
+    if (n === 3) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 4]; log.push(`3칸→4칸: ${id}`); }
+  }
   // ---- 12/17 파츠 모양 통일: 팔·다리·꼬리·날개를 data/shapes.json 목록(3칸 1종·4칸 5종·5칸 6종·6칸 이상 8종, 정·역 포함)의 모양으로 맞춘다. 칸 수는 그대로(능력치·무게 불변).
   // 목록과 이미 같은 모양이면 그대로 두고 번호(shapeId)만 붙인다. 아니면 같은 칸 수 중 접합부를 겹쳤을 때 겹치는 칸이 가장 많은 것(같으면 칸 영역이 작은 것, 그래도 같으면 번호가 앞선 것)으로 바꾼다. 목록에 없는 칸 수(2칸·8칸)는 그대로 둔다.
   {

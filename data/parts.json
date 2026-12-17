@@ -742,7 +742,7 @@
     "slot": "leg",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 3,
@@ -778,7 +778,7 @@
         "up"
       ]
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -962,7 +962,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "unique": true,
     "stats": {
@@ -996,7 +996,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "goblin_crown": {
     "name": "고블린 대왕의 왕관 머리",
@@ -1045,7 +1045,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 3,
@@ -1076,7 +1076,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "wolf_leg": {
     "name": "늑대인간 뒷다리",
@@ -1788,7 +1788,14 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "shapeId": "3-1"
+    "shapeId": "3-1",
+    "_shape0": {
+      "shape": [
+        "XX",
+        "X."
+      ],
+      "attach": null
+    }
   },
   "dryad_head": {
     "traits": [
@@ -2215,7 +2222,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "str": 2,
@@ -2236,7 +2243,7 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "ghoul_leg": {
     "traits": [
@@ -3084,7 +3091,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "str": 4,
@@ -3113,7 +3120,7 @@
       ],
       "attach": null
     },
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "minotaur_leg": {
     "traits": [
@@ -3252,7 +3259,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "agi": 3,
@@ -3277,11 +3284,7 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      1,
-      3
-    ],
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "web_gland": {
     "name": "거미줄샘",
@@ -3639,8 +3642,8 @@
     "race": "beholder",
     "slot": "leg",
     "size": [
-      1,
-      4
+      3,
+      2
     ],
     "stats": {
       "vit": 6,
@@ -3649,7 +3652,22 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "shapeId": "4-1"
+    "shapeId": "4-4",
+    "rectSize": [
+      1,
+      4
+    ],
+    "_shape0": {
+      "shape": [
+        "XX",
+        ".XX"
+      ],
+      "attach": null
+    },
+    "shape": [
+      "XX",
+      ".XX"
+    ]
   },
   "beholder_eye": {
     "traits": [
@@ -3726,7 +3744,7 @@
     "slot": "arm",
     "size": [
       1,
-      3
+      4
     ],
     "stats": {
       "str": 5,
@@ -3749,7 +3767,7 @@
     "grade": "elite",
     "rank": "B",
     "core": true,
-    "shapeId": "3-1"
+    "shapeId": "4-1"
   },
   "manticore_leg": {
     "traits": [],
@@ -8343,8 +8361,8 @@
     "race": "asura",
     "slot": "arm",
     "size": [
-      2,
-      3
+      1,
+      4
     ],
     "stats": {
       "str": 7,
@@ -8386,12 +8404,7 @@
       0,
       0
     ],
-    "shapeId": "4-4",
-    "shape": [
-      "X.",
-      "XX",
-      ".X"
-    ]
+    "shapeId": "4-1"
   },
   "asura_arm2": {
     "name": "아수라 윗팔",

@@ -35,6 +35,8 @@ for (const id of changed) { const d = parts[id], b = before[id]; md += `| ${SLOT
 md += `\n### 이전 모양별 묶음\n\n`;
 const grp = {}; for (const id of changed) { const k = `${drawPart(before[id]).replace(/<br>/g, '/')} → ${parts[id].shapeId}`; (grp[k] ||= []).push(parts[id].name); }
 for (const [k, v] of Object.entries(grp).sort((a, b) => b[1].length - a[1].length)) md += `- ${k} (${v.length}개): ${v.join(', ')}\n`;
+const longer = Object.entries(parts).filter(([id, d]) => SLOT[d.slot] && d.size && before[id] && n2(before[id]) === 3 && n2(d) === 4);
+if (longer.length) md += `\n## 등급이 높은 3칸 팔·다리 → 4칸 (12/17 추가 요청)\n\n정예·우두머리 등급인 3칸 팔·다리를 4칸 직선(4-1)으로 늘렸습니다. 능력치는 그대로이고, 4칸이 되면 크기 페널티(받는 피해 +3%)가 붙습니다. 시작 종족 파츠인 오크 팔은 시작 몸이 바뀌지 않게 뺐습니다.\n\n` + longer.map(([id, d]) => `- ${d.name} (${d.grade === 'elite' ? '정예' : d.grade === 'chief' ? '우두머리' : '초월'})`).join('\n') + '\n';
 md += `\n## 목록에 없어서 그대로 둔 파츠\n\n`;
 const nb = {}; for (const id of none) (nb[n2(parts[id]) + '칸'] ||= []).push(parts[id].name);
 for (const [k, v] of Object.entries(nb)) md += `- ${k} (${v.length}개): ${v.join(', ')}\n`;
