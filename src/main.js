@@ -2025,8 +2025,13 @@ function infoBarHtml(p) {
   for (const sk of p.skills) for (const [t, n] of Object.entries(sk.bound || {})) allT[t] = (allT[t] || 0) + n;
   const traits = Object.entries(allT).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('');
   const skills = p.skills.map((s, i) => `<span class="skchip" data-skill="${i}" title="${s.name}: 누르면 상세">${s.name} <b>${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''}</b></span>`).join('');
-  const bal = balanceHtml(p);
-  return { top: `<div class="infobar">${penaltyRow(p)}${bal}${p.detached ? `<div class="warnc">몸통에 직접 닿지 않은 파츠 ${p.detached}개는 작동하지 않아요.</div>` : ''}</div>`,
+  const synChips = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
+    const tiers = p.raceBonus.filter((b) => b.race === r);
+    if (!tiers.length) return '';
+    const on = tiers.filter((b) => b.on).length;
+    return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="누르면 종족 보너스 단계를 보여 줘요"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}${on ? ` ✔${on}` : ''}</span>`;
+  }).join('');
+  return { top: `<div class="infobar">${penaltyRow(p)}<div class="irow"><span class="dim">종족 시너지</span>${synChips || '<span class="dim">없음</span>'}</div></div>`,
     stats: `<div class="infobar statblock">
     ${bloodlineCardHtml(p)}
     <div class="irow">${stat}</div>
