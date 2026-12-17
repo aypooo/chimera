@@ -811,3 +811,10 @@ div.vslot.vgridbtn { cursor: pointer; }
 .fxpart .fxj { position: absolute; inset: 0; }
 .fx-spark { background: #ff7a5a; box-shadow: 0 0 6px #ff2a2a; }
 .fx-slash { width: 86px; height: 5px; background: linear-gradient(90deg, #ff303000, #ffffff, #ff3030 70%, #ff303000); box-shadow: 0 0 8px #ff2a2a; transform-origin: 50% 50%; }
+
+/* 종족 효과: 화면 왼쪽 고정, 반투명, 누를 수 없음 */
+#racefx { position: fixed; left: 2px; top: 118px; z-index: 15; width: 124px; max-height: calc(100vh - 130px); overflow: hidden; opacity: 0.5; pointer-events: none; font-size: 10px; line-height: 1.3; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+#racefx .rfx-r { margin-bottom: 4px; }
+#racefx .rfx-t { color: #8a8f99; padding-left: 2px; }
+#racefx .rfx-t.on { color: #ffe9a8; font-weight: 600; }
+.statrow { margin-top: 6px; }
