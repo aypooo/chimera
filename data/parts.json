@@ -49,7 +49,8 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "shapeId": "3-1"
   },
   "human_torso": {
     "name": "인간 몸통",
@@ -90,7 +91,8 @@
     "traits": [],
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "shapeId": "3-1"
   },
   "human_heart": {
     "name": "인간 심장",
@@ -280,7 +282,8 @@
         "XX"
       ],
       "attach": null
-    }
+    },
+    "shapeId": "3-1"
   },
   "orc_head": {
     "name": "오크 머리",
@@ -364,7 +367,8 @@
         "X."
       ],
       "attach": null
-    }
+    },
+    "shapeId": "3-1"
   },
   "orc_heart": {
     "name": "오크 심장",
@@ -413,7 +417,8 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "shapeId": "3-1"
   },
   "skull_head": {
     "name": "해골 머리",
@@ -501,7 +506,8 @@
         "X."
       ],
       "attach": null
-    }
+    },
+    "shapeId": "3-1"
   },
   "bone_marrow": {
     "name": "검은 골수",
@@ -562,7 +568,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "4-2"
   },
   "spider_head": {
     "name": "거미 머리",
@@ -622,8 +629,8 @@
     "race": "insect",
     "slot": "leg",
     "size": [
-      3,
-      3
+      4,
+      2
     ],
     "attach": [
       0,
@@ -631,9 +638,8 @@
       "up"
     ],
     "shape": [
-      "X..",
-      "XXX",
-      "..X"
+      "X...",
+      "XXXX"
     ],
     "stats": {
       "agi": 3,
@@ -657,7 +663,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "5-4"
   },
   "spider_torso": {
     "name": "거미 몸통",
@@ -693,7 +700,7 @@
     "race": "harpy",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "attach": [
@@ -702,8 +709,8 @@
       "left"
     ],
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "stats": {
       "agi": 3,
@@ -726,24 +733,16 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "harpy_talon": {
     "name": "하피 발톱다리",
     "race": "harpy",
     "slot": "leg",
     "size": [
-      2,
-      2
-    ],
-    "attach": [
-      0,
-      0,
-      "up"
-    ],
-    "shape": [
-      "X.",
-      "XX"
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -778,7 +777,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "3-1"
   },
   "harpy_head": {
     "name": "하피 머리",
@@ -871,7 +871,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "lizard_arm": {
     "name": "리자드맨 팔",
@@ -960,8 +961,8 @@
     "race": "orc",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "unique": true,
     "stats": {
@@ -988,10 +989,6 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "X.",
@@ -999,14 +996,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "goblin_crown": {
     "name": "고블린 대왕의 왕관 머리",
@@ -1054,8 +1044,8 @@
     "race": "wolf",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -1079,10 +1069,6 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -1090,14 +1076,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "wolf_leg": {
     "name": "늑대인간 뒷다리",
@@ -1141,7 +1120,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "wolf_head": {
     "name": "늑대인간 머리",
@@ -1204,7 +1184,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "str": 6,
@@ -1232,10 +1212,31 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      2,
-      3
-    ]
+    "shapeId": "6-3",
+    "shape": [
+      "X.",
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "X.",
+        "XX",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "golem_torso": {
     "name": "골렘 몸통",
@@ -1270,7 +1271,7 @@
     "slot": "leg",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "dur": 4,
@@ -1286,10 +1287,6 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      2,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XXX",
@@ -1299,13 +1296,16 @@
     },
     "attach": [
       0,
-      0
+      0,
+      "up"
     ],
     "shape": [
       "X.",
+      "X.",
       "XX",
-      "XX"
-    ]
+      ".X"
+    ],
+    "shapeId": "5-2"
   },
   "golem_core": {
     "name": "골렘 핵",
@@ -1370,14 +1370,15 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "manticore_wing": {
     "name": "맨티코어 날개",
     "race": "manticore",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "attach": [
@@ -1386,8 +1387,8 @@
       "left"
     ],
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "stats": {
       "agi": 5,
@@ -1408,7 +1409,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "manticore_head": {
     "name": "맨티코어 머리",
@@ -1688,17 +1690,13 @@
     "race": "imp",
     "slot": "wing",
     "size": [
-      2,
-      2
+      3,
+      1
     ],
     "attach": [
       0,
       0,
       "left"
-    ],
-    "shape": [
-      "XX",
-      ".X"
     ],
     "stats": {
       "agi": 1,
@@ -1720,7 +1718,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "3-1"
   },
   "imp_heart": {
     "traits": [
@@ -1788,7 +1787,8 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "shapeId": "3-1"
   },
   "dryad_head": {
     "traits": [
@@ -1842,8 +1842,8 @@
     "race": "dryad",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 3
@@ -1851,10 +1851,6 @@
     "grade": "normal",
     "rank": "D",
     "core": false,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -1862,14 +1858,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "dryad_seed": {
     "traits": [
@@ -1910,9 +1899,9 @@
     ],
     "shape": [
       "X.",
+      "X.",
       "XX",
-      "XX",
-      ".X"
+      "XX"
     ],
     "stats": {
       "int": 6,
@@ -1935,7 +1924,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "6-3"
   },
   "naga_arm": {
     "traits": [
@@ -1971,7 +1961,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "naga_head": {
     "traits": [
@@ -2244,7 +2235,8 @@
     },
     "grade": "chief",
     "rank": "D",
-    "core": true
+    "core": true,
+    "shapeId": "3-1"
   },
   "ghoul_leg": {
     "traits": [
@@ -2266,7 +2258,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "ghoul_head": {
     "traits": [
@@ -2370,7 +2363,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "str": 6,
@@ -2394,10 +2387,6 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      2,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XXX",
@@ -2407,13 +2396,16 @@
     },
     "attach": [
       0,
-      0
+      0,
+      "up"
     ],
     "shape": [
       "X.",
+      "X.",
       "XX",
-      "XX"
-    ]
+      ".X"
+    ],
+    "shapeId": "5-2"
   },
   "troll_leg": {
     "traits": [
@@ -2425,7 +2417,7 @@
     "slot": "leg",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "vit": 3,
@@ -2436,10 +2428,6 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "rectSize": [
-      2,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -2450,13 +2438,16 @@
     },
     "attach": [
       1,
-      0
+      0,
+      "up"
     ],
     "shape": [
       ".X",
+      ".X",
       "XX",
-      "XX"
-    ]
+      "X."
+    ],
+    "shapeId": "5-2"
   },
   "troll_head": {
     "traits": [
@@ -2554,7 +2545,7 @@
     "race": "gargoyle",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "attach": [
@@ -2563,8 +2554,8 @@
       "left"
     ],
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "stats": {
       "dur": 4,
@@ -2586,7 +2577,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "gargoyle_arm": {
     "traits": [
@@ -2621,7 +2613,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "gargoyle_head": {
     "traits": [
@@ -2880,7 +2873,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "str": 6,
@@ -2907,10 +2900,31 @@
       "might",
       "sure"
     ],
-    "rectSize": [
-      2,
-      3
-    ]
+    "shapeId": "6-3",
+    "shape": [
+      "X.",
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "X.",
+        "XX",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "cyclops_leg": {
     "traits": [
@@ -2922,7 +2936,7 @@
     "slot": "leg",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "vit": 5,
@@ -2932,10 +2946,31 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "rectSize": [
-      2,
-      3
-    ]
+    "shapeId": "6-3",
+    "shape": [
+      "X.",
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "X.",
+        "XX",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "cyclops_head": {
     "traits": [
@@ -3048,8 +3083,8 @@
     "race": "minotaur",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 4,
@@ -3071,10 +3106,6 @@
     "grade": "chief",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -3082,14 +3113,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "minotaur_leg": {
     "traits": [
@@ -3113,7 +3137,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "minotaur_head": {
     "traits": [
@@ -3255,7 +3280,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "web_gland": {
     "name": "거미줄샘",
@@ -3286,7 +3312,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "str": 6,
@@ -3310,10 +3336,31 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "rectSize": [
-      2,
-      3
-    ]
+    "shapeId": "6-3",
+    "shape": [
+      "X.",
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "X.",
+        "XX",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "ogre_leg": {
     "traits": [
@@ -3325,7 +3372,7 @@
     "slot": "leg",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "vit": 4,
@@ -3335,10 +3382,31 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "rectSize": [
-      2,
-      3
-    ]
+    "shapeId": "6-3",
+    "shape": [
+      "X.",
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "_shape0": {
+      "shape": [
+        "X.",
+        "X.",
+        "XX",
+        "XX"
+      ],
+      "attach": [
+        0,
+        0,
+        "up"
+      ]
+    }
   },
   "ogre_heart": {
     "traits": [
@@ -3531,8 +3599,8 @@
     "race": "beholder",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 5,
@@ -3556,10 +3624,6 @@
     "traits": [
       "spellpierce"
     ],
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -3567,14 +3631,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "beholder_leg": {
     "traits": [],
@@ -3591,7 +3648,8 @@
     },
     "grade": "normal",
     "rank": "C",
-    "core": false
+    "core": false,
+    "shapeId": "4-1"
   },
   "beholder_eye": {
     "traits": [
@@ -3690,7 +3748,8 @@
     },
     "grade": "elite",
     "rank": "B",
-    "core": true
+    "core": true,
+    "shapeId": "3-1"
   },
   "manticore_leg": {
     "traits": [],
@@ -3712,7 +3771,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "dryad_sap": {
     "traits": [
@@ -3781,8 +3841,8 @@
     "race": "insect",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "startPair": true,
     "stats": {
@@ -3794,10 +3854,6 @@
     "grade": "normal",
     "rank": "C",
     "core": false,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "X.",
@@ -3805,14 +3861,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "lizard_leg": {
     "traits": [
@@ -3831,7 +3880,8 @@
     },
     "grade": "normal",
     "rank": "D",
-    "core": false
+    "core": false,
+    "shapeId": "3-1"
   },
   "slime_acid": {
     "traits": [
@@ -3976,8 +4026,8 @@
     "race": "gnoll",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 3,
@@ -4004,10 +4054,6 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -4015,22 +4061,15 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "gnoll_leg": {
     "name": "놀 다리",
     "race": "gnoll",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -4042,10 +4081,6 @@
     "rank": "D",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -4053,14 +4088,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "gnoll_heart": {
     "name": "놀 심장",
@@ -4201,7 +4229,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "sahagin_leg": {
     "name": "사하긴 다리",
@@ -4572,8 +4601,8 @@
     "race": "pixie",
     "slot": "wing",
     "size": [
-      2,
-      2
+      3,
+      1
     ],
     "stats": {
       "agi": 3,
@@ -4584,10 +4613,6 @@
     "grade": "chief",
     "rank": "D",
     "core": true,
-    "shape": [
-      "XX",
-      ".X"
-    ],
     "attach": [
       0,
       0,
@@ -4604,7 +4629,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "3-1"
   },
   "pixie_heart": {
     "name": "픽시 심장",
@@ -4743,7 +4769,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "ratman_leg": {
     "name": "래트맨 다리",
@@ -4936,7 +4963,8 @@
         "cd": 2.6
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "merfolk_leg": {
     "name": "인어 꼬리",
@@ -4972,6 +5000,7 @@
         "up"
       ]
     },
+    "shapeId": "4-1",
     "shape": [
       "X",
       "X",
@@ -5112,7 +5141,8 @@
     "rectSize": [
       1,
       4
-    ]
+    ],
+    "shapeId": "4-1"
   },
   "abomination_leg": {
     "name": "어보미네이션 다리",
@@ -5137,7 +5167,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "abomination_heart": {
     "name": "어보미네이션 심장",
@@ -5242,7 +5273,7 @@
     "race": "wyvern",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "stats": {
@@ -5258,8 +5289,8 @@
     "rank": "C",
     "core": false,
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "attach": [
       0,
@@ -5289,7 +5320,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "wyvern_leg": {
     "name": "와이번 다리",
@@ -5315,7 +5347,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "wyvern_sp": {
     "name": "와이번 독침 꼬리",
@@ -5360,7 +5393,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "wyvern_heart": {
     "name": "와이번 심장",
@@ -5467,8 +5501,8 @@
     "race": "griffin",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 3,
@@ -5495,10 +5529,6 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "X.",
@@ -5506,22 +5536,15 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "griffin_leg": {
     "name": "그리핀 다리",
     "race": "griffin",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 4,
@@ -5535,10 +5558,6 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -5546,21 +5565,14 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "griffin_sp": {
     "name": "그리핀 날개",
     "race": "griffin",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "stats": {
@@ -5574,8 +5586,8 @@
     "rank": "C",
     "core": true,
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "attach": [
       0,
@@ -5593,7 +5605,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "griffin_heart": {
     "name": "그리핀 심장",
@@ -5738,6 +5751,7 @@
       1,
       0
     ],
+    "shapeId": "4-3",
     "shape": [
       ".X",
       ".X",
@@ -5749,8 +5763,8 @@
     "race": "treant",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 3,
@@ -5764,10 +5778,6 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -5775,14 +5785,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "treant_heart": {
     "name": "트렌트 심장",
@@ -5888,8 +5891,8 @@
     "race": "cockatrice",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "int": 3,
@@ -5913,10 +5916,6 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -5924,22 +5923,15 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "cockatrice_leg": {
     "name": "코카트리스 다리",
     "race": "cockatrice",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "agi": 3,
@@ -5951,10 +5943,6 @@
     "rank": "C",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -5962,22 +5950,15 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "cockatrice_sp": {
     "name": "코카트리스 날개",
     "race": "cockatrice",
     "slot": "wing",
     "size": [
-      2,
-      2
+      3,
+      1
     ],
     "stats": {
       "agi": 4,
@@ -5988,10 +5969,6 @@
     "grade": "chief",
     "rank": "C",
     "core": true,
-    "shape": [
-      "XX",
-      ".X"
-    ],
     "attach": [
       0,
       0,
@@ -6008,7 +5985,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "3-1"
   },
   "cockatrice_heart": {
     "name": "코카트리스 심장",
@@ -6144,7 +6122,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "succubus_leg": {
     "name": "서큐버스 다리",
@@ -6167,15 +6146,16 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "succubus_sp": {
     "name": "서큐버스 박쥐 날개",
     "race": "succubus",
     "slot": "wing",
     "size": [
-      2,
-      2
+      3,
+      1
     ],
     "stats": {
       "agi": 3,
@@ -6186,10 +6166,6 @@
     "grade": "chief",
     "rank": "C",
     "core": true,
-    "shape": [
-      "XX",
-      ".X"
-    ],
     "attach": [
       0,
       0,
@@ -6206,7 +6182,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "3-1"
   },
   "succubus_heart": {
     "name": "서큐버스 심장",
@@ -6337,7 +6314,8 @@
         "cd": 2.6
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "specter_leg": {
     "name": "스펙터 다리",
@@ -6362,7 +6340,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "specter_heart": {
     "name": "스펙터 심장",
@@ -6496,7 +6475,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "scorpion_leg": {
     "name": "자이언트 스콜피온 다리",
@@ -6521,7 +6501,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "scorpion_sp": {
     "name": "전갈 독침 꼬리",
@@ -6566,7 +6547,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "scorpion_heart": {
     "name": "자이언트 스콜피온 심장",
@@ -6708,7 +6690,8 @@
     "rectSize": [
       1,
       4
-    ]
+    ],
+    "shapeId": "4-1"
   },
   "ifrit_leg": {
     "name": "이프리트 다리",
@@ -6730,7 +6713,8 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "ifrit_heart": {
     "name": "이프리트 심장",
@@ -6880,6 +6864,7 @@
       0,
       0
     ],
+    "shapeId": "4-5",
     "shape": [
       "X.",
       "XX",
@@ -6891,8 +6876,8 @@
     "race": "shoggoth",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 5,
@@ -6906,10 +6891,6 @@
     "rank": "B",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -6917,14 +6898,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "shoggoth_heart": {
     "name": "쇼고스 심장",
@@ -7062,7 +7036,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "arachne_leg": {
     "name": "아라크네 다리",
@@ -7083,7 +7058,8 @@
     "grade": "normal",
     "rank": "B",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "arachne_heart": {
     "name": "아라크네 심장",
@@ -7194,8 +7170,8 @@
     "race": "basilisk",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 5,
@@ -7221,10 +7197,6 @@
       "hits": 1
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -7232,22 +7204,15 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "basilisk_leg": {
     "name": "바실리스크 다리",
     "race": "basilisk",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 4,
@@ -7261,10 +7226,6 @@
     "rank": "B",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -7272,14 +7233,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "basilisk_sp": {
     "name": "바실리스크 꼬리",
@@ -7324,7 +7278,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "basilisk_heart": {
     "name": "바실리스크 심장",
@@ -7432,7 +7387,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      4
     ],
     "stats": {
       "str": 9,
@@ -7458,10 +7413,6 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      2,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XXX",
@@ -7471,21 +7422,24 @@
     },
     "attach": [
       0,
-      0
+      0,
+      "up"
     ],
     "shape": [
       "X.",
+      "X.",
       "XX",
-      "XX"
-    ]
+      ".X"
+    ],
+    "shapeId": "5-2"
   },
   "behemoth_leg": {
     "name": "베히모스 다리",
     "race": "behemoth",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 5,
@@ -7499,10 +7453,6 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "X.",
@@ -7510,14 +7460,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "behemoth_heart": {
     "name": "베히모스 심장",
@@ -7653,7 +7596,8 @@
         "cd": 2.8
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "4-1"
   },
   "leviathan_leg": {
     "name": "레비아탄 다리",
@@ -7678,7 +7622,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "leviathan_sp": {
     "name": "레비아탄 꼬리",
@@ -7722,7 +7667,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "leviathan_heart": {
     "name": "레비아탄 심장",
@@ -7854,7 +7800,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "phoenix_leg": {
     "name": "피닉스 다리",
@@ -7879,14 +7826,15 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "phoenix_sp": {
     "name": "피닉스 불꽃 날개",
     "race": "phoenix",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "stats": {
@@ -7899,8 +7847,8 @@
     "rank": "A",
     "core": true,
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "attach": [
       0,
@@ -7918,7 +7866,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "phoenix_heart": {
     "name": "피닉스 심장",
@@ -8053,7 +8002,8 @@
         "cd": 2.8
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "4-1"
   },
   "kraken_leg": {
     "name": "크라켄 다리",
@@ -8074,7 +8024,8 @@
     "grade": "normal",
     "rank": "A",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "kraken_heart": {
     "name": "크라켄 심장",
@@ -8211,7 +8162,8 @@
         "cd": 2.4
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "4-1"
   },
   "hydra_leg": {
     "name": "히드라 다리",
@@ -8236,7 +8188,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "hydra_sp": {
     "name": "히드라 꼬리",
@@ -8280,7 +8233,8 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "4-4"
   },
   "hydra_heart": {
     "name": "히드라 심장",
@@ -8432,6 +8386,7 @@
       0,
       0
     ],
+    "shapeId": "4-4",
     "shape": [
       "X.",
       "XX",
@@ -8477,7 +8432,8 @@
         "cd": 3.9
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "4-3"
   },
   "asura_leg": {
     "name": "아수라 다리",
@@ -8502,7 +8458,8 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "asura_heart": {
     "name": "아수라 심장",
@@ -8637,7 +8594,8 @@
         "cd": 2.2
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "vampire_leg": {
     "name": "뱀파이어 다리",
@@ -8660,14 +8618,15 @@
     "rectSize": [
       1,
       3
-    ]
+    ],
+    "shapeId": "3-1"
   },
   "vampire_sp": {
     "name": "뱀파이어 박쥐 날개",
     "race": "vampire",
     "slot": "wing",
     "size": [
-      3,
+      4,
       2
     ],
     "stats": {
@@ -8680,8 +8639,8 @@
     "rank": "A",
     "core": true,
     "shape": [
-      "XXX",
-      ".XX"
+      "XXX.",
+      "..XX"
     ],
     "attach": [
       0,
@@ -8699,7 +8658,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "5-2"
   },
   "vampire_heart": {
     "name": "뱀파이어 심장",
@@ -8852,6 +8812,7 @@
       1,
       0
     ],
+    "shapeId": "4-3",
     "shape": [
       ".X",
       ".X",
@@ -8863,8 +8824,8 @@
     "race": "illithid",
     "slot": "leg",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "vit": 5,
@@ -8878,10 +8839,6 @@
     "rank": "A",
     "core": false,
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -8889,14 +8846,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      1,
-      0
-    ],
-    "shape": [
-      ".X",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "illithid_heart": {
     "name": "일리시드 심장",
@@ -9005,8 +8955,8 @@
     "race": "dragon",
     "slot": "arm",
     "size": [
-      2,
-      2
+      1,
+      3
     ],
     "stats": {
       "str": 8,
@@ -9033,10 +8983,6 @@
       }
     },
     "gen": true,
-    "rectSize": [
-      1,
-      3
-    ],
     "_shape0": {
       "shape": [
         "XX",
@@ -9044,14 +8990,7 @@
       ],
       "attach": null
     },
-    "attach": [
-      0,
-      0
-    ],
-    "shape": [
-      "X.",
-      "XX"
-    ]
+    "shapeId": "3-1"
   },
   "dragon_leg": {
     "name": "드래곤 다리",
@@ -9094,7 +9033,8 @@
         0,
         "left"
       ]
-    }
+    },
+    "shapeId": "4-2"
   },
   "dragon_tail": {
     "name": "드래곤 꼬리",
@@ -9141,15 +9081,16 @@
         0,
         "up"
       ]
-    }
+    },
+    "shapeId": "5-3"
   },
   "dragon_sp": {
     "name": "드래곤 날개",
     "race": "dragon",
     "slot": "wing",
     "size": [
-      4,
-      2
+      3,
+      4
     ],
     "stats": {
       "agi": 6,
@@ -9164,12 +9105,14 @@
     "rank": "S",
     "core": true,
     "shape": [
-      ".XXX",
-      "XXXX"
+      "..X",
+      ".XX",
+      ".XX",
+      "XX."
     ],
     "attach": [
       0,
-      1,
+      3,
       "left"
     ],
     "gen": true,
@@ -9183,7 +9126,8 @@
         1,
         "left"
       ]
-    }
+    },
+    "shapeId": "6-8"
   },
   "dragon_heart": {
     "name": "드래곤 하트",
@@ -9463,7 +9407,8 @@
         "cd": 2.8
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "5-1"
   },
   "worldtree_leg": {
     "name": "세계수 화신 다리",
@@ -9484,7 +9429,8 @@
     "grade": "normal",
     "rank": "S",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shapeId": "5-1"
   },
   "worldtree_heart": {
     "name": "세계수 화신 심장",
@@ -9626,7 +9572,8 @@
         "cd": 2.4
       }
     },
-    "gen": true
+    "gen": true,
+    "shapeId": "4-1"
   },
   "lich_leg": {
     "name": "리치 다리",
@@ -9645,7 +9592,8 @@
     "grade": "normal",
     "rank": "S",
     "core": false,
-    "gen": true
+    "gen": true,
+    "shapeId": "3-1"
   },
   "lich_heart": {
     "name": "리치 라이프 베슬",
@@ -9802,6 +9750,7 @@
         "left"
       ]
     },
+    "shapeId": "4-3",
     "shape": [
       "XXX",
       "..X"
@@ -9840,6 +9789,7 @@
       ],
       "attach": null
     },
+    "shapeId": "4-3",
     "shape": [
       ".X",
       ".X",

@@ -473,6 +473,52 @@ export function tuneAll() {
   if (parts.human_leg) parts.human_leg.stats = { dur: 1, agi: 2, str: -1 };
   // 12/12 회피를 모으기 어렵게: 소프트캡(evaSoft) 적용, 표시 회피 상한 90→80, 명중 최소치 30→40(명중이 너무 낮아져 아무것도 못 맞히는 것 방지). 필중 스킬은 그대로 회피를 무시한다.
   cfg.evaSoft = 0; cfg.derive.evaCap = 80; cfg.accuracy.min = 40; cfg.derive.evaPerAgi = 0.9; // 소프트캡은 끔(회피율 자체를 건드리지 않고 쌓이는 원천을 줄인다): 민첩당 회피 1→0.7
+  // ---- 12/17 파츠 모양 통일: 팔·다리·꼬리·날개를 data/shapes.json 목록(3칸 1종·4칸 5종·5칸 6종·6칸 이상 8종, 정·역 포함)의 모양으로 맞춘다. 칸 수는 그대로(능력치·무게 불변).
+  // 목록과 이미 같은 모양이면 그대로 두고 번호(shapeId)만 붙인다. 아니면 같은 칸 수 중 접합부를 겹쳤을 때 겹치는 칸이 가장 많은 것(같으면 칸 영역이 작은 것, 그래도 같으면 번호가 앞선 것)으로 바꾼다. 목록에 없는 칸 수(2칸·8칸)는 그대로 둔다.
+  {
+    const SHP = J('shapes.json').shapes;
+    const flip = (cells, w) => cells.map(([x, y]) => [w - 1 - x, y]);
+    const rot = (cells, h) => cells.map(([x, y]) => [h - 1 - y, x]);
+    const orient = (rows, r) => {
+      let cells = [], star = null; rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'S') { star = [x, y]; cells.push([x, y]); } else if (ch === 'X') cells.push([x, y]); }));
+      const idx = cells.findIndex((c) => c[0] === star[0] && c[1] === star[1]); let w = Math.max(...rows.map((q) => q.length)), h = rows.length;
+      if (r & 4) cells = flip(cells, w);
+      for (let i = 0; i < (r & 3); i++) { cells = rot(cells, h); [w, h] = [h, w]; }
+      return { cells, star: cells[idx], w, h };
+    };
+    const toRows = (o) => { const g = Array.from({ length: o.h }, () => Array(o.w).fill('.')); for (const [x, y] of o.cells) g[y][x] = 'X'; return g.map((q) => q.join('')); };
+    const loneTop = (o) => o.star[1] === 0 && o.cells.filter((c) => c[1] === 0).length === 1;
+    const loneLeft = (o) => o.star[0] === 0 && o.cells.filter((c) => c[0] === 0).length === 1;
+    const LINE = new Set(['3-1', '4-1', '5-1']);
+    for (const [id, d] of Object.entries(parts)) {
+      if (!d || !['arm', 'leg', 'tail', 'wing'].includes(d.slot) || !d.size) continue;
+      const cells = d.shape ? d.shape.flatMap((q, y) => [...q].map((c, x) => (c === 'X' ? [x, y] : null)).filter(Boolean)) : Array.from({ length: d.size[0] * d.size[1] }, (_, i) => [i % d.size[0], Math.floor(i / d.size[0])]);
+      const n = cells.length, wing = d.slot === 'wing';
+      const at = d.attach ? [d.attach[0], d.attach[1]] : d.shape ? cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [Math.floor((d.size[0] - 1) / 2), 0];
+      const cands = SHP.filter((s) => s.cells === n);
+      if (!cands.length) { delete d.shapeId; continue; }
+      const old = new Set(cells.map((c) => c.join(',')));
+      const ovOf = (o) => o.cells.filter(([x, y]) => old.has((x - o.star[0] + at[0]) + ',' + (y - o.star[1] + at[1]))).length;
+      let exact = null, best = null;
+      for (const s of cands) for (let r = 0; r < 8; r++) {
+        const o = orient(s.rows, r), ov = ovOf(o);
+        if (ov === n && !exact) exact = { id: s.id };
+        if (!(loneTop(o) || loneLeft(o))) continue;
+        const pref = (wing || d.attach?.[2] === 'left' ? loneLeft(o) : loneTop(o)) ? 1 : 0, area = o.w * o.h;
+        if (!best || ov > best.ov || (ov === best.ov && (pref > best.pref || (pref === best.pref && area < best.area)))) best = { id: s.id, ov, pref, area, o };
+      }
+      if (exact) { d.shapeId = exact.id; continue; }
+      d.shapeId = best.id;
+      if (LINE.has(best.id)) { // 직선: 직사각형으로 둔다(날개는 왼쪽 접합부)
+        delete d.shape; delete d.rectSize;
+        if (wing) { d.size = [n, 1]; d.attach = [0, 0, 'left']; } else { d.size = [1, n]; delete d.attach; }
+      } else {
+        d.shape = toRows(best.o); delete d.rectSize; d.size = [best.o.w, best.o.h];
+        d.attach = [best.o.star[0], best.o.star[1], loneLeft(best.o) && (wing || !loneTop(best.o)) ? 'left' : 'up'];
+      }
+      log.push(`모양 통일: ${id} → ${best.id}`);
+    }
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }
