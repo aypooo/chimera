@@ -319,6 +319,7 @@ export function tuneAll() {
       addFx('arachne', 2, { venomMult: 0.25 }, '독 피해 +25%');
       addFx('insect', 4, { venomMult: 0.2 }, '독 피해 +20%');
       addFx('ifrit', 4, { igniteDouble: 0.5 }, '점화가 틱마다 두 번 피해(두 번째는 50%)'); }
+    if (parts.beholder_leg) parts.beholder_leg.attach = [0, 0, 'up']; // 12/18 접합부가 가운데 칸(기본 규칙)에 잡혀 있던 것을 목록 4-4처럼 끝 칸(왼쪽 위)으로
     cfg.joint = { chance: 0.1, parts: ['relay_dot', 'relay_two', 'relay_bar', 'relay_bend', 'relay_zig'] }; // 전투 보상 선택지에 중계 관절이 하나 섞일 확률(12/16 요청: 10%→5%→다시 10%)
     cfg.bloodlines.orc = { name: '전투광기', rage: { step: 0.1, speed: 0.1, cap: 0.5 }, durMult: 0.85 };
     // 12/13 도감 댓글: 정찰(scout 속성)을 트레잇으로 분리 — 1중첩 적 종족·등급 표시, 2중첩 적 특성까지 표시

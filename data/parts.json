@@ -3664,6 +3664,11 @@
       ],
       "attach": null
     },
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
     "shape": [
       "XX",
       ".XX"
