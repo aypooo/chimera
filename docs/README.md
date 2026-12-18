@@ -1,10 +1,11 @@
 # 키메라 참고 문서 (자동 생성)
 
-> 자동 생성 문서 — 직접 고치지 마세요. 생성: 2026-12-18 21:43 KST · 커밋 8c6650e (v364)
+> 자동 생성 문서 — 직접 고치지 마세요. 생성: 2026-12-18 22:43 KST · 커밋 341e1b2 (v364)
 > 다시 만들기: `node tools/gen-docs.mjs`
 
 - [races.md](races.md)
 - [parts.md](parts.md)
+- [shapes.md](shapes.md)
 - [skills.md](skills.md)
 - [traits.md](traits.md)
 - [enemies.md](enemies.md)

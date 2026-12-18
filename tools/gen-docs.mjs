@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { enemyUnit } from '../src/combat.js';
 import { raceChances, envFeasible } from '../src/map.js';
+import { partShape } from '../src/body.js';
 
 const root = new URL('../', import.meta.url).pathname;
 const out = process.argv[2] || `${root}docs/`;
@@ -14,6 +15,7 @@ const sh = (c) => { try { return execSync(c, { cwd: root, stdio: ['ignore', 'pip
 const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 const dirty = sh('git status --porcelain -- src data') ? ' (+커밋 안 한 변경 포함)' : '';
 const head = (title, note = '') => `# ${title}\n\n> 자동 생성 문서 — 직접 고치지 마세요. 생성: ${kst} KST · 커밋 ${sh('git rev-parse --short HEAD') || 'local'} (v${readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim()})${dirty}\n> 다시 만들기: \`node tools/gen-docs.mjs\`${note ? `\n> ${note}` : ''}\n\n`;
+const readJson = (p) => { try { return JSON.parse(readFileSync(`${root}${p}`, 'utf8')); } catch { return null; } };
 const write = (f, s) => writeFileSync(`${out}${f}`, s);
 const tbl = (cols, rows) => `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map((c) => String(c ?? '').replace(/\|/g, '/')).join(' | ')} |`).join('\n')}\n`;
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -109,5 +111,38 @@ const skillText = (s) => s ? `${s.name} (${s.type === 'magic' ? '마법' : s.typ
   s += `## 수동 항목(코드에서 읽어 오지 못함)\n\n- 파츠 레벨 보너스의 정확한 분배(파츠 uid 해시로 정해짐): src/body.js partStats\n- 환경·특성의 세부 처리 순서: src/combat.js\n- 아트·연출·튜토리얼 문구\n`;
   write('rules.md', s);
 }
-write('README.md', head('키메라 참고 문서 (자동 생성)') + ['races', 'parts', 'skills', 'traits', 'enemies', 'environments', 'rules'].map((n) => `- [${n}.md](${n}.md)`).join('\n') + '\n\n게임 데이터(data/*.json)나 계산 코드를 바꾼 뒤에는 `node tools/gen-docs.mjs` (번들할 때 자동 실행).\n');
+
+// 파츠 모양 기준(번호판): 부위별로 서로 다른 모양(회전 전 기본 방향)에 번호를 붙인다. ⬛ 파츠 칸, 🟧 접합부, ⬜ 빈 칸. 번호는 이 문서를 만들 때마다 새로 매기므로(부위 순서·칸 수 순서) 모양이 바뀌면 번호도 밀린다 — 기준 커밋을 꼭 같이 본다.
+{
+  const GROUPS = [['head', '머리'], ['torso', '몸통'], ['arm', '팔'], ['leg', '다리'], ['wing', '날개'], ['tail', '꼬리'], ['joint', '중계 관절']];
+  const SH = readJson('data/shapes.json')?.shapes || [];
+  const shapeById = Object.fromEntries(SH.map((x) => [x.id, x]));
+  let s = head('파츠 모양 기준 (번호판)', '⬛ 파츠 칸 · 🟧 접합부(몸통에 닿아야 작동하는 칸, 몸통 제외) · ⬜ 빈 칸. 모양은 회전하기 전 기본 방향이에요. 접합부가 위쪽 끝이면 정(正), 아래쪽 끝이면 역(逆)이에요. 번호는 이 문서를 만들 때마다 부위 순서·칸 수 순서로 새로 매겨요(모양이 바뀌면 번호가 밀려요). 목록 번호(예: 5-2)는 data/shapes.json의 팔·다리·꼬리·날개 모양 목록 번호예요.');
+  let no = 0, organs = 0;
+  for (const [slot, label] of GROUPS) {
+    const m = new Map();
+    for (const [id, d] of Object.entries(D.parts)) {
+      if (d.slot !== slot) continue;
+      const sp = partShape(D, id, 0), cells = sp.cells.map((c) => c.join(',')), at = new Set((sp.attach || []).map((c) => c.join(',')));
+      const rows = []; for (let y = 0; y < sp.h; y++) { let r = ''; for (let x = 0; x < sp.w; x++) r += !cells.includes(`${x},${y}`) ? '⬜' : at.has(`${x},${y}`) && slot !== 'head' ? '🟧' : '⬛'; rows.push(r); }
+      const headRows = slot === 'head' ? rows.map((r, y) => (y === sp.h - 1 ? r.replace(/⬛/g, '🟧') : r)) : rows; // 머리는 아래 줄 전체가 접합부
+      const key = headRows.join('/'), e = m.get(key) || { rows: headRows, n: sp.cells.length, w: sp.w, h: sp.h, ids: [], shapeId: new Set() };
+      e.ids.push(id); if (d.shapeId) e.shapeId.add(d.shapeId); m.set(key, e);
+    }
+    if (!m.size) continue;
+    s += `## ${label}\n\n`;
+    for (const e of [...m.values()].sort((a, b) => a.n - b.n || a.w * a.h - b.w * b.h || a.rows.join('/').localeCompare(b.rows.join('/')))) {
+      no++;
+      const atTop = e.rows[0].includes('🟧'), atBottom = e.rows[e.rows.length - 1].includes('🟧') && !atTop;
+      const dir = slot === 'head' || slot === 'torso' ? '' : atTop ? ' · 정' : atBottom ? ' · 역' : '';
+      const list = [...e.shapeId].length ? ` · 목록 ${[...e.shapeId].join(', ')}` : '';
+      s += `**No.${no} · ${e.n}칸 · ${e.w}×${e.h}${dir}${list} · ${e.ids.length}개**\n\n\`\`\`\n${e.rows.join('\n')}\n\`\`\`\n\n`;
+      s += e.ids.length <= 6 ? `쓰는 파츠: ${e.ids.map((i) => D.parts[i].name).join(', ')}\n\n` : '';
+    }
+  }
+  for (const d of Object.values(D.parts)) if (d.slot === 'organ') organs++;
+  s += `## 장기\n\n장기는 ${organs}개 모두 1칸(⬛ 한 칸)이고 몸통·머리 안의 소켓에 들어가서 별도 번호를 두지 않아요.\n`;
+  write('shapes.md', s);
+}
+write('README.md', head('키메라 참고 문서 (자동 생성)') + ['races', 'parts', 'shapes', 'skills', 'traits', 'enemies', 'environments', 'rules'].map((n) => `- [${n}.md](${n}.md)`).join('\n') + '\n\n게임 데이터(data/*.json)나 계산 코드를 바꾼 뒤에는 `node tools/gen-docs.mjs` (번들할 때 자동 실행).\n');
 console.log('docs →', out);
