@@ -1,0 +1,416 @@
+{
+  "_comment": "갈림길 환경 태그. raceBias: 이 환경에서 자주 나오는 종족(확률 bias). mods: 전투 보정. 적과 나에게 똑같이 적용.",
+  "cramped": {
+    "name": "비좁은 굴",
+    "text": "몸을 펴기 힘들 정도로 좁습니다.",
+    "mods": {
+      "overgrownEvaPenalty": 30,
+      "overgrownSpeedMult": 0.85
+    },
+    "effectText": "비대화 상태면 몸놀림·행동이 크게 느려집니다.",
+    "raceWeights": {
+      "goblin": 6,
+      "kobold": 5,
+      "ratman": 5,
+      "insect": 3,
+      "troll": 2,
+      "arachne": 2,
+      "hydra": 1,
+      "dragon": 1
+    },
+    "color": "#c9a27a",
+    "icon": "cramped"
+  },
+  "mud": {
+    "name": "진흙탕",
+    "text": "발이 푹푹 빠집니다.",
+    "mods": {
+      "speedMult": 0.8
+    },
+    "effectText": "행동이 느려집니다.",
+    "raceWeights": {
+      "orc": 6,
+      "sahagin": 3,
+      "lizard": 2,
+      "ogre": 4,
+      "slime": 3,
+      "troll": 3,
+      "shoggoth": 2,
+      "behemoth": 2,
+      "hydra": 2,
+      "titan": 1
+    },
+    "color": "#8a6b3e",
+    "icon": "mud"
+  },
+  "plague": {
+    "name": "역병 지대",
+    "text": "시체 썩는 냄새가 진동합니다.",
+    "mods": {
+      "healMult": 0.5,
+      "undeadRegenPct": 1
+    },
+    "effectText": "회복이 약해집니다. 언데드는 오히려 회복합니다.",
+    "raceWeights": {
+      "skeleton": 6,
+      "ghoul": 5,
+      "ratman": 3,
+      "mycoid": 2,
+      "abomination": 3,
+      "specter": 3,
+      "shoggoth": 2,
+      "vampire": 2,
+      "lich": 2
+    },
+    "color": "#9acd32",
+    "icon": "plague"
+  },
+  "nest": {
+    "name": "거미줄 둥지",
+    "text": "끈적한 실이 사방에 늘어져 있습니다.",
+    "mods": {
+      "speedMult": 0.9,
+      "evaAdd": -5
+    },
+    "effectText": "행동이 느려지고 몸놀림이 둔해집니다.",
+    "raceWeights": {
+      "insect": 6,
+      "scorpion": 4,
+      "arachne": 5,
+      "ratman": 2,
+      "mycoid": 1
+    },
+    "color": "#e8e8f0",
+    "icon": "nest"
+  },
+  "cliff": {
+    "name": "벼랑 끝",
+    "text": "발밑으로 바람이 거세게 붑니다.",
+    "mods": {
+      "evaAdd": 5
+    },
+    "effectText": "몸놀림이 가벼워집니다.",
+    "raceWeights": {
+      "harpy": 6,
+      "pixie": 2,
+      "wyvern": 4,
+      "griffin": 4,
+      "phoenix": 2
+    },
+    "color": "#8fb4d9",
+    "icon": "cliff"
+  },
+  "swamp": {
+    "name": "늪지",
+    "text": "미지근한 물이 무릎까지 차오릅니다.",
+    "mods": {
+      "healMult": 1.3,
+      "speedMult": 0.92
+    },
+    "effectText": "행동은 느려지지만 회복이 좋아집니다.",
+    "raceWeights": {
+      "lizard": 6,
+      "sahagin": 4,
+      "merfolk": 3,
+      "naga": 3,
+      "slime": 2,
+      "hydra": 3,
+      "leviathan": 1
+    },
+    "color": "#4f9a6a",
+    "icon": "swamp"
+  },
+  "bloody": {
+    "name": "피비린내",
+    "text": "바닥에 피가 흥건합니다.",
+    "mods": {
+      "lifestealMult": 1.5,
+      "startBleed": {
+        "dps": 1,
+        "dur": 6
+      }
+    },
+    "effectText": "흡혈이 강해지고, 출혈로 시작합니다.",
+    "raceWeights": {
+      "gnoll": 4,
+      "orc": 2,
+      "goblin": 1,
+      "minotaur": 3,
+      "vampire": 5,
+      "asura": 3
+    },
+    "color": "#d62839",
+    "icon": "bloody"
+  },
+  "dark": {
+    "name": "칠흑의 어둠",
+    "text": "한 치 앞도 보이지 않습니다.",
+    "mods": {
+      "evaAdd": 15
+    },
+    "effectText": "공격이 자주 빗나갑니다.",
+    "raceWeights": {
+      "imp": 2,
+      "ratman": 2,
+      "beholder": 5,
+      "specter": 4,
+      "shoggoth": 3,
+      "illithid": 4,
+      "vampire": 2,
+      "lich": 1
+    },
+    "color": "#9b7bd6",
+    "icon": "dark"
+  },
+  "moonforest": {
+    "name": "달빛 숲",
+    "text": "보름달이 나무 사이로 비칩니다.",
+    "mods": {
+      "speedMult": 1.1
+    },
+    "effectText": "행동이 빨라집니다.",
+    "raceWeights": {
+      "wolf": 6,
+      "gnoll": 2,
+      "dryad": 2,
+      "pixie": 2,
+      "treant": 2,
+      "fenrir": 4,
+      "vampire": 1
+    },
+    "color": "#7fd3e8",
+    "icon": "moonforest"
+  },
+  "quarry": {
+    "name": "무너진 채석장",
+    "text": "바위 부스러기가 발밑에서 구릅니다.",
+    "mods": {
+      "evaAdd": -5
+    },
+    "effectText": "몸놀림이 약간 둔해집니다.",
+    "raceWeights": {
+      "kobold": 3,
+      "goblin": 2,
+      "golem": 6,
+      "gargoyle": 3,
+      "troll": 1,
+      "titan": 2
+    },
+    "color": "#b0b0b8",
+    "icon": "quarry"
+  },
+  "wasteland": {
+    "name": "붉은 황야",
+    "text": "하늘 높이 거대한 날개 그림자가 스칩니다.",
+    "mods": {},
+    "effectText": "특별한 효과 없음.",
+    "raceWeights": {
+      "gnoll": 3,
+      "harpy": 2,
+      "wolf": 1,
+      "scorpion": 3,
+      "wyvern": 2,
+      "manticore": 6,
+      "basilisk": 3,
+      "cyclops": 1,
+      "behemoth": 2
+    },
+    "color": "#e0703a",
+    "icon": "wasteland"
+  },
+  "volcano": {
+    "name": "화산 균열",
+    "text": "갈라진 땅 틈으로 불씨가 튑니다.",
+    "mods": {
+      "speedMult": 1.05
+    },
+    "effectText": "행동이 약간 빨라집니다.",
+    "raceWeights": {
+      "imp": 6,
+      "kobold": 2,
+      "wyvern": 1,
+      "ifrit": 5,
+      "phoenix": 3,
+      "dragon": 3
+    },
+    "color": "#ff9d1f",
+    "icon": "volcano"
+  },
+  "oldgrove": {
+    "name": "고대의 숲",
+    "text": "이끼 낀 나무들이 숨을 쉬는 것 같습니다.",
+    "mods": {
+      "healMult": 1.3
+    },
+    "effectText": "회복이 좋아집니다.",
+    "raceWeights": {
+      "dryad": 6,
+      "pixie": 4,
+      "wolf": 2,
+      "treant": 5,
+      "griffin": 1,
+      "worldtree": 3
+    },
+    "color": "#3fae4a",
+    "icon": "oldgrove"
+  },
+  "sunkentemple": {
+    "name": "가라앉은 신전",
+    "text": "발목까지 물이 찰랑입니다.",
+    "mods": {
+      "evaAdd": -5
+    },
+    "effectText": "몸놀림이 약간 둔해집니다.",
+    "raceWeights": {
+      "naga": 6,
+      "merfolk": 4,
+      "sahagin": 3,
+      "lizard": 1,
+      "kraken": 3,
+      "leviathan": 3
+    },
+    "color": "#2fb5b0",
+    "icon": "sunkentemple"
+  },
+  "crypt": {
+    "name": "시체 안치소",
+    "text": "썩은 냄새가 코를 찌릅니다.",
+    "mods": {
+      "lifestealMult": 1.5
+    },
+    "effectText": "흡혈이 강해집니다.",
+    "raceWeights": {
+      "ghoul": 6,
+      "skeleton": 3,
+      "ratman": 1,
+      "specter": 2,
+      "abomination": 1,
+      "vampire": 3,
+      "lich": 3
+    },
+    "color": "#cbbf9a",
+    "icon": "crypt"
+  },
+  "bridge": {
+    "name": "트롤의 다리",
+    "text": "다리 밑에서 무언가 으르렁거립니다.",
+    "mods": {
+      "healMult": 1.2
+    },
+    "effectText": "회복이 약간 좋아집니다.",
+    "raceWeights": {
+      "troll": 6,
+      "ogre": 2,
+      "gnoll": 2,
+      "goblin": 2
+    },
+    "color": "#b8793f",
+    "icon": "bridge"
+  },
+  "cathedral": {
+    "name": "무너진 대성당",
+    "text": "석상들의 눈이 따라오는 것 같습니다.",
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "몸놀림이 약간 둔해집니다.",
+    "raceWeights": {
+      "skeleton": 2,
+      "imp": 1,
+      "gargoyle": 6,
+      "succubus": 3,
+      "specter": 3,
+      "vampire": 3
+    },
+    "color": "#f2d46a",
+    "icon": "cathedral"
+  },
+  "sporecave": {
+    "name": "포자 동굴",
+    "text": "숨을 쉴 때마다 목이 따갑습니다.",
+    "mods": {
+      "healMult": 0.85
+    },
+    "effectText": "회복이 약해집니다.",
+    "raceWeights": {
+      "mycoid": 6,
+      "ratman": 1,
+      "abomination": 3,
+      "insect": 2,
+      "slime": 1,
+      "shoggoth": 3
+    },
+    "color": "#d46ac2",
+    "icon": "sporecave"
+  },
+  "giantsteps": {
+    "name": "거인의 발자국",
+    "text": "바위마다 커다란 발자국이 패여 있습니다.",
+    "mods": {
+      "evaAdd": 2
+    },
+    "effectText": "몸놀림이 가벼워집니다.",
+    "raceWeights": {
+      "orc": 2,
+      "ogre": 3,
+      "cyclops": 6,
+      "behemoth": 3,
+      "titan": 3
+    },
+    "color": "#7a8bd8",
+    "icon": "giantsteps"
+  },
+  "labyrinth": {
+    "name": "미궁",
+    "text": "벽 너머로 거친 콧김 소리가 들립니다.",
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "몸놀림이 약간 둔해집니다.",
+    "raceWeights": {
+      "skeleton": 2,
+      "ghoul": 1,
+      "minotaur": 6,
+      "cockatrice": 3,
+      "basilisk": 3,
+      "hydra": 2
+    },
+    "color": "#e8c040",
+    "icon": "labyrinth"
+  },
+  "ogrecamp": {
+    "name": "오우거의 야영지",
+    "text": "뼈다귀와 부서진 통나무가 어질러져 있습니다.",
+    "mods": {
+      "evaAdd": -3
+    },
+    "effectText": "몸놀림이 약간 둔해집니다.",
+    "raceWeights": {
+      "orc": 3,
+      "gnoll": 3,
+      "goblin": 2,
+      "ogre": 6,
+      "troll": 1
+    },
+    "color": "#e0584f",
+    "icon": "ogrecamp"
+  },
+  "slimepit": {
+    "name": "슬라임 웅덩이",
+    "text": "끈적한 점액이 바닥을 덮고 있습니다.",
+    "mods": {
+      "healMult": 1.15,
+      "speedMult": 0.95
+    },
+    "effectText": "행동은 느려지지만 회복이 약간 좋아집니다.",
+    "raceWeights": {
+      "mycoid": 2,
+      "ratman": 1,
+      "slime": 6,
+      "abomination": 3,
+      "shoggoth": 3
+    },
+    "color": "#6be08a",
+    "icon": "slimepit"
+  }
+}
