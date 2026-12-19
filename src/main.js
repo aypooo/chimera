@@ -228,6 +228,7 @@ function startBattle(door) {
   const ectx = { fight: S.fightIndex, floor: S.floor, tut: S.tutRun ? 0.3 : 1, boss: door.tier === 'boss' };
   const player = playerUnit(D, p, curHp(p), S.manual);
   const enemies = door.enemyIds.map((id) => enemyUnit(D, id, ectx));
+  for (const id of door.enemyIds) noteSeen('enemy', id);
   S.battle = new Battle(D, player, enemies, D.environments[door.envId], onBattleEvent);
   S.phase = 'battle';
   S.paused = !!S.tutRun; // 튜토리얼은 일시정지 상태로 시작해 설명한다
@@ -342,6 +343,7 @@ function endBattle() {
   const BLc = D.config.bloodlines?.[blOf()] || {};
   S.freeRerolls = plunder + (S.door.tier === 'elite' ? 1 : 0); // 고블린은 약탈 특성을 기본으로 가진다(혈통 traits)
   S.rewards = generateRewards(D, S.door.enemyIds, BLc.rewardExtra || 0, allowedRaces(), Math.min(3, p.traits.lucky || 0)); // 혈통(고블린): 선택지 +1
+  for (const r of S.rewards || []) if (r.kind === 'part') noteSeen('part', r.id);
   S.winFlesh = false; // 정예·영웅·초월을 이기면 보상을 안 골라도 확률로 살점
   if (!S.tutRun && D.config.skipRewardFlesh && Math.random() < fleshChance(D, S.floor, S.fleshGot, S.door.grade || 'normal', p.fx?.fleshMult || 1)) { S.flesh += 1; fleshEv(1, 'win'); S.winFlesh = true; }
   if (S.tutRun) S.rewards = [{ kind: 'part', id: 'orc_arm', level: 1 }, { kind: 'part', id: 'human_arm', level: 1 }, { kind: 'potion' }];
@@ -842,6 +844,7 @@ function rerollRewards() {
   if (S.rewardOut) revertReward(true);
   if (S.freeRerolls) S.freeRerolls--; else { S.flesh -= cost; fleshEv(-cost, 'reroll'); }
   S.rewards = generateRewards(D, S.door.enemyIds, D.config.bloodlines?.[blOf()]?.rewardExtra || 0, allowedRaces(), Math.min(3, profile().traits.lucky || 0));
+  for (const r of S.rewards || []) if (r.kind === 'part') noteSeen('part', r.id);
   S.rerolls = (S.rerolls || 0) + 1;
   toast('전리품을 다시 뽑았어요');
   render();
@@ -1212,7 +1215,7 @@ const SAVE_VER = 2; // 2: 층 계획(plan)·이벤트 칸 추가
 function storageOk() { try { localStorage.setItem('chimera.probe', '1'); localStorage.removeItem('chimera.probe'); return true; } catch { return false; } }
 function snapshotRun() {
   const o = {};
-  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus' && k !== 'menuOpen' && k !== 'sacPick') o[k] = S[k];
+  for (const k of Object.keys(S)) if (k !== 'battle' && k !== 'manual' && k !== 'tutRun' && k !== 'view' && k !== 'sheet' && k !== 'focus' && k !== 'menuOpen' && k !== 'sacPick' && k !== 'dexTab') o[k] = S[k];
   o.manual = [...S.manual];
   return JSON.stringify({ v: SAVE_VER, t: Date.now(), run: o });
 }
@@ -1357,12 +1360,13 @@ const META_KEY = 'chimera.meta';
 const META_VER = 2;
 let meta = null;
 let metaDoc = null, metaTimer = 0;
-function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: [], points: 0, earned: 0, races: [...D.config.meta.startRaces], raceRev: 2, vaultCells: [[0, 0]], fleshCarry: 0 }; }
+function emptyMeta() { return { v: META_VER, t: 0, ach: {}, flags: {}, vault: [], points: 0, earned: 0, races: [...D.config.meta.startRaces], raceRev: 2, vaultCells: [[0, 0]], fleshCarry: 0, seen: { part: {}, enemy: {} } }; }
 function normalizeMeta(o) {
   try {
     if (!o || o.v !== META_VER) return null;
     const m = emptyMeta();
     m.t = o.t || 0; m.ach = o.ach || {}; m.flags = o.flags || {};
+    for (const k of ['part', 'enemy']) for (const id of Object.keys(o.seen?.[k] || {})) if ((k === 'part' ? D.parts : D.enemies.units)[id]) m.seen[k][id] = 1; // 도감: 발견한 것(없어진 항목은 버림)
     m.points = Math.max(0, Number(o.points) || 0); m.earned = Math.max(0, Number(o.earned) || 0);
     m.races = [...new Set([...D.config.meta.startRaces, ...(o.raceRev === 2 ? (o.races || []) : [])])].filter((r) => Object.values(D.parts).some((p) => p.race === r)); // 없어진 종족은 버림
     m.fleshCarry = Math.max(0, Math.min(D.config.meta.fleshCarryCosts.length, Number(o.fleshCarry) || 0));
@@ -1376,6 +1380,14 @@ function normalizeMeta(o) {
   } catch { return null; }
 }
 function loadMetaLocal() { try { return normalizeMeta(JSON.parse(localStorage.getItem(META_KEY))); } catch { return null; } }
+// 도감: 발견 기록은 판이 바뀌어도 남는다(meta.seen). 파츠는 보상 카드로 보거나 몸에 달았을 때, 적은 전투에서 만났을 때 기록한다.
+function noteSeen(kind, id) {
+  if (!meta || !id) return;
+  const m = (meta.seen ||= { part: {}, enemy: {} })[kind] ||= {};
+  if (m[id]) return;
+  m[id] = 1; saveMeta();
+}
+function noteSeenBody() { if (meta && S.body) for (const q of equippedAll(D, S.body)) noteSeen('part', q.id); for (const q of looseParts?.() || []) noteSeen('part', q.id); }
 function saveMeta() {
   meta.t = Date.now();
   try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* 저장 불가 */ }
@@ -1562,6 +1574,59 @@ function unlockBoxHtml() {
     <div class="unlock-sec"><b>시작 종족</b>${races || '<div class="dim">해금할 시작 종족이 아직 없어요(고유 규칙이 정해진 종족부터 추가돼요).</div>'}</div><div class="unlock-sec"><b>보관함</b>${vault}<p class="dim">보관 중: ${meta.vault.length ? meta.vault.map((p) => `${D.parts[p.id].name} Lv${p.level}`).join(', ') : '비어 있음'}</p></div>
     <div class="unlock-sec"><b>업적</b>${ach}</div>
     <div class="row"><button data-act="unlock-close">닫기</button> <button data-act="test-points" class="dim">🧪 테스트: +50P</button></div>`;
+}
+
+// ---- 도감: 지금까지 만난 파츠·적·종족·특성을 모아 보여 준다(판이 바뀌어도 남음) ----
+function dexData() {
+  const seenP = meta?.seen?.part || {}, seenE = meta?.seen?.enemy || {};
+  const traitSeen = new Set(), raceSeen = new Set();
+  for (const id of Object.keys(seenP)) { const d = D.parts[id]; if (!d) continue; if (d.race && d.race !== 'neutral') raceSeen.add(d.race); for (const t of defTraits(D, id)) traitSeen.add(t); }
+  for (const id of Object.keys(seenE)) { const u = D.enemies.units[id]; if (!u) continue; raceSeen.add(u.race); for (const t of u.traits || []) traitSeen.add(t); }
+  return { seenP, seenE, traitSeen, raceSeen };
+}
+function dexHtml() {
+  const tab = S.dexTab || 'part', { seenP, seenE, traitSeen, raceSeen } = dexData();
+  const SLOTN = { arm: '팔', leg: '다리', head: '머리', torso: '몸통', organ: '장기', wing: '날개', tail: '꼬리', joint: '관절' };
+  const partIds = Object.keys(D.parts), enemyIds = Object.keys(D.enemies.units);
+  const races = Object.keys(RACE_NAMES).filter((r) => r !== 'neutral' && partIds.some((i) => D.parts[i].race === r) || enemyIds.some((i) => D.enemies.units[i].race === r));
+  const traitIds = Object.keys(D.traits);
+  const cnt = { part: [Object.keys(seenP).filter((i) => D.parts[i]).length, partIds.length], enemy: [Object.keys(seenE).filter((i) => D.enemies.units[i]).length, enemyIds.length], race: [raceSeen.size, races.length], trait: [traitSeen.size, traitIds.length] };
+  const names = { part: '파츠', enemy: '적', race: '종족', trait: '특성' };
+  const tabs = Object.keys(names).map((k) => `<button data-act="dex-tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${names[k]} ${cnt[k][0]}/${cnt[k][1]}</button>`).join('');
+  let body = '';
+  if (tab === 'part') {
+    for (const r of [...races, 'neutral']) {
+      const ids = partIds.filter((i) => (D.parts[i].race || 'neutral') === r).sort((a, b) => ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[a].slot) - ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[b].slot));
+      if (!ids.length) continue;
+      const got = ids.filter((i) => seenP[i]).length;
+      body += `<div class="dexsec"><b>${r === 'neutral' ? '공용' : RACE_NAMES[r]}</b> <span class="dim">${got}/${ids.length}</span></div><div class="dexgrid">` + ids.map((i) => {
+        const d = D.parts[i], on = !!seenP[i];
+        const st = on ? Object.entries(d.stats || {}).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k]}${v > 0 ? '+' : ''}${v}`).join(' ') : '';
+        return `<div class="dexcard${on ? '' : ' unseen'}" title="${on ? `${d.name} · ${SLOTN[d.slot] || d.slot}${st ? ' · ' + st : ''}` : '아직 못 만났어요'}"><span class="dexart">${artSvg(D, i, 0, 'dexsvg', 'fit')}</span><span class="dexn">${on ? d.name : '???'}</span><span class="dim dexs">${on ? `${SLOTN[d.slot] || ''}${st ? ' ' + st : ''}` : ''}</span></div>`;
+      }).join('') + '</div>';
+    }
+  } else if (tab === 'enemy') {
+    const GN = D.config.grades.names;
+    body = '<div class="dexlist">' + enemyIds.map((i) => {
+      const u = D.enemies.units[i], on = !!seenE[i];
+      return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? u.name : '???'}</b> <span class="dim">${on ? `${RACE_NAMES[u.race] || u.race} · ${GN?.[u.grade || 'normal'] || u.grade || ''}` : ''}</span>${on ? `<div class="dim dexs">${(u.skills || []).map((k) => k.name).join(' · ')}${(u.traits || []).length ? ' · 특성 ' + u.traits.map((t) => D.traits[t]?.name || t).join(', ') : ''}</div>` : ''}</div>`;
+    }).join('') + '</div>';
+  } else if (tab === 'race') {
+    body = '<div class="dexlist">' + races.map((r) => {
+      const on = raceSeen.has(r), tiers = D.config.raceBonus?.[r] || [], got = partIds.filter((i) => D.parts[i].race === r && seenP[i]).length, all = partIds.filter((i) => D.parts[i].race === r).length;
+      return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? RACE_NAMES[r] : '???'}</b> <span class="dim">${on ? `${D.enemies.races[r]?.rank || ''}랭크 · 파츠 ${got}/${all}` : ''}</span>${on ? tiers.map((b) => `<div class="dim dexs">${b.at}개: ${b.text}</div>`).join('') : ''}</div>`;
+    }).join('') + '</div>';
+  } else {
+    body = '<div class="dexlist">' + traitIds.map((t) => { const on = traitSeen.has(t); return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? D.traits[t].name : '???'}</b>${on ? `<div class="dim dexs">${traitDesc(t)}</div>` : ''}</div>`; }).join('') + '</div>';
+  }
+  return `<b>📖 도감</b> <span class="dim">만나거나 얻은 것만 채워져요 · 판이 바뀌어도 남아요</span><div class="dextabs">${tabs}</div><div class="dexbody">${body}</div><div class="row"><button data-act="dex-close">닫기</button></div>`;
+}
+function showDex() {
+  document.getElementById('codebox')?.remove();
+  noteSeenBody();
+  const el = document.createElement('div'); el.id = 'codebox';
+  el.innerHTML = `<div class="codebox-in dex">${dexHtml()}</div>`;
+  document.body.appendChild(el);
 }
 function showMetaBox() {
   document.getElementById('codebox')?.remove();
@@ -1802,6 +1867,7 @@ function renderHeader() {
     <div class="hbtns hmenu">
       <button data-act="to-title">🏠 시작 화면</button>
       <button data-act="toggle-body">${S.bodyOpen ? '장비창 닫기' : '장비창 열기'}</button>
+      <button data-act="dex-open">📖 도감</button>
       <button data-act="tuning">수치 조절</button>
       <button data-act="restart">처음부터</button>
       <button data-act="savenow">저장</button>
@@ -1964,6 +2030,7 @@ function bodyConfirmHtml() {
 function renderBody() {
   const panel = $('#body');
   panel.classList.toggle('closed', !S.bodyOpen);
+  noteSeenBody();
   if (!S.bodyOpen) { panel.innerHTML = ''; const r0 = document.getElementById('racefx'); if (r0) r0.innerHTML = ''; return; }
   const p = profile();
   const B = S.body;
@@ -2702,6 +2769,9 @@ function bindEvents() {
         'code-import': () => showCodeBox('import'),
         'view-toggle': () => { if (S.held && !S.view) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.view = !S.view; renderBody(); },
         'meta-open': showMetaBox,
+        'dex-open': () => { S.menuOpen = false; renderHeader(); showDex(); },
+        'dex-tab': () => { S.dexTab = actEl.dataset.tab; const b = document.querySelector('#codebox .dex'); if (b) { const top = b.scrollTop; b.innerHTML = dexHtml(); b.scrollTop = top; } },
+        'dex-close': () => document.getElementById('codebox')?.remove(),
         'unlock-race': () => unlockRace(actEl.dataset.race),
         'test-points': () => { meta.points += 50; saveMeta(); refreshUnlockBox(); },
         'to-title': () => {
