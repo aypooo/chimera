@@ -1617,10 +1617,14 @@ function dexHtml() {
       const ids = partIds.filter((i) => (D.parts[i].race || 'neutral') === r).sort((a, b) => ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[a].slot) - ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[b].slot));
       if (!ids.length) continue;
       const got = ids.filter((i) => seenP[i]).length;
-      body += `<div class="dexsec"><b>${r === 'neutral' ? '공용' : RACE_NAMES[r]}</b> <span class="dim">${got}/${ids.length}</span></div><div class="dexgrid">` + ids.map((i) => {
+      body += `<div class="dexsec"><b>${r === 'neutral' ? '공용' : RACE_NAMES[r]}</b> <span class="dim">${got}/${ids.length}</span></div><div class="dexgrid dexparts">` + ids.map((i) => {
         const d = D.parts[i], on = !!seenP[i];
         const st = on ? Object.entries(d.stats || {}).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k]}${v > 0 ? '+' : ''}${v}`).join(' ') : '';
-        return `<div class="dexcard${on ? '' : ' unseen'}" title="${on ? `${d.name} · ${SLOTN[d.slot] || d.slot}${st ? ' · ' + st : ''}` : '아직 못 만났어요'}"><span class="dexart">${artSvg(D, i, 0, 'dexsvg', 'fit')}</span><span class="dexn">${on ? d.name : '???'}</span><span class="dim dexs">${on ? `${SLOTN[d.slot] || ''}${st ? ' ' + st : ''}` : ''}</span></div>`;
+        const sk = on && d.skill ? `<span class="dexsk">${d.skill.name} · ${d.skill.type === 'magic' ? '마법' : '물리'} ${Math.round(d.skill.power * 100)}%${d.skill.hits > 1 ? `×${d.skill.hits}` : ''} · ${Math.round(d.skill.cd * 10) / 10}초 · ${skBase(d.skill)}</span>` : '';
+        const trs = on ? [...new Set(defTraits(D, i))].filter((t) => D.traits[t]) : [];
+        const tr = trs.length ? `<span class="dextr">${trs.map((t) => D.traits[t].name).join(' · ')}</span>` : '';
+        const tip = on ? [`${d.name} · ${SLOTN[d.slot] || d.slot}${st ? ' · ' + st : ''}`, d.skill ? `스킬 ${d.skill.name}` : '', ...trs.map((t) => `${D.traits[t].name}: ${traitDesc(t)}`)].filter(Boolean).join('\n').replace(/"/g, '') : '아직 못 만났어요';
+        return `<div class="dexcard${on ? '' : ' unseen'}" title="${tip}"><span class="dexart">${artSvg(D, i, 0, 'dexsvg', 'fit')}</span><span class="dexn">${on ? d.name : '???'}</span><span class="dim dexs">${on ? `${SLOTN[d.slot] || ''}${st ? ' ' + st : ''}` : ''}</span>${sk}${tr}</div>`;
       }).join('') + '</div>';
     }
   } else if (tab === 'enemy') {

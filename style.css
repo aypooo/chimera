@@ -841,3 +841,6 @@ div.vslot.vgridbtn { cursor: pointer; }
 .dexhead { position: sticky; top: -14px; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: -14px -14px 6px; padding: 10px 14px 6px; background: var(--panel, #1b1418); border-bottom: 1px solid #3a2a34; }
 .dexclose { min-height: 0; padding: 4px 12px; font-size: 13px; }
 .dexsub { font-size: 11px; margin-bottom: 2px; }
+.dexgrid.dexparts { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.dexsk { font-size: 10px; line-height: 1.25; color: #e8c89a; }
+.dextr { font-size: 10px; line-height: 1.25; color: #9ad0e0; }
