@@ -1584,17 +1584,35 @@ function dexData() {
   for (const id of Object.keys(seenE)) { const u = D.enemies.units[id]; if (!u) continue; raceSeen.add(u.race); for (const t of u.traits || []) traitSeen.add(t); }
   return { seenP, seenE, traitSeen, raceSeen };
 }
+
+// 도감의 "방법" 탭: 규칙은 설정값에서 읽어 와서 바뀌어도 문구가 어긋나지 않게 한다
+function guideHtml() {
+  const C = D.config, sb = C.sizeBonus, og = C.overgrowth, sm = C.smallBonus, sf = C.structFlaw, J = C.joint, FU = C.fleshUpgrade?.costs || [];
+  const heavy = (sb.heavyBands || []).map(([n, v], i, a) => `${n}${a[i + 1] ? `~${a[i + 1][0] - 1}` : '~12'}칸 ${Math.round(v * 100)}%`).join(' · ');
+  const sec = (t, items) => `<div class="dexrow"><b>${t}</b><ul class="gdlist">${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
+  return '<div class="dexlist">' + [
+    sec('한 판의 흐름', [`${C.floorCount}층을 차례로 올라가요. 한 층은 전투 ${C.floor.steps.filter((x) => x === 'fight').length}번과 보스 한 번이에요.`, `전투 사이에 성소·제물 같은 이벤트가 ${C.floor.events.min}~${C.floor.events.max}번 끼어들어요(다음 칸이 전투인지 이벤트인지는 도착하기 전까지 몰라요).`, '문(갈림길) 카드마다 만날 적과 환경이 달라요.', `층을 깨면 체력이 ${Math.round((C.floorClearHealPct ?? 1) * 100)}% 회복돼요(시작 종족 특성으로 달라질 수 있어요).`]),
+    sec('몸 만들기', ['몸통에 파츠를 붙여 캐릭터를 만들어요. 파츠의 <b>접합부(🟧 칸)</b>가 몸통에 변으로 직접 닿아야 작동해요. 닿지 않은 파츠는 몸에 있어도 꺼져 있어요.', '전투에서 이기면 전리품 카드 중 하나를 골라요. 카드를 누르면 손에 들고, 칸을 눌러 붙이거나 다른 파츠 위에 놓으면 맞바꿔요. 회전·반전은 아래 도구 줄(키보드 R·F)이에요.', '확정하기 전에는 마음대로 되돌릴 수 있어요. 확정하거나 문에 들어가면 몸에 붙지 않은 파츠는 사라져요.', '같은 종류의 파츠를 겹쳐 놓으면 흡수해서 강해져요(장기는 같은 장기 위에).']),
+    sec('싸움', ['스킬은 쿨타임(막대)이 차면 자동으로 나가요. 여러 스킬이 동시에 찼으면 찬 순서대로 하나씩 나가고, 한 스킬을 쓴 뒤 ' + (C.skillGap ?? 0.5) + '초 뒤에 다음 스킬이 나가요.', '명중과 회피가 따로 판정돼요. 치명타는 확률로 터져요.', '팔·머리 같은 파츠마다 스킬이 달려 있어요. 스킬 이름을 누르면 설명이 떠요.']),
+    sec('중계 관절', [`전투 보상 카드에 ${Math.round((J?.chance ?? 0) * 100)}% 확률로 중계 관절이 섞여요(1칸·2칸·3칸·4칸 모양).`, '관절의 접합부가 몸통에 닿으면 작동하고, 관절 끝의 포트(청록 구멍)에 다른 파츠의 접합부가 닿으면 그 파츠도 작동해요. 관절끼리는 이어지지 않아요.', '관절은 칸 수 −1만큼 건강을 줘요(1칸은 0).']),
+    sec('살점·단련', [`살점으로 몸 바깥의 점선 칸을 한 칸씩 이어 붙여 몸을 넓혀요. 살점으로 파츠를 강화할 수도 있어요(레벨당 ${FU.join('·')}개).`, `살점은 기본 ${C.meta.fleshCarryBase}개까지만 다음 방으로 들고 가요. 해금하면 더 들고 가요.`, '성소에서는 봉합(체력 회복)·살점·단련(파츠 레벨 +1) 중 하나를 골라요. 제물의 제단에서는 몸의 파츠를 바쳐 살점이나 체력을 얻어요.', '전리품을 안 고르면 확률로 살점을 얻어요.']),
+    sec('몸 크기 규칙', [`큰 파츠: 한 파츠가 5칸 이상이면 받는 피해가 늘어요(${heavy}).`, `비대화: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 ${og.cellsPerStack}칸마다 1단계. 민첩·정신이 깎이고 받는 피해가 늘어요. 파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요(파츠당 최대 ${og.levelCellCutMax}칸).`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, `구조적 결함: 작동하는 파츠(장기 제외)가 ${sf.max}개를 넘으면 내구·정신이 깎여요.`, '이름표를 누르면 지금 걸린 패널티와 보너스를 자세히 볼 수 있어요.']),
+    sec('종족 보너스와 시작 종족', ['같은 종족 파츠를 여러 개 달면 종족 보너스가 켜져요(단계는 종족마다 달라요). 장비창 왼쪽에 종족별 단계가 비쳐요.', '시작 종족마다 특성이 하나씩 있어요: ' + ['human', 'goblin', 'orc', 'skeleton'].map((r) => `${RACE_NAMES[r]} — ${bloodlineLines(D, r).join(' / ')}`).join(' · ')]),
+    sec('보관함·해금', ['보관함에는 파츠를 모양 그대로 여러 개 보관할 수 있고, 층이 지나면 사라져요. 필요한 파츠를 다음 전투 뒤에 쓰려고 맡겨 두는 용도예요.', '업적과 도달한 층, 이긴 전투로 포인트를 모아 시작 종족과 보관 칸을 해금해요(시작 화면의 🔓 해금 버튼).', '이 도감에는 만나거나 얻은 것이 판이 바뀌어도 남아요.']),
+  ].join('') + '</div>';
+}
 function dexHtml() {
-  const tab = S.dexTab || 'part', { seenP, seenE, traitSeen, raceSeen } = dexData();
+  const tab = S.dexTab || 'guide', { seenP, seenE, traitSeen, raceSeen } = dexData();
   const SLOTN = { arm: '팔', leg: '다리', head: '머리', torso: '몸통', organ: '장기', wing: '날개', tail: '꼬리', joint: '관절' };
   const partIds = Object.keys(D.parts), enemyIds = Object.keys(D.enemies.units);
   const races = Object.keys(RACE_NAMES).filter((r) => r !== 'neutral' && partIds.some((i) => D.parts[i].race === r) || enemyIds.some((i) => D.enemies.units[i].race === r));
   const traitIds = Object.keys(D.traits);
   const cnt = { part: [Object.keys(seenP).filter((i) => D.parts[i]).length, partIds.length], enemy: [Object.keys(seenE).filter((i) => D.enemies.units[i]).length, enemyIds.length], race: [raceSeen.size, races.length], trait: [traitSeen.size, traitIds.length] };
-  const names = { part: '파츠', enemy: '적', race: '종족', trait: '특성' };
-  const tabs = Object.keys(names).map((k) => `<button data-act="dex-tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${names[k]} ${cnt[k][0]}/${cnt[k][1]}</button>`).join('');
+  const names = { guide: '방법', part: '파츠', enemy: '적', race: '종족', trait: '특성' };
+  const tabs = Object.keys(names).map((k) => `<button data-act="dex-tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${names[k]}${cnt[k] ? ` ${cnt[k][0]}/${cnt[k][1]}` : ''}</button>`).join('');
   let body = '';
-  if (tab === 'part') {
+  if (tab === 'guide') body = guideHtml();
+  else if (tab === 'part') {
     for (const r of [...races, 'neutral']) {
       const ids = partIds.filter((i) => (D.parts[i].race || 'neutral') === r).sort((a, b) => ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[a].slot) - ['head', 'torso', 'arm', 'leg', 'wing', 'tail', 'organ', 'joint'].indexOf(D.parts[b].slot));
       if (!ids.length) continue;
