@@ -2120,12 +2120,12 @@ function infoBarHtml(p) {
     const on = tiers.filter((b) => b.on).length;
     return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="누르면 종족 보너스 단계를 보여 줘요"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}${on ? ` ✔${on}` : ''}</span>`;
   }).join('');
-  return { top: `<div class="infobar">${penaltyRow(p)}<div class="irow"><span class="dim">종족 시너지</span>${synChips || '<span class="dim">없음</span>'}</div></div>`,
+  return { top: `<div class="infobar"><div class="toprow">${penaltyRow(p)}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div><div class="irow"><span class="dim">종족 시너지</span>${synChips || '<span class="dim">없음</span>'}</div></div>`,
     stats: `<div class="infobar statblock">
     ${bloodlineCardHtml(p)}
     <div class="irow">${stat}</div>
     <div class="irow"><span class="dim">특성</span>${traits || '<span class="dim">없음</span>'}</div>
-    <div class="irow"><span class="dim">스킬</span>${skills || '<span class="dim">없음 (팔이나 머리를 다세요)</span>'}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div>
+    <div class="irow"><span class="dim">스킬</span>${skills || '<span class="dim">없음 (팔이나 머리를 다세요)</span>'}</div>
   </div>` };
 }
 

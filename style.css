@@ -844,3 +844,6 @@ div.vslot.vgridbtn { cursor: pointer; }
 .dexgrid.dexparts { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .dexsk { font-size: 10px; line-height: 1.25; color: #e8c89a; }
 .dextr { font-size: 10px; line-height: 1.25; color: #9ad0e0; }
+.toprow { display: flex; align-items: flex-start; gap: 6px; }
+.toprow .penrow { flex: 1; min-width: 0; }
+.toprow .viewbtn { flex: none; margin-left: auto; white-space: nowrap; }
