@@ -838,3 +838,6 @@ div.vslot.vgridbtn { cursor: pointer; }
 .dexrow { background: #241e28; border: 1px solid #3a3045; border-radius: 8px; padding: 5px 8px; font-size: 12px; }
 .gdlist { margin: 4px 0 0; padding-left: 16px; line-height: 1.45; color: #c9c0d0; }
 .gdlist li { margin-bottom: 3px; }
+.dexhead { position: sticky; top: -14px; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: -14px -14px 6px; padding: 10px 14px 6px; background: var(--panel, #1b1418); border-bottom: 1px solid #3a2a34; }
+.dexclose { min-height: 0; padding: 4px 12px; font-size: 13px; }
+.dexsub { font-size: 11px; margin-bottom: 2px; }

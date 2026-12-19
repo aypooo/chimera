@@ -1637,7 +1637,7 @@ function dexHtml() {
   } else {
     body = '<div class="dexlist">' + traitIds.map((t) => { const on = traitSeen.has(t); return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? D.traits[t].name : '???'}</b>${on ? `<div class="dim dexs">${traitDesc(t)}</div>` : ''}</div>`; }).join('') + '</div>';
   }
-  return `<b>📖 도감</b> <span class="dim">만나거나 얻은 것만 채워져요 · 판이 바뀌어도 남아요</span><div class="dextabs">${tabs}</div><div class="dexbody">${body}</div><div class="row"><button data-act="dex-close">닫기</button></div>`;
+  return `<div class="dexhead"><b>📖 도감</b><button data-act="dex-close" class="dexclose">✕ 닫기</button></div><div class="dim dexsub">만나거나 얻은 것만 채워져요 · 판이 바뀌어도 남아요</div><div class="dextabs">${tabs}</div><div class="dexbody">${body}</div>`;
 }
 function showDex() {
   document.getElementById('codebox')?.remove();
