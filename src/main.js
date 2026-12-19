@@ -1104,7 +1104,8 @@ const swapTarget = () => (S.held && isOrgan(D, S.held) ? q$('[data-grid=body] [d
 const TUTORIALS = {
   guide: { title: '기본 배우기', steps: [
     { target: () => q$('#header'), info: true, text: '맨 위는 <b>체력</b>과 이번 층의 <b>진행 줄</b>이에요. ⚔ 전투, ⛩ 제단, 👑 보스가 차례로 이어져요.' },
-    { target: () => q$('#body .topinfo'), info: true, text: '이건 내 <b>능력치</b>예요. 숫자를 누르면 설명이 떠요.' },
+    { target: () => q$('#body .topinfo'), info: true, text: '여기에는 지금 걸린 <b>패널티</b>와 <b>종족 시너지</b> 이름이 떠요. 이름을 누르면 설명이 나와요. 오른쪽 위 <b>격자 가리기</b>는 몸 그림만 크게 볼 때 써요.' },
+    { target: () => q$('#body .statrow'), info: true, text: '이건 내 <b>능력치와 스킬</b>이에요(장비창 아래쪽). 숫자나 이름을 누르면 설명이 떠요.' },
     { target: () => q$('[data-grid=body]'), info: true, text: '이건 <b>장비창</b>이에요. 몸통에 파츠를 붙여 캐릭터를 만들어요. 몸통에 <b>직접 닿은</b> 파츠만 작동해요.' },
     { target: () => q$('.doors'), info: true, text: '이건 <b>갈림길</b>이에요. 카드마다 만날 적과 환경이 달라요.' },
     { target: () => q$('.doors'), text: '문을 하나 눌러 <b>전투</b>를 시작해 보세요. (연습이라 적이 약해요)', done: () => S.phase === 'battle' },
@@ -1157,7 +1158,9 @@ function checkTutorial() { renderTutorial(); }
 function endTutorial() {
   if (!tut) return;
   const st = tutState(); st.seen[tut.id] = true; saveTut(st);
+  const replay = !!tut.replay;
   tut = null;
+  if (S.tutRun && replay) { showTitle(); newRun(); renderTutorial(); return; } // 다시 보기는 연습 런을 버리고 시작 화면으로
   if (S.tutRun) { newRun(); return; } // 연습 런은 버리고 새로 시작
   renderTutorial();
 }
@@ -1598,7 +1601,7 @@ function guideHtml() {
     sec('살점·단련', [`살점으로 몸 바깥의 점선 칸을 한 칸씩 이어 붙여 몸을 넓혀요. 살점으로 파츠를 강화할 수도 있어요(레벨당 ${FU.join('·')}개).`, `살점은 기본 ${C.meta.fleshCarryBase}개까지만 다음 방으로 들고 가요. 해금하면 더 들고 가요.`, '성소에서는 봉합(체력 회복)·살점·단련(파츠 레벨 +1) 중 하나를 골라요. 제물의 제단에서는 몸의 파츠를 바쳐 살점이나 체력을 얻어요.', '전리품을 안 고르면 확률로 살점을 얻어요.']),
     sec('몸 크기 규칙', [`큰 파츠: 한 파츠가 5칸 이상이면 받는 피해가 늘어요(${heavy}).`, `비대화: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 ${og.cellsPerStack}칸마다 1단계. 민첩·정신이 깎이고 받는 피해가 늘어요. 파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요(파츠당 최대 ${og.levelCellCutMax}칸).`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, `구조적 결함: 작동하는 파츠(장기 제외)가 ${sf.max}개를 넘으면 내구·정신이 깎여요.`, '이름표를 누르면 지금 걸린 패널티와 보너스를 자세히 볼 수 있어요.']),
     sec('종족 보너스와 시작 종족', ['같은 종족 파츠를 여러 개 달면 종족 보너스가 켜져요(단계는 종족마다 달라요). 장비창 왼쪽에 종족별 단계가 비쳐요.', '시작 종족마다 특성이 하나씩 있어요: ' + ['human', 'goblin', 'orc', 'skeleton'].map((r) => `${RACE_NAMES[r]} — ${bloodlineLines(D, r).join(' / ')}`).join(' · ')]),
-    sec('보관함·해금', ['보관함에는 파츠를 모양 그대로 여러 개 보관할 수 있고, 층이 지나면 사라져요. 필요한 파츠를 다음 전투 뒤에 쓰려고 맡겨 두는 용도예요.', '업적과 도달한 층, 이긴 전투로 포인트를 모아 시작 종족과 보관 칸을 해금해요(시작 화면의 🔓 해금 버튼).', '이 도감에는 만나거나 얻은 것이 판이 바뀌어도 남아요.']),
+    sec('보관함·해금', ['보관함에는 파츠를 모양 그대로 여러 개 보관할 수 있고, 층이 지나면 사라져요. 필요한 파츠를 다음 전투 뒤에 쓰려고 맡겨 두는 용도예요.', '업적과 도달한 층, 이긴 전투로 포인트를 모아 시작 종족과 보관 칸을 해금해요(시작 화면의 🔓 해금 버튼).', '이 도감에는 만나거나 얻은 것이 판이 바뀌어도 남아요.', '처음부터 다시 배우고 싶으면 시작 화면의 📘 튜토리얼 다시 보기를 눌러요(저장한 판은 그대로예요).']),
   ].join('') + '</div>';
 }
 function dexHtml() {
@@ -1762,7 +1765,8 @@ function pickStartRace(r) {
   document.getElementById('title')?.remove();
   startRace = 'human'; unlockedRace = 'human';
   curRace = r;
-  if (r === 'human' && !tutState().skip) { startGuide(); S.race = 'human'; return; }
+  const ts = tutState();
+  if (!ts.skip && (r === 'human' || !ts.seen.guide)) { curRace = 'human'; startGuide(); S.race = 'human'; curRace = r; return; } // 연습 런은 인간으로, 끝나면 고른 종족으로 새로 시작
   newRun(r);
 }
 function showTitle() {
@@ -1783,6 +1787,7 @@ function showTitle() {
       ${sv ? `<button class="big" data-act="title-continue">이어하기<small>${saveSummary(sv)}</small></button>` : ''}
       <button class="${sv ? '' : 'big'}" data-act="title-start">${sv ? '새로 시작' : '시작'}</button>
       <button class="small" data-act="title-skip">${st.skip ? '☑' : '☐'} 튜토리얼 생략</button>
+      <button class="small" data-act="tut-replay">📘 튜토리얼 다시 보기</button>
     </div>
     <div class="title-btns"><button class="small" data-act="bgm-toggle">${bgmLabel()}</button><button class="small" data-act="bgm-down">볼륨 −</button><button class="small" data-act="bgm-up">볼륨 +</button></div>
     <div class="dim build-ver">${buildLabel()}</div>
@@ -2790,6 +2795,7 @@ function bindEvents() {
         'title-continue': () => { const d = readSave(); document.getElementById('title')?.remove(); if (d) applySave(d); else newRun(); },
         'code-import': () => showCodeBox('import'),
         'view-toggle': () => { if (S.held && !S.view) { toast('손에 든 파츠를 먼저 놓으세요'); return; } S.view = !S.view; renderBody(); },
+        'tut-replay': () => { const t = tutState(); t.skip = false; saveTut(t); document.getElementById('title')?.remove(); const keep = curRace; curRace = 'human'; startGuide(); S.race = 'human'; curRace = keep; tut.replay = true; }, // 저장은 건드리지 않고, 끝나면 시작 화면으로 돌아간다
         'meta-open': showMetaBox,
         'dex-open': () => { S.menuOpen = false; renderHeader(); showDex(); },
         'dex-tab': () => { S.dexTab = actEl.dataset.tab; const b = document.querySelector('#codebox .dex'); if (b) { const top = b.scrollTop; b.innerHTML = dexHtml(); b.scrollTop = top; } },
