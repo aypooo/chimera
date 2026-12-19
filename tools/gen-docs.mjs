@@ -47,7 +47,7 @@ const skillText = (s) => s ? `${s.name} (${s.type === 'magic' ? '마법' : s.typ
   for (const [id, p] of parts) (byRace[p.race || '-'] ??= []).push([id, p]);
   for (const [race, list] of Object.entries(byRace)) {
     s += `\n## ${raceName(race)} (${list.length})\n\n` + tbl(['id', '이름', '부위', '크기', '등급', '랭크', '핵심', '능력치', '특성', '스킬'],
-      list.map(([id, p]) => [id, p.name, SLOT[p.slot] || p.slot, p.shape ? `${p.shape.length}칸(꺾임)` : (p.size || []).join('×'), GRADE[p.grade] || p.grade, p.rank, p.core ? '●' : '', stats(p.stats), (p.traits || []).map(traitName).join(', '), skillText(p.skill)]));
+      list.map(([id, p]) => [id, p.name, SLOT[p.slot] || p.slot, p.shape ? `${p.shape.join('').replace(/\./g, '').length}칸(꺾임 ${p.shape[0].length}×${p.shape.length})` : (p.size || []).join('×'), GRADE[p.grade] || p.grade, p.rank, p.core ? '●' : '', stats(p.stats), (p.traits || []).map(traitName).join(', '), skillText(p.skill)]));
   }
   write('parts.md', s);
 }
