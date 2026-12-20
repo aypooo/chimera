@@ -7,11 +7,20 @@ import { partShape } from './body.js';
 import { organSprite, uiIcon, EMOJI_ICON } from './sprites.js';
 import { partPixelSvg } from './pixelparts.js';
 import { handSprite } from './handparts.js';
+import { HUMAN_PART_IMAGES } from './humanparts.js';
 export { uiIcon, EMOJI_ICON }; // main.js가 art.js에서 가져다 쓰도록 다시 내보냄
 
+// 값은 이미지 경로 문자열이거나 { src, box:[x,y,w,h](칸 100 단위, 칸 밖으로 나가도 됨), byRot:{회전(0~3):{src,box}} }.
 export const ART_IMAGES = {
-  // 예: human_arm: 'art/human_arm.png',
+  ...HUMAN_PART_IMAGES, // 인간 도트 파츠(12/20 시험 적용)
 };
+function imageFor(id, r, W, H) {
+  const e = ART_IMAGES[id];
+  if (!e) return null;
+  if (typeof e === 'string') return { src: e, box: [0, 0, W, H] };
+  const v = (e.byRot && e.byRot[r]) || e;
+  return { src: v.src, box: v.box || [0, 0, W, H] };
+}
 
 const INK = 'rgba(0,0,0,.55)';
 const SHADE = 'rgba(0,0,0,.18)';
@@ -1177,8 +1186,9 @@ export function artSvg(D, id, rot = 0, cls = 'art', fit = 'none') {
   const [VW, VH] = r % 2 ? [H, W] : [W, H];
   const tf = ['', `translate(${H} 0) rotate(90)`, `translate(${W} ${H}) rotate(180)`, `translate(0 ${W}) rotate(270)`][r];
   // 머리는 칸보다 작게(아래쪽 목에 붙게), 몸통은 칸보다 조금 크게 그린다(vectorInner·도트 그림에 이미 반영)
-  const sized = ART_IMAGES[id]
-    ? `<image href="${ART_IMAGES[id]}" width="${W}" height="${H}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`
+  const im = imageFor(id, r, W, H);
+  const sized = im
+    ? `<image href="${im.src}" x="${im.box[0]}" y="${im.box[1]}" width="${im.box[2]}" height="${im.box[3]}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`
     : PIXEL[id] && D.config.pixelArt !== false
       ? `<image href="${PIXEL[id]}" x="${-W * PAD}" y="${-H * PAD}" width="${W * (1 + 2 * PAD)}" height="${H * (1 + 2 * PAD)}" preserveAspectRatio="none" image-rendering="optimizeSpeed" style="image-rendering:pixelated"/>`
       : vectorInner(D, id, W, H);
