@@ -187,7 +187,7 @@ function fxBuildView(D, body, unit, opt) {
       for (const [cx2, cy2] of cells) { const ex = (cx2 + 0.5 - x0) * C, ey = (cy2 + 0.5 - y0) * C, d = Math.hypot(ex - pivot[0], ey - pivot[1]); if (d > fd) { fd = d; fx = ex; fy = ey; } }
       const ax = Math.abs(fx - pivot[0]) > Math.abs(fy - pivot[1]), ux = ax ? Math.sign(fx - pivot[0]) || 1 : 0, uy = ax ? 0 : Math.sign(fy - pivot[1]) || 1;
       const ext = Math.max(...cells.flatMap(([cx2, cy2]) => [0, 1].flatMap((a2) => [0, 1].map((b2) => ((cx2 + a2 - x0) * C - pivot[0]) * ux + ((cy2 + b2 - y0) * C - pivot[1]) * uy))));
-      if (ext >= C * 1.8) {
+      if (FX_JOINT && ext >= C * 1.8) {
         const jx = pivot[0] + ux * ext / 2, jy = pivot[1] + uy * ext / 2, nx = -uy, ny = ux, L = 1000, ov = 3;
         const poly = (pts) => `polygon(${pts.map((q2) => `${q2[0].toFixed(1)}px ${q2[1].toFixed(1)}px`).join(',')})`;
         const loClip = poly([[jx + nx * L, jy + ny * L], [jx - nx * L, jy - ny * L], [jx - nx * L + ux * L, jy - ny * L + uy * L], [jx + nx * L + ux * L, jy + ny * L + uy * L]]);
@@ -209,6 +209,8 @@ function fxBuildView(D, body, unit, opt) {
   v.skillParts = v.parts.filter((q) => q.skill && q.kind !== 'none');
   return v;
 }
+// 팔다리 가운데 관절 꺾임(두 마디). 12/20 사용자 요청으로 끔 — true로 바꾸면 다시 켜진다.
+const FX_JOINT = false;
 const fxViewOf = (u) => FX.views.find((v) => v.unit === u);
 const fxTargetView = (b, v) => (v.unit.side === 'player' ? fxViewOf(b.currentTarget?.() || b.enemies[0]) : fxViewOf(b.player));
 function fxPartOf(v, u, s) {
