@@ -2,7 +2,7 @@
 // 전투 계산(combat.js)은 건드리지 않고 skill·float 이벤트와 쿨타임 진행도만 읽는다. 연출 시간은 전투 시계(b.time)로 돌아서
 // 일시정지·배속(×1/×2/×4)에 그대로 따라간다. 연출 설계 근거와 시범은 tools/build-anim-demo.mjs(전투 연출 시범 페이지) 참고.
 import { partShape, rotOf, mainTorso, connectedSet, isBroken } from './body.js';
-import { artSvg } from './art.js';
+import { artSvg, sideMirror } from './art.js';
 import { raceBodyOf } from './combat.js';
 
 const fxClamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -142,7 +142,7 @@ function fxOrb(v, tv, q, color) {
 // ── 몸 그림(파츠를 노드로) ──
 function fxBuildView(D, body, unit, opt) {
   const C = FX.cell, live = connectedSet(D, body), tor = mainTorso(D, body);
-  let items = body.parts.filter((p) => live.has(p)).map((p) => { const sh = partShape(D, p.id, rotOf(p)); return { p, vr: rotOf(p), sh, cells: sh.cells.map(([dx, dy]) => [p.x + dx, p.y + dy]) }; });
+  let items = body.parts.filter((p) => live.has(p)).map((p) => { const sh = partShape(D, p.id, rotOf(p)); return { p, vr: sideMirror(D, body, p, rotOf(p)), sh, cells: sh.cells.map(([dx, dy]) => [p.x + dx, p.y + dy]) }; });
   // 서는 방향: 다리가 몸통 아래에 있으면 그대로, 아래엔 없고 옆(오른쪽·왼쪽)이나 위에 붙었으면 그 다리가 바닥으로 가도록 몸 전체를 90°씩 돌린다
   const tI = items.find((i) => i.p === tor), tc = [tI.cells.reduce((a, c) => a + c[0] + 0.5, 0) / tI.cells.length, tI.cells.reduce((a, c) => a + c[1] + 0.5, 0) / tI.cells.length];
   const dirOf = (i) => { const cx = i.cells.reduce((a, c) => a + c[0] + 0.5, 0) / i.cells.length - tc[0], cy = i.cells.reduce((a, c) => a + c[1] + 0.5, 0) / i.cells.length - tc[1]; return Math.abs(cy) >= Math.abs(cx) ? (cy >= 0 ? 'b' : 't') : (cx > 0 ? 'r' : 'l'); };

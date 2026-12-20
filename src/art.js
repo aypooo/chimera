@@ -3,7 +3,7 @@
 // - 나중에 PNG로 바꾸려면 ART_IMAGES에 { 파츠id: '이미지 경로' }만 넣으면 된다(회전 전 기준 방향으로 그린 그림).
 // - 좌표계: 칸 하나 = 100. 팔·다리는 붙는 쪽(어깨·엉덩이)이 위, 끝(손·발)이 아래인 세로 방향이 기준.
 //   꺾인 모양 파츠는 root 칸에서 시작해 칸 중심을 따라 이어지는 관절 사슬로 그린다.
-import { partShape } from './body.js';
+import { partShape, mainTorso, partSize } from './body.js';
 import { organSprite, uiIcon, EMOJI_ICON } from './sprites.js';
 import { partPixelSvg } from './pixelparts.js';
 import { handSprite } from './handparts.js';
@@ -14,6 +14,15 @@ export { uiIcon, EMOJI_ICON }; // main.js가 art.js에서 가져다 쓰도록 �
 export const ART_IMAGES = {
   ...HUMAN_PART_IMAGES, // 인간 도트 파츠(12/20 시험 적용)
 };
+// 같은 그림을 양쪽에 쓰는 파츠(mirrorRight)는 몸통 가운데보다 오른쪽에 놓였을 때 좌우 반전 비트(4)를 더한다. 저장된 판에도 적용되도록 그릴 때 정한다.
+export function sideMirror(D, body, p, rot) {
+  const e = ART_IMAGES[p.id];
+  if (!e || typeof e === 'string' || !e.mirrorRight || !body) return rot;
+  const tor = mainTorso(D, body);
+  if (!tor || !body.parts.includes(p)) return rot;
+  const [tw] = partSize(D, tor), [pw] = partSize(D, p);
+  return p.x + pw / 2 > tor.x + tw / 2 ? rot ^ 4 : rot;
+}
 function imageFor(id, r, W, H) {
   const e = ART_IMAGES[id];
   if (!e) return null;

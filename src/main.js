@@ -10,7 +10,7 @@ import {
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
 import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance } from './map.js';
-import { artSvg, bakePixelArt, envIcon } from './art.js';
+import { artSvg, bakePixelArt, envIcon, sideMirror } from './art.js';
 import { mountBattleFx, battleFxEvent, updateBattleFx, envBackdrop } from './battlefx.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
 
@@ -1916,7 +1916,7 @@ function partShort(p) {
 
 // 그림 방향 = 파츠 방향
 function visualRot(g, q, shp) {
-  return rotOf(q); // 연결점(어깨·엉덩이)이 그림의 붙는 쪽과 같다
+  return sideMirror(D, S.body, q, rotOf(q)); // 연결점(어깨·엉덩이)이 그림의 붙는 쪽과 같다. 한 그림을 양쪽에 쓰는 파츠는 오른쪽에서 반전
 }
 
 // 한 판(몸 또는 임시 칸)을 그린다
