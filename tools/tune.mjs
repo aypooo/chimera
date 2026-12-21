@@ -483,6 +483,10 @@ export function tuneAll() {
     if (n === 3) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 4]; log.push(`3칸→4칸: ${id}`); }
   }
   for (const id of ['harpy_talon', 'spider_foreleg', 'minotaur_axe_arm', 'warlord_arm', 'wolf_claw', 'ghoul_claw']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/17 등급 기준으로 잘못 늘렸던 랭크 C·D 파츠는 3칸 직선으로 되돌림
+  // ---- 12/21 짐승형·곤충형(+하피·코카트리스) 3칸 팔·다리를 ㄱ자 3칸(목록 3-2)으로: 팔은 어깨(접합부)에서 옆으로 한 칸 나가 꺾여 내려가고, 다리는 위에서 내려와 아래에서 발 쪽으로 한 칸 꺾인다. 능력치·스킬·칸 수는 그대로.
+  for (const id of ['wolf_claw', 'gnoll_arm', 'ratman_arm', 'griffin_arm', 'minotaur_axe_arm', 'spider_foreleg', 'scorpion_arm', 'cockatrice_arm']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
+  for (const id of ['gnoll_leg', 'griffin_leg', 'minotaur_leg', 'spider_shortleg', 'scorpion_leg', 'cockatrice_leg', 'harpy_talon']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['X.', 'XX']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
+  for (const id of ['dryad_arm', 'dryad_leg', 'beholder_arm', 'treant_leg']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/21 식물·촉수 팔다리는 직선 유지(목록에 ㄱ자 3-2가 생기면서 원래 꺾여 있던 모양이 되살아나는 걸 막는다)
   // ---- 12/17 파츠 모양 통일: 팔·다리·꼬리·날개를 data/shapes.json 목록(3칸 1종·4칸 5종·5칸 6종·6칸 이상 8종, 정·역 포함)의 모양으로 맞춘다. 칸 수는 그대로(능력치·무게 불변).
   // 목록과 이미 같은 모양이면 그대로 두고 번호(shapeId)만 붙인다. 아니면 같은 칸 수 중 접합부를 겹쳤을 때 겹치는 칸이 가장 많은 것(같으면 칸 영역이 작은 것, 그래도 같으면 번호가 앞선 것)으로 바꾼다. 목록에 없는 칸 수(2칸·8칸)는 그대로 둔다.
   {

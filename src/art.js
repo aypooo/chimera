@@ -1109,8 +1109,17 @@ function pickRamp(lab) {
   }
   return best;
 }
+// ㄱ자 3칸 팔·다리(목록 3-2): 곧은 팔다리 그림을 칸에 늘리지 않고, 접합부 칸(몸통에 붙는 끝단)에서 시작해 반대쪽 끝으로 이어지는 관절 사슬로 그린다.
+// 뿌리(몸통 쪽)가 굵은 잘린 단면이고 끝으로 갈수록 가늘어져 발톱·발이 된다. 곤충·전갈은 껍질 마디.
+function lShapeLimb(D, id) {
+  const d = D.parts[id];
+  if (!d || d.shapeId !== '3-2' || !['arm', 'leg'].includes(d.slot)) return null;
+  const sh = partShape(D, id, 0);
+  const a = sh.attach?.[0] ?? sh.cells[0]; // partShape의 attach는 칸 목록([[x,y]])
+  return chain(D, id, { root: [a[0], a[1]], width: 30, chitin: d.race === 'insect' || d.race === 'scorpion' });
+}
 function vectorInner(D, id, W, H) {
-  const inner = ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H);
+  const inner = lShapeLimb(D, id) ?? (ART[id] ? ART[id](W, H, D) : fallback(D, id, W, H));
   const slot = D.parts[id].slot;
   return slot === 'head' ? `<g transform="translate(${W * 0.03} ${H * 0.04}) scale(0.94)">${inner}</g>`
     : inner;
