@@ -796,7 +796,9 @@ export function createRaceBody(D, race, opts = {}) {
   open();
   const tcx = T.x + tw / 2;
   const legDx = tw >= 4 ? tw / 4 : 0.6;
+  const layoutIdsEarly = new Set((D.config.startLayout?.[race] || []).map((e) => e[0]));
   const place = (id, anchor, side) => {
+    if (layoutIdsEarly.has(id)) return null; // startLayout이 이미 놓은 파츠
     const p = makePart(id);
     const base = D.parts[id];
     const sz0 = partSize(D, p);
@@ -828,6 +830,18 @@ export function createRaceBody(D, race, opts = {}) {
     p.rot = best.rot; placePart(D, body, p, best.x, best.y);
     return p;
   };
+  // 시작 배치를 데이터로 정한 종족(config.startLayout): [파츠 id, 몸통 기준 dx, dy, rot] — 안 맞으면 자동 배치로 되돌린다
+  const layout = D.config.startLayout?.[race] || null;
+  const placeAt = (id, dx, dy, rot) => {
+    const p = makePart(id); p.rot = rot;
+    const x = T.x + dx, y = T.y + dy;
+    if (!canPlace(D, body, p, x, y)) return null;
+    placePart(D, body, p, x, y);
+    if (!connectedSet(D, body).has(p)) { removePart(body, p); return null; }
+    return p;
+  };
+  const layoutIds = new Set((layout || []).map((e) => e[0]));
+  if (layout) for (const [id, dx, dy, rot] of layout) if (!placeAt(id, dx, dy, rot)) layout.failed = true;
   const head = (D.config.noStartHeads || []).includes(race) ? null : pickId('head');
   const [hw, hh] = head ? partSize(D, makePart(head)) : [2, 2];
   const placed = {};

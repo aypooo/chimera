@@ -1780,5 +1780,45 @@
       4
     ],
     "_comment": "12/16: 살점으로 파츠 강화. 1→2는 1개, 2→3·3→4는 2개, 4→5·5→6은 3개, 6→7은 4개(그 이상도 4개)"
+  },
+  "startLayout": {
+    "insect": [
+      [
+        "spider_foreleg",
+        -2,
+        -1,
+        4
+      ],
+      [
+        "spider_foreleg",
+        2,
+        -1,
+        0
+      ],
+      [
+        "spider_shortleg",
+        -2,
+        1,
+        4
+      ],
+      [
+        "spider_shortleg",
+        2,
+        1,
+        0
+      ],
+      [
+        "matriarch_leg",
+        -2,
+        2,
+        4
+      ],
+      [
+        "matriarch_leg",
+        2,
+        2,
+        0
+      ]
+    ]
   }
 }

@@ -492,6 +492,12 @@ export function tuneAll() {
   { const d = parts.spider_foreleg; if (d) { delete d.rectSize; d.shape = ['.X', 'XX']; d.size = [2, 2]; d.attach = [0, 1, 'left']; } } // 앞다리 ㄴ자 3칸(사용자 확인: 앞다리는 3칸. 몸통 옆에서 바깥으로 한 칸 간 뒤 위로 한 칸)
   { const d = parts.spider_shortleg; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'left']; } } // 뒷다리 ㄱ자 3칸(바깥으로 두 칸 갔다 아래로 한 칸)
   { const d = parts.matriarch_leg; if (d) { delete d.rectSize; d.shape = ['X.', 'XX', '.X', '.X']; d.size = [2, 4]; d.attach = [0, 0, 'left']; } } // 여왕 다리 계단 5칸(한 칸 내려가 바깥으로 꺾이고 두 칸 더 내려감)
+  // 12/21 거미(곤충) 시작 배치: 사용자 사진대로 앞다리·뒷다리·여왕 다리가 모두 몸통 좌우 옆에서 바깥으로 뻗는다(몸통 줄 기준: 윗줄 앞다리, 가운뎃줄 뒷다리, 맨 아랫줄 여왕 다리). [파츠, 몸통 왼쪽 위 기준 dx, dy, 회전] — 왼쪽은 좌우 반전(회전 4).
+  cfg.startLayout = { insect: [
+    ['spider_foreleg', -2, -1, 4], ['spider_foreleg', 2, -1, 0],
+    ['spider_shortleg', -2, 1, 4], ['spider_shortleg', 2, 1, 0],
+    ['matriarch_leg', -2, 2, 4], ['matriarch_leg', 2, 2, 0],
+  ] };
   for (const id of ['dryad_arm', 'dryad_leg', 'beholder_arm', 'treant_leg']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/21 식물·촉수 팔다리는 직선 유지(목록에 ㄱ자 3-2가 생기면서 원래 꺾여 있던 모양이 되살아나는 걸 막는다)
   // ---- 12/17 파츠 모양 통일: 팔·다리·꼬리·날개를 data/shapes.json 목록(3칸 1종·4칸 5종·5칸 6종·6칸 이상 8종, 정·역 포함)의 모양으로 맞춘다. 칸 수는 그대로(능력치·무게 불변).
   // 목록과 이미 같은 모양이면 그대로 두고 번호(shapeId)만 붙인다. 아니면 같은 칸 수 중 접합부를 겹쳤을 때 겹치는 칸이 가장 많은 것(같으면 칸 영역이 작은 것, 그래도 같으면 번호가 앞선 것)으로 바꾼다. 목록에 없는 칸 수(2칸·8칸)는 그대로 둔다.
