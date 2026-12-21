@@ -3311,7 +3311,7 @@
     "slot": "arm",
     "size": [
       2,
-      3
+      2
     ],
     "stats": {
       "agi": 3,
@@ -3336,7 +3336,7 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shapeId": "4-2",
+    "shapeId": "3-2",
     "_shape0": {
       "shape": [
         "XX",
@@ -3350,12 +3350,11 @@
     },
     "shape": [
       ".X",
-      ".X",
       "XX"
     ],
     "attach": [
       0,
-      2,
+      1,
       "left"
     ]
   },

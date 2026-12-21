@@ -487,9 +487,9 @@ export function tuneAll() {
   // ---- 12/21 짐승형·곤충형(+하피·코카트리스) 3칸 팔·다리를 ㄱ자 3칸(목록 3-2)으로: 팔은 어깨(접합부)에서 옆으로 한 칸 나가 꺾여 내려가고, 다리는 위에서 내려와 아래에서 발 쪽으로 한 칸 꺾인다. 능력치·스킬·칸 수는 그대로.
   for (const id of ['wolf_claw', 'gnoll_arm', 'ratman_arm', 'griffin_arm', 'minotaur_axe_arm', 'scorpion_arm', 'cockatrice_arm']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
   for (const id of ['gnoll_leg', 'griffin_leg', 'minotaur_leg', 'scorpion_leg', 'cockatrice_leg', 'harpy_talon']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['X.', 'XX']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
-  // 12/21 거미(곤충) 다리: 사용자가 장비창 위에 그린 모양. 앞다리=몸통 옆에서 바깥으로 한 칸 간 뒤 위로 두 칸 꺾이는 ㄴ자 4칸(목록 4-2), 여왕 다리(긴 뒷다리)=한 칸 내려가 옆으로 한 칸 꺾이고 다시 두 칸 내려가는 계단 5칸(목록 5-3). 뒷다리(짧은 다리)는 ㄱ자 3칸 그대로.
+  // 12/21 거미(곤충) 다리: 사용자가 장비창 위에 그린 모양(칸 수는 원래대로 앞다리 3칸·뒷다리 3칸·여왕 다리 5칸). 앞다리=ㄴ자 3칸(바깥으로 두 칸, 위로 한 칸 꺾임), 뒷다리=ㄱ자 3칸(바깥으로 두 칸, 아래로 한 칸), 여왕 다리=계단 5칸(한 칸 내려가 바깥으로 꺾이고 두 칸 더 내려감).
   // 접합부는 기본 방향(회전 0)에서 오른쪽 몸통 옆에 붙는 그림 기준(왼쪽은 좌우 반전): 접합부 칸 → 바깥쪽 → 꺾임
-  { const d = parts.spider_foreleg; if (d) { delete d.rectSize; d.shape = ['.X', '.X', 'XX']; d.size = [2, 3]; d.attach = [0, 2, 'left']; } } // 앞다리 ㄴ자 4칸
+  { const d = parts.spider_foreleg; if (d) { delete d.rectSize; d.shape = ['.X', 'XX']; d.size = [2, 2]; d.attach = [0, 1, 'left']; } } // 앞다리 ㄴ자 3칸(사용자 확인: 앞다리는 3칸. 몸통 옆에서 바깥으로 한 칸 간 뒤 위로 한 칸)
   { const d = parts.spider_shortleg; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'left']; } } // 뒷다리 ㄱ자 3칸(바깥으로 두 칸 갔다 아래로 한 칸)
   { const d = parts.matriarch_leg; if (d) { delete d.rectSize; d.shape = ['X.', 'XX', '.X', '.X']; d.size = [2, 4]; d.attach = [0, 0, 'left']; } } // 여왕 다리 계단 5칸(한 칸 내려가 바깥으로 꺾이고 두 칸 더 내려감)
   for (const id of ['dryad_arm', 'dryad_leg', 'beholder_arm', 'treant_leg']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/21 식물·촉수 팔다리는 직선 유지(목록에 ㄱ자 3-2가 생기면서 원래 꺾여 있던 모양이 되살아나는 걸 막는다)
