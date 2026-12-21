@@ -2654,7 +2654,7 @@ function skillDesc(s) {
     if (t === 'venom') return `맹독${n > 1 ? '×' + n : ''}: 초당 (공격력×위력)의 ${T.pct * Math.min(n, T.maxStack || 1)}% · ${T.dur}초 독 부여`;
     if (t === 'bleed') return `출혈${n > 1 ? '×' + n : ''}: 초당 (공격력×위력)의 ${T.pct * Math.min(n, T.maxStack || 1)}% · ${T.dur}초 출혈 부여`;
     if (t === 'stun') return `기절: ${T.dur}초 기절`;
-    if (t === 'drench') return `침수${n > 1 ? '×' + n : ''}: 적 충전 속도 -${T.pct}% (${T.dur}초, 맞을수록 중첩 최대 ${T.max}) = 쿨타임이 길어짐`;
+    if (t === 'drench') return `속박${n > 1 ? '×' + n : ''}: 적 충전 속도 -${T.pct}% (${T.dur}초, 맞을수록 중첩 최대 ${T.max}) = 쿨타임이 길어짐`;
     if (t === 'ignite') return `점화${n > 1 ? '×' + n : ''}(마법 전용): 초당 (마법 공격력×위력)의 ${T.pct * Math.min(n, T.maxStack || 1)}% · ${T.dur}초 화상 부여`;
     if (t === 'pierce') return `관통${n > 1 ? '×' + n : ''}: 방어 ${Math.min(n, T.max) * T.pct}% 무시`;
     if (t === 'spellpierce') return `마력 관통(마법 전용)${n > 1 ? '×' + n : ''}: 마방 ${Math.min(n, T.max) * T.pct}% 무시`;

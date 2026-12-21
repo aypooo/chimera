@@ -1113,7 +1113,7 @@ function pickRamp(lab) {
 // 뿌리(몸통 쪽)가 굵은 잘린 단면이고 끝으로 갈수록 가늘어져 발톱·발이 된다. 곤충·전갈은 껍질 마디.
 function lShapeLimb(D, id) {
   const d = D.parts[id];
-  if (!d || d.shapeId !== '3-2' || !['arm', 'leg'].includes(d.slot)) return null;
+  if (!d || !(d.shapeId === '3-2' || (d.race === 'insect' && d.shape)) || !['arm', 'leg'].includes(d.slot)) return null; // 3-2 ㄱ자 3칸과 거미 다리(ㄴ자 4칸·계단 5칸)
   const sh = partShape(D, id, 0);
   const a = sh.attach?.[0] ?? sh.cells[0]; // partShape의 attach는 칸 목록([[x,y]])
   return chain(D, id, { root: [a[0], a[1]], width: 30, chitin: d.race === 'insect' || d.race === 'scorpion' });

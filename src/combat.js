@@ -111,7 +111,7 @@ export class Battle {
     if (u.bl?.burst && this.time < u.bl.burst.sec) s *= 1 + u.bl.burst.speed; // 혈통(고블린 기습): 전투 초반 충전 속도
     if (u.bl?.rage) s *= 1 + Math.min(u.bl.rage.cap, Math.floor((u.taken || 0) / (u.maxHp * u.bl.rage.step)) * u.bl.rage.speed); // 혈통(오크): 이번 전투에서 받은 피해에 비례해 충전 속도 증가
     if (u.overgrowth > 0 && this.mods.overgrownSpeedMult) s *= this.mods.overgrownSpeedMult;
-    if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 침수: 충전 속도 감소 = 쿨타임이 길어짐
+    if (u.chill && u.chill.left > 0) s *= Math.max(0.2, 1 - (u.chill.stacks * this.T.drench.pct) / 100); // 속박(침수 키 drench): 충전 속도 감소 = 쿨타임이 길어짐
     return s;
   }
   evaOf(u) {
@@ -316,10 +316,10 @@ export class Battle {
   addChill(u, n = 1) {
     if (u.dead) return;
     const T = this.T.drench;
-    if (rnd() < this.resistOf(u, 'steadfast') || rnd() < this.resistOf(u, 'waterproof')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; } // 방수: 침수 저항
+    if (rnd() < this.resistOf(u, 'steadfast') || rnd() < this.resistOf(u, 'waterproof')) { this.emit('float', { u, text: '저항', cls: 'status' }); return; } // 속박 저항(방수 키): 속박 저항
     const st = Math.min(T.max, (u.chill && u.chill.left > 0 ? u.chill.stacks : 0) + n);
     u.chill = { stacks: st, left: T.dur };
-    this.emit('float', { u, text: `침수 ${st}`, cls: 'status' });
+    this.emit('float', { u, text: `속박 ${st}`, cls: 'status' });
   }
   // 공포: 맞은 쪽의 공격력·방어력을 pct%씩(중첩 max) dur초 동안 깎는다. 다시 맞으면 시간이 갱신된다.
   addFear(u) {

@@ -629,17 +629,19 @@
     "race": "insect",
     "slot": "leg",
     "size": [
-      4,
-      2
+      2,
+      4
     ],
     "attach": [
       0,
       0,
-      "up"
+      "left"
     ],
     "shape": [
-      "X...",
-      "XXXX"
+      "X.",
+      "XX",
+      ".X",
+      ".X"
     ],
     "stats": {
       "agi": 3,
@@ -664,7 +666,7 @@
         "up"
       ]
     },
-    "shapeId": "5-4"
+    "shapeId": "5-3"
   },
   "spider_torso": {
     "name": "거미 몸통",
@@ -3309,7 +3311,7 @@
     "slot": "arm",
     "size": [
       2,
-      2
+      3
     ],
     "stats": {
       "agi": 3,
@@ -3334,7 +3336,7 @@
     "grade": "elite",
     "rank": "C",
     "core": true,
-    "shapeId": "3-2",
+    "shapeId": "4-2",
     "_shape0": {
       "shape": [
         "XX",
@@ -3347,13 +3349,14 @@
       ]
     },
     "shape": [
-      "XX",
-      ".X"
+      ".X",
+      ".X",
+      "XX"
     ],
     "attach": [
       0,
-      0,
-      "up"
+      2,
+      "left"
     ]
   },
   "web_gland": {
@@ -3370,7 +3373,7 @@
       "dur": 1
     },
     "traits": [
-      "agile"
+      "drench"
     ],
     "grade": "normal",
     "rank": "C",
@@ -3952,13 +3955,13 @@
     },
     "shapeId": "3-2",
     "shape": [
-      "X.",
-      "XX"
+      "XX",
+      ".X"
     ],
     "attach": [
       0,
       0,
-      "up"
+      "left"
     ]
   },
   "lizard_leg": {

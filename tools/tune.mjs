@@ -183,7 +183,8 @@ export function tuneAll() {
     delete cfg.overgrowth.levelRelief; cfg.overgrowth.levelCellCut = [3, 5, 7]; cfg.overgrowth.levelCellCutMax = 3; cfg.smallBonus.maxStacks = 4; // 12/16: 강화 레벨 3·5·7마다 그 파츠의 계산 칸 -1(파츠당 최대 -3, 최소 1칸), 소형화 상한 4단계
     cfg.fleshUpgrade = { costs: [1, 2, 2, 3, 3, 4], _comment: '12/16: 살점으로 파츠 강화. 1→2는 1개, 2→3·3→4는 2개, 4→5·5→6은 3개, 6→7은 4개(그 이상도 4개)' };
     cfg.meta.fleshCarryBase = 1; // 12/16: 해금 없이 기본으로 다음 방에 들고 갈 수 있는 살점(해금 3번 더 해서 최대 4개)
-    tr.waterproof = { name: '방수', desc: '침수에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
+    tr.waterproof = { name: '속박 저항', desc: '속박에 걸리지 않을 확률 {pct}% (중첩당)', pct: 40 };
+    if (parts.web_gland) parts.web_gland.traits = ['drench']; // 12/21 거미줄샘: 기민함 대신 속박
     const P = (id, f) => { if (parts[id]) f(parts[id], id); };
     const setShape = (p, shape, attach) => { delete p.shape; delete p.rectSize; delete p.attach; if (shape) { p.shape = shape; p.size = [Math.max(...shape.map((r) => r.length)), shape.length]; } if (attach) p.attach = attach; };
     const setRect = (p, w, h) => { delete p.shape; delete p.rectSize; delete p.attach; p.size = [w, h]; };
@@ -413,7 +414,7 @@ export function tuneAll() {
       for (const u of Object.values(en.units)) if (u.race === race && !(u.traits || []).includes(tr)) u.traits = [...(u.traits || []), tr];
     } }
   // 12/12 침수(물 속성 스킬 특성: 적 충전 속도↓=쿨타임↑): 물 종족의 스킬 있는 파츠에. 인어(D)·나가(C)·크라켄(A)·리바이어던(A)
-  tr.drench = { name: '침수', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 흠뻑 적셔 충전 속도 -{pct}% (적중마다 이 특성을 가진 파츠 수만큼 중첩, 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
+  tr.drench = { name: '속박', desc: '이 파츠(와 소켓 장기)의 스킬이 적을 얽어매 충전 속도 -{pct}% (적중마다 이 특성을 가진 파츠 수만큼 중첩, 최대 {max}, {dur}초 지속, 다시 맞으면 시간 갱신). 충전이 느려지면 쿨타임이 길어진다', pct: 12, max: 3, dur: 4 };
   for (const k of ['merfolk_arm', 'naga_arm', 'kraken_arm', 'leviathan_arm']) if (parts[k] && !(parts[k].traits || []).includes('drench')) parts[k].traits = [...(parts[k].traits || []), 'drench'];
   for (const u of Object.values(en.units)) if (['merfolk', 'naga', 'kraken', 'leviathan'].includes(u.race) && !(u.traits || []).includes('drench')) u.traits = [...(u.traits || []), 'drench'];
   // 12/12 약한 종족 보강 표(BONUS): 종족 스펙(랭크 평균 대비 스탯 합)이 낮은 종족에 컨셉에 맞는 특성을 더 붙인다. 파츠당 2개 한도는 지키고, 위의 컨셉 규칙(독+출혈·재생+DoT 금지)과 겹치지 않는 것만. 더 붙이고 싶으면 이 표에 한 줄 추가.
@@ -484,8 +485,13 @@ export function tuneAll() {
   }
   for (const id of ['harpy_talon', 'spider_foreleg', 'minotaur_axe_arm', 'warlord_arm', 'wolf_claw', 'ghoul_claw']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/17 등급 기준으로 잘못 늘렸던 랭크 C·D 파츠는 3칸 직선으로 되돌림
   // ---- 12/21 짐승형·곤충형(+하피·코카트리스) 3칸 팔·다리를 ㄱ자 3칸(목록 3-2)으로: 팔은 어깨(접합부)에서 옆으로 한 칸 나가 꺾여 내려가고, 다리는 위에서 내려와 아래에서 발 쪽으로 한 칸 꺾인다. 능력치·스킬·칸 수는 그대로.
-  for (const id of ['wolf_claw', 'gnoll_arm', 'ratman_arm', 'griffin_arm', 'minotaur_axe_arm', 'spider_foreleg', 'scorpion_arm', 'cockatrice_arm']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
-  for (const id of ['gnoll_leg', 'griffin_leg', 'minotaur_leg', 'spider_shortleg', 'scorpion_leg', 'cockatrice_leg', 'harpy_talon']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['X.', 'XX']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
+  for (const id of ['wolf_claw', 'gnoll_arm', 'ratman_arm', 'griffin_arm', 'minotaur_axe_arm', 'scorpion_arm', 'cockatrice_arm']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
+  for (const id of ['gnoll_leg', 'griffin_leg', 'minotaur_leg', 'scorpion_leg', 'cockatrice_leg', 'harpy_talon']) { const d = parts[id]; if (d) { delete d.rectSize; d.shape = ['X.', 'XX']; d.size = [2, 2]; d.attach = [0, 0, 'up']; } }
+  // 12/21 거미(곤충) 다리: 사용자가 장비창 위에 그린 모양. 앞다리=몸통 옆에서 바깥으로 한 칸 간 뒤 위로 두 칸 꺾이는 ㄴ자 4칸(목록 4-2), 여왕 다리(긴 뒷다리)=한 칸 내려가 옆으로 한 칸 꺾이고 다시 두 칸 내려가는 계단 5칸(목록 5-3). 뒷다리(짧은 다리)는 ㄱ자 3칸 그대로.
+  // 접합부는 기본 방향(회전 0)에서 오른쪽 몸통 옆에 붙는 그림 기준(왼쪽은 좌우 반전): 접합부 칸 → 바깥쪽 → 꺾임
+  { const d = parts.spider_foreleg; if (d) { delete d.rectSize; d.shape = ['.X', '.X', 'XX']; d.size = [2, 3]; d.attach = [0, 2, 'left']; } } // 앞다리 ㄴ자 4칸
+  { const d = parts.spider_shortleg; if (d) { delete d.rectSize; d.shape = ['XX', '.X']; d.size = [2, 2]; d.attach = [0, 0, 'left']; } } // 뒷다리 ㄱ자 3칸(바깥으로 두 칸 갔다 아래로 한 칸)
+  { const d = parts.matriarch_leg; if (d) { delete d.rectSize; d.shape = ['X.', 'XX', '.X', '.X']; d.size = [2, 4]; d.attach = [0, 0, 'left']; } } // 여왕 다리 계단 5칸(한 칸 내려가 바깥으로 꺾이고 두 칸 더 내려감)
   for (const id of ['dryad_arm', 'dryad_leg', 'beholder_arm', 'treant_leg']) { const d = parts[id]; if (d) { delete d.shape; delete d.rectSize; delete d.attach; d.size = [1, 3]; } } // 12/21 식물·촉수 팔다리는 직선 유지(목록에 ㄱ자 3-2가 생기면서 원래 꺾여 있던 모양이 되살아나는 걸 막는다)
   // ---- 12/17 파츠 모양 통일: 팔·다리·꼬리·날개를 data/shapes.json 목록(3칸 1종·4칸 5종·5칸 6종·6칸 이상 8종, 정·역 포함)의 모양으로 맞춘다. 칸 수는 그대로(능력치·무게 불변).
   // 목록과 이미 같은 모양이면 그대로 두고 번호(shapeId)만 붙인다. 아니면 같은 칸 수 중 접합부를 겹쳤을 때 겹치는 칸이 가장 많은 것(같으면 칸 영역이 작은 것, 그래도 같으면 번호가 앞선 것)으로 바꾼다. 목록에 없는 칸 수(2칸·8칸)는 그대로 둔다.
