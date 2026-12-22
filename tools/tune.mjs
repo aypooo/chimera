@@ -545,6 +545,25 @@ export function tuneAll() {
       log.push(`모양 통일: ${id} → ${best.id}`);
     }
   }
+  // ---- 12/22 특수 파츠(확정안 v9, 시험판은 시작 종족 3종+거미·용 5개만): 종족마다 하나, 시작 몸을 대체하지 않는 추가 파츠. 적 드랍 목록이 아니라 전투 보상 선택지 한 칸을 확률로 대체해 나온다(config.specialDrop, map.js generateRewards).
+  // 신체 특수(고블린 왕관·오크 전쟁군주 팔, 기존): 스킬 위력 ×1.5 + 능력치 합계 +3. 장기 특수(스켈레톤·거미·용, 신규): 같은 소켓 일반 장기 최대 합계 +4. 확률·보상 칸 점유·높은 랭크 보정은 미정(문서 v9 값을 임시로 사용).
+  {
+    cfg.specialDrop = { normal: 0.01, elite: 0.03, chief: 0.1, transcend: 0.2, _comment: '12/22 특수 파츠가 보상 선택지 한 칸을 대체해 나올 확률(그 전투 최고 등급 적 기준). 일반·정예는 사용자 지정, 영웅·초월은 v9 문서 값(미확정).' };
+    cfg.specialParts = { goblin: 'goblin_crown', orc: 'warlord_arm', skeleton: 'skeleton_lantern', insect: 'insect_venom_sac', dragon: 'dragon_scale' };
+    const sp = (id, d) => { parts[id] = { ...(parts[id] || {}), ...d, special: true }; };
+    if (parts.goblin_crown) { parts.goblin_crown.special = true; parts.goblin_crown.stats = { agi: 7, vit: 2, int: -1 }; parts.goblin_crown.skill.power = 0.137; } // 합계 6→9, 위력 0.091→0.137(×1.5)
+    if (parts.warlord_arm) { parts.warlord_arm.special = true; parts.warlord_arm.stats = { str: 6, vit: 2, dur: -1 }; parts.warlord_arm.skill.power = 4.209; } // 합계 5→8, 위력 2.806→4.209(×1.5)
+    sp('skeleton_lantern', { name: '영혼 등불', race: 'skeleton', slot: 'organ', socket: 'torso', size: [1, 1], stats: { spi: 5 }, traits: ['tenacity'], grade: 'transcend', rank: 'D', core: false, note: '특수 장기(임시 이름·그림). 같은 소켓 일반 장기 최대 합계 1 +4.' });
+    sp('insect_venom_sac', { name: '독샘(맹독 주머니)', race: 'insect', slot: 'organ', socket: 'torso', size: [1, 1], stats: { str: 6 }, traits: ['venom'], grade: 'transcend', rank: 'C', core: false, note: '특수 장기(임시 이름·그림). 같은 소켓 일반 장기 최대 합계 2 +4.' });
+    sp('dragon_scale', { name: '고룡의 역린(드래곤 하트)', race: 'dragon', slot: 'organ', socket: 'torso', size: [1, 1], stats: { vit: 11 }, traits: ['spellpierce', 'arcane'], grade: 'transcend', rank: 'S', core: false, note: '특수 장기(임시 이름·그림). 같은 소켓 일반 장기 최대 합계 7 +4.' });
+    const SPIDS = Object.values(cfg.specialParts);
+    for (const u of Object.values(en.units)) if (Array.isArray(u.drops)) u.drops = u.drops.filter((x) => !SPIDS.includes(x)); // 특수 파츠는 적 드랍 목록에서 빼고 확률 굴림으로만 나온다
+    for (const u of Object.values(en.units)) { // 특수 파츠만 떨어뜨리던 적(고블린 왕)은 같은 종족 일반 적의 드랍을 대신 쓴다(몸통 제외 후보가 비면 보상이 비어 버림)
+      if (!Array.isArray(u.drops) || u.drops.some((x) => parts[x] && parts[x].slot !== 'torso')) continue;
+      const kin = Object.values(en.units).find((k) => k.race === u.race && k.grade === 'normal' && Array.isArray(k.drops));
+      if (kin) u.drops = [...new Set([...u.drops, ...kin.drops])];
+    }
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

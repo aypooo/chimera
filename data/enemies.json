@@ -1360,7 +1360,6 @@
         }
       ],
       "drops": [
-        "warlord_arm",
         "orc_brain",
         "orc_torso"
       ],
@@ -1410,8 +1409,10 @@
         }
       ],
       "drops": [
-        "goblin_crown",
-        "goblin_torso"
+        "goblin_torso",
+        "goblin_hand",
+        "goblin_leg",
+        "goblin_heart"
       ],
       "grade": "transcend"
     },

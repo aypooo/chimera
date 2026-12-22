@@ -847,3 +847,5 @@ div.vslot.vgridbtn { cursor: pointer; }
 .toprow { display: flex; align-items: flex-start; gap: 6px; }
 .toprow .penrow { flex: 1; min-width: 0; }
 .toprow .viewbtn { flex: none; margin-left: auto; white-space: nowrap; }
+
+.sptag { color: #ffd34d; font-size: .8em; font-weight: 700; }

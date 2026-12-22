@@ -1820,5 +1820,19 @@
         0
       ]
     ]
+  },
+  "specialDrop": {
+    "normal": 0.01,
+    "elite": 0.03,
+    "chief": 0.1,
+    "transcend": 0.2,
+    "_comment": "12/22 특수 파츠가 보상 선택지 한 칸을 대체해 나올 확률(그 전투 최고 등급 적 기준). 일반·정예는 사용자 지정, 영웅·초월은 v9 문서 값(미확정)."
+  },
+  "specialParts": {
+    "goblin": "goblin_crown",
+    "orc": "warlord_arm",
+    "skeleton": "skeleton_lantern",
+    "insect": "insect_venom_sac",
+    "dragon": "dragon_scale"
   }
 }

@@ -150,6 +150,17 @@ export function generateRewards(D, enemyIds, extra, allowed = null, luck = 0) {
     const at = out.map((r, i) => (r.kind === 'part' && !(topIdx >= 1 && i === 0) ? i : -1)).filter((i) => i >= 0);
     if (at.length) out[at[Math.floor(Math.random() * at.length)]] = { kind: 'part', id: J.parts[Math.floor(Math.random() * J.parts.length)], q: 0, level: 1 };
   }
+  // 특수 파츠(12/22): 그 전투 최고 등급 적 종족의 특수 파츠가 확률(config.specialDrop)로 보상 선택지 한 칸을 대체한다. 적 드랍 목록과 별개이고, 보장 칸·중계 관절은 건드리지 않는다.
+  const SD = cfg.specialDrop, SPP = cfg.specialParts;
+  if (SD && SPP && units.length) {
+    const top = units.reduce((a, u) => (GI[u.grade || 'normal'] > GI[a.grade || 'normal'] ? u : a), units[0]);
+    const gname = isBoss ? 'transcend' : (top.grade || 'normal');
+    const sid = SPP[top.race];
+    if (sid && D.parts[sid] && (!allowed || allowed.has(top.race)) && Math.random() < (SD[gname] || 0)) {
+      const at = out.map((r, i) => (r.kind === 'part' && D.parts[r.id]?.race !== 'neutral' && !(topIdx >= 1 && i === 0) ? i : -1)).filter((i) => i >= 0);
+      if (at.length) out[at[Math.floor(Math.random() * at.length)]] = mk(sid);
+    }
+  }
   return shuffle(out).slice(0, n);
 }
 
