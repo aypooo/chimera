@@ -817,6 +817,7 @@ div.vslot.vgridbtn { cursor: pointer; }
 #racefx .rfx-r { margin-bottom: 4px; }
 #racefx .rfx-t { color: #8a8f99; padding-left: 2px; }
 #racefx .rfx-t.on { color: #ffe9a8; font-weight: 600; }
+@media (max-width: 899px) { #racefx { display: none; } } /* 모바일: 종족 효과 고정 패널은 숨긴다(화면이 좁아 가림) */
 .statrow { margin-top: 6px; }
 
 /* 도감 */
