@@ -358,7 +358,8 @@
       "agi": 1
     },
     "traits": [
-      "clot"
+      "clot",
+      "counter"
     ],
     "grade": "normal",
     "rank": "D",
@@ -1280,7 +1281,8 @@
     },
     "traits": [
       "hardened",
-      "steadfast"
+      "steadfast",
+      "counter"
     ],
     "sockets": {
       "type": "torso",
@@ -2513,7 +2515,8 @@
   },
   "troll_torso": {
     "traits": [
-      "clot"
+      "clot",
+      "counter"
     ],
     "name": "트롤 몸통",
     "race": "troll",
@@ -2622,7 +2625,8 @@
   "gargoyle_arm": {
     "traits": [
       "hardened",
-      "spellpierce"
+      "spellpierce",
+      "counter"
     ],
     "name": "가고일 팔",
     "race": "gargoyle",
@@ -3246,7 +3250,8 @@
   },
   "minotaur_torso": {
     "traits": [
-      "frenzy"
+      "frenzy",
+      "counter"
     ],
     "name": "미노타우로스 몸통",
     "race": "minotaur",
@@ -3546,7 +3551,8 @@
   },
   "ogre_torso": {
     "traits": [
-      "hardened"
+      "hardened",
+      "counter"
     ],
     "name": "오우거 몸통",
     "race": "ogre",
@@ -7537,7 +7543,8 @@
       "agi": -1
     },
     "traits": [
-      "tenacity"
+      "tenacity",
+      "counter"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8477,7 +8484,8 @@
       "int": -1
     },
     "traits": [
-      "execution"
+      "execution",
+      "counter"
     ],
     "grade": "normal",
     "rank": "A",
@@ -8715,7 +8723,9 @@
       "agi": 2,
       "str": -1
     },
-    "traits": [],
+    "traits": [
+      "counter"
+    ],
     "grade": "normal",
     "rank": "A",
     "core": false,
@@ -9479,7 +9489,8 @@
       "agi": -1
     },
     "traits": [
-      "steadfast"
+      "steadfast",
+      "counter"
     ],
     "grade": "normal",
     "rank": "S",

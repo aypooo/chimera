@@ -271,9 +271,16 @@ export class Battle {
     this.damage(t, dmg, a, crit ? 'crit' : '');
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
+    if (t.traits.counter && t.side === 'player' && !s._counter && !t.dead && !a.dead && this.cfg.counter) { // 12/24 반격(임시 수치): 가장 쿨타임이 짧은 공격 스킬 기준
+      const CN = this.cfg.counter, n = t.traits.counter;
+      if (rnd() * 100 < Math.min(CN.maxChance, n * CN.chancePerStack)) {
+        const atk = t.skills.filter((x) => (x.type === 'phys' || x.type === 'magic') && x.power > 0 && !x.barrier && !x.broken).sort((p, q) => p.cd - q.cd)[0];
+        if (atk) { this.say(`${t.name}의 반격!`, 'mine'); this.hit(t, a, { ...atk, hits: 1, power: atk.power * Math.min(CN.maxPower, n * CN.powerPerStack), name: '반격 ' + atk.name, _counter: true, _fxDone: true, sure: true }); }
+      }
+    }
     const lsN = s.bound ? (s.bound.lifesteal || 0) : (a.traits.lifesteal || 0), venomN = s.bound ? (s.bound.venom || 0) : (a.traits.venom || 0); // 플레이어는 스킬을 낸 파츠의 특성만
     if (lsN && !(this.cfg.noLifestealTargetRaces || []).includes(t.race) && this.resistOf(t, 'coldblood') < 1) this.heal(a, Math.max(this.cfg.lifestealMin ?? 0, (dmg * Math.min(lsN, this.T.lifesteal.max || 99) * this.T.lifesteal.pct) / 100 * (this.mods.lifestealMult || 1)) * (1 - this.resistOf(t, 'coldblood')), 'steal'); // 냉혈: 흡혈 회복 감소
-    if (!magic && t.traits.spiked && !a.dead) {
+    if (t.traits.spiked && !a.dead) { // 12/24 마법 피해도 반사(같은 비율)
       const r = Math.max(1, Math.round((dmg * t.traits.spiked * this.T.spiked.pct) / 100));
       this.damage(a, r, t, 'reflect');
     }

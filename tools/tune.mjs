@@ -11,6 +11,7 @@ const TRAIT_CAP = 2;
 export function tuneAll() {
   const parts = J('parts.json'), en = J('enemies.json'), cfg = J('config.json'), tr = J('traits.json'), env = J('environments.json');
   for (const k of Object.keys(parts)) if (k.startsWith('sp_')) delete parts[k]; // 12/24 새로 만든 특수 파츠는 매번 새로 만든다(다른 블록이 종족 파츠를 훑을 때 섞이지 않게)
+  for (const d of Object.values(parts)) if (Array.isArray(d.traits)) d.traits = d.traits.filter((t) => t !== 'counter'); // 12/24 반격은 맨 끝에서만 붙인다(앞쪽 블록이 종족 안에서 특성을 퍼뜨리는 것을 막기 위해 저장값에서 먼저 뺀다)
   const log = [];
 
   // ---- 설정 ----
@@ -132,7 +133,7 @@ export function tuneAll() {
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
   // 손상: 체력이 40% 이하면 파츠 1개, 부활(불굴·라이프 베슬) 때 2개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
-  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.15, skillLossPerStep: 0.12, repairFlesh: 1 };
+  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.20, skillLossPerStep: 0.15, repairFlesh: 1 };
   // ---- 12/12 파츠 모양 다양화(테트리스): 직사각형 팔·다리·머리를 같은 칸 수의 L·J·S·T 모양으로 바꾼다. 칸 수가 같아 능력치 균형은 그대로. 시작 인간 파츠(normal)는 직사각형 유지. 이미 shape가 있으면 건드리지 않음.
   {
     const SH = { // 칸 수 → 후보 모양(위쪽 줄이 몸통 쪽). null = 직사각형 유지
@@ -301,7 +302,7 @@ export function tuneAll() {
       for (const [id, [nm, pw]] of Object.entries(L)) { const sk = en.units[id]?.skills?.find((x) => x.name === nm); if (sk) sk.power = pw; }
       for (const [id, pw] of Object.entries({ behemoth_normal: 1.148, behemoth_boss: 1.262 })) { const sk = en.units[id]?.skills?.find((x) => x.name === '뿔 들이받기'); if (sk) sk.power = pw; } }
     cfg.skillGap = 0.5; // 12/14 스킬 발동 간격: 쿨타임이 끝난 순서대로 대기, 스킬을 쓰면 0.5초 뒤 다음 스킬(처음 0.3초였다가 사용자 요청으로 0.5초)
-    cfg.tail = { statRatio: 0.03, cutHpPct: 0.30 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 3%), 꼬리자르기=체력이 최대 체력의 30% 아래로 떨어지게 하는 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
+    cfg.tail = { statRatio: 0.05, cutHpPct: 0.30 }; // 꼬리 트레잇(12/14): 꼬리치기=매 공격 추가타(위력 = 그 꼬리 능력치 합 × 5%, 12/24 3%→5%), 꼬리자르기=체력이 최대 체력의 30% 아래로 떨어지게 하는 피해를 꼬리 하나가 대신 받음(전투당 꼬리마다 1회, 다음 전투 복구)
     tr.tailstrike = { name: '꼬리치기', desc: '매 공격(스킬 발동)마다 이 특성을 가진 꼬리마다 각각 추가타(합치지 않고 따로 표시). 위력 = 그 꼬리 능력치 합 × {pct}% (항상 명중, 치명타 없음)', pct: 3 };
     tr.tailcut = { name: '꼬리자르기', desc: '체력이 최대 체력의 {hp}% 아래로 떨어지게 하는 피해를 받으면 이 특성을 가진 꼬리 하나(무작위)가 그 피해를 대신 받아 막고, 그 꼬리는 이 전투에서 추가타를 못 쳐요. 다음 전투에 복구', hp: 30 };
     for (const p of Object.values(parts)) if (p.slot === 'tail') { delete p.skill; delete p.scout; p.traits = ['tailstrike', 'tailcut']; } // 꼬리의 공격 스킬 삭제(적 유닛의 꼬리 스킬은 그대로)
@@ -609,6 +610,14 @@ export function tuneAll() {
   SS('goblin_hand', { agi: 3, vit: 0, str: -1 });           // 건강 −1, 민첩 +1 (합 2 유지)
   SS('bone_leg', { vit: 2, agi: 2, dur: -1 });              // 건강 −2, 민첩 +2 (합 3 유지)
   SS('bone_marrow', { spi: 1 });                            // 건강 −1, 정신 +1 (합 1 유지)
+  // 12/24 빌드 확장 1차(사용자 결정 반영, 임시값은 임시 표시): 손상 스택 보너스·반격 특성·마법 반사. 꼬리 계수 5%·손상 하락률 −20%/−15%는 위에서 이미 조정.
+  {
+    cfg.damageStack = { bonus: 0.10, _comment: '12/24 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고 스택당 주는 직접 피해 +10%(사용자 지정, 합산 방식). 받는 피해 증가는 보류. 손상 발생 확률 상향은 미정(임시: 기존 체력 40% 임계 유지).' };
+    cfg.counter = { chancePerStack: 15, maxChance: 60, powerPerStack: 0.25, maxPower: 1.0, _comment: '12/24 반격(임시값): 피격 시 확률 = 중첩×15%(최대 60%), 반격 위력 = 가장 쿨타임이 짧은 공격 스킬 위력 × 중첩×25%(최대 100%). 플레이어만. 수치는 사용자 확정 전 임시.' };
+    tr.counter = { name: '반격', desc: '피해를 받으면 {chance}% 확률로 가장 쿨타임이 짧은 공격 스킬을 위력 {power}%로 되돌려 친다 (중첩당, 확률 최대 {maxChance}%, 위력 최대 100%) — 임시 수치', chance: 15, power: 25, maxChance: 60 };
+    tr.spiked = { ...tr.spiked, desc: '피해를 받으면 {pct}%를 반사 (중첩당, 물리·마법 모두)' };
+    for (const id of ['orc_leg', 'troll_torso', 'minotaur_torso', 'ogre_torso', 'gargoyle_arm', 'golem_torso', 'behemoth_torso', 'titan_leg', 'asura_torso', 'vampire_torso']) if (parts[id]) parts[id].traits = [...new Set([...(parts[id].traits || []), 'counter'])];
+  }
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

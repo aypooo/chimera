@@ -1504,8 +1504,8 @@
     ],
     "reviveParts": 2,
     "maxDur": 3,
-    "statLossPerStep": 0.15,
-    "skillLossPerStep": 0.12,
+    "statLossPerStep": 0.2,
+    "skillLossPerStep": 0.15,
     "repairFlesh": 1
   },
   "enemyMinHit": [
@@ -1756,7 +1756,7 @@
     ]
   ],
   "tail": {
-    "statRatio": 0.03,
+    "statRatio": 0.05,
     "cutHpPct": 0.3
   },
   "skillGap": 0.5,
@@ -1880,5 +1880,16 @@
     "worldtree": "sp_worldtree",
     "lich": "sp_lich",
     "fenrir": "sp_fenrir"
+  },
+  "damageStack": {
+    "bonus": 0.1,
+    "_comment": "12/24 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고 스택당 주는 직접 피해 +10%(사용자 지정, 합산 방식). 받는 피해 증가는 보류. 손상 발생 확률 상향은 미정(임시: 기존 체력 40% 임계 유지)."
+  },
+  "counter": {
+    "chancePerStack": 15,
+    "maxChance": 60,
+    "powerPerStack": 0.25,
+    "maxPower": 1,
+    "_comment": "12/24 반격(임시값): 피격 시 확률 = 중첩×15%(최대 60%), 반격 위력 = 가장 쿨타임이 짧은 공격 스킬 위력 × 중첩×25%(최대 100%). 플레이어만. 수치는 사용자 확정 전 임시."
   }
 }
