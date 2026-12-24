@@ -690,7 +690,7 @@ export function computePlayer(D, body, opts = {}) {
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgStacks = equippedAll(D, body).reduce((a, q) => a + dmgOf(q), 0); // 12/24 몸 전체 손상 단계 합(스택)
-  c.dmgBonus = heavyDmg + c.dmgStacks * (cfg.damageStack?.bonus || 0); // 큰 파츠 보너스 + 손상 스택 보너스(같은 합산 자리)
+  c.dmgBonus = heavyDmg + (cfg.damageStack?.increments || []).slice(0, c.dmgStacks).reduce((a, v) => a + v, 0) / 100; // 큰 파츠 보너스 + 손상 스택 보너스(같은 합산 자리)
   c.takenBonus = heavyTaken + ogE.taken + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg, taken: heavyTaken };
   for (const m of mods) {
