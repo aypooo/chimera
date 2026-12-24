@@ -76,6 +76,11 @@ function logFight(win) {
   const b = S.battle, p = profile();
   runLog.fights.push({ n: S.fightIndex + 1, floor: S.floor, tier: S.door?.tier, grade: S.door?.grade, enemies: S.door?.enemyIds, win, hpLeft: Math.round(Math.max(0, b.player.hp)), hpMax: p.maxHp, sec: Math.round(b.time), build: buildSummary(p) });
 }
+// 층을 깰 때마다 지금까지의 판 기록을 같은 판 id로 다시 보낸다(분석 스크립트가 id가 같으면 마지막 것만 남기므로 덮어쓰는 방식). 판이 끝나면 logEnd가 최종본을 보낸다.
+function sendFloorLog() {
+  if (S.tutRun || !runLog || runLog.result) return;
+  autoSend({ ...runLog, partial: S.floor, floor: S.floor, fightsWon: S.fightsWon, minutes: +((Date.now() - runLog.t0) / 60000).toFixed(1), finalParts: S.body.parts.flatMap((q) => [q, ...q.organs]).map((q) => `${q.id}${q.level > 1 ? ':L' + q.level : ''}`) });
+}
 function logEnd(result) {
   if (S.tutRun || !runLog || runLog.result) return;
   runLog.result = result; runLog.floor = S.floor; runLog.fightsWon = S.fightsWon; runLog.minutes = +((Date.now() - runLog.t0) / 60000).toFixed(1);
@@ -213,6 +218,7 @@ function nextStep() {
   if (S.step >= S.plan.length) {
     rotVault();
     S.phase = S.floor < (D.config.floorCount ?? 1) ? 'floorclear' : 'victory';
+    if (S.phase === 'floorclear') sendFloorLog();
     render(); return;
   }
   prepareStep();
