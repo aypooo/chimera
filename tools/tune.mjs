@@ -133,7 +133,7 @@ export function tuneAll() {
   tr.lifevessel = { name: '라이프 베슬', desc: '죽을 때 한 번, 그 전투 동안 전투력 +{pct}%로 체력 {hp}%를 되찾고 부활. 쓰고 나면 이 파츠는 파손돼 다시 발동하지 않음(살점으로 수리)', pct: 30, hp: 50 };
   if (parts.lich_heart) Object.assign(parts.lich_heart, { name: '리치 라이프 베슬', traits: ['lifevessel'], core: true });
   // 손상: 체력이 40% 이하면 파츠 1개, 부활(불굴·라이프 베슬) 때 2개에 내구 1칸씩. 파츠당 내구 3칸, 칸마다 능력치·스킬이 줄고 3칸이면 파손(기능 정지). 살점 repairFlesh로 전부 회복.
-  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.20, skillLossPerStep: 0.15, repairFlesh: 1 };
+  cfg.partDamage = { thresholds: [{ hp: 0.4, parts: 1 }], reviveParts: 2, maxDur: 3, statLossPerStep: 0.25, skillLossPerStep: 0.20, repairFlesh: 1 };
   // ---- 12/12 파츠 모양 다양화(테트리스): 직사각형 팔·다리·머리를 같은 칸 수의 L·J·S·T 모양으로 바꾼다. 칸 수가 같아 능력치 균형은 그대로. 시작 인간 파츠(normal)는 직사각형 유지. 이미 shape가 있으면 건드리지 않음.
   {
     const SH = { // 칸 수 → 후보 모양(위쪽 줄이 몸통 쪽). null = 직사각형 유지
@@ -612,7 +612,7 @@ export function tuneAll() {
   SS('bone_marrow', { spi: 1 });                            // 건강 −1, 정신 +1 (합 1 유지)
   // 12/24 빌드 확장 1차(사용자 결정 반영, 임시값은 임시 표시): 손상 스택 보너스·반격 특성·마법 반사. 꼬리 계수 5%·손상 하락률 −20%/−15%는 위에서 이미 조정.
   {
-    cfg.damageStack = { increments: [5, 8, 12, 17, 23, 30, 38, 47, 57], _comment: '12/25 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고, 스택이 쌓일수록 한 스택이 주는 증가폭이 커진다(사용자 지정 1스택 +5%, 2스택 +5+8, 3스택 +5+8+12 …, 증가폭 사이 차이 3·4·5…씩 증가). 누적 주는 직접 피해 +5/13/25/42/65/95/133/180/237%, 9스택 넘으면 마지막 값 유지. 합산 방식(광란·큰 파츠와 같은 자리). 받는 피해 증가는 보류, 손상 발생 확률 상향은 미정.' };
+    cfg.damageStack = { increments: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], _comment: '12/25 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고, 스택이 쌓일수록 한 스택이 주는 증가폭이 조금씩 커진다(1스택 +5%, 이후 +6·+7·+8…). 누적 주는 직접 피해 +5/11/18/26/35/45/56/68/81/95/110/126/143/161/180%, 15스택 넘으면 마지막 값 유지. 합산 방식(광란·큰 파츠와 같은 자리). 받는 피해 증가는 보류, 손상 발생 확률 상향은 미정.' };
     cfg.counter = { chancePerStack: 15, maxChance: 60, powerPerStack: 0.25, maxPower: 1.0, _comment: '12/24 반격(임시값): 피격 시 확률 = 중첩×15%(최대 60%), 반격 위력 = 가장 쿨타임이 짧은 공격 스킬 위력 × 중첩×25%(최대 100%). 플레이어만. 수치는 사용자 확정 전 임시.' };
     tr.counter = { name: '반격', desc: '피해를 받으면 {chance}% 확률로 가장 쿨타임이 짧은 공격 스킬을 위력 {power}%로 되돌려 친다 (중첩당, 확률 최대 {maxChance}%, 위력 최대 100%) — 임시 수치', chance: 15, power: 25, maxChance: 60 };
     tr.spiked = { ...tr.spiked, desc: '피해를 받으면 {pct}%를 반사 (중첩당, 물리·마법 모두)' };
