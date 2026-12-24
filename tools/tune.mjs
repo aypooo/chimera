@@ -564,6 +564,15 @@ export function tuneAll() {
       if (kin) u.drops = [...new Set([...u.drops, ...kin.drops])];
     }
   }
+  // 12/24 시작 건강을 인간 13·고블린 11·스켈레톤 9로 맞춤. 파츠 크기가 능력치 합의 기준이라 각 파츠의 합은 그대로 두고, 건강을 늘린 만큼 같은 파츠의 다른 능력치에서 빼고 줄인 만큼 다른 능력치로 옮긴다(절대값으로 설정, 몇 번을 돌려도 같다).
+  const SS = (id, st) => { if (parts[id]) parts[id].stats = st; };
+  SS('human_torso', { vit: 6, agi: -1, dur: 0, str: 0 });   // 건강 +3, 방어·힘 −3 (합 5 유지)
+  SS('human_head', { int: 2, spi: 2, str: -1, vit: 1 });    // 건강 +1, 지능 −1 (합 4 유지)
+  SS('human_arm', { str: 2, agi: 1, vit: 0 });              // 건강 +1(−1→0), 힘 −1 (합 3 유지)
+  SS('human_leg', { dur: 1, agi: 1, str: -1, vit: 1 });     // 건강 +1, 민첩 −1 (합 2 유지)
+  SS('goblin_hand', { agi: 3, vit: 0, str: -1 });           // 건강 −1, 민첩 +1 (합 2 유지)
+  SS('bone_leg', { vit: 2, agi: 2, dur: -1 });              // 건강 −2, 민첩 +2 (합 3 유지)
+  SS('bone_marrow', { spi: 1 });                            // 건강 −1, 정신 +1 (합 1 유지)
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

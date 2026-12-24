@@ -9,9 +9,10 @@
       2
     ],
     "stats": {
-      "int": 3,
+      "int": 2,
       "spi": 2,
-      "str": -1
+      "str": -1,
+      "vit": 1
     },
     "traits": [],
     "sockets": {
@@ -31,9 +32,9 @@
       3
     ],
     "stats": {
-      "str": 3,
+      "str": 2,
       "agi": 1,
-      "vit": -1
+      "vit": 0
     },
     "traits": [],
     "skill": {
@@ -61,10 +62,10 @@
       3
     ],
     "stats": {
-      "dur": 2,
-      "vit": 3,
-      "str": 1,
-      "agi": -1
+      "vit": 6,
+      "agi": -1,
+      "dur": 0,
+      "str": 0
     },
     "traits": [],
     "sockets": {
@@ -85,8 +86,9 @@
     ],
     "stats": {
       "dur": 1,
-      "agi": 2,
-      "str": -1
+      "agi": 1,
+      "str": -1,
+      "vit": 1
     },
     "traits": [],
     "grade": "normal",
@@ -139,8 +141,8 @@
       2
     ],
     "stats": {
-      "agi": 2,
-      "vit": 1,
+      "agi": 3,
+      "vit": 0,
       "str": -1
     },
     "traits": [
@@ -491,7 +493,8 @@
       3
     ],
     "stats": {
-      "vit": 4,
+      "vit": 2,
+      "agi": 2,
       "dur": -1
     },
     "traits": [
@@ -519,7 +522,7 @@
       1
     ],
     "stats": {
-      "vit": 1
+      "spi": 1
     },
     "traits": [],
     "grade": "normal",
