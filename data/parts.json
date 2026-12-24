@@ -10237,5 +10237,1405 @@
     "core": false,
     "note": "특수 장기(임시 이름·그림). 같은 소켓 일반 장기 최대 합계 7 +4.",
     "special": true
+  },
+  "sp_harpy": {
+    "name": "폭풍 날개",
+    "race": "harpy",
+    "slot": "wing",
+    "size": [
+      4,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "shape": [
+      "X...",
+      "XXXX"
+    ],
+    "stats": {
+      "agi": 8,
+      "vit": 2,
+      "str": -1,
+      "dur": 2
+    },
+    "traits": [
+      "fear"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "shapeId": "5-4",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_lizard": {
+    "name": "재생 꼬리",
+    "race": "lizard",
+    "slot": "tail",
+    "size": [
+      3,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "shape": [
+      "XXX",
+      ".X."
+    ],
+    "stats": {
+      "str": 8,
+      "agi": 3,
+      "int": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "clot"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "shapeId": "4-5",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_wolf": {
+    "name": "만월 아귀 머리",
+    "race": "wolf",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 8,
+      "vit": -1
+    },
+    "traits": [
+      "lifesteal",
+      "bleed",
+      "frenzy"
+    ],
+    "skill": {
+      "name": "물어뜯기",
+      "type": "phys",
+      "cd": 3.2,
+      "power": 0.572,
+      "hits": 1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_golem": {
+    "name": "영혼 핵심",
+    "race": "golem",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "dur": 6
+    },
+    "traits": [
+      "steadfast"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_manticore": {
+    "name": "독침 합성 꼬리",
+    "race": "manticore",
+    "slot": "tail",
+    "size": [
+      4,
+      1
+    ],
+    "stats": {
+      "str": 2,
+      "agi": 8,
+      "vit": 3,
+      "dur": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "lifevessel"
+    ],
+    "grade": "transcend",
+    "rank": "B",
+    "core": false,
+    "shapeId": "4-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_imp": {
+    "traits": [
+      "ignite"
+    ],
+    "name": "지옥불 날개",
+    "race": "imp",
+    "slot": "wing",
+    "size": [
+      3,
+      1
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "stats": {
+      "agi": 1,
+      "vit": 7,
+      "dur": -1,
+      "str": 2
+    },
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "shapeId": "3-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_dryad": {
+    "name": "정화의 꽃",
+    "race": "dryad",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 7
+    },
+    "traits": [
+      "antidote"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_naga": {
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "stun"
+    ],
+    "name": "최면 꼬리",
+    "race": "naga",
+    "slot": "tail",
+    "size": [
+      5,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "shape": [
+      "XXX..",
+      "..XXX"
+    ],
+    "stats": {
+      "int": 11,
+      "vit": 3,
+      "agi": -1
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "shapeId": "6-2",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_ghoul": {
+    "traits": [
+      "lifesteal",
+      "bleed"
+    ],
+    "name": "굶주린 아귀 머리",
+    "race": "ghoul",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 8,
+      "dur": -1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "게걸스러운 물기",
+      "type": "phys",
+      "cd": 3.4,
+      "power": 0.398,
+      "hits": 1
+    },
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_troll": {
+    "traits": [
+      "might",
+      "bulky"
+    ],
+    "name": "재생 곤봉 팔",
+    "race": "troll",
+    "slot": "arm",
+    "size": [
+      4,
+      2
+    ],
+    "stats": {
+      "str": 9,
+      "vit": 1,
+      "dur": 2,
+      "agi": -1,
+      "int": -1
+    },
+    "skill": {
+      "name": "후려치기",
+      "type": "phys",
+      "cd": 3.75,
+      "power": 2.49,
+      "base": "str",
+      "acc": 80
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "shape": [
+      "XX..",
+      ".XXX"
+    ],
+    "shapeId": "5-2",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_gargoyle": {
+    "traits": [
+      "hardened"
+    ],
+    "name": "석화 날개",
+    "race": "gargoyle",
+    "slot": "wing",
+    "size": [
+      4,
+      2
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "shape": [
+      "XXXX",
+      "...X"
+    ],
+    "stats": {
+      "dur": 9,
+      "vit": 1,
+      "agi": 2,
+      "str": -1
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "shapeId": "5-4",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_mycoid": {
+    "name": "포자낭",
+    "race": "mycoid",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 7
+    },
+    "traits": [
+      "drench"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_cyclops": {
+    "traits": [
+      "sure"
+    ],
+    "name": "거인의 외눈 머리",
+    "race": "cyclops",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 8,
+      "vit": 2,
+      "str": 2,
+      "dur": -1,
+      "agi": -1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "외눈 노려보기",
+      "type": "magic",
+      "cd": 5.02,
+      "power": 1.474,
+      "base": "int"
+    },
+    "grade": "transcend",
+    "rank": "B",
+    "core": false,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_minotaur": {
+    "traits": [
+      "stun",
+      "frenzy"
+    ],
+    "name": "미궁의 뿔 머리",
+    "race": "minotaur",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 8,
+      "vit": 2,
+      "int": -1
+    },
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "들이받기",
+      "type": "phys",
+      "cd": 5.4,
+      "power": 1.638,
+      "hits": 2,
+      "acc": 70
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_ogre": {
+    "traits": [
+      "might"
+    ],
+    "name": "대식 곤봉 팔",
+    "race": "ogre",
+    "slot": "arm",
+    "size": [
+      5,
+      2
+    ],
+    "stats": {
+      "str": 9,
+      "vit": 2,
+      "dur": 2,
+      "agi": -1,
+      "int": -1
+    },
+    "skill": {
+      "name": "몽둥이 내려치기",
+      "type": "phys",
+      "cd": 4.76,
+      "power": 3.137,
+      "base": "str",
+      "acc": 70
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "shapeId": "6-5",
+    "shape": [
+      "XX...",
+      ".XXXX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_beholder": {
+    "traits": [
+      "sure",
+      "arcane",
+      "spellpierce"
+    ],
+    "name": "폭군의 눈 머리",
+    "race": "beholder",
+    "slot": "head",
+    "size": [
+      3,
+      3
+    ],
+    "stats": {
+      "spi": 10,
+      "int": 5,
+      "vit": 2,
+      "dur": 1,
+      "str": -2,
+      "agi": -2
+    },
+    "sockets": {
+      "type": "head",
+      "count": 2
+    },
+    "skill": {
+      "name": "분해 광선",
+      "type": "magic",
+      "cd": 5.22,
+      "power": 3.587,
+      "base": "int"
+    },
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_gnoll": {
+    "name": "광기의 웃음 머리",
+    "race": "gnoll",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 6,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "fear"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "웃음소리",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 1.8,
+      "base": "int"
+    },
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_sahagin": {
+    "name": "피냄새 지느러미 꼬리",
+    "race": "sahagin",
+    "slot": "tail",
+    "size": [
+      1,
+      2
+    ],
+    "stats": {
+      "agi": 8,
+      "vit": 1,
+      "int": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "hunter"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "shape": [
+      "X",
+      "X"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "gen": true,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_kobold": {
+    "name": "함정 주머니",
+    "race": "kobold",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 6
+    },
+    "traits": [
+      "lucky"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_pixie": {
+    "name": "요정 가루 날개",
+    "race": "pixie",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 8,
+      "int": 2,
+      "str": -1
+    },
+    "traits": [
+      "agile"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true,
+    "shapeId": "3-2",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿.",
+    "shape": [
+      "XX",
+      ".X"
+    ]
+  },
+  "sp_ratman": {
+    "name": "역병 주머니",
+    "race": "ratman",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 6
+    },
+    "traits": [
+      "venom"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_merfolk": {
+    "name": "바다 노래 머리",
+    "race": "merfolk",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "spi": 6,
+      "int": 2,
+      "agi": -1
+    },
+    "traits": [
+      "waterproof"
+    ],
+    "grade": "transcend",
+    "rank": "D",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "바다의 노래",
+      "type": "magic",
+      "cd": 5.8,
+      "power": 2.16,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_abomination": {
+    "name": "봉합 심장",
+    "race": "abomination",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 6
+    },
+    "traits": [
+      "tenacity"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_wyvern": {
+    "name": "독침 꼬리",
+    "race": "wyvern",
+    "slot": "tail",
+    "size": [
+      4,
+      1
+    ],
+    "stats": {
+      "str": 8,
+      "vit": 2,
+      "agi": 2,
+      "int": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "flight"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "gen": true,
+    "shapeId": "4-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_griffin": {
+    "name": "매의 날개",
+    "race": "griffin",
+    "slot": "wing",
+    "size": [
+      5,
+      1
+    ],
+    "stats": {
+      "agi": 10,
+      "vit": 2,
+      "str": 1,
+      "int": -1
+    },
+    "traits": [
+      "keen"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true,
+    "shapeId": "5-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_treant": {
+    "name": "나이테 가지 팔",
+    "race": "treant",
+    "slot": "arm",
+    "size": [
+      4,
+      1
+    ],
+    "stats": {
+      "str": 8,
+      "dur": 1,
+      "agi": -1
+    },
+    "traits": [
+      "spiked",
+      "might",
+      "regen"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "skill": {
+      "name": "가지 휘두르기",
+      "type": "phys",
+      "cd": 3.03,
+      "power": 1.636,
+      "base": "str"
+    },
+    "gen": true,
+    "shapeId": "4-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_cockatrice": {
+    "name": "석화 눈 머리",
+    "race": "cockatrice",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 7,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "stun"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "석화의 시선",
+      "type": "magic",
+      "cd": 4.36,
+      "power": 2.127,
+      "base": "int"
+    },
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_succubus": {
+    "name": "매혹의 날개",
+    "race": "succubus",
+    "slot": "wing",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "agi": 8,
+      "int": 3,
+      "str": -1
+    },
+    "traits": [
+      "lifesteal"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true,
+    "shapeId": "3-2",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿.",
+    "shape": [
+      "XX",
+      ".X"
+    ]
+  },
+  "sp_specter": {
+    "name": "한 서린 영혼",
+    "race": "specter",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 6
+    },
+    "traits": [
+      "coldblood"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_scorpion": {
+    "name": "독침 꼬리",
+    "race": "scorpion",
+    "slot": "tail",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "str": 8,
+      "dur": 2,
+      "vit": 2,
+      "agi": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "venom"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "shape": [
+      "XXX",
+      ".X."
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ],
+    "gen": true,
+    "shapeId": "4-5",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_ifrit": {
+    "name": "불꽃의 램프",
+    "race": "ifrit",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "int": 7
+    },
+    "traits": [
+      "ignite"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_shoggoth": {
+    "name": "원형질 핵",
+    "race": "shoggoth",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 7
+    },
+    "traits": [
+      "regen"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_arachne": {
+    "name": "거미줄 방직샘",
+    "race": "arachne",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "agi": 7
+    },
+    "traits": [
+      "drench"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_basilisk": {
+    "name": "석화 시선 머리",
+    "race": "basilisk",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "str": 7,
+      "int": 3,
+      "agi": -1
+    },
+    "traits": [
+      "stun",
+      "hardened",
+      "fear"
+    ],
+    "grade": "transcend",
+    "rank": "B",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "석화 시선",
+      "type": "magic",
+      "cd": 5.81,
+      "power": 3.502,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_behemoth": {
+    "name": "대지의 심장",
+    "race": "behemoth",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 9
+    },
+    "traits": [
+      "bulky"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_leviathan": {
+    "name": "해일 꼬리",
+    "race": "leviathan",
+    "slot": "tail",
+    "size": [
+      4,
+      1
+    ],
+    "stats": {
+      "str": 11,
+      "vit": 4,
+      "agi": -1
+    },
+    "traits": [
+      "tailstrike",
+      "tailcut",
+      "waterproof"
+    ],
+    "grade": "transcend",
+    "rank": "A",
+    "core": false,
+    "gen": true,
+    "shapeId": "4-1",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_phoenix": {
+    "name": "불사 날개",
+    "race": "phoenix",
+    "slot": "wing",
+    "size": [
+      4,
+      2
+    ],
+    "stats": {
+      "agi": 12,
+      "int": 4,
+      "str": -1
+    },
+    "traits": [
+      "regen"
+    ],
+    "grade": "transcend",
+    "rank": "A",
+    "core": false,
+    "shape": [
+      "X...",
+      "XXXX"
+    ],
+    "attach": [
+      0,
+      0,
+      "left"
+    ],
+    "gen": true,
+    "shapeId": "5-4",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_kraken": {
+    "name": "먹물 촉수 팔",
+    "race": "kraken",
+    "slot": "arm",
+    "size": [
+      3,
+      2
+    ],
+    "stats": {
+      "str": 8,
+      "vit": 4,
+      "agi": -1
+    },
+    "traits": [
+      "drench"
+    ],
+    "grade": "transcend",
+    "rank": "A",
+    "core": false,
+    "skill": {
+      "name": "촉수 조이기",
+      "type": "phys",
+      "cd": 2.39,
+      "power": 0.913,
+      "base": "str",
+      "hits": 2
+    },
+    "gen": true,
+    "shapeId": "4-4",
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿.",
+    "shape": [
+      "XX.",
+      ".XX"
+    ],
+    "attach": [
+      0,
+      0,
+      "up"
+    ]
+  },
+  "sp_hydra": {
+    "name": "재생 신경절",
+    "race": "hydra",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 9
+    },
+    "traits": [
+      "regen"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_asura": {
+    "name": "분노의 심장",
+    "race": "asura",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "str": 9
+    },
+    "traits": [
+      "frenzy"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_vampire": {
+    "name": "불사의 송곳니 머리",
+    "race": "vampire",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 10,
+      "spi": 2,
+      "agi": -1
+    },
+    "traits": [
+      "lifesteal",
+      "tenacity"
+    ],
+    "grade": "transcend",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "피의 속삭임",
+      "type": "magic",
+      "cd": 5.03,
+      "power": 3.524,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_illithid": {
+    "name": "마인드 플레이어 머리",
+    "race": "illithid",
+    "slot": "head",
+    "size": [
+      2,
+      2
+    ],
+    "stats": {
+      "int": 9,
+      "spi": 3,
+      "agi": -1
+    },
+    "traits": [
+      "spellpierce",
+      "arcane"
+    ],
+    "grade": "transcend",
+    "rank": "A",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "정신 파쇄",
+      "type": "magic",
+      "cd": 5.03,
+      "power": 3.524,
+      "base": "int",
+      "acc": 80
+    },
+    "gen": true,
+    "rectSize": [
+      2,
+      2
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_titan": {
+    "name": "원초의 주먹",
+    "race": "titan",
+    "slot": "arm",
+    "size": [
+      2,
+      4
+    ],
+    "stats": {
+      "str": 16,
+      "dur": 2,
+      "agi": -1
+    },
+    "traits": [
+      "might",
+      "steadfast"
+    ],
+    "grade": "transcend",
+    "rank": "S",
+    "core": false,
+    "skill": {
+      "name": "거인의 주먹",
+      "type": "phys",
+      "cd": 3.17,
+      "power": 2.486,
+      "base": "str"
+    },
+    "gen": true,
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_worldtree": {
+    "name": "세계수 씨앗",
+    "race": "worldtree",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "vit": 11
+    },
+    "traits": [
+      "regen"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_lich": {
+    "name": "생명함",
+    "race": "lich",
+    "slot": "organ",
+    "socket": "torso",
+    "size": [
+      1,
+      1
+    ],
+    "stats": {
+      "spi": 11
+    },
+    "traits": [
+      "lifevessel"
+    ],
+    "grade": "transcend",
+    "rank": "C",
+    "core": false,
+    "special": true,
+    "note": "특수 장기(v9, 12/24 적용). 그림은 임시 템플릿."
+  },
+  "sp_fenrir": {
+    "name": "사슬 끊은 아귀 머리",
+    "race": "fenrir",
+    "slot": "head",
+    "size": [
+      2,
+      3
+    ],
+    "stats": {
+      "str": 10,
+      "agi": 4,
+      "int": -1
+    },
+    "traits": [
+      "bleed",
+      "hunter",
+      "execution"
+    ],
+    "grade": "transcend",
+    "rank": "S",
+    "core": false,
+    "sockets": {
+      "type": "head",
+      "count": 1
+    },
+    "skill": {
+      "name": "신의 아귀",
+      "type": "phys",
+      "cd": 4.22,
+      "power": 3.508,
+      "base": "str",
+      "acc": 80,
+      "hits": 1
+    },
+    "gen": true,
+    "shape": [
+      "X.",
+      "XX",
+      "XX"
+    ],
+    "special": true,
+    "note": "특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿."
   }
 }

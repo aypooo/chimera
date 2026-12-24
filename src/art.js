@@ -8,11 +8,12 @@ import { organSprite, uiIcon, EMOJI_ICON } from './sprites.js';
 import { partPixelSvg } from './pixelparts.js';
 import { handSprite } from './handparts.js';
 import { HUMAN_PART_IMAGES } from './humanparts.js';
+const HUMAN_DOT_ON = false;
 export { uiIcon, EMOJI_ICON }; // main.js가 art.js에서 가져다 쓰도록 다시 내보냄
 
 // 값은 이미지 경로 문자열이거나 { src, box:[x,y,w,h](칸 100 단위, 칸 밖으로 나가도 됨), byRot:{회전(0~3):{src,box}} }.
 export const ART_IMAGES = {
-  ...HUMAN_PART_IMAGES, // 인간 도트 파츠(12/20 시험 적용)
+  ...(HUMAN_DOT_ON ? HUMAN_PART_IMAGES : {}), // 인간 도트 파츠: 12/24 사용자 요청으로 끔(코드는 보관, HUMAN_DOT_ON을 true로 하면 다시 켜짐)
 };
 // 같은 그림을 양쪽에 쓰는 파츠(mirrorRight)는 몸통 가운데보다 오른쪽에 놓였을 때 좌우 반전 비트(4)를 더한다. 저장된 판에도 적용되도록 그릴 때 정한다.
 export function sideMirror(D, body, p, rot) {

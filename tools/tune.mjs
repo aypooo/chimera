@@ -10,6 +10,7 @@ const TRAIT_CAP = 2;
 
 export function tuneAll() {
   const parts = J('parts.json'), en = J('enemies.json'), cfg = J('config.json'), tr = J('traits.json'), env = J('environments.json');
+  for (const k of Object.keys(parts)) if (k.startsWith('sp_')) delete parts[k]; // 12/24 새로 만든 특수 파츠는 매번 새로 만든다(다른 블록이 종족 파츠를 훑을 때 섞이지 않게)
   const log = [];
 
   // ---- 설정 ----
@@ -21,7 +22,7 @@ export function tuneAll() {
   cfg.grades.floorRankWeights.rows[8] = [0, 0.5, 9, 45, 45.5]; // 9층
   cfg.enemyMinHit = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // (시험값 [0.05,0.045,0.04,...]는 너무 세서 꺼 둠) // 적 최소 타격(내 최대 체력 비율×스킬 위력, 층별). 전역 피해 보정 때문에 초반 적 피해가 1로 뭉개지는 것을 막음
   // 12/11 피해·체력 단위 확대: 전역 피해 보정 0.35를 1로 두고 체력 쪽을 ×(1/0.35)로 키워 비율은 같게 유지(반올림에 초반 피해가 1로 뭉개지는 문제 해소)
-  cfg.globalDamageMult = 1; cfg.derive.hpBase = 286; cfg.derive.hpPerVit = 7.1; cfg.derive.enemyHpPerVit = 28.6;
+  cfg.globalDamageMult = 1; cfg.derive.hpBase = 100; cfg.derive.hpPerVit = 15; cfg.derive.enemyHpPerVit = 28.6;
   // 12/12 저층 고등급·고랭크 줄이기(사용자: 1층에 바실리스크·고등급이 너무 자주 나옴). B랭크는 1층에서 '가끔 억까' 수준(문 0.3%)
   { const w = cfg.grades.floorWeights; w[0] = [84, 15, 1, 0]; w[1] = [62, 28, 9, 1]; w[2] = [46, 32, 17, 5]; w[3] = [34, 32, 23, 11];
     const r = cfg.grades.floorRankWeights.rows; r[0] = [96.7, 3, 0.3, 0, 0]; r[1] = [82, 16, 2, 0, 0]; r[2] = [64, 30, 6, 0, 0]; r[3] = [46, 38, 14, 2, 0]; }
@@ -563,6 +564,41 @@ export function tuneAll() {
       const kin = Object.values(en.units).find((k) => k.race === u.race && k.grade === 'normal' && Array.isArray(k.drops));
       if (kin) u.drops = [...new Set([...u.drops, ...kin.drops])];
     }
+  }
+  // 12/24 특수 파츠 나머지 46종 전체 적용(v9 확정표). 신체=기반 파츠를 복사해 새 이름·새 모양·서사 특성 추가·능력치 합 +3(스킬 있음, 위력 ×1.5)/+5(스킬 없음), 장기=1칸 몸통 소켓 단일 능력치(같은 소켓 일반 장기 최대 합 +4). 그림은 임시(기존 템플릿 자동 도트). 확률·보상 칸 점유·높은 랭크 보정은 미정.
+  {
+    const SPD = [{"race":"harpy","name":"폭풍 날개","base":"harpy_wing","rows":["X...","XXXX"],"skill":false,"trait":"fear","sum":[7,12]},{"race":"lizard","name":"재생 꼬리","base":"lizard_tail","rows":["XXX",".X."],"skill":false,"trait":"clot","sum":[6,11]},{"race":"wolf","name":"만월 아귀 머리","base":"wolf_head","skill":true,"trait":"frenzy","sum":[5,8]},{"race":"golem","name":"영혼 핵심","organ":true,"key":"dur","sum":[2,6],"trait":"steadfast"},{"race":"manticore","name":"독침 합성 꼬리","base":"manticore_tail","rows":["XXXX"],"skill":false,"trait":"lifevessel","sum":[8,13]},{"race":"imp","name":"지옥불 날개","base":"imp_wing","rows":["XXX"],"skill":false,"trait":"ignite","sum":[5,10]},{"race":"dryad","name":"정화의 꽃","organ":true,"key":"vit","sum":[3,7],"trait":"antidote"},{"race":"naga","name":"최면 꼬리","base":"naga_tail","rows":["XXX..","..XXX"],"skill":false,"trait":"stun","sum":[9,14]},{"race":"ghoul","name":"굶주린 아귀 머리","base":"ghoul_head","skill":true,"trait":"lifesteal","sum":[5,8]},{"race":"troll","name":"재생 곤봉 팔","base":"troll_arm","rows":["XX..",".XXX"],"skill":true,"trait":"bulky","sum":[9,12]},{"race":"gargoyle","name":"석화 날개","base":"gargoyle_wing","rows":["XXXX","...X"],"skill":false,"trait":"hardened","sum":[7,12]},{"race":"mycoid","name":"포자낭","organ":true,"key":"vit","sum":[3,7],"trait":"drench"},{"race":"cyclops","name":"거인의 외눈 머리","base":"cyclops_head","skill":true,"trait":"sure","sum":[9,12]},{"race":"minotaur","name":"미궁의 뿔 머리","base":"minotaur_head","skill":true,"trait":"frenzy","sum":[7,10]},{"race":"ogre","name":"대식 곤봉 팔","base":"ogre_arm","rows":["XX...",".XXXX"],"skill":true,"trait":"might","sum":[10,13]},{"race":"beholder","name":"폭군의 눈 머리","base":"beholder_head","skill":true,"trait":"spellpierce","sum":[15,18]},{"race":"gnoll","name":"광기의 웃음 머리","base":"gnoll_head","skill":true,"trait":"fear","sum":[5,8]},{"race":"sahagin","name":"피냄새 지느러미 꼬리","base":"sahagin_sp","skill":false,"trait":"hunter","sum":[4,9]},{"race":"kobold","name":"함정 주머니","organ":true,"key":"agi","sum":[2,6],"trait":"lucky"},{"race":"pixie","name":"요정 가루 날개","base":"pixie_sp","rows":["XX",".X"],"skill":false,"trait":"agile","sum":[5,10]},{"race":"ratman","name":"역병 주머니","organ":true,"key":"vit","sum":[2,6],"trait":"venom"},{"race":"merfolk","name":"바다 노래 머리","base":"merfolk_head","skill":true,"trait":"waterproof","sum":[5,8]},{"race":"abomination","name":"봉합 심장","organ":true,"key":"vit","sum":[2,6],"trait":"tenacity"},{"race":"wyvern","name":"독침 꼬리","base":"wyvern_sp","rows":["XXXX"],"skill":false,"trait":"flight","sum":[7,12]},{"race":"griffin","name":"매의 날개","base":"griffin_sp","rows":["XXXXX"],"skill":false,"trait":"keen","sum":[8,13]},{"race":"treant","name":"나이테 가지 팔","base":"treant_arm","rows":["XXXX"],"skill":true,"trait":"regen","sum":[6,9]},{"race":"cockatrice","name":"석화 눈 머리","base":"cockatrice_head","skill":true,"trait":"stun","sum":[6,9]},{"race":"succubus","name":"매혹의 날개","base":"succubus_sp","rows":["XX",".X"],"skill":false,"trait":"lifesteal","sum":[6,11]},{"race":"specter","name":"한 서린 영혼","organ":true,"key":"spi","sum":[2,6],"trait":"coldblood"},{"race":"scorpion","name":"독침 꼬리","base":"scorpion_sp","rows":["XXX",".X."],"skill":false,"trait":"venom","sum":[7,12]},{"race":"ifrit","name":"불꽃의 램프","organ":true,"key":"int","sum":[3,7],"trait":"ignite"},{"race":"shoggoth","name":"원형질 핵","organ":true,"key":"vit","sum":[3,7],"trait":"regen"},{"race":"arachne","name":"거미줄 방직샘","organ":true,"key":"agi","sum":[3,7],"trait":"drench"},{"race":"basilisk","name":"석화 시선 머리","base":"basilisk_head","skill":true,"trait":"fear","sum":[7,10]},{"race":"behemoth","name":"대지의 심장","organ":true,"key":"vit","sum":[5,9],"trait":"bulky"},{"race":"leviathan","name":"해일 꼬리","base":"leviathan_sp","rows":["XXXX"],"skill":false,"trait":"waterproof","sum":[10,15]},{"race":"phoenix","name":"불사 날개","base":"phoenix_sp","rows":["X...","XXXX"],"skill":false,"trait":"regen","sum":[11,16]},{"race":"kraken","name":"먹물 촉수 팔","base":"kraken_arm","rows":["XX.",".XX"],"skill":true,"trait":"drench","sum":[9,12]},{"race":"hydra","name":"재생 신경절","organ":true,"key":"vit","sum":[5,9],"trait":"regen"},{"race":"asura","name":"분노의 심장","organ":true,"key":"str","sum":[5,9],"trait":"frenzy"},{"race":"vampire","name":"불사의 송곳니 머리","base":"vampire_head","skill":true,"trait":"tenacity","sum":[9,12]},{"race":"illithid","name":"마인드 플레이어 머리","base":"illithid_head","skill":true,"trait":"arcane","sum":[9,12]},{"race":"titan","name":"원초의 주먹","base":"titan_arm","skill":true,"trait":"might","sum":[15,18]},{"race":"worldtree","name":"세계수 씨앗","organ":true,"key":"vit","sum":[7,11],"trait":"regen"},{"race":"lich","name":"생명함","organ":true,"key":"spi","sum":[7,11],"trait":"lifevessel"},{"race":"fenrir","name":"사슬 끊은 아귀 머리","base":"fenrir_head","skill":true,"trait":"execution","sum":[11,14]}];
+    const SHPL = J('shapes.json').shapes;
+    const cellsOf = (rows) => rows.flatMap((q, y) => [...q].map((c, x) => (c === 'X' ? [x, y] : null)).filter(Boolean));
+    const normKey = (cells) => { const mx = Math.min(...cells.map((c) => c[0])), my = Math.min(...cells.map((c) => c[1])); return cells.map(([x, y]) => (x - mx) + ',' + (y - my)).sort().join(';'); };
+    const orientAll = (rows) => { const base = []; rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'S' || ch === 'X') base.push([x, y]); })); const out = []; let w = Math.max(...rows.map((q) => q.length)), h = rows.length; for (let r = 0; r < 8; r++) { let c = base.map((q) => q.slice()), cw = w, ch2 = h; if (r & 4) c = c.map(([x, y]) => [cw - 1 - x, y]); for (let i = 0; i < (r & 3); i++) { c = c.map(([x, y]) => [ch2 - 1 - y, x]); [cw, ch2] = [ch2, cw]; } out.push(normKey(c)); } return out; };
+    const shapeIdOf = (rows) => { const k = normKey(cellsOf(rows)); const n = cellsOf(rows).length; for (const s of SHPL) if (s.cells === n && orientAll(s.rows).includes(k)) return s.id; return null; };
+    const KEYS = ['str', 'agi', 'vit', 'int', 'spi', 'dur'];
+    for (const o of SPD) {
+      const id = 'sp_' + o.race;
+      cfg.specialParts[o.race] = id;
+      if (o.organ) {
+        parts[id] = { name: o.name, race: o.race, slot: 'organ', socket: 'torso', size: [1, 1], stats: { [o.key]: o.sum[1] }, traits: [o.trait], grade: 'transcend', rank: 'C', core: false, special: true, note: '특수 장기(v9, 12/24 적용). 그림은 임시 템플릿.' };
+        continue;
+      }
+      const b = JSON.parse(JSON.stringify(parts[o.base]));
+      const d = { ...b, name: o.name, race: o.race, grade: 'transcend', core: false, special: true, note: '특수 신체 파츠(v9, 12/24 적용). 그림은 임시 템플릿.' };
+      delete d.unique; delete d._shape0; delete d._note;
+      const delta = o.sum[1] - o.sum[0];
+      const st = { ...d.stats }; const top = Object.entries(st).filter(([, v]) => v > 0).sort((a, c) => c[1] - a[1])[0][0]; st[top] += delta; d.stats = st;
+      if (d.skill && o.skill) { d.skill = { ...d.skill, power: +(d.skill.power * 1.5).toFixed(3) }; delete d.skill._b; }
+      d.traits = [...new Set([...(d.traits || []), o.trait])];
+      if (o.rows) {
+        const wing = d.slot === 'wing', cells = cellsOf(o.rows);
+        d.shape = o.rows; d.size = [Math.max(...o.rows.map((q) => q.length)), o.rows.length]; delete d.rectSize;
+        if (wing) { const lc = cells.filter((c) => c[0] === 0).sort((a, c) => a[1] - c[1])[0]; d.attach = [lc[0], lc[1], 'left']; } else { const tc = cells.filter((c) => c[1] === 0).sort((a, c) => a[0] - c[0])[0]; d.attach = [tc[0], tc[1], 'up']; }
+        const sid = shapeIdOf(o.rows); if (sid) d.shapeId = sid; else delete d.shapeId;
+        if (cells.length === o.rows.length * o.rows[0].length) { delete d.shape; d.size = [o.rows[0].length, o.rows.length]; if (!wing) delete d.attach; }
+      }
+      parts[id] = d;
+    }
+    const SPIDS2 = Object.values(cfg.specialParts);
+    for (const u of Object.values(en.units)) if (Array.isArray(u.drops)) u.drops = u.drops.filter((x) => !SPIDS2.includes(x));
   }
   // 12/24 시작 건강을 인간 13·고블린 11·스켈레톤 9로 맞춤. 파츠 크기가 능력치 합의 기준이라 각 파츠의 합은 그대로 두고, 건강을 늘린 만큼 같은 파츠의 다른 능력치에서 빼고 줄인 만큼 다른 능력치로 옮긴다(절대값으로 설정, 몇 번을 돌려도 같다).
   const SS = (id, st) => { if (parts[id]) parts[id].stats = st; };
