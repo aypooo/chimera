@@ -213,8 +213,8 @@ function natureRule(key, floor = S?.floor || 1) {
 }
 function natureTip(key) { const N = D.config.natures.types[key]; return `<b>${N.icon} ${N.name}</b><br>${natureRule(key)}<br>잘 통함: ${N.weak}<br>안 통함: ${N.strong}`; }
 function layoutLine(n) { const L = D.config.layoutRule, k = layoutAt(n), K = k && L.kinds[k]; return K ? `<b>${K.name}</b> · ${K.text}의 스킬 위력 -${Math.round(L.powerLoss * 100)}%` : ''; }
-function layoutBanner(next = false) { // 이번 층의 배치 벌과 다음 층 예고
-  const last = D.config.floorCount ?? 1, now = layoutLine(S.floor), soon = S.floor < last ? layoutLine(S.floor + 1) : '';
+function layoutBanner(next = false) { // 이번 층의 배치 벌과 다음 층 예고(예고는 보스 앞과 층 돌파 화면에서만)
+  const last = D.config.floorCount ?? 1, now = layoutLine(S.floor), soon = S.floor < last && (next || stepKind() === 'boss') ? layoutLine(S.floor + 1) : '';
   const hit = now ? profile().layoutHit.length : 0;
   return `${now && !next ? `<div class="layrule${hit ? ' bad' : ''}">🧱 이번 층 배치 벌: ${now} <span class="dim">(지금 ${hit ? `${hit}개 걸림, 옮기면 풀려요` : '걸린 파츠 없음'})</span></div>` : ''}${soon ? `<div class="layrule soon">다음 층(${S.floor + 1}층) 배치 벌: ${soon}</div>` : ''}`;
 }
@@ -1618,8 +1618,8 @@ function dexData() {
 function redesignGuide() {
   const C = D.config, NT = C.natures, L = C.layoutRule, F = C.armFormula, out = [];
   const sec = (t, items) => `<div class="dexrow"><b>${t}</b><ul class="gdlist">${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
-  if (NT) out.push(sec('지역과 적의 체질', [`문에 적힌 지역마다 주로 나오는 적의 체질이 있어요. 약 ${Math.round(NT.mainShare * 100)}%는 그 체질이고 나머지는 예외예요. 누가 나올지는 싸움이 시작돼야 알아요(정찰 특성이 있으면 미리 보여요).`, '체질은 적에게만 있어요. 아래 숫자는 지금 층 기준이고, 층이 오르면 함께 세져요.', ...Object.entries(NT.types).map(([k, N]) => `${N.icon} <b>${N.name}</b>: ${natureRule(k)} 잘 통함: ${N.weak}. 안 통함: ${N.strong}. <span class="dim">(${Object.keys(NT.races).filter((r) => NT.races[r] === k && r !== 'human').map((r) => RACE_NAMES[r]).join('·')})</span>`)]));
-  if (L) out.push(sec('층별 배치 벌', [`${L.fromFloor}층부터 층마다 벌이 하나씩 무작위로 걸려요. 걸린 파츠는 그 층 동안 스킬 위력이 ${Math.round(L.powerLoss * 100)}% 줄어요. 파츠를 옮기면 바로 풀려요.`, '다음 층의 벌은 미리 보여 줘요. 몸통과 확장 마디는 걸리지 않고, 스킬도 꼬리 추가타도 없는 파츠는 걸려도 손해가 없어요. 그런 파츠로 가리는 것도 방법이에요.', ...Object.values(L.kinds).map((K) => `<b>${K.name}</b>: ${K.text} (${K.how})`)]));
+  if (NT) out.push(sec('지역과 적의 체질', [`문에 적힌 지역마다 주로 나오는 적의 체질이 있어요. 약 ${Math.round(NT.mainShare * 100)}%는 그 체질이고 나머지는 예외예요. 체질 이름을 누르면 설명이 떠요. 누가 나올지는 싸움이 시작돼야 알아요(정찰 특성이 있으면 미리 보여요).`, '체질은 적에게만 있어요. 아래 숫자는 지금 층 기준이고, 층이 오르면 함께 세져요.', ...Object.entries(NT.types).map(([k, N]) => `${N.icon} <b>${N.name}</b>: ${natureRule(k)} 잘 통함: ${N.weak}. 안 통함: ${N.strong}. <span class="dim">(${Object.keys(NT.races).filter((r) => NT.races[r] === k && r !== 'human').map((r) => RACE_NAMES[r]).join('·')})</span>`)]));
+  if (L) out.push(sec('층별 배치 벌', [`${L.fromFloor}층부터 층마다 벌이 하나씩 무작위로 걸려요. 걸린 파츠는 그 층 동안 스킬 위력이 ${Math.round(L.powerLoss * 100)}% 줄어요. 파츠를 옮기면 바로 풀려요.`, '다음 층의 벌은 보스 앞과 층을 돌파했을 때 미리 보여 줘요. 몸통과 확장 마디는 걸리지 않고, 스킬도 꼬리 추가타도 없는 파츠는 걸려도 손해가 없어요. 그런 파츠로 가리는 것도 방법이에요.', ...Object.values(L.kinds).map((K) => `<b>${K.name}</b>: ${K.text} (${K.how})`)]));
   if (F) out.push(sec('팔의 세기', [`팔 스킬의 초당 피해는 칸 수에 비례해요. 랭크가 오르면 D 1배 · C ${F.rank.C}배 · B ${F.rank.B}배, 등급이 오르면 일반 1배 · 정예 ${F.grade.elite}배 · 영웅 ${F.grade.chief}배 · 초월 ${F.grade.transcend}배예요.`, `강화는 레벨마다 스킬 위력 +${Math.round(C.levelSkillBonus * 100)}%예요. 많이 강화한 낮은 랭크 팔이 강화하지 않은 높은 랭크 팔보다 셀 수 있어요.`]));
   return out;
 }
@@ -2175,7 +2175,7 @@ function racefxHtml(p) {
   const rows = Object.entries(p.races).sort((a, b) => b[1] - a[1]).map(([r, n]) => {
     const tiers = p.raceBonus.filter((b) => b.race === r);
     if (!tiers.length) return '';
-    return `<div class="rfx-r"><b class="race-dot race-${r}"></b><b>${RACE_NAMES[r]} ${n}</b>${tiers.map((b) => `<div class="rfx-t${b.on ? ' on' : ''}">${b.on ? '✔' : '·'} ${b.at}+ ${b.text}</div>`).join('')}</div>`;
+    return `<div class="rfx-r"><b class="race-dot race-${r}"></b><b>${RACE_NAMES[r]} ${n}</b>${tiers.filter((b) => b.on).map((b) => `<div class="rfx-t on">✔ ${b.at}+ ${b.text}</div>`).join('')}</div>`;
   }).join('');
   return rows || '';
 }
@@ -2303,15 +2303,14 @@ function renderDoors() {
   const doors = S.doors.map((d, i) => {
     const env = D.environments[d.envId];
     const NT = D.config.natures, nk = d.tier === 'boss' ? NT?.races?.[d.race] : env.nature, NN = NT?.types?.[nk];
-    const nat = NN ? `<div class="natline"><b>${NN.icon} ${d.tier === 'boss' ? NN.name : `주로 ${NN.name}`}</b>${d.tier === 'boss' ? '' : ` <span class="dim">약 ${Math.round(NT.mainShare * 100)}%</span>`}<div>${natureRule(nk)}</div><div class="natw">잘 통함: ${NN.weak}</div></div>` : '';
+    const nat = NN ? `<div><span class="natchip" data-nature="${nk}" title="누르면 설명을 보여 줘요">${NN.icon} ${NN.name}</span></div>` : ''; // 카드에는 이름만, 설명은 누르면 말풍선으로(첫 화면이 복잡하지 않게)
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout >= 1) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span>${p.scout >= 2 ? `<div class="dim">${[...new Set(d.enemyIds.flatMap((id) => D.enemies.units[id].traits || []))].map((t) => D.traits[t]?.name || t).join(', ')}</div>` : ''}</div>`;
-    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''} <span class="dim">(정찰 특성이 있으면 누군지 보임)</span></div>`;
+    else intel = `<div class="enemy unknown">??? ${d.grade && d.grade !== 'normal' ? `<span class="tier">위험한 기운이 느껴진다</span>` : ''}</div>`;
     return `<button class="door" data-door="${i}" style="--ec:${env.color || '#5a4a64'}" ${busy() ? 'disabled' : ''}>
       <div class="env">${envIcon(D, d.envId, 30)}<span>${env.name}</span></div>
-      <div class="dim flavor">"${env.text}"</div>
-      <div class="effect">${env.effectText}</div>
+      ${Object.keys(env.mods || {}).length ? `<div class="effect">${env.effectText}</div>` : ''}
       ${nat}
       ${intel}
     </button>`;
