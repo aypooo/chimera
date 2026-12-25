@@ -157,6 +157,93 @@
     },
     "floorWeights": [
       [
+        62,
+        28,
+        9,
+        1
+      ],
+      [
+        34,
+        32,
+        23,
+        11
+      ],
+      [
+        16,
+        28,
+        32,
+        24
+      ],
+      [
+        8,
+        22,
+        34,
+        36
+      ]
+    ],
+    "rankChance": {
+      "C": [
+        0.08,
+        0.15,
+        0.25,
+        0.35
+      ],
+      "B": [
+        0.01,
+        0.03,
+        0.05,
+        0.08
+      ]
+    },
+    "enemyRankMult": {
+      "_comment": "랭크 가산을 파츠 스탯(C+1·B+2)으로 되돌렸으므로 적 랭크 배수는 쓰지 않는다",
+      "D": 1,
+      "C": 1,
+      "B": 1
+    },
+    "floorRankWeights": {
+      "_comment": "층별 종족 랭크 출현 가중치 [D,C,B,A,S]. 아래층은 낮은 랭크가 흔하고 위로 갈수록 높은 랭크 쪽으로 이동. 그 랭크의 종족이 없으면 있는 랭크끼리만 다시 비율을 낸다.",
+      "ranks": [
+        "D",
+        "C",
+        "B",
+        "A",
+        "S"
+      ],
+      "rows": [
+        [
+          82,
+          16,
+          2,
+          0,
+          0
+        ],
+        [
+          46,
+          38,
+          14,
+          2,
+          0
+        ],
+        [
+          14,
+          28,
+          32,
+          20,
+          6
+        ],
+        [
+          0,
+          0.5,
+          9,
+          45,
+          45.5
+        ]
+      ]
+    },
+    "envMinRankMass": 10,
+    "floorWeightsFull": [
+      [
         84,
         15,
         1,
@@ -211,27 +298,7 @@
         36
       ]
     ],
-    "rankChance": {
-      "C": [
-        0.08,
-        0.15,
-        0.25,
-        0.35
-      ],
-      "B": [
-        0.01,
-        0.03,
-        0.05,
-        0.08
-      ]
-    },
-    "enemyRankMult": {
-      "_comment": "랭크 가산을 파츠 스탯(C+1·B+2)으로 되돌렸으므로 적 랭크 배수는 쓰지 않는다",
-      "D": 1,
-      "C": 1,
-      "B": 1
-    },
-    "floorRankWeights": {
+    "floorRankWeightsFull": {
       "_comment": "층별 종족 랭크 출현 가중치 [D,C,B,A,S]. 아래층은 낮은 랭크가 흔하고 위로 갈수록 높은 랭크 쪽으로 이동. 그 랭크의 종족이 없으면 있는 랭크끼리만 다시 비율을 낸다.",
       "ranks": [
         "D",
@@ -305,8 +372,7 @@
           45.5
         ]
       ]
-    },
-    "envMinRankMass": 10
+    }
   },
   "skipRewardFlesh": 1,
   "skipFleshChance": 0.3,
@@ -1533,6 +1599,81 @@
     "floors": [
       {
         "hp": [
+          0.211,
+          0.339
+        ],
+        "atk": [
+          0.119,
+          0.13
+        ],
+        "def": [
+          0.5,
+          0.832
+        ],
+        "bossHpRel": 0.862
+      },
+      {
+        "hp": [
+          0.339,
+          0.432
+        ],
+        "atk": [
+          0.13,
+          0.146
+        ],
+        "def": [
+          0.832,
+          1.104
+        ],
+        "bossHpRel": 0.945
+      },
+      {
+        "hp": [
+          0.432,
+          0.512
+        ],
+        "atk": [
+          0.146,
+          0.161
+        ],
+        "def": [
+          1.104,
+          1.34
+        ],
+        "bossHpRel": 1
+      },
+      {
+        "hp": [
+          0.512,
+          0.744
+        ],
+        "atk": [
+          0.161,
+          0.19
+        ],
+        "def": [
+          1.34,
+          1.549
+        ],
+        "bossHpRel": 1
+      }
+    ],
+    "early": {
+      "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
+      "easyFights": 3,
+      "easy": 0.6,
+      "rampUntil": 5,
+      "atkShare": 0
+    },
+    "boss": {
+      "hp": 1.5,
+      "atk": 1.25,
+      "def": 1.15,
+      "rampFloors": 2
+    },
+    "floorsFull": [
+      {
+        "hp": [
           0.324,
           0.395
         ],
@@ -1667,19 +1808,11 @@
         "bossHpRel": 1
       }
     ],
-    "early": {
-      "_comment": "초반 완화: 1~easyFights번째 전투는 적 체력·공격 ×easy 고정, 이후 rampUntil번째 전투까지 easy→1로 서서히 올린다. 이후는 1.",
-      "easyFights": 3,
-      "easy": 0.6,
-      "rampUntil": 5,
-      "atkShare": 0
+    "compressScale": {
+      "hp": 0.65,
+      "atk": 0.8
     },
-    "boss": {
-      "hp": 1.5,
-      "atk": 1.25,
-      "def": 1.15,
-      "rampFloors": 5
-    }
+    "_compress": "12/25 원래 9층 표(floorsFull)를 4층에 압축: 새 k층의 시작·끝 값 = 원래 표를 (k-1)×2.25~k×2.25층 위치에서 읽은 값. compressScale로 전체를 한 번에 키우거나 줄인다(임시 난이도 손잡이)."
   },
   "normalWinFleshByFloor": [
     0.2,
@@ -1763,14 +1896,16 @@
   },
   "skillGap": 0.5,
   "joint": {
-    "chance": 0.1,
     "parts": [
-      "relay_dot",
-      "relay_two",
-      "relay_bar",
-      "relay_bend",
-      "relay_zig"
-    ]
+      "body_node"
+    ],
+    "chanceByGrade": {
+      "normal": 0,
+      "elite": 0.08,
+      "chief": 0.12,
+      "transcend": 0.2
+    },
+    "_comment": "12/25 중계 관절 5종(relay_*)은 더 이상 보상으로 나오지 않는다(데이터는 보관). 대신 1칸 확장 마디가 정예 이상 전투 보상 선택지 한 칸을 낮은 확률로 대체한다(임시 확률)."
   },
   "fleshUpgrade": {
     "costs": [
@@ -1914,7 +2049,9 @@
     "damagePerPoint": 0.08,
     "takenPerPoint": 0.16,
     "armFree": 3,
-    "_comment": "12/25 불안정 시작값(임시). 칸+팔 기준으로 승률 재확인 필요."
+    "_comment": "12/25 불안정 시작값(임시). 칸+팔 기준으로 승률 재확인 필요.",
+    "armCumulative": true
   },
-  "floorCountFull": 9
+  "floorCountFull": 9,
+  "enemyHpFlat": 100
 }

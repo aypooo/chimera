@@ -620,6 +620,27 @@ export function tuneAll() {
     cfg.meta.hiddenRaces = all.filter((r) => !KEEP.includes(r));
     cfg.floorCountFull = 9; cfg.floorCount = 4;
   }
+  // 12/25 4층 난이도 압축·적 기본 체력 +100·팔 누적 불안정·확장 마디(중계 관절 대체). 원래 9층 표는 *Full로 보관하고 거기서 매번 다시 만든다(몇 번을 돌려도 같은 결과).
+  {
+    cfg.instability.armCumulative = true; // 팔 점수: 4번째 팔 1점, 5번째 2점, 6번째 3점(누적 1·3·6)
+    cfg.enemyHpFlat = 100; // 적 기본 체력 +100: 층·등급·보스 배수를 다 곱한 뒤 더한다(플레이어 hpBase 100과 같은 크기의 고정값)
+    parts.body_node = { note: '몸통에 붙이면 그 칸이 몸 칸처럼 작동해, 닿은 변(세 변)에 다른 파츠의 연결점을 하나 더 붙일 수 있어요. 마디끼리는 이어지지 않아요. 칸 수·불안정에는 세지 않아요. 정예 이상 전투에서 낮은 확률로 나와요.', name: '확장 마디', race: 'neutral', slot: 'joint', size: [1, 1], attach: [0, 0], ports: [[0, 0]], stats: {}, traits: [], grade: 'chief', rank: 'D', core: false };
+    cfg.joint = { parts: ['body_node'], chanceByGrade: { normal: 0, elite: 0.08, chief: 0.12, transcend: 0.2 }, _comment: '12/25 중계 관절 5종(relay_*)은 더 이상 보상으로 나오지 않는다(데이터는 보관). 대신 1칸 확장 마디가 정예 이상 전투 보상 선택지 한 칸을 낮은 확률로 대체한다(임시 확률).' };
+    const Df = cfg.difficulty; Df.floorsFull ??= JSON.parse(JSON.stringify(Df.floors));
+    const F = Df.floorsFull, K = 4, step = F.length / K, sc = { hp: 0.65, atk: 0.8 }; // 임시 난이도 손잡이(20판 약식: 0.6/0.8 → 30%, 0.7/0.8 → 20%, 표본 오차 ±20%p)
+    const at = (key, t) => { const f = Math.min(F.length - 1, Math.floor(t - 1e-9 > 0 ? t - 1e-9 : t)), fr = Math.max(0, Math.min(1, t - f)); return F[f][key][0] + (F[f][key][1] - F[f][key][0]) * fr; };
+    const r3 = (v) => Math.round(v * 1000) / 1000;
+    Df.floors = Array.from({ length: K }, (_, k) => { const t0 = k * step, t1 = (k + 1) * step, bf = Math.min(F.length - 1, Math.floor(t1 - 1e-9)); return { hp: [r3(at('hp', t0 + 1e-9) * sc.hp), r3(at('hp', t1) * sc.hp)], atk: [r3(at('atk', t0 + 1e-9) * sc.atk), r3(at('atk', t1) * sc.atk)], def: [r3(at('def', t0 + 1e-9)), r3(at('def', t1))], bossHpRel: F[bf].bossHpRel }; });
+    Df.compressScale = sc;
+    Df.boss.rampFloors = 2; // 보스 추가 보정은 2층부터 최대
+    Df._compress = '12/25 원래 9층 표(floorsFull)를 4층에 압축: 새 k층의 시작·끝 값 = 원래 표를 (k-1)×2.25~k×2.25층 위치에서 읽은 값. compressScale로 전체를 한 번에 키우거나 줄인다(임시 난이도 손잡이).';
+    const G = cfg.grades; G.floorWeightsFull ??= JSON.parse(JSON.stringify(G.floorWeights)); G.floorRankWeightsFull ??= JSON.parse(JSON.stringify(G.floorRankWeights));
+    const IDX = [1, 3, 5, 8];
+    G.floorWeights = IDX.map((i) => G.floorWeightsFull[i]);
+    G.floorRankWeights = { ...G.floorRankWeightsFull, rows: IDX.map((i) => G.floorRankWeightsFull.rows[i]) };
+    en.bossRankByFloorFull ??= JSON.parse(JSON.stringify(en.bossRankByFloor));
+    en.bossRankByFloor = [['D'], ['D', 'C'], ['C', 'B'], ['B']]; // 4층·남긴 21종(최고 B랭크) 기준
+  }
   // 12/24 빌드 확장 1차(사용자 결정 반영, 임시값은 임시 표시): 손상 스택 보너스·반격 특성·마법 반사. 꼬리 계수 5%·손상 하락률 −20%/−15%는 위에서 이미 조정.
   {
     cfg.damageStack = { increments: [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62], _comment: '12/25 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고, 스택이 쌓일수록 한 스택이 주는 증가폭이 커진다(1스택 +6%, 이후 +10·+14·+18…, 차이 +4씩). 누적 주는 직접 피해 +6/16/30/48/70/96/126/160/198/240/286/336/390/448/510%, 15스택 넘으면 마지막 값 유지. 합산 방식(광란·큰 파츠와 같은 자리). 손상 발생 체력 임계 40%→60%(12/25). 받는 피해 증가는 보류.' };

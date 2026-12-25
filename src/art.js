@@ -466,6 +466,7 @@ function relayJoint(pts, W, H) {
 }
 export const ART = {
   relay_dot: (W, H) => relayJoint([[50, 28], [50, 72]], W, H),
+  body_node: (W, H) => relayJoint([[50, 28], [50, 72]], W, H), // 12/25 확장 마디(임시 그림: 1칸 관절 그림 재사용)
   relay_two: (W, H) => relayJoint([[50, 36], [50, 164]], W, H),
   relay_bar: (W, H) => relayJoint([[50, 40], [50, 250]], W, H),
   relay_bend: (W, H) => relayJoint([[50, 40], [50, 150], [150, 150]], W, H),

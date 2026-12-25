@@ -148,7 +148,8 @@ export function generateRewards(D, enemyIds, extra, allowed = null, luck = 0) {
   while (out.length < n) out.push(mk(base[k++ % base.length])); // 후보가 모자라면 반복
   // 중계 관절: 어느 종족에도 속하지 않고, 전투 보상 선택지 하나를 확률(config.joint.chance)로 바꿔 끼운다
   const J = cfg.joint;
-  if (J?.parts?.length && Math.random() < (J.chance || 0)) {
+  const jc = J?.chanceByGrade ? (J.chanceByGrade[['normal', 'elite', 'chief', 'transcend'][topIdx]] || 0) : (J?.chance || 0); // 12/25 확장 마디: 정예급 이상 전투에서만 낮은 확률
+  if (J?.parts?.length && Math.random() < jc) {
     const at = out.map((r, i) => (r.kind === 'part' && !(topIdx >= 1 && i === 0) ? i : -1)).filter((i) => i >= 0);
     if (at.length) out[at[Math.floor(Math.random() * at.length)]] = { kind: 'part', id: J.parts[Math.floor(Math.random() * J.parts.length)], q: 0, level: 1 };
   }
