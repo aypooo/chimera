@@ -1038,7 +1038,7 @@
       }
     ]
   },
-  "floorCount": 9,
+  "floorCount": 4,
   "floorClearHealPct": 1,
   "floorClearFlesh": 0,
   "eliteChancePerFloor": 0.1,
@@ -1201,26 +1201,32 @@
       "goblin",
       "orc",
       "skeleton",
-      "insect",
-      "harpy",
-      "lizard",
       "wolf",
-      "golem",
-      "manticore",
+      "lizard",
+      "harpy",
       "imp",
-      "dryad",
-      "naga",
       "ghoul",
+      "dryad",
+      "sahagin",
+      "insect",
+      "golem",
       "troll",
       "gargoyle",
-      "mycoid",
-      "cyclops",
+      "naga",
       "minotaur",
+      "manticore",
+      "cyclops",
+      "ifrit",
+      "arachne"
+    ],
+    "_encounterNote": "적·전리품으로 나오는 종족(예전에 전부 해금이던 목록). 시작 종족 해금(startRaces)과는 별개다.",
+    "fleshCarryBase": 1,
+    "hiddenRaces": [
+      "mycoid",
       "ogre",
       "slime",
       "beholder",
       "gnoll",
-      "sahagin",
       "kobold",
       "pixie",
       "ratman",
@@ -1233,9 +1239,7 @@
       "succubus",
       "specter",
       "scorpion",
-      "ifrit",
       "shoggoth",
-      "arachne",
       "basilisk",
       "behemoth",
       "leviathan",
@@ -1250,9 +1254,7 @@
       "worldtree",
       "lich",
       "fenrir"
-    ],
-    "_encounterNote": "적·전리품으로 나오는 종족(예전에 전부 해금이던 목록). 시작 종족 해금(startRaces)과는 별개다.",
-    "fleshCarryBase": 1
+    ]
   },
   "noStartArms": [
     "harpy",
@@ -1907,5 +1909,12 @@
     "powerPerStack": 0.25,
     "maxPower": 1,
     "_comment": "12/24 반격(임시값): 피격 시 확률 = 중첩×15%(최대 60%), 반격 위력 = 가장 쿨타임이 짧은 공격 스킬 위력 × 중첩×25%(최대 100%). 플레이어만. 수치는 사용자 확정 전 임시."
-  }
+  },
+  "instability": {
+    "damagePerPoint": 0.08,
+    "takenPerPoint": 0.16,
+    "armFree": 3,
+    "_comment": "12/25 불안정 시작값(임시). 칸+팔 기준으로 승률 재확인 필요."
+  },
+  "floorCountFull": 9
 }

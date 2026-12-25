@@ -6,6 +6,7 @@ const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] 
 // allowed: 해금된 종족 집합(없으면 전부). 해금 안 된 종족은 적으로도 전리품으로도 나오지 않는다.
 export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
   const cfg = D.config;
+  allowed ??= cfg.meta?.encounterRaces ? new Set(cfg.meta.encounterRaces) : null; // 12/25 숨긴 종족은 호출한 쪽이 따로 안 정해도(봇·시뮬) 나오지 않는다
   const envIds = shuffle(Object.keys(D.environments));
   const ok = (r) => !allowed || allowed.has(r);
   const races = Object.keys(D.enemies.races).filter(ok);
@@ -111,6 +112,7 @@ function weightedOrder(ids, w) {
 // 등급 파츠가 부족한 종족은 chief·초월을 잡으면 파츠가 더 높은 레벨(rewardLevelBonus)로 나온다.
 export function generateRewards(D, enemyIds, extra, allowed = null, luck = 0) {
   const cfg = D.config;
+  allowed ??= cfg.meta?.encounterRaces ? new Set(cfg.meta.encounterRaces) : null;
   const all = [...new Set(enemyIds.flatMap((id) => D.enemies.units[id].drops))].filter((id) => D.parts[id]);
   const open = allowed ? all.filter((id) => allowed.has(D.parts[id].race)) : all;
   const pool = open.length ? open : all;

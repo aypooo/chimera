@@ -655,11 +655,12 @@ export function computePlayer(D, body, opts = {}) {
   }
   const NP = !!(opts.noPenalties || opts.noOvergrowth); // 적: 플레이어 전용 패널티(비대화·손꼬임·구조 결함·큰 파츠·이동불가)를 받지 않는다
   const og = NP ? 0 : overgrowthStacks(D, body);
-  const ogE = overgrowthEffect(D, og);
+  const IN = cfg.instability && !NP ? cfg.instability : null; // 12/25 불안정(칸+팔)이 켜져 있으면 비대화·구조적 결함·손꼬임·큰 파츠 페널티는 불안정 하나로 합쳐진다
+  const ogE = IN ? { agi: 0, spi: 0, taken: 0 } : overgrowthEffect(D, og);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
   const smE = smallEffect(D, smallStacks(D, smallDef));
   stats.agi += smE.agi - ogE.agi; // 소형화 +민첩, 비대화 -민첩
-  const flawN = NP ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
+  const flawN = NP || IN ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   if (traits.might && D.traits.might) stats.str = Math.round(stats.str * (1 + (traits.might * D.traits.might.pct) / 100)); // 괴력: 힘을 배율로 올린다
@@ -687,11 +688,14 @@ export function computePlayer(D, body, opts = {}) {
   let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
   for (const p of activeParts(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
   if (NP) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; }
+  if (IN) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; heavyDmg = 0; }
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgStacks = equippedAll(D, body).reduce((a, q) => a + dmgOf(q), 0); // 12/24 몸 전체 손상 단계 합(스택)
   c.dmgBonus = heavyDmg + (cfg.damageStack?.increments || []).slice(0, c.dmgStacks).reduce((a, v) => a + v, 0) / 100; // 큰 파츠 보너스 + 손상 스택 보너스(같은 합산 자리)
-  c.takenBonus = heavyTaken + ogE.taken + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개: 받는 피해 +%
+  const instabArms = IN ? Math.max(0, arms - (IN.armFree ?? 3)) : 0, instab = IN ? og + instabArms : 0; // 불안정 = 칸 점수(기준 칸을 넘은 3칸마다 1) + 팔 점수(팔 3개를 넘은 1개마다 1)
+  c.dmgBonus += instab * (IN?.damagePerPoint || 0); // 주는 피해: 광란·손상 스택과 같은 합산 자리
+  c.takenBonus = heavyTaken + ogE.taken + instab * (IN?.takenPerPoint || 0) + mods.reduce((a, m) => a + (m.takenAdd || 0), 0); // 큰 파츠·날개·불안정: 받는 피해 +%
   balance.heavy = { speedMult: heavySpeed, evaSub: heavyEva, dmg: heavyDmg, taken: heavyTaken };
   for (const m of mods) {
     if (m.evaAdd) c.eva = Math.min(D.config.derive.evaCap, Math.max(0, c.eva + m.evaAdd));
@@ -723,17 +727,17 @@ export function computePlayer(D, body, opts = {}) {
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 손꼬임: 팔이 기준(armFree)을 넘은 개수만큼 단계표로 팔 스킬 위력·명중이 누적 감소
-  const tn = NP ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
+  const tn = NP || IN ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
   if (tang.pow) for (const s of skills) if (s.fromArm) s.power *= 1 - tang.pow;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
-  if (!NP && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
+  if (!NP && !IN && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
   if (!hasLegs && !NP) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, ogBase: overgrowthBase(D, body), bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, ogBase: overgrowthBase(D, body), bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, instab, instabCells: IN ? og : 0, instabArms, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.

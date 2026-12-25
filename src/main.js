@@ -2170,17 +2170,21 @@ function balanceHtml(p) {
   const F = D.config.structFlaw, flawTxt = (n) => { const e = structFlawEffect(D, n); return `내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}`; };
   const flawLine = F ? `<div class="${p.structFlaw ? 'warnc' : 'dim'}">구조적 결함: 작동 파츠 ${p.partCount}/${F.max}개(장기 제외)${p.structFlaw ? ` · ${p.structFlaw}단계 → ${flawTxt(p.structFlaw)}` : ` · 없음 (${F.max}개 초과 1개마다 1단계: 1단계 ${flawTxt(1)} / 2단계 ${flawTxt(2)} / 3단계 ${flawTxt(3)} (누적))`}</div>` : '';
   const legLine = p.hasLegs ? '' : `<div class="warnc">이동불가 — ${traitDesc('immobile')}</div>`;
-  return `<div class="balance">${heavy}${ogLine}${smallLine}${flawLine}${legLine}</div>`;
+  const IN = D.config.instability;
+  const instLine = IN ? `<div class="${p.instab ? 'warnc' : 'dim'}">불안정 ${p.instab || 0}: 칸 ${p.instabCells || 0}점(장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}) + 팔 ${p.instabArms || 0}점(팔 ${p.arms}개/${IN.armFree ?? 3}) → 주는 피해 +${Math.round((p.instab || 0) * IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round((p.instab || 0) * IN.takenPerPoint * 100)}% <span class="dim">(1점당 +${Math.round(IN.damagePerPoint * 100)}% / +${Math.round(IN.takenPerPoint * 100)}%)</span></div>` : '';
+  return `<div class="balance">${heavy}${IN ? instLine : ogLine}${smallLine}${IN ? '' : flawLine}${legLine}</div>`;
 }
 
 // 걸린 패널티(와 소형화 보너스)를 이름표로 보여 준다. 이름을 누르면 어떻게 적용 중인지 펼친다.
 function penaltyList(p) {
   const out = [];
   const o = D.config.overgrowth, F = D.config.structFlaw, hv = p.balance.heavy;
-  if (p.overgrowth) out.push({ k: 'og', name: `비대화 ${p.overgrowth}단계`, d: `장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}(장기·몸통 제외, ${p.ogBase ?? o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계). 효과: ${overgrowthText(p.overgrowth)}, 충전 속도 ×${Math.pow(0.8, p.overgrowth).toFixed(2)} 안팎. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.` });
-  if (p.structFlaw) { const e = structFlawEffect(D, p.structFlaw); out.push({ k: 'flaw', name: `구조적 결함 ${p.structFlaw}단계`, d: `작동 파츠 ${p.partCount}/${F.max}개(장기 제외)로 한도를 넘었어요. 효과: 내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}. 안 쓰는 파츠를 떼면 풀려요.` }); }
+  const IN = D.config.instability;
+  if (IN && p.instab) out.push({ k: 'instab', name: `불안정 ${p.instab}`, d: `칸 점수 ${p.instabCells ?? 0}(장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}, 기준을 넘은 ${o.cellsPerStack}칸마다 1점) + 팔 점수 ${p.instabArms ?? 0}(팔 ${p.arms}개, ${IN.armFree ?? 3}개를 넘은 1개마다 1점). 1점마다 주는 피해 +${Math.round(IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round(IN.takenPerPoint * 100)}% → 지금 주는 피해 +${Math.round(p.instab * IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round(p.instab * IN.takenPerPoint * 100)}%. 칸을 줄이거나 팔을 덜어 내면 풀려요.` });
+  if (!IN && p.overgrowth) out.push({ k: 'og', name: `비대화 ${p.overgrowth}단계`, d: `장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}(장기·몸통 제외, ${p.ogBase ?? o.baseCells}칸 초과 ${o.cellsPerStack}칸마다 1단계). 효과: ${overgrowthText(p.overgrowth)}, 충전 속도 ×${Math.pow(0.8, p.overgrowth).toFixed(2)} 안팎. 파츠 크기를 줄이거나 몸통을 키우면 풀려요.` });
+  if (!IN && p.structFlaw) { const e = structFlawEffect(D, p.structFlaw); out.push({ k: 'flaw', name: `구조적 결함 ${p.structFlaw}단계`, d: `작동 파츠 ${p.partCount}/${F.max}개(장기 제외)로 한도를 넘었어요. 효과: 내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}. 안 쓰는 파츠를 떼면 풀려요.` }); }
   if (!p.hasLegs) out.push({ k: 'immobile', name: '이동불가', d: traitDesc('immobile') });
-  if ((p.armPow ?? 0) > 0 || (p.armAcc ?? 0) > 0) out.push({ k: 'tangle', name: '손꼬임', d: `팔이 너무 많아요. 팔 스킬 명중 -${Math.round(p.armAcc || 0)}%p, 스킬 위력 -${Math.round((p.armPow || 0) * 100)}%. 팔을 줄이면 풀려요.` });
+  if (!IN && ((p.armPow ?? 0) > 0 || (p.armAcc ?? 0) > 0)) out.push({ k: 'tangle', name: '손꼬임', d: `팔이 너무 많아요. 팔 스킬 명중 -${Math.round(p.armAcc || 0)}%p, 스킬 위력 -${Math.round((p.armPow || 0) * 100)}%. 팔을 줄이면 풀려요.` });
   if (p.takenBonus) out.push({ k: 'taken', name: `받는 피해 +${Math.round(p.takenBonus * 100)}%`, d: `원인: ${[p.overgrowth ? `비대화 ${Math.round((overgrowthEffect(D, p.overgrowth).taken || 0) * 100)}%` : '', hv && hv.taken ? `큰 파츠 ${Math.round(hv.taken * 100)}%` : ''].filter(Boolean).join(', ') || '파츠·종족 효과'}.` });
   if (p.detached) out.push({ k: 'detached', name: `미연결 파츠 ${p.detached}개`, d: '몸통에 직접 닿지 않은 파츠는 작동하지 않아요. 몸통에 닿게 옮기세요.' });
   const bad = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0);

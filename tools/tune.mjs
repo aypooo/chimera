@@ -610,6 +610,16 @@ export function tuneAll() {
   SS('goblin_hand', { agi: 3, vit: 0, str: -1 });           // 건강 −1, 민첩 +1 (합 2 유지)
   SS('bone_leg', { vit: 2, agi: 2, dur: -1 });              // 건강 −2, 민첩 +2 (합 3 유지)
   SS('bone_marrow', { spi: 1 });                            // 건강 −1, 정신 +1 (합 1 유지)
+  // 12/25 불안정(1단계, 칸+팔 기준): 비대화·구조적 결함·손꼬임·큰 파츠 페널티를 불안정 하나로 합친다. 파츠 수 기준은 쓰지 않음(사용자 선택). 칸 점수=기준 칸을 넘은 3칸마다 1(기존 비대화 단계 계산 그대로, 종족별 기준 칸 유지), 팔 점수=팔 3개를 넘은 1개마다 1. 점수 1마다 주는 피해 +8%(광란·손상 스택과 합산)·받는 피해 +16%(문서 시작값, 칸+팔 기준 재확인 필요). 소형화·이동불가는 그대로.
+  cfg.instability = { damagePerPoint: 0.08, takenPerPoint: 0.16, armFree: 3, _comment: '12/25 불안정 시작값(임시). 칸+팔 기준으로 승률 재확인 필요.' };
+  // 12/25 범위 축소(사용자 요청): 종족 21종(시작 4종+D 7·C 6·B 4)만 적·전리품으로 나오고 나머지는 숨김(삭제 아님, hiddenRaces에 기록), 런은 4층까지. 되돌리려면 meta.encounterRaces를 전체 목록으로, floorCount를 9로.
+  {
+    const KEEP = ['human', 'goblin', 'orc', 'skeleton', 'wolf', 'lizard', 'harpy', 'imp', 'ghoul', 'dryad', 'sahagin', 'insect', 'golem', 'troll', 'gargoyle', 'naga', 'minotaur', 'manticore', 'cyclops', 'ifrit', 'arachne'];
+    const all = [...new Set([...(cfg.meta.encounterRaces || []), ...(cfg.meta.hiddenRaces || [])])];
+    cfg.meta.encounterRaces = KEEP;
+    cfg.meta.hiddenRaces = all.filter((r) => !KEEP.includes(r));
+    cfg.floorCountFull = 9; cfg.floorCount = 4;
+  }
   // 12/24 빌드 확장 1차(사용자 결정 반영, 임시값은 임시 표시): 손상 스택 보너스·반격 특성·마법 반사. 꼬리 계수 5%·손상 하락률 −20%/−15%는 위에서 이미 조정.
   {
     cfg.damageStack = { increments: [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62], _comment: '12/25 몸 전체 손상 단계 합(파츠당 최대 3)을 스택으로 보고, 스택이 쌓일수록 한 스택이 주는 증가폭이 커진다(1스택 +6%, 이후 +10·+14·+18…, 차이 +4씩). 누적 주는 직접 피해 +6/16/30/48/70/96/126/160/198/240/286/336/390/448/510%, 15스택 넘으면 마지막 값 유지. 합산 방식(광란·큰 파츠와 같은 자리). 손상 발생 체력 임계 40%→60%(12/25). 받는 피해 증가는 보류.' };
