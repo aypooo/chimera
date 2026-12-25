@@ -2303,7 +2303,7 @@ function renderDoors() {
   const doors = S.doors.map((d, i) => {
     const env = D.environments[d.envId];
     const NT = D.config.natures, nk = d.tier === 'boss' ? NT?.races?.[d.race] : env.nature, NN = NT?.types?.[nk];
-    const nat = NN ? `<div><span class="natchip" data-nature="${nk}" title="누르면 설명을 보여 줘요">${NN.icon} ${NN.name}</span></div>` : ''; // 카드에는 이름만, 설명은 누르면 말풍선으로(첫 화면이 복잡하지 않게)
+    const nat = NN ? `<div class="natrow"><span class="natchip" data-nature="${nk}" title="누르면 설명을 보여 줘요">${NN.icon} ${NN.name} <span class="info">ⓘ</span></span></div>` : ''; // 이름만 보이고 누르면 설명. 카드 가운데를 누르면 늘 입장하도록 맨 아래 가장자리에 둔다
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout >= 1) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span>${p.scout >= 2 ? `<div class="dim">${[...new Set(d.enemyIds.flatMap((id) => D.enemies.units[id].traits || []))].map((t) => D.traits[t]?.name || t).join(', ')}</div>` : ''}</div>`;
@@ -2311,8 +2311,8 @@ function renderDoors() {
     return `<button class="door" data-door="${i}" style="--ec:${env.color || '#5a4a64'}" ${busy() ? 'disabled' : ''}>
       <div class="env">${envIcon(D, d.envId, 30)}<span>${env.name}</span></div>
       ${Object.keys(env.mods || {}).length ? `<div class="effect">${env.effectText}</div>` : ''}
-      ${nat}
       ${intel}
+      ${nat}
     </button>`;
   }).join('');
   return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${S.plan.filter((k) => k === 'fight').length}`}</h2>${hpStrip()}${layoutBanner()}
