@@ -627,10 +627,10 @@ export function tuneAll() {
     parts.body_node = { note: '몸통에 붙이면 그 칸이 몸 칸처럼 작동해, 닿은 변(세 변)에 다른 파츠의 연결점을 하나 더 붙일 수 있어요. 마디끼리는 이어지지 않아요. 칸 수·불안정에는 세지 않아요. 정예 이상 전투에서 낮은 확률로 나와요.', name: '확장 마디', race: 'neutral', slot: 'joint', size: [1, 1], attach: [0, 0], ports: [[0, 0]], stats: {}, traits: [], grade: 'chief', rank: 'D', core: false };
     cfg.joint = { parts: ['body_node'], chanceByGrade: { normal: 0, elite: 0.08, chief: 0.12, transcend: 0.2 }, _comment: '12/25 중계 관절 5종(relay_*)은 더 이상 보상으로 나오지 않는다(데이터는 보관). 대신 1칸 확장 마디가 정예 이상 전투 보상 선택지 한 칸을 낮은 확률로 대체한다(임시 확률).' };
     const Df = cfg.difficulty; Df.floorsFull ??= JSON.parse(JSON.stringify(Df.floors));
-    const F = Df.floorsFull, K = 4, step = F.length / K, sc = { hp: 0.65, atk: 0.8 }; // 임시 난이도 손잡이(20판 약식: 0.6/0.8 → 30%, 0.7/0.8 → 20%, 표본 오차 ±20%p)
+    const F = Df.floorsFull, K = 4, step = F.length / K, sc = { hp: [0.65, 1.0, 1.2, 1.4], atk: [0.8, 1.0, 1.15, 1.3] }; // 층별 임시 난이도 손잡이(12/25). 테스트 봇 4종 완주 70%(0.65/0.8 일괄)라 사망이 몰린 1층은 두고 2~4층만 올림
     const at = (key, t) => { const f = Math.min(F.length - 1, Math.floor(t - 1e-9 > 0 ? t - 1e-9 : t)), fr = Math.max(0, Math.min(1, t - f)); return F[f][key][0] + (F[f][key][1] - F[f][key][0]) * fr; };
     const r3 = (v) => Math.round(v * 1000) / 1000;
-    Df.floors = Array.from({ length: K }, (_, k) => { const t0 = k * step, t1 = (k + 1) * step, bf = Math.min(F.length - 1, Math.floor(t1 - 1e-9)); return { hp: [r3(at('hp', t0 + 1e-9) * sc.hp), r3(at('hp', t1) * sc.hp)], atk: [r3(at('atk', t0 + 1e-9) * sc.atk), r3(at('atk', t1) * sc.atk)], def: [r3(at('def', t0 + 1e-9)), r3(at('def', t1))], bossHpRel: F[bf].bossHpRel }; });
+    Df.floors = Array.from({ length: K }, (_, k) => { const t0 = k * step, t1 = (k + 1) * step, bf = Math.min(F.length - 1, Math.floor(t1 - 1e-9)); return { hp: [r3(at('hp', t0 + 1e-9) * sc.hp[k]), r3(at('hp', t1) * sc.hp[k])], atk: [r3(at('atk', t0 + 1e-9) * sc.atk[k]), r3(at('atk', t1) * sc.atk[k])], def: [r3(at('def', t0 + 1e-9)), r3(at('def', t1))], bossHpRel: F[bf].bossHpRel }; });
     Df.compressScale = sc;
     Df.boss.rampFloors = 2; // 보스 추가 보정은 2층부터 최대
     Df._compress = '12/25 원래 9층 표(floorsFull)를 4층에 압축: 새 k층의 시작·끝 값 = 원래 표를 (k-1)×2.25~k×2.25층 위치에서 읽은 값. compressScale로 전체를 한 번에 키우거나 줄인다(임시 난이도 손잡이).';
