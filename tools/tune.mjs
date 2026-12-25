@@ -622,12 +622,13 @@ export function tuneAll() {
   }
   // 12/25 4층 난이도 압축·적 기본 체력 +100·팔 누적 불안정·확장 마디(중계 관절 대체). 원래 9층 표는 *Full로 보관하고 거기서 매번 다시 만든다(몇 번을 돌려도 같은 결과).
   {
+    cfg.instability.evaPerPoint = 3; // 12/25 사용자 결정: 불안정 1점마다 회피 −3%p(0 아래로는 내려가지 않음)
     cfg.instability.armCumulative = true; // 팔 점수: 4번째 팔 1점, 5번째 2점, 6번째 3점(누적 1·3·6)
     cfg.enemyHpFlat = 100; // 적 기본 체력 +100: 층·등급·보스 배수를 다 곱한 뒤 더한다(플레이어 hpBase 100과 같은 크기의 고정값)
     parts.body_node = { note: '몸통에 붙이면 그 칸이 몸 칸처럼 작동해, 닿은 변(세 변)에 다른 파츠의 연결점을 하나 더 붙일 수 있어요. 마디끼리는 이어지지 않아요. 칸 수·불안정에는 세지 않아요. 정예 이상 전투에서 낮은 확률로 나와요.', name: '확장 마디', race: 'neutral', slot: 'joint', size: [1, 1], attach: [0, 0], ports: [[0, 0]], stats: {}, traits: [], grade: 'chief', rank: 'D', core: false };
     cfg.joint = { parts: ['body_node'], chanceByGrade: { normal: 0, elite: 0.08, chief: 0.12, transcend: 0.2 }, _comment: '12/25 중계 관절 5종(relay_*)은 더 이상 보상으로 나오지 않는다(데이터는 보관). 대신 1칸 확장 마디가 정예 이상 전투 보상 선택지 한 칸을 낮은 확률로 대체한다(임시 확률).' };
     const Df = cfg.difficulty; Df.floorsFull ??= JSON.parse(JSON.stringify(Df.floors));
-    const F = Df.floorsFull, K = 4, step = F.length / K, sc = { hp: [0.65, 1.0, 1.2, 1.4], atk: [0.8, 1.0, 1.15, 1.3] }; // 층별 임시 난이도 손잡이(12/25). 테스트 봇 4종 완주 70%(0.65/0.8 일괄)라 사망이 몰린 1층은 두고 2~4층만 올림
+    const F = Df.floorsFull, K = 4, step = F.length / K, sc = { hp: [0.65, 1.1, 1.35, 1.6], atk: [0.8, 1.1, 1.3, 1.5] }; // 층별 임시 난이도 손잡이(12/25). 테스트 봇 4종 완주 70%(0.65/0.8 일괄)라 사망이 몰린 1층은 두고 2~4층만 올림, 12/25 사용자 요청으로 2층 이후 한 번 더 상향(완주 24%를 본 뒤)
     const at = (key, t) => { const f = Math.min(F.length - 1, Math.floor(t - 1e-9 > 0 ? t - 1e-9 : t)), fr = Math.max(0, Math.min(1, t - f)); return F[f][key][0] + (F[f][key][1] - F[f][key][0]) * fr; };
     const r3 = (v) => Math.round(v * 1000) / 1000;
     Df.floors = Array.from({ length: K }, (_, k) => { const t0 = k * step, t1 = (k + 1) * step, bf = Math.min(F.length - 1, Math.floor(t1 - 1e-9)); return { hp: [r3(at('hp', t0 + 1e-9) * sc.hp[k]), r3(at('hp', t1) * sc.hp[k])], atk: [r3(at('atk', t0 + 1e-9) * sc.atk[k]), r3(at('atk', t1) * sc.atk[k])], def: [r3(at('def', t0 + 1e-9)), r3(at('def', t1))], bossHpRel: F[bf].bossHpRel }; });

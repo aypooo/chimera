@@ -730,6 +730,7 @@ export function computePlayer(D, body, opts = {}) {
   const tn = NP || IN ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
   if (tang.pow) for (const s of skills) if (s.fromArm) s.power *= 1 - tang.pow;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
+  if (IN?.evaPerPoint) c.eva = Math.max(0, c.eva - instab * IN.evaPerPoint); // 12/25 불안정 1점마다 회피 감소(0 아래로는 내려가지 않는다). 회피를 모은 몸이 불안정의 벌을 피하는 길을 막는다
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
   if (!NP && !IN && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
   if (!hasLegs && !NP) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여

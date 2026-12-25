@@ -2171,7 +2171,7 @@ function balanceHtml(p) {
   const flawLine = F ? `<div class="${p.structFlaw ? 'warnc' : 'dim'}">구조적 결함: 작동 파츠 ${p.partCount}/${F.max}개(장기 제외)${p.structFlaw ? ` · ${p.structFlaw}단계 → ${flawTxt(p.structFlaw)}` : ` · 없음 (${F.max}개 초과 1개마다 1단계: 1단계 ${flawTxt(1)} / 2단계 ${flawTxt(2)} / 3단계 ${flawTxt(3)} (누적))`}</div>` : '';
   const legLine = p.hasLegs ? '' : `<div class="warnc">이동불가 — ${traitDesc('immobile')}</div>`;
   const IN = D.config.instability;
-  const instLine = IN ? `<div class="${p.instab ? 'warnc' : 'dim'}">불안정 ${p.instab || 0}: 칸 ${p.instabCells || 0}점(장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}) + 팔 ${p.instabArms || 0}점(팔 ${p.arms}개/${IN.armFree ?? 3}, 4번째 1·5번째 2·6번째 3점) → 주는 피해 +${Math.round((p.instab || 0) * IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round((p.instab || 0) * IN.takenPerPoint * 100)}% <span class="dim">(1점당 +${Math.round(IN.damagePerPoint * 100)}% / +${Math.round(IN.takenPerPoint * 100)}%)</span></div>` : '';
+  const instLine = IN ? `<div class="${p.instab ? 'warnc' : 'dim'}">불안정 ${p.instab || 0}: 칸 ${p.instabCells || 0}점(장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}) + 팔 ${p.instabArms || 0}점(팔 ${p.arms}개/${IN.armFree ?? 3}, 4번째 1·5번째 2·6번째 3점) → 주는 피해 +${Math.round((p.instab || 0) * IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round((p.instab || 0) * IN.takenPerPoint * 100)}%${IN.evaPerPoint ? `, 회피 −${Math.round((p.instab || 0) * IN.evaPerPoint)}%p` : ''} <span class="dim">(1점당 +${Math.round(IN.damagePerPoint * 100)}% / +${Math.round(IN.takenPerPoint * 100)}%)</span></div>` : '';
   return `<div class="balance">${heavy}${IN ? instLine : ogLine}${smallLine}${IN ? '' : flawLine}${legLine}</div>`;
 }
 
