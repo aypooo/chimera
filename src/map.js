@@ -18,8 +18,10 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
     const base = open.length >= 2 ? open : D.enemies.bosses;
     const pool = ranks ? base.filter((id) => ranks.includes(rk(id))) : base;
     return shuffle(pool.length >= 2 ? pool : base).slice(0, 2).map((bossId, i) => {
-      const unit = D.enemies.units[bossId];
-      return { envId: envIds[i], tier: 'boss', race: unit.race, enemyIds: [bossId] };
+      const unit = D.enemies.units[bossId], nat = cfg.natures?.races?.[unit.race];
+      const envId = envIds.find((id) => id && D.environments[id].nature === nat) ?? envIds.find((id) => id); // 보스의 방은 보스와 같은 체질의 지역
+      envIds.splice(envIds.indexOf(envId), 1, null);
+      return { envId, tier: 'boss', race: unit.race, enemyIds: [bossId] };
     });
   }
   const doors = [];
@@ -48,6 +50,11 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
   };
   let fIds = envIds.filter((id) => envFeasible(D, D.environments[id], floor, races)); // 이 층에 어울리는 환경만 문으로 나온다
   if (fIds.length < cfg.floor.doorsPerStep) fIds = envIds;
+  { // 세 문의 주된 체질이 되도록 서로 다르게 앞으로 모은다
+    const seen = new Set(), first = [], rest = [];
+    for (const id of fIds) { const n = D.environments[id].nature; (n && seen.has(n) ? rest : first).push(id); seen.add(n); }
+    fIds = [...first, ...rest];
+  }
   for (let i = 0; i < cfg.floor.doorsPerStep; i++) {
     const envId = fIds[i % fIds.length];
     const env = D.environments[envId];
@@ -64,27 +71,43 @@ export function generateDoors(D, kind, fightIndex, floor = 1, allowed = null) {
 }
 
 // 환경·층별 종족 출현 확률. 종족 무게 = (그 랭크의 층별 가중치 ÷ 그 랭크 종족 수) × 환경 배수(env.raceWeights, 없으면 1). 게임과 문서가 같은 식을 쓴다.
+// 지역에 주된 체질(env.nature)이 있으면 그 체질의 종족들이 mainShare(70%)를, 나머지 종족들이 남은 몫을 나눠 갖는다.
 export function raceChances(D, env, floor, races = Object.keys(D.enemies.races)) {
+  const NT = D.config.natures, main = env?.nature && NT ? env.nature : null;
+  // 체질이 없는 옛 환경은 raceWeights 목록의 종족만 후보다. 체질 지역은 어느 환경에도 없는 종족(인간)만 빼고 모두 후보다.
+  const wild = main ? new Set(Object.values(D.environments).flatMap((e) => Object.keys(e.raceWeights || {}))) : null;
+  const pool = main ? races.filter((rc) => wild.has(rc) && NT.races[rc]) : env?.raceWeights ? races.filter((rc) => env.raceWeights[rc] != null) : races;
+  if (!main) return spread(D, env, floor, pool);
+  const own = spread(D, env, floor, pool.filter((rc) => NT.races[rc] === main)), oth = spread(D, env, floor, pool.filter((rc) => NT.races[rc] !== main));
+  if (!own.length || !oth.length) return own.length ? own : oth;
+  return [...own.map(([rc, p]) => [rc, p * NT.mainShare]), ...oth.map(([rc, p]) => [rc, p * (1 - NT.mainShare)])];
+}
+function spread(D, env, floor, pool) {
   const frw = D.config.grades?.floorRankWeights;
   const rkOf = (rc) => D.enemies.races[rc].rank || 'D';
   const fl = (arr) => arr[Math.min(arr.length - 1, floor - 1)];
   const rw = (rk) => { if (!frw) return 1; const i = frw.ranks.indexOf(rk); return i < 0 ? 0 : fl(frw.rows)[i]; };
-  // 환경에 raceWeights가 있으면 그 목록의 종족만 후보다(어울리지 않는 종족은 나오지 않는다)
-  const pool = env?.raceWeights ? races.filter((rc) => env.raceWeights[rc] != null) : races;
   const cnt = {}; for (const rc of pool) cnt[rkOf(rc)] = (cnt[rkOf(rc)] || 0) + 1;
   const w = pool.map((rc) => [rc, (rw(rkOf(rc)) / cnt[rkOf(rc)]) * (env?.raceWeights?.[rc] ?? 1)]);
   const tot = w.reduce((a, [, x]) => a + x, 0);
   return tot > 0 ? w.map(([rc, x]) => [rc, x / tot]) : w.map(([rc]) => [rc, 1 / w.length]);
 }
-// 그 층에서 이 환경이 나올 수 있는가: 환경 후보 종족들의 랭크가 그 층의 랭크 가중치에서 충분한 몫(envMinRankMass, %)을 차지해야 한다.
-// 예) 1층은 D랭크가 대부분이라 D랭크 종족이 없는 환경은 1층에 안 나오고, 마지막 층들은 A·S 위주라 높은 랭크 종족이 없는 환경은 안 나온다.
+// 그 층에서 이 환경이 나올 수 있는가: 환경의 주된 종족들(체질 지역이면 그 체질의 종족)의 랭크가 그 층의 랭크 가중치에서 충분한 몫(%)을 차지해야 한다.
+// 예) 1층은 D랭크가 대부분이라 D랭크가 없는 '단단한 몸' 지역은 1층에 안 나온다. 4층은 21종만 공개된 동안 맞는 지역이 모자라 모든 지역이 나온다.
 export function envFeasible(D, env, floor, races) {
-  const frw = D.config.grades?.floorRankWeights;
+  const frw = D.config.grades?.floorRankWeights, NT = D.config.natures;
   if (!frw || !env?.raceWeights) return true;
   const row = frw.rows[Math.min(frw.rows.length - 1, floor - 1)];
-  const ranks = new Set(races.filter((rc) => env.raceWeights[rc] != null).map((rc) => D.enemies.races[rc].rank || 'D'));
+  const mine = env.nature && NT ? races.filter((rc) => NT.races[rc] === env.nature) : races.filter((rc) => env.raceWeights[rc] != null);
+  const ranks = new Set(mine.map((rc) => D.enemies.races[rc].rank || 'D'));
   const mass = [...ranks].reduce((a, rk) => a + (row[frw.ranks.indexOf(rk)] ?? 0), 0);
-  return mass >= (D.config.grades.envMinRankMass ?? 5);
+  return mass >= (env.nature && NT ? NT.minRankMass : D.config.grades.envMinRankMass ?? 5);
+}
+// 층별 배치 벌: 층마다 하나(fromFloor층부터). 직전 층과 같은 벌은 연달아 나오지 않는다. 반환: [1층, 2층, …] (벌 없는 층은 null)
+export function rollLayoutRules(D) {
+  const L = D.config.layoutRule, out = [];
+  for (let f = 1; f <= (D.config.floorCount ?? 1); f++) out.push(L && f >= L.fromFloor ? pick(Object.keys(L.kinds).filter((k) => k !== out[f - 2])) : null);
+  return out;
 }
 function pickRace(D, env, floor, races) {
   let r = Math.random();

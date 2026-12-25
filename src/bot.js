@@ -2,14 +2,25 @@
 // tools/runsim.mjs(콘솔)와 테스트 탭(브라우저)이 같이 쓴다.
 import {
   createBody, computePlayer, makePart, canPlace, occupancy, placePart, removePart,
-  connectedSet, expansionZone, expand, socketCount, socketFree, organSlots, rotations, replaceTorso,
+  connectedSet, mainTorso, onBody, attachTouches, isJoint, expansionZone, expand, socketCount, socketFree, organSlots, rotations, replaceTorso,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit } from './combat.js';
-import { generateDoors, buildPlan, generateRewards, fleshChance } from './map.js';
+import { generateDoors, buildPlan, generateRewards, fleshChance, rollLayoutRules } from './map.js';
 
 const botPick = (a) => a[Math.floor(Math.random() * a.length)];
 const botAbsorbable = (D, p, q) => { const a = D.parts[p.id], b = D.parts[q.id]; return a.race === b.race && a.slot === b.slot && a.socket === b.socket && q.level < D.config.maxPartLevel; };
 
+// p를 (x, y)에 놓으면 작동하는가. connectedSet을 자리마다 다시 만들지 않는 빠른 판정(occ는 p를 뺀 점유표). 확장 마디가 있을 때만 원래 계산을 쓴다.
+function botWorksAt(D, body, p, x, y, occ, torso) {
+  p.x = x; p.y = y;
+  let ok = false;
+  if (torso && onBody(body, D, p)) {
+    ok = attachTouches(D, p, occ, torso);
+    if (!ok && body.parts.some((q) => q !== p && isJoint(D, q))) { body.parts.push(p); ok = connectedSet(D, body).has(p); body.parts.pop(); }
+  }
+  p.x = null; p.y = null;
+  return ok;
+}
 function botEquip(D, body, p) {
   const all = body.parts.flatMap((q) => [q, ...q.organs]);
   const same = all.find((q) => botAbsorbable(D, p, q));
@@ -30,14 +41,11 @@ function botEquip(D, body, p) {
   }
   // 몸에 이어지는 빈자리
   const spots = [];
-  const occ0 = occupancy(D, body, p.uid); // 위치마다 다시 만들지 않는다(놓았다 빼도 같은 상태)
+  const tor = mainTorso(D, body), occ0 = occupancy(D, body, p.uid); // 위치마다 다시 만들지 않는다(놓았다 빼도 같은 상태)
   for (const rot of rotations(D, p)) {
     p.rot = rot;
     for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) {
-      if (!canPlace(D, body, p, x, y, occ0)) continue;
-      placePart(D, body, p, x, y);
-      if (connectedSet(D, body).has(p)) spots.push([x, y, rot]);
-      removePart(body, p);
+      if (canPlace(D, body, p, x, y, occ0) && botWorksAt(D, body, p, x, y, occ0, tor)) spots.push([x, y, rot]);
     }
   }
   if (spots.length) { const [x, y, rot] = botPick(spots); p.rot = rot; placePart(D, body, p, x, y); return 'place'; }
@@ -74,7 +82,7 @@ export const BOT_STYLES = {
 const BOT_EPS = 0.15; // 성향 없이 무작위로 고를 확률(현실 플레이어의 실수·변덕)
 
 function botMetrics(D, body, st = {}) {
-  const p = computePlayer(D, body);
+  const p = computePlayer(D, body, { layout: st.layout });
   const sb = D.config.skillBase || {};
   const off = st.offBuild ?? 0.25; // 빌드 성향: 선택한 계열(마법/물리) 스킬만 온전히 쳐주고 다른 계열은 offBuild 비율만 쳐준다
   const dps = p.skills.reduce((a, s) => a + ((s.type === 'magic' ? p.matk : p.atk) * s.power * (s.hits || 1) * (s.type === 'magic' ? (sb.int?.mult ?? 1) : (sb.str?.mult ?? 1)) * (st.build ? (s.type === (st.build === 'magic' ? 'magic' : 'phys') ? 1 : off) : 1)) / s.cd, 0);
@@ -87,6 +95,7 @@ function botValue(D, body, st, ref) {
   let v = w.dps * (m.dps / (ref.dps || 1)) + w.hp * (m.hp / ref.hp) + w.def * (m.def / (ref.def || 1)) + w.eva * (m.eva / ref.eva) + w.speed * (m.speed / ref.speed);
   for (const [t, x] of Object.entries(st.traits || {})) v += x * (m.tc[t] || 0);
   if (st.coreBonus) v += st.coreBonus * m.core;
+  for (const b of m.p.raceBonus) if (b.on && b.inst) v += b.at >= 4 ? 0.7 : 0.3; // 종족 본능은 능력치에 안 보이므로 대략의 값어치를 더한다(약식 측정: 2파츠 +6%p, 4파츠 +15%p)
   return v;
 }
 
@@ -103,18 +112,47 @@ function botBestEquip(D, body, r, st, ref, trials = 2) {
   return best ? { body: best, gain: bv - base } : null;
 }
 
+// 다시 배치: 층의 배치 벌에 맞춰 같은 파츠를 이미 열린 칸 안에서 다시 놓아 보고, 성향 가치가 가장 높은 배치를 고른다.
+function botRelayout(D, body, st, ref, tries = 40) {
+  let best = body, bv = botValue(D, body, st, ref);
+  for (let t = 0; t < tries; t++) {
+    const b = structuredClone(body), T = mainTorso(D, b), live = [...connectedSet(D, b)].filter((p) => p !== T);
+    b.parts = b.parts.filter((p) => p === T || !live.includes(p));
+    const cells = (p) => (D.parts[p.id].shape ? 1 : 0) + D.parts[p.id].size[0] * D.parts[p.id].size[1];
+    live.sort((a, c) => cells(c) - cells(a) + (Math.random() - 0.5) * 4); // 큰 파츠부터(약간 섞어서)
+    let ok = true;
+    for (const p of live) {
+      const spots = [], occ = occupancy(D, b, p.uid);
+      for (const rot of rotations(D, p)) {
+        p.rot = rot;
+        for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) {
+          if (canPlace(D, b, p, x, y, occ) && botWorksAt(D, b, p, x, y, occ, T)) spots.push([x, y, rot]);
+        }
+      }
+      if (!spots.length) { ok = false; break; }
+      const [x, y, rot] = botPick(spots); p.rot = rot; placePart(D, b, p, x, y);
+    }
+    if (!ok) continue;
+    const v = botValue(D, b, st, ref);
+    if (v > bv + 1e-6) { bv = v; best = b; }
+  }
+  return best;
+}
+
 // 1런을 끝까지 플레이. styleKey가 random이면 예전 runsim과 같은 무작위 플레이.
 export function botRun(D, styleKey = 'random', ro = {}) {
   // ro.startFloor: 그 층 전까지는 적을 ro.easy배(기본 0.3)로 약하게 해 몸만 키우고, 그 층부터 실제 난이도로 겨룬다(후반 검증용)
-  const st = BOT_STYLES[styleKey] || BOT_STYLES.random, rnd = styleKey === 'random';
+  const st = { ...(BOT_STYLES[styleKey] || BOT_STYLES.random) }, rnd = styleKey === 'random';
   let body = createBody(D);
   const ref0 = botMetrics(D, body, st), ref = { dps: ref0.dps, hp: ref0.hp, def: ref0.def, eva: ref0.eva, speed: ref0.speed };
   let wounds = 0, fight = 0, flesh = 0, fgot = 0;
-  const floors = D.config.floorCount ?? 1;
+  const floors = D.config.floorCount ?? 1, rules = rollLayoutRules(D);
   for (let floor = 1; floor <= floors; floor++) {
+    st.layout = rules[floor - 1];
+    if (st.layout && !rnd && !st.none && !ro.noRelayout) body = botRelayout(D, body, st, ref);
     if (floor > 1) { wounds = Math.max(0, wounds - Math.round(computePlayer(D, body).maxHp * (D.config.floorClearHealPct ?? 1))); botGrow(body, D.config.floorClearFlesh ?? 0); flesh += D.config.floorClearFlesh ?? 0; }
     for (const kind of buildPlan(D)) {
-      const p = computePlayer(D, body);
+      const p = computePlayer(D, body, { layout: st.layout });
       if (kind.startsWith('event:')) {
         if (st.none) continue;
         if (kind === 'event:sacrifice') continue;
@@ -132,10 +170,11 @@ export function botRun(D, styleKey = 'random', ro = {}) {
         } else { botGrow(body, D.config.altarFlesh ?? 2); flesh += D.config.altarFlesh ?? 2; fgot += D.config.altarFlesh ?? 2; }
         continue;
       }
-      const door = botPick(generateDoors(D, kind, fight, floor));
+      const doors = generateDoors(D, kind, fight, floor);
+      const door = ro.chooseDoor ? ro.chooseDoor({ D, p, doors, kind, fight, floor, hp: Math.max(1, p.maxHp - wounds) }) : botPick(doors); // ro.chooseDoor: 문에 적힌 지역의 체질을 보고 고르는 봇(tools에서 넘긴다)
       const b = new Battle(D, playerUnit(D, p, Math.max(1, p.maxHp - wounds), new Set()), door.enemyIds.map((id) => enemyUnit(D, id, { fight, floor, boss: kind === 'boss', diff: ro.startFloor && floor < ro.startFloor ? (ro.easy ?? 0.3) : 1 })), D.environments[door.envId]);
       while (!b.result && b.time < 180) b.update(0.05);
-      ro.onFight?.({ floor, fight, boss: kind === 'boss', win: b.result === 'win', lost: p.maxHp - Math.round(Math.max(0, b.player.hp)), maxHp: p.maxHp, sec: b.time });
+      ro.onFight?.({ floor, fight, boss: kind === 'boss', win: b.result === 'win', battle: b, door, lost: p.maxHp - Math.round(Math.max(0, b.player.hp)), maxHp: p.maxHp, sec: b.time });
       if (b.result !== 'win') return { won: false, fight, flesh };
       wounds = Math.max(0, p.maxHp - Math.round(b.player.hp) - Math.round(p.maxHp * (D.config.postBattleHealPct + (p.healBonus || 0))));
       fight++;

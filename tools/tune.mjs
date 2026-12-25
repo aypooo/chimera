@@ -1,6 +1,7 @@
 // 12/11 밸런스·규칙 정리 패스. genraces가 데이터를 다시 만들어도 같은 결과가 나오도록 멱등으로 짠다(genraces 끝에서 호출, 단독 실행도 가능).
 // 하는 일: 층 구조(11전투+보스)·살점 규칙·층별 랭크표·보스 보정·기절 정리·재생=내장 전용·특성 분산·스켈레톤 수정·언데드·파츠 손상/등급 위력 설정.
 import fs from 'node:fs';
+import { applyRedesign } from './redesign.mjs';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 const W = (f, o) => fs.writeFileSync(new URL('../data/' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
 const SKILL_TRAITS = new Set(['lifesteal', 'venom', 'bleed', 'stun', 'sure', 'pierce', 'spellpierce', 'ignite', 'drench']);
@@ -650,6 +651,7 @@ export function tuneAll() {
     tr.spiked = { ...tr.spiked, desc: '피해를 받으면 {pct}%를 반사 (중첩당, 물리·마법 모두)' };
     for (const id of ['orc_leg', 'troll_torso', 'minotaur_torso', 'ogre_torso', 'gargoyle_arm', 'golem_torso', 'behemoth_torso', 'titan_leg', 'asura_torso', 'vampire_torso']) if (parts[id]) parts[id].traits = [...new Set([...(parts[id].traits || []), 'counter'])];
   }
+  applyRedesign({ parts, cfg, env }); // 12/26 재설계 3판: 맨 끝에서 팔 세기·체질·본능·배치 벌을 확정한다
   W('parts.json', parts); W('enemies.json', en); W('config.json', cfg); W('traits.json', tr); W('environments.json', env);
   return log;
 }

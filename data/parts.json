@@ -41,7 +41,7 @@
       "name": "주먹",
       "type": "phys",
       "cd": 2.9,
-      "power": 0.592,
+      "power": 0.58,
       "hits": 2,
       "_b": {
         "power": 0.592,
@@ -149,10 +149,10 @@
       "venom"
     ],
     "skill": {
-      "name": "할퀴기",
+      "name": "기습 할퀴기",
       "type": "phys",
-      "cd": 1.31,
-      "power": 0.23,
+      "cd": 4,
+      "power": 0.664,
       "hits": 1,
       "_b": {
         "power": 0.162,
@@ -267,7 +267,7 @@
       "name": "내려찍기",
       "type": "phys",
       "cd": 3.93,
-      "power": 1.754,
+      "power": 1.762,
       "base": "str",
       "acc": 90,
       "_b": {
@@ -410,7 +410,7 @@
       "name": "뼈 가시",
       "type": "magic",
       "cd": 2.2,
-      "power": 0.28,
+      "power": 0.44,
       "hits": 2,
       "base": "int",
       "_b": {
@@ -909,7 +909,7 @@
       "name": "발톱",
       "type": "phys",
       "cd": 2.4,
-      "power": 0.465,
+      "power": 0.32,
       "hits": 2,
       "_b": {
         "power": 0.465,
@@ -993,7 +993,7 @@
       "name": "참수",
       "type": "phys",
       "cd": 6.08,
-      "power": 4.209,
+      "power": 4.088,
       "base": "str",
       "acc": 70,
       "_b": {
@@ -1073,10 +1073,10 @@
       "bleed"
     ],
     "skill": {
-      "name": "할퀴기",
+      "name": "물어뜯어 끝내기",
       "type": "phys",
-      "cd": 1.68,
-      "power": 0.283,
+      "cd": 4,
+      "power": 1.121,
       "hits": 1,
       "_b": {
         "power": 0.242,
@@ -1227,7 +1227,7 @@
       "name": "내려찍기",
       "type": "phys",
       "cd": 5.03,
-      "power": 2.214,
+      "power": 5.57,
       "base": "str",
       "acc": 70,
       "_b": {
@@ -1666,7 +1666,7 @@
       "name": "화염구",
       "type": "magic",
       "cd": 3,
-      "power": 1.2,
+      "power": 0.5,
       "base": "int",
       "_b": {
         "power": 1.2,
@@ -1805,7 +1805,7 @@
       "name": "가시덩굴",
       "type": "magic",
       "cd": 3.4,
-      "power": 1.08,
+      "power": 1.36,
       "base": "int",
       "_b": {
         "power": 1.08,
@@ -1978,16 +1978,17 @@
       "dur": -1
     },
     "skill": {
-      "name": "물의 창",
+      "name": "물의 쌍창",
       "type": "magic",
-      "cd": 3.03,
-      "power": 1.636,
+      "cd": 3,
+      "power": 0.78,
       "base": "int",
       "acc": 90,
       "_b": {
         "power": 1.44,
         "cd": 3.2
-      }
+      },
+      "hits": 2
     },
     "grade": "normal",
     "rank": "C",
@@ -2260,7 +2261,7 @@
       "name": "할퀴기",
       "type": "phys",
       "cd": 1.87,
-      "power": 0.395,
+      "power": 0.419,
       "hits": 2,
       "_b": {
         "power": 0.338,
@@ -2417,7 +2418,7 @@
       "name": "후려치기",
       "type": "phys",
       "cd": 3.75,
-      "power": 1.66,
+      "power": 3.461,
       "base": "str",
       "acc": 80,
       "_b": {
@@ -2643,7 +2644,7 @@
       "name": "석화 파동",
       "type": "magic",
       "cd": 3.5,
-      "power": 1.227,
+      "power": 1.82,
       "base": "int",
       "_b": {
         "power": 1.08,
@@ -2928,7 +2929,7 @@
       "name": "바위 던지기",
       "type": "phys",
       "cd": 4.6,
-      "power": 2.456,
+      "power": 7.011,
       "base": "str",
       "acc": 70,
       "_b": {
@@ -3137,14 +3138,15 @@
     "skill": {
       "name": "참수",
       "type": "phys",
-      "cd": 6.38,
-      "power": 2.656,
+      "cd": 5,
+      "power": 2.914,
       "base": "str",
       "acc": 70,
       "_b": {
         "power": 2,
         "cd": 7.2
-      }
+      },
+      "hits": 1
     },
     "grade": "chief",
     "rank": "C",
@@ -3333,11 +3335,11 @@
       "might"
     ],
     "skill": {
-      "name": "독침",
+      "name": "독니 연타",
       "type": "phys",
-      "cd": 2.01,
-      "power": 0.384,
-      "hits": 1,
+      "cd": 2.6,
+      "power": 0.514,
+      "hits": 2,
       "_b": {
         "power": 0.312,
         "cd": 2.2
@@ -3843,7 +3845,7 @@
       "name": "발톱 후리기",
       "type": "phys",
       "cd": 2.94,
-      "power": 1.264,
+      "power": 1.419,
       "base": "str",
       "hits": 2,
       "acc": 70,
@@ -4343,12 +4345,12 @@
     "rank": "D",
     "core": false,
     "skill": {
-      "name": "삼지창 찌르기",
+      "name": "삼지창 연속 찌르기",
       "type": "phys",
-      "cd": 2.4,
-      "power": 0.36,
+      "cd": 2.8,
+      "power": 0.373,
       "base": "str",
-      "hits": 2,
+      "hits": 3,
       "_b": {
         "power": 0.36,
         "cd": 2.4
@@ -6891,7 +6893,7 @@
       "name": "불꽃 채찍",
       "type": "magic",
       "cd": 2.33,
-      "power": 0.607,
+      "power": 0.813,
       "base": "int",
       "hits": 2,
       "_b": {
@@ -7236,8 +7238,8 @@
     "skill": {
       "name": "독 바늘",
       "type": "phys",
-      "cd": 1.97,
-      "power": 0.428,
+      "cd": 2.8,
+      "power": 1.41,
       "base": "str",
       "hits": 1,
       "_b": {
@@ -10562,7 +10564,7 @@
       "name": "후려치기",
       "type": "phys",
       "cd": 3.75,
-      "power": 2.49,
+      "power": 4.485,
       "base": "str",
       "acc": 80
     },

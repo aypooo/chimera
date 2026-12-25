@@ -4,12 +4,12 @@ import {
   computePlayer, partTraits, defTraits, bounds, expansionZone, expand,
   socketCount, organSlots, socketFree, socketType, isOrgan, zoneFor, connectedSet, bodyBalance, onBody, mainTorso,
   partCells, partShape, rotations, rotOf, sizeBonus, attachedSet, torsoPlan, replaceTorso,
-  partStats, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
+  partStats, layoutHits, layoutHurts, resizeTorso, qualityName, overgrowthEffect, structFlawEffect, smallEffect, smallStacks, dmgOf, isBroken, equippedAll,
   evaEffective, bloodlineLines, skillCdMult, gradeMult,
 } from './body.js';
 import { Battle, playerUnit, enemyUnit, stageMult } from './combat.js';
 import { botRun, botSummary, BOT_STYLES } from './bot.js';
-import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance } from './map.js';
+import { generateDoors, generateRewards, buildPlan, isEvent, skipChance, fleshChance, rollLayoutRules } from './map.js';
 import { artSvg, bakePixelArt, envIcon, sideMirror } from './art.js';
 import { mountBattleFx, battleFxEvent, updateBattleFx, envBackdrop } from './battlefx.js';
 import { unlockAudio, setMood, setBgmMuted, setBgmVolume, bgmState } from './audio.js';
@@ -151,6 +151,7 @@ function newRun(raceArg) {
     plan: buildPlan(D),
     fightIndex: 0,
     floor: 1,
+    layoutRules: rollLayoutRules(D), // 층마다 걸리는 배치 벌(1층은 없음)
     doors: null,
     door: null,
     battle: null,
@@ -198,7 +199,25 @@ function stepKind() { return S.plan[S.step]; }
 const maxLv = () => D.config.maxPartLevel + (D.config.bloodlines?.[blOf()]?.levelCap || 0); // 혈통(인간)은 단련 최대 레벨이 더 높다
 const floorHealPct = () => (D.config.floorClearHealPct ?? 1) * (D.config.bloodlines?.[blOf()]?.floorHeal ?? 1); // 혈통(고블린): 층 돌파 회복 감소
 const blOf = () => (S && !S.tutRun && !S.startRace && S.race ? S.race : null); // 혈통은 일반 런의 시작 종족에만(튜토리얼·테스트 제외)
-function profile() { return computePlayer(D, S.body, { bloodline: blOf() }); }
+// 층별 배치 벌: 이번 층(또는 n층)의 벌 종류. 옛 저장에는 없으므로 처음 볼 때 정한다
+function layoutAt(n = S.floor) { if (S.tutRun || !D.config.layoutRule) return null; S.layoutRules ??= rollLayoutRules(D); return S.layoutRules[n - 1] || null; }
+const playOpts = () => ({ bloodline: blOf(), layout: layoutAt() });
+function profile() { return computePlayer(D, S.body, playOpts()); }
+// 적 체질 설명: 그 층의 실제 수치로 채운다
+function natureRule(key, floor = S?.floor || 1) {
+  const N = D.config.natures?.types?.[key];
+  if (!N) return '';
+  const at = (a) => a[Math.min(a.length, floor) - 1], pc = (v) => Math.round(v * 1000) / 10;
+  const v = { cut: N.cut && at(N.cut), cap: N.cap && at(N.cap), heal: N.heal && pc(at(N.heal)), floorPct: pc(N.floorPct), over: pc(N.over), dotRes: pc(N.dotRes), eva: N.eva, magic: pc(N.magic), speed: N.speed, atk: pc(N.atk) };
+  return N.rule.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+}
+function natureTip(key) { const N = D.config.natures.types[key]; return `<b>${N.icon} ${N.name}</b><br>${natureRule(key)}<br>잘 통함: ${N.weak}<br>안 통함: ${N.strong}`; }
+function layoutLine(n) { const L = D.config.layoutRule, k = layoutAt(n), K = k && L.kinds[k]; return K ? `<b>${K.name}</b> · ${K.text}의 스킬 위력 -${Math.round(L.powerLoss * 100)}%` : ''; }
+function layoutBanner(next = false) { // 이번 층의 배치 벌과 다음 층 예고
+  const last = D.config.floorCount ?? 1, now = layoutLine(S.floor), soon = S.floor < last ? layoutLine(S.floor + 1) : '';
+  const hit = now ? profile().layoutHit.length : 0;
+  return `${now && !next ? `<div class="layrule${hit ? ' bad' : ''}">🧱 이번 층 배치 벌: ${now} <span class="dim">(지금 ${hit ? `${hit}개 걸림, 옮기면 풀려요` : '걸린 파츠 없음'})</span></div>` : ''}${soon ? `<div class="layrule soon">다음 층(${S.floor + 1}층) 배치 벌: ${soon}</div>` : ''}`;
+}
 function curHp(p = profile()) { return Math.max(1, p.maxHp - S.wounds); }
 function busy() { return S.unlockMode || !!S.held; }
 
@@ -998,7 +1017,7 @@ function compareHtml() {
       }
     }
   } catch (e) { return ''; }
-  const a = profile(), b = computePlayer(D, B, { bloodline: blOf() });
+  const a = profile(), b = computePlayer(D, B, playOpts());
   const rows = cmpRows(a, b);
   if (tInfo) {
     const t = tInfo;
@@ -1065,7 +1084,7 @@ function compareSocketHtml() {
     bh.organs.find((o) => o.uid === same.uid).level++; label = `${D.parts[same.id].name} 강화`;
   } else { bh.organs.push(held); label = '소켓에 장착'; }
   const diff = pushed ? swapDiffHtml(pushed, held) : '';
-  return diff + cmpBlock(diff ? '몸 전체 변화' : label, profile(), computePlayer(D, B, { bloodline: blOf() }), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
+  return diff + cmpBlock(diff ? '몸 전체 변화' : label, profile(), computePlayer(D, B, playOpts()), pushed ? `<span class="cmp dn">밀려나는 장기: ${D.parts[pushed.id].name}(몸 밖 바닥으로)</span>` : '', ' · 같은 소켓을 한 번 더 누르면 넣기');
 }
 
 // 미리보기 중인 자리가 교체(파츠·몸통)일 때 하단 줄에 나오는 교체 버튼: 같은 칸을 한 번 더 누르는 것과 같다
@@ -1596,6 +1615,14 @@ function dexData() {
 }
 
 // 도감의 "방법" 탭: 규칙은 설정값에서 읽어 와서 바뀌어도 문구가 어긋나지 않게 한다
+function redesignGuide() {
+  const C = D.config, NT = C.natures, L = C.layoutRule, F = C.armFormula, out = [];
+  const sec = (t, items) => `<div class="dexrow"><b>${t}</b><ul class="gdlist">${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
+  if (NT) out.push(sec('지역과 적의 체질', [`문에 적힌 지역마다 주로 나오는 적의 체질이 있어요. 약 ${Math.round(NT.mainShare * 100)}%는 그 체질이고 나머지는 예외예요. 누가 나올지는 싸움이 시작돼야 알아요(정찰 특성이 있으면 미리 보여요).`, '체질은 적에게만 있어요. 아래 숫자는 지금 층 기준이고, 층이 오르면 함께 세져요.', ...Object.entries(NT.types).map(([k, N]) => `${N.icon} <b>${N.name}</b>: ${natureRule(k)} 잘 통함: ${N.weak}. 안 통함: ${N.strong}. <span class="dim">(${Object.keys(NT.races).filter((r) => NT.races[r] === k && r !== 'human').map((r) => RACE_NAMES[r]).join('·')})</span>`)]));
+  if (L) out.push(sec('층별 배치 벌', [`${L.fromFloor}층부터 층마다 벌이 하나씩 무작위로 걸려요. 걸린 파츠는 그 층 동안 스킬 위력이 ${Math.round(L.powerLoss * 100)}% 줄어요. 파츠를 옮기면 바로 풀려요.`, '다음 층의 벌은 미리 보여 줘요. 몸통과 확장 마디는 걸리지 않고, 스킬도 꼬리 추가타도 없는 파츠는 걸려도 손해가 없어요. 그런 파츠로 가리는 것도 방법이에요.', ...Object.values(L.kinds).map((K) => `<b>${K.name}</b>: ${K.text} (${K.how})`)]));
+  if (F) out.push(sec('팔의 세기', [`팔 스킬의 초당 피해는 칸 수에 비례해요. 랭크가 오르면 D 1배 · C ${F.rank.C}배 · B ${F.rank.B}배, 등급이 오르면 일반 1배 · 정예 ${F.grade.elite}배 · 영웅 ${F.grade.chief}배 · 초월 ${F.grade.transcend}배예요.`, `강화는 레벨마다 스킬 위력 +${Math.round(C.levelSkillBonus * 100)}%예요. 많이 강화한 낮은 랭크 팔이 강화하지 않은 높은 랭크 팔보다 셀 수 있어요.`]));
+  return out;
+}
 function guideHtml() {
   const C = D.config, sb = C.sizeBonus, og = C.overgrowth, sm = C.smallBonus, sf = C.structFlaw, J = C.joint, FU = C.fleshUpgrade?.costs || [];
   const heavy = (sb.heavyBands || []).map(([n, v], i, a) => `${n}${a[i + 1] ? `~${a[i + 1][0] - 1}` : '~12'}칸 ${Math.round(v * 100)}%`).join(' · ');
@@ -1604,10 +1631,11 @@ function guideHtml() {
     sec('한 판의 흐름', [`${C.floorCount}층을 차례로 올라가요. 한 층은 전투 ${C.floor.steps.filter((x) => x === 'fight').length}번과 보스 한 번이에요.`, `전투 사이에 성소·제물 같은 이벤트가 ${C.floor.events.min}~${C.floor.events.max}번 끼어들어요(다음 칸이 전투인지 이벤트인지는 도착하기 전까지 몰라요).`, '문(갈림길) 카드마다 만날 적과 환경이 달라요.', `층을 깨면 체력이 ${Math.round((C.floorClearHealPct ?? 1) * 100)}% 회복돼요(시작 종족 특성으로 달라질 수 있어요).`]),
     sec('몸 만들기', ['몸통에 파츠를 붙여 캐릭터를 만들어요. 파츠의 <b>접합부(🟧 칸)</b>가 몸통에 변으로 직접 닿아야 작동해요. 닿지 않은 파츠는 몸에 있어도 꺼져 있어요.', '전투에서 이기면 전리품 카드 중 하나를 골라요. 카드를 누르면 손에 들고, 칸을 눌러 붙이거나 다른 파츠 위에 놓으면 맞바꿔요. 회전·반전은 아래 도구 줄(키보드 R·F)이에요.', '확정하기 전에는 마음대로 되돌릴 수 있어요. 확정하거나 문에 들어가면 몸에 붙지 않은 파츠는 사라져요.', '같은 종류의 파츠를 겹쳐 놓으면 흡수해서 강해져요(장기는 같은 장기 위에).']),
     sec('싸움', ['스킬은 쿨타임(막대)이 차면 자동으로 나가요. 여러 스킬이 동시에 찼으면 찬 순서대로 하나씩 나가고, 한 스킬을 쓴 뒤 ' + (C.skillGap ?? 0.5) + '초 뒤에 다음 스킬이 나가요.', '명중과 회피가 따로 판정돼요. 치명타는 확률로 터져요.', '팔·머리 같은 파츠마다 스킬이 달려 있어요. 스킬 이름을 누르면 설명이 떠요.']),
-    J?.parts?.length && J.chanceByGrade ? sec('확장 마디', [`정예 이상 전투의 보상 카드에 낮은 확률(정예 ${Math.round((J.chanceByGrade.elite || 0) * 100)}%·영웅 ${Math.round((J.chanceByGrade.chief || 0) * 100)}%·초월 ${Math.round((J.chanceByGrade.transcend || 0) * 100)}%)로 1칸짜리 <b>확장 마디</b>가 섞여요.`, '마디의 접합부가 몸통에 닿으면 작동하고, 마디의 바깥 세 변에 다른 파츠의 접합부를 하나 더 붙일 수 있어요(몸에 붙일 자리가 늘어나요).', '마디끼리는 이어 붙지 않아요. 마디는 칸 수와 불안정 점수에 세지 않아요.']) : sec('중계 관절', [`전투 보상 카드에 ${Math.round((J?.chance ?? 0) * 100)}% 확률로 중계 관절이 섞여요(1칸·2칸·3칸·4칸 모양).`, '관절의 접합부가 몸통에 닿으면 작동하고, 관절 끝의 포트(청록 구멍)에 접합부가 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.']),
+    J?.parts?.length && J.chanceByGrade ? sec('확장 마디', [`정예 이상 전투의 보상 카드에 낮은 확률(정예 ${Math.round((J.chanceByGrade.elite || 0) * 100)}%·영웅 ${Math.round((J.chanceByGrade.chief || 0) * 100)}%·초월 ${Math.round((J.chanceByGrade.transcend || 0) * 100)}%)로 1칸짜리 <b>확장 마디</b>가 섞여요.`, '마디의 접합부가 몸통에 닿으면 작동하고, 마디의 바깥 세 변에 다른 파츠의 접합부를 하나 더 붙일 수 있어요(몸에 붙일 자리가 늘어나요).', '마디끼리는 이어 붙지 않아요. 마디는 칸 수에 세지 않아요.']) : sec('중계 관절', [`전투 보상 카드에 ${Math.round((J?.chance ?? 0) * 100)}% 확률로 중계 관절이 섞여요(1칸·2칸·3칸·4칸 모양).`, '관절의 접합부가 몸통에 닿으면 작동하고, 관절 끝의 포트(청록 구멍)에 접합부가 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.']),
     sec('살점·단련', [`살점으로 몸 바깥의 점선 칸을 한 칸씩 이어 붙여 몸을 넓혀요. 살점으로 파츠를 강화할 수도 있어요(레벨당 ${FU.join('·')}개).`, `살점은 기본 ${C.meta.fleshCarryBase}개까지만 다음 방으로 들고 가요. 해금하면 더 들고 가요.`, '성소에서는 봉합(체력 회복)·살점·단련(파츠 레벨 +1) 중 하나를 골라요. 제물의 제단에서는 몸의 파츠를 바쳐 살점이나 체력을 얻어요.', '전리품을 안 고르면 확률로 살점을 얻어요.']),
-    C.instability ? sec('몸 크기 규칙 · 불안정', [`몸이 커지면 <b>불안정 점수</b>가 쌓여요. 칸 점수: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 넘은 ${og.cellsPerStack}칸마다 1점이에요(파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요, 파츠당 최대 ${og.levelCellCutMax}칸).`, `팔 점수: 팔이 ${C.instability.armFree}개를 넘으면 ${C.instability.armCumulative ? '넘은 팔마다 1·2·3점씩 점점 비싸져요(4번째 1점, 5번째 2점, 6번째 3점)' : '넘은 팔 1개마다 1점이에요'}.`, `점수 1점마다 주는 피해 +${Math.round(C.instability.damagePerPoint * 100)}%, 받는 피해 +${Math.round(C.instability.takenPerPoint * 100)}%${C.instability.evaPerPoint ? `, 회피 −${C.instability.evaPerPoint}%p` : ''}예요. 큰 몸은 세지만 위험해요.`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, '이름표를 누르면 지금 걸린 불안정 점수와 보너스를 자세히 볼 수 있어요.']) : sec('몸 크기 규칙', [`큰 파츠: 한 파츠가 5칸 이상이면 받는 피해가 늘어요(${heavy}).`, `비대화: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 ${og.cellsPerStack}칸마다 1단계. 민첩·정신이 깎이고 받는 피해가 늘어요. 파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요(파츠당 최대 ${og.levelCellCutMax}칸).`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, `구조적 결함: 작동하는 파츠(장기 제외)가 ${sf.max}개를 넘으면 내구·정신이 깎여요.`, '이름표를 누르면 지금 걸린 패널티와 보너스를 자세히 볼 수 있어요.']),
-    sec('종족 보너스와 시작 종족', ['같은 종족 파츠를 여러 개 달면 종족 보너스가 켜져요(단계는 종족마다 달라요). 장비창 왼쪽에 종족별 단계가 비쳐요.', '시작 종족마다 특성이 하나씩 있어요: ' + ['human', 'goblin', 'orc', 'skeleton'].map((r) => `${RACE_NAMES[r]} — ${bloodlineLines(D, r).join(' / ')}`).join(' · ')]),
+    ...redesignGuide(),
+    C.noSizePenalty ? sec('몸 크기 규칙', [`몸이 커지거나 팔이 많아도 벌은 없어요. 대신 칸을 많이 차지하는 팔일수록 스킬이 세고, 작은 팔은 약한 대신 여러 개 달아 종족 본능을 더 켤 수 있어요.`, `소형화: 장기를 뺀 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요(파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요, 최대 ${og.levelCellCutMax}칸).`]) : sec('몸 크기 규칙', [`큰 파츠: 한 파츠가 5칸 이상이면 받는 피해가 늘어요(${heavy}).`, `비대화: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 ${og.cellsPerStack}칸마다 1단계. 민첩·정신이 깎이고 받는 피해가 늘어요. 파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요(파츠당 최대 ${og.levelCellCutMax}칸).`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, `구조적 결함: 작동하는 파츠(장기 제외)가 ${sf.max}개를 넘으면 내구·정신이 깎여요.`, '이름표를 누르면 지금 걸린 패널티와 보너스를 자세히 볼 수 있어요.']),
+    sec('종족 본능과 시작 종족', ['같은 종족 파츠(장기 포함)를 2개, 4개 모으면 종족 본능이 켜져요. 4개를 모으면 2개짜리 효과 대신 더 센 4개짜리 효과가 켜져요(더하지 않아요). 켤 수 있는 종족 수에는 제한이 없어서, 한 종족을 깊게 모을지 여러 종족을 2개씩 모을지 고를 수 있어요. 장비창 왼쪽에 종족별 단계가 비쳐요.', '시작 종족마다 특성이 하나씩 있어요: ' + ['human', 'goblin', 'orc', 'skeleton'].map((r) => `${RACE_NAMES[r]} — ${bloodlineLines(D, r).join(' / ')}`).join(' · ')]),
     sec('보관함·해금', ['보관함에는 파츠를 모양 그대로 여러 개 보관할 수 있고, 층이 지나면 사라져요. 필요한 파츠를 다음 전투 뒤에 쓰려고 맡겨 두는 용도예요.', '업적과 도달한 층, 이긴 전투로 포인트를 모아 시작 종족과 보관 칸을 해금해요(시작 화면의 🔓 해금 버튼).', '이 도감에는 만나거나 얻은 것이 판이 바뀌어도 남아요.', '처음부터 다시 배우고 싶으면 시작 화면의 📘 튜토리얼 다시 보기를 눌러요(저장한 판은 그대로예요).']),
   ].join('') + '</div>';
 }
@@ -1646,7 +1674,7 @@ function dexHtml() {
   } else if (tab === 'race') {
     body = '<div class="dexlist">' + races.map((r) => {
       const on = raceSeen.has(r), tiers = D.config.raceBonus?.[r] || [], got = partIds.filter((i) => D.parts[i].race === r && seenP[i]).length, all = partIds.filter((i) => D.parts[i].race === r).length;
-      return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? RACE_NAMES[r] : '???'}</b> <span class="dim">${on ? `${D.enemies.races[r]?.rank || ''}랭크 · 파츠 ${got}/${all}` : ''}</span>${on ? tiers.map((b) => `<div class="dim dexs">${b.at}개: ${b.text}</div>`).join('') : ''}</div>`;
+      return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? RACE_NAMES[r] : '???'}</b> <span class="dim">${on ? `${D.enemies.races[r]?.rank || ''}랭크 · 파츠 ${got}/${all}` : ''}</span>${on && D.config.natures?.races?.[r] && r !== 'human' ? ` <span class="natchip" data-nature="${D.config.natures.races[r]}">${D.config.natures.types[D.config.natures.races[r]].icon} 적일 때 ${D.config.natures.types[D.config.natures.races[r]].name}</span>` : ''}${on ? tiers.map((b) => `<div class="dim dexs">${b.at}개: ${b.text}</div>`).join('') : ''}</div>`;
     }).join('') + '</div>';
   } else {
     body = '<div class="dexlist">' + traitIds.map((t) => { const on = traitSeen.has(t); return `<div class="dexrow${on ? '' : ' unseen'}"><b>${on ? D.traits[t].name : '???'}</b>${on ? `<div class="dim dexs">${traitDesc(t)}</div>` : ''}</div>`; }).join('') + '</div>';
@@ -1982,6 +2010,7 @@ function gridHtml(g) {
   // 남아 있는 파츠끼리 합쳐 강화할 수 있는 것(같은 종족·부위, 최대 레벨 아님): 몸에 안 붙은 잉여 파츠에만, 손에 든 게 없을 때 표시
   const upg = new Set();
   if (!S.held && S.phase !== 'battle') for (const a of G.parts) if (!kept.has(a)) for (const b of G.parts) if (a !== b && canAbsorb(a, b)) { upg.add(a.uid); break; }
+  const layHit = g === 'body' ? layoutHits(D, G, layoutAt()) : new Set(); // 이번 층 배치 벌에 걸린 파츠
   const parts = [...G.parts].map((q) => { // 복사본: 미리보기 계산이 판을 잠시 건드림
     const d = D.parts[q.id];
     const [w, h] = partSize(D, q);
@@ -2013,12 +2042,12 @@ function gridHtml(g) {
     }
     const [lx, ly] = shp.bent ? [...shp.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0] : [0, 0];
     const pcs = shp.bent ? shp.cells.map(([cx, cy]) => `<i class="pc" style="left:${cx * CELL - 2}px;top:${cy * CELL - 2}px;width:${CELL - 4}px;height:${CELL - 4}px"></i>`).join('') : '';
-    return `<div class="part race-${d.race} lv${q.level}${dmgOf(q) ? (isBroken(D, q) ? ' hurt broken' : ' hurt') : ''}${upg.has(q.uid) ? ' can-up' : ''}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
+    return `<div class="part race-${d.race} lv${q.level}${dmgOf(q) ? (isBroken(D, q) ? ' hurt broken' : ' hurt') : ''}${upg.has(q.uid) ? ' can-up' : ''}${shp.bent ? ' shaped' : ''}${hl}${fits ? ' sock-target' : ''}${w * h === 1 ? ' tiny' : ''}${live && !live.has(q) ? ' detached' : ''}${layHit.has(q) && layoutHurts(D, q) ? ' layhit' : ''}${!kept.has(q) ? ' loose' : ''}${!kept.has(q) && S.looseArmed ? ' doomed' : ''}${reward}" data-uid="${q.uid}"
       style="left:${(q.x - V.x0) * CELL + 2}px;top:${(q.y - V.y0) * CELL + 2}px;width:${w * CELL - 4}px;height:${h * CELL - 4}px">
       ${pcs}${art}${joint}<span class="pname"${shp.bent ? ` style="position:absolute;left:${lx * CELL + 2}px;top:${ly * CELL + 1}px;width:${CELL - 8}px"` : ''}>${w * h === 1 ? d.name.split(' ')[0] : partShort(q)}</span>
       ${d.skill ? '<span class="sk">⚔</span>' : ''}
       ${q.level > 1 ? `<span class="lv">Lv${q.level}</span>` : ''}${dmgOf(q) ? `<span class="badtag hurttag" title="손상: 내구 칸이 닳을수록 능력치와 스킬 위력이 줄고, 다 닳으면 파손돼 기능이 멈춰요. 살점 1개로 이 파츠를 수리해요">${isBroken(D, q) ? '✖ 파손' : `⚠ 내구 ${(D.config.partDamage?.maxDur ?? 3) - dmgOf(q)}/${D.config.partDamage?.maxDur ?? 3}`}</span>` : ''}
-      ${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
+      ${layHit.has(q) && layoutHurts(D, q) ? `<span class="badtag laytag" title="이번 층 배치 벌에 걸렸어요. 자리를 옮기면 풀려요">🧱 위력 -${Math.round(D.config.layoutRule.powerLoss * 100)}%</span>` : ''}${upg.has(q.uid) ? '<span class="uptag" title="같은 파츠끼리 겹치면 흡수해서 레벨이 올라요. 하나를 눌러 다른 쪽 위에 놓으세요">⬆ 강화</span>' : ''}
       ${!kept.has(q) ? '<span class="badtag" title="몸에 붙지 않았어요. 확정하거나 문에 들어가면 사라져요">✕ 미장착</span>' : live && !live.has(q) ? '<span class="badtag" title="몸통에 직접 닿지 않아 작동하지 않아요">✕ 비작동</span>' : ''}
       ${n ? `<span class="sockets">${socks}</span>` : ''}
     </div>`;
@@ -2130,9 +2159,9 @@ function infoBarHtml(p) {
     const tiers = p.raceBonus.filter((b) => b.race === r);
     if (!tiers.length) return '';
     const on = tiers.filter((b) => b.on).length;
-    return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="누르면 종족 보너스 단계를 보여 줘요"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}${on ? ` ✔${on}` : ''}</span>`;
+    return `<span class="rchip${on ? ' on' : ''}" data-race="${r}" title="누르면 종족 본능 단계를 보여 줘요"><b class="race-dot race-${r}"></b>${RACE_NAMES[r]} ${n}${on ? ` ✔${on}` : ''}</span>`;
   }).join('');
-  return { top: `<div class="infobar"><div class="toprow">${penaltyRow(p)}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div><div class="irow"><span class="dim">종족 시너지</span>${synChips || '<span class="dim">없음</span>'}</div></div>`,
+  return { top: `<div class="infobar"><div class="toprow">${penaltyRow(p)}<button data-act="view-toggle" class="viewbtn ${S.view ? 'on' : ''}">${S.view ? '▦ 격자 보이기' : '▦ 격자 가리기'}</button></div><div class="irow"><span class="dim">종족 본능</span>${synChips || '<span class="dim">없음</span>'}</div></div>`,
     stats: `<div class="infobar statblock">
     ${bloodlineCardHtml(p)}
     <div class="irow">${stat}</div>
@@ -2159,7 +2188,7 @@ function raceHtml(p) {
     const t = tiers.map((b) => `<span class="rtier${b.on ? ' on' : ''}" title="${b.at}개 이상">${b.at}+ ${b.text}</span>`).join(' ');
     return `<div class="rrow"><b class="race-dot race-${race}"></b>${RACE_NAMES[race]} <b>${n}</b>개 ${t}</div>`;
   }).join('');
-  return rows ? `<div class="racebonus"><div class="dim">종족 보너스 (작동 중인 파츠·장기 수)</div>${rows}</div>` : '';
+  return rows ? `<div class="racebonus"><div class="dim">종족 본능 (작동 중인 파츠·장기 수)</div>${rows}</div>` : '';
 }
 
 // 비대화·소형화·구조적 결함·이동 부위 상태 줄
@@ -2173,7 +2202,7 @@ function balanceHtml(p) {
   const legLine = p.hasLegs ? '' : `<div class="warnc">이동불가 — ${traitDesc('immobile')}</div>`;
   const IN = D.config.instability;
   const instLine = IN ? `<div class="${p.instab ? 'warnc' : 'dim'}">불안정 ${p.instab || 0}: 칸 ${p.instabCells || 0}점(장착 칸 ${p.equippedCells}/${p.ogBase ?? o.baseCells ?? 30}) + 팔 ${p.instabArms || 0}점(팔 ${p.arms}개/${IN.armFree ?? 3}, 4번째 1·5번째 2·6번째 3점) → 주는 피해 +${Math.round((p.instab || 0) * IN.damagePerPoint * 100)}%, 받는 피해 +${Math.round((p.instab || 0) * IN.takenPerPoint * 100)}%${IN.evaPerPoint ? `, 회피 −${Math.round((p.instab || 0) * IN.evaPerPoint)}%p` : ''} <span class="dim">(1점당 +${Math.round(IN.damagePerPoint * 100)}% / +${Math.round(IN.takenPerPoint * 100)}%)</span></div>` : '';
-  return `<div class="balance">${heavy}${IN ? instLine : ogLine}${smallLine}${IN ? '' : flawLine}${legLine}</div>`;
+  return `<div class="balance">${heavy}${IN ? instLine : D.config.noSizePenalty ? '' : ogLine}${smallLine}${IN || D.config.noSizePenalty ? '' : flawLine}${legLine}</div>`;
 }
 
 // 걸린 패널티(와 소형화 보너스)를 이름표로 보여 준다. 이름을 누르면 어떻게 적용 중인지 펼친다.
@@ -2186,6 +2215,7 @@ function penaltyList(p) {
   if (!IN && p.structFlaw) { const e = structFlawEffect(D, p.structFlaw); out.push({ k: 'flaw', name: `구조적 결함 ${p.structFlaw}단계`, d: `작동 파츠 ${p.partCount}/${F.max}개(장기 제외)로 한도를 넘었어요. 효과: 내구 -${e.dur}${e.spi ? `, 정신 -${e.spi}` : ''}. 안 쓰는 파츠를 떼면 풀려요.` }); }
   if (!p.hasLegs) out.push({ k: 'immobile', name: '이동불가', d: traitDesc('immobile') });
   if (!IN && ((p.armPow ?? 0) > 0 || (p.armAcc ?? 0) > 0)) out.push({ k: 'tangle', name: '손꼬임', d: `팔이 너무 많아요. 팔 스킬 명중 -${Math.round(p.armAcc || 0)}%p, 스킬 위력 -${Math.round((p.armPow || 0) * 100)}%. 팔을 줄이면 풀려요.` });
+  if (p.layoutHit?.length) { const L = D.config.layoutRule, K = L.kinds[p.layout]; out.push({ k: 'layout', name: `배치 벌 ${p.layoutHit.length}개`, d: `이번 층의 ${K.name}: ${K.text}의 스킬 위력 -${Math.round(L.powerLoss * 100)}%. 걸린 파츠: ${p.layoutHit.map((uid) => D.parts[S.body.parts.find((q) => q.uid === uid)?.id]?.name).filter(Boolean).join(', ')}. ${K.how}가 걸려요. 자리를 옮기면 풀려요.` }); }
   if (p.takenBonus) out.push({ k: 'taken', name: `받는 피해 +${Math.round(p.takenBonus * 100)}%`, d: `원인: ${[p.overgrowth ? `비대화 ${Math.round((overgrowthEffect(D, p.overgrowth).taken || 0) * 100)}%` : '', hv && hv.taken ? `큰 파츠 ${Math.round(hv.taken * 100)}%` : ''].filter(Boolean).join(', ') || '파츠·종족 효과'}.` });
   if (p.detached) out.push({ k: 'detached', name: `미연결 파츠 ${p.detached}개`, d: '몸통에 직접 닿지 않은 파츠는 작동하지 않아요. 몸통에 닿게 옮기세요.' });
   const bad = equippedAll(D, S.body).filter((q) => dmgOf(q) > 0);
@@ -2272,6 +2302,8 @@ function renderDoors() {
   const kind = stepKind();
   const doors = S.doors.map((d, i) => {
     const env = D.environments[d.envId];
+    const NT = D.config.natures, nk = d.tier === 'boss' ? NT?.races?.[d.race] : env.nature, NN = NT?.types?.[nk];
+    const nat = NN ? `<div class="natline"><b>${NN.icon} ${d.tier === 'boss' ? NN.name : `주로 ${NN.name}`}</b>${d.tier === 'boss' ? '' : ` <span class="dim">약 ${Math.round(NT.mainShare * 100)}%</span>`}<div>${natureRule(nk)}</div><div class="natw">잘 통함: ${NN.weak}</div></div>` : '';
     let intel;
     if (d.tier === 'boss') intel = `<div class="enemy boss">${racePortrait(D.enemies.units[d.enemyIds[0]].race, 44)}👑 ${D.enemies.units[d.enemyIds[0]].name}</div>`;
     else if (p.scout >= 1) intel = `<div class="enemy ${d.tier}">${d.enemyIds.map((id) => racePortrait(D.enemies.units[id].race, 44)).join('')}👁 ${d.enemyIds.map((id) => D.enemies.units[id].name).join(', ')} <span class="tier">${gradeName(d.grade) || TIER_NAMES[d.tier]}</span>${p.scout >= 2 ? `<div class="dim">${[...new Set(d.enemyIds.flatMap((id) => D.enemies.units[id].traits || []))].map((t) => D.traits[t]?.name || t).join(', ')}</div>` : ''}</div>`;
@@ -2280,10 +2312,11 @@ function renderDoors() {
       <div class="env">${envIcon(D, d.envId, 30)}<span>${env.name}</span></div>
       <div class="dim flavor">"${env.text}"</div>
       <div class="effect">${env.effectText}</div>
+      ${nat}
       ${intel}
     </button>`;
   }).join('');
-  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${S.plan.filter((k) => k === 'fight').length}`}</h2>${hpStrip()}
+  return `<h2>${kind === 'boss' ? '보스의 방 앞' : `${S.floor}층 갈림길 · 전투 ${floorFight()}/${S.plan.filter((k) => k === 'fight').length}`}</h2>${hpStrip()}${layoutBanner()}
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓아야 문에 들어갈 수 있어요.</p>' : ''}
     ${looseParts().length ? `<p class="warn">문에 들어가면 몸에 붙지 않은 파츠 ${looseParts().length}개가 사라져요.</p>` : '<p class="dim">문을 골라 들어가세요. 들어가면 자동 전투가 시작돼요.</p>'}
     <div class="doors">${doors}</div>`;
@@ -2464,7 +2497,7 @@ function unitHtml(u, i) {
       <div class="bar small"><div class="fill cd"></div></div>
     </div>`).join('');
   return `<div class="unit ${u.side} ${u.tier || ''}" id="u-${u.side}-${i}" data-target="${u.side === 'enemy' ? i : ''}">
-    ${u.side === 'enemy' ? `<div class="uportrait">${racePortrait(u.race, 72)}</div>` : ''}<div class="uname">${u.name}${u.grade && (u.grade !== 'normal' || u.rank !== 'D') ? ` <span class="tier rk-${u.rank}">${u.rank !== 'D' ? `${u.rank}급 ` : ''}${gradeName(u.grade)}</span>` : u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}</div>
+    ${u.side === 'enemy' ? `<div class="uportrait">${racePortrait(u.race, 72)}</div>` : ''}<div class="uname">${u.name}${u.grade && (u.grade !== 'normal' || u.rank !== 'D') ? ` <span class="tier rk-${u.rank}">${u.rank !== 'D' ? `${u.rank}급 ` : ''}${gradeName(u.grade)}</span>` : u.tier && u.tier !== 'normal' ? ` <span class="tier">${TIER_NAMES[u.tier]}</span>` : ''}${u.nature ? ` <span class="natchip" data-nature="${u.nature.key}" title="누르면 체질 설명을 보여 줘요">${u.nature.icon} ${u.nature.name}</span>` : ''}</div>
     <div class="bar"><div class="fill hp"></div><span class="hptext"></span></div>
     <div class="status"></div>
     <div class="skills">${sk || '<span class="dim">스킬 없음</span>'}</div>
@@ -2561,6 +2594,7 @@ function renderFloorClear() {
   return `<div class="end">
     <h2>${S.floor}층 돌파!</h2>
     <p>${S.floor + 1}층으로 오르는 계단이 열렸다. 올라가면 체력 ${heal}% 회복${fl ? `, 살점 +${fl}` : ''}.</p>
+    ${layoutBanner(true)}
     <p class="dim">지금까지 승리한 전투 ${S.fightsWon}회. 적은 층이 오를수록 더 강해져요.</p>
     ${S.held ? '<p class="warn">손에 든 파츠를 먼저 놓으세요.</p>' : ''}
     <button data-act="next-floor" class="big" ${busy() ? 'disabled' : ''}>${S.floor + 1}층으로</button>
@@ -2749,6 +2783,8 @@ function bindEvents() {
     if (esk && S.battle) { e.stopPropagation(); e.preventDefault(); const [ei, ej] = esk.dataset.eskill.split(':').map(Number), eu = S.battle.enemies[ei], es = eu?.skills[ej]; if (es) showTextTip(enemySkillDesc(eu, es), e); return; }
     const ski = t.closest('[data-skill]');
     if (ski) { e.stopPropagation(); e.preventDefault(); const sk = profile().skills[+ski.dataset.skill]; if (sk) showTextTip(skillDesc(sk), e); return; }
+    const na = t.closest('[data-nature]');
+    if (na) { e.stopPropagation(); e.preventDefault(); showTextTip(natureTip(na.dataset.nature), e); return; }
     const rc = t.closest('[data-race]');
     if (rc) { e.stopPropagation(); e.preventDefault(); const r = rc.dataset.race, tiers = profile().raceBonus.filter((b) => b.race === r); showTextTip(`<b>${RACE_NAMES[r]}</b> (작동 중 ${profile().races[r]}개)<br>${tiers.map((b) => `${b.on ? '✔' : '○'} ${b.at}개 이상: ${b.text}`).join('<br>')}`, e); return; }
     const tr = t.closest('[data-trait]');

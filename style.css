@@ -850,3 +850,14 @@ div.vslot.vgridbtn { cursor: pointer; }
 .toprow .viewbtn { flex: none; margin-left: auto; white-space: nowrap; }
 
 .sptag { color: #ffd34d; font-size: .8em; font-weight: 700; }
+
+/* 12/26 재설계: 문의 지역 체질, 적 체질 이름표, 층별 배치 벌 */
+.natline { margin: 6px 0; padding: 6px 8px; border-left: 3px solid #d9a441; background: rgba(217, 164, 65, .1); border-radius: 4px; font-size: 12.5px; line-height: 1.45; text-align: left; }
+.natline .natw { color: #ffe0a0; margin-top: 2px; }
+.natchip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 6px; border-radius: 8px; background: #3a3020; color: #ffe0a0; cursor: pointer; }
+.layrule { margin: 6px 0; padding: 6px 10px; border-radius: 6px; background: #241e28; border-left: 3px solid #7f6aa8; font-size: 13px; }
+.layrule.bad { border-left-color: #ff8a4c; }
+.layrule.soon { opacity: .8; font-size: 12px; }
+.part.layhit { box-shadow: 0 0 0 2px #ff8a4c inset; }
+.laytag { background: #5a3414 !important; color: #ffd0a8 !important; white-space: nowrap; }
+@media (max-width: 700px) { .natline { font-size: 11.5px; padding: 4px 6px; } .layrule { font-size: 12px; } }

@@ -63,11 +63,16 @@ export function enemyUnit(D, id, ctx) {
     def: P.def * dm * st.def, mdef: P.mdef * dm * st.def,
     eva: Math.min(D.config.derive.evaCap, P.eva + (D.config.enemyBonus?.eva || 0)), speed: P.speed, acc: P.acc + (D.config.enemyBonus?.acc || 0), armAcc: 0,
   };
+  // 체질(적에게만): 날뛰는 몸은 속도·공격을, 메마른 몸은 회피를 여기서 바꾸고 나머지는 맞을 때 계산한다
+  const NT = D.config.natures, nature = NT?.races?.[def.race] || null, N = nature ? NT.types[nature] : null, nv = (a) => a[Math.min(a.length, Math.max(1, ctx.floor || 1)) - 1];
+  if (nature === 'wild') { c.speed *= N.speed; c.atk *= N.atk; c.matk *= N.atk; c.dex *= N.atk; }
+  if (nature === 'dry') c.eva = Math.min(D.config.derive.evaCap, c.eva + N.eva);
+  const nat = nature ? { ...N, key: nature, cut: N.cut && nv(N.cut), cap: N.cap && nv(N.cap), heal: N.heal && nv(N.heal) } : null;
   const traits = {};
   for (const t of def.traits) traits[t] = (traits[t] || 0) + 1;
   if (traits.nimble && D.traits.nimble) c.eva = Math.min(D.config.derive.evaCap, c.eva + traits.nimble * D.traits.nimble.eva); // 날렵함: 회피 +eva%p(중첩당). 플레이어는 body.js의 특성 mods로 반영
   if (ctx.boss && D.config.difficulty.boss) { const B = D.config.difficulty.boss, k = Math.min(1, (ctx.floor || 1) / (B.rampFloors || 1)), f = (m) => 1 + (m - 1) * k; c.maxHp = Math.round(c.maxHp * f(B.hp)); c.atk *= f(B.atk); c.matk *= f(B.atk); c.dex *= f(B.atk); c.def *= f(B.def); c.mdef *= f(B.def); } // 보스 보정: 낮은 층은 완만하게 시작해 rampFloors층에서 전부 // 보스 특별 보정
-  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, maxHp: c.maxHp + (D.config.enemyHpFlat || 0), takenBonus: P.takenBonus || 0, dotRes: (D.config.undeadRaces || []).includes(def.race) ? 1 : 0, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
+  return makeUnit(D, { side: 'enemy', id, name: def.name, tier: def.tier, grade: def.grade, rank, race: def.race, ...c, maxHp: c.maxHp + (D.config.enemyHpFlat || 0), takenBonus: P.takenBonus || 0, dotRes: Math.max((D.config.undeadRaces || []).includes(def.race) ? 1 : 0, nat?.dotRes || 0), nature: nat, traits, skills: def.skills, overgrowth: 0, minHitPct: (D.config.enemyMinHit?.[Math.min((ctx.floor || 1), D.config.enemyMinHit.length) - 1] || 0) * tut });
 }
 
 export class Battle {
@@ -79,6 +84,8 @@ export class Battle {
     this.time = 0; this.result = null; this.target = 0;
     this.log = [];
     this.stats = { skills: {}, dots: { player: {}, enemy: {} }, heal: { player: { steal: 0, regen: 0 }, enemy: { steal: 0, regen: 0 } }, dealt: 0, taken: 0, blocked: 0, reflectTaken: 0, reflectDealt: 0, events: [] }; // 전투 결산용 집계
+    this.inst = player.inst || {}; this.casts = 0; this.streak = { t: null, n: 0 }; // 종족 본능: 켜진 값, 쓴 공격 스킬 수, 같은 적을 때린 횟수
+    if (this.inst.arachne) for (const e of enemies) e.webbed = this.inst.arachne.sec; // 아라크네: 적의 충전이 그만큼 늦게 시작된다
     const pre = Math.min(3, this.player.traits?.preempt || 0); // 선제: 전투 시작 때 무작위 스킬 중첩 수만큼 즉시 발동
     if (pre) { const pool = this.player.skills.filter((s) => !s.manual); for (let i = 0; i < pre && pool.length; i++) { const s = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; s.t = s.cd; } }
     if (this.mods.startBleed) for (const u of this.all()) this.addDot(u, 'bleed', this.mods.startBleed.dps, this.mods.startBleed.dur);
@@ -107,6 +114,11 @@ export class Battle {
 
   speedOf(u) {
     let s = u.speed * (this.mods.speedMult || 1);
+    if (u.side === 'player') {
+      const I = this.inst;
+      if (I.goblin && this.time < 5) s *= 1 + I.goblin.speed / 100;
+      if (I.wolf) { const t = this.currentTarget(); if (t && t.hp < t.maxHp * 0.5) s *= 1 + I.wolf.speed / 100; }
+    }
     s *= 1 + ((u.traits.agile || 0) * this.T.agile.pct) / 100;
     if (u.bl?.burst && this.time < u.bl.burst.sec) s *= 1 + u.bl.burst.speed; // 혈통(고블린 기습): 전투 초반 충전 속도
     if (u.bl?.rage) s *= 1 + Math.min(u.bl.rage.cap, Math.floor((u.taken || 0) / (u.maxHp * u.bl.rage.step)) * u.bl.rage.speed); // 혈통(오크): 이번 전투에서 받은 피해에 비례해 충전 속도 증가
@@ -150,6 +162,7 @@ export class Battle {
       this.tickStatus(u, dt);
       if (u.dead) continue;
       if (u.stun > 0) { u.stun -= dt; continue; }
+      if (u.webbed > 0) { u.webbed -= dt; continue; }
       const sp = this.speedOf(u);
       // 스킬은 쿨타임이 끝난 순서대로 대기열에 서고, 한 스킬을 쓰면 skillGap초 뒤에 다음 스킬이 나간다.
       u.gcd = (u.gcd || 0) - dt;
@@ -214,18 +227,64 @@ export class Battle {
     if (!target) return;
     this.emit('skill', { u, s });
     const hits = s.hits || 1;
+    u.castMul = u.side === 'player' ? this.castInstinct(u) : 1;
     s._fxDone = false;
     for (let i = 0; i < hits && !target.dead && !u.dead; i++) this.hit(u, target, s);
+    if (u.side === 'player' && this.inst.manticore && !target.dead && !u.dead && rnd() * 100 < this.inst.manticore.chance) { // 맨티코어 본능: 한 번 더
+      this.emit('float', { u, text: '한 번 더', cls: 'status' });
+      s._fxDone = false;
+      for (let i = 0; i < hits && !target.dead && !u.dead; i++) this.hit(u, target, s);
+    }
+    u.castMul = 1;
     if (u.tail && !s.fromTail && !target.dead && !u.dead) { // 꼬리치기: 매 공격마다 살아 있는 꼬리가 각각 추가타
       const alive = u.tail.tails.filter((x) => !u.tailCuts?.has(x.uid));
       for (const tl of alive) { if (target.dead || u.dead) break; this.tailHit(u, target, tl); } // 꼬리마다 각각 추가타(합치지 않고 따로 표시)
     }
   }
 
+  // 종족 본능: 스킬 순서로 정해지는 피해 배수(미노타우로스 처음 세 번, 사이클롭스 네 번째마다, 임프 세 번째마다, 하피 회피 뒤)
+  castInstinct(u) {
+    const I = this.inst, n = ++this.casts;
+    let m = 1;
+    if (I.minotaur && n <= 3) m *= I.minotaur.mult;
+    if (I.cyclops && n % 4 === 0) m *= I.cyclops.mult;
+    if (I.imp && n % 3 === 0) m *= I.imp.mult;
+    if (u.dodged) { m *= 1.5; u.dodged = false; }
+    return m;
+  }
+  // 종족 본능: 시간·대상·상대의 약화로 정해지는 직접 피해 배수
+  hitInstinct(a, t) {
+    const I = this.inst;
+    let m = 1;
+    if (a.side === 'player') {
+      m *= a.castMul || 1;
+      if (I.human) m *= 1 + (I.human.per / 100) * Math.min(8, a.raceKinds || 0);
+      if (I.ifrit) m *= 1 + Math.min(I.ifrit.max, this.time * I.ifrit.per) / 100;
+      if (I.sahagin) {
+        if (this.streak.t !== t) this.streak = { t, n: 0 };
+        m *= 1 + Math.min(I.sahagin.max, this.streak.n++ * I.sahagin.per) / 100;
+      }
+    } else {
+      if (I.insect) m *= 1 - Math.min(I.insect.max, (a.weakened || 0) * I.insect.per) / 100;
+      if (I.gargoyle && this.time < 7) m *= 1 - I.gargoyle.cut / 100;
+    }
+    return m;
+  }
+  // 적 체질: 방어·치명타까지 계산한 한 대의 피해를 마지막에 바꾼다(지속 피해에는 쓰지 않는다)
+  natureHit(t, dmg, magic) {
+    const N = t.nature;
+    if (!N) return dmg;
+    if (N.key === 'shell') return Math.max(dmg * N.floorPct, dmg - N.cut);
+    if (N.key === 'thick') return dmg > N.cap ? N.cap + (dmg - N.cap) * N.over : dmg;
+    if (N.key === 'smooth' && magic) return dmg * N.magic;
+    return dmg;
+  }
+
   // 꼬리 추가타: 항상 명중, 치명타 없음, 위력 = 그 꼬리의 칸 수 × 등급 × 칸당 위력(config.tail)
   tailHit(a, t, tl) {
     const fzv = a.fear && a.fear.left > 0 && this.T.fear ? Math.min(0.6, (a.fear.stacks * this.T.fear.pct) / 100) : 0;
     let dmg = a.atk * tl.power * (this.cfg.skillBase?.str?.mult ?? 1) * this.dmgMultOf(a) * (1 - fzv) * this.cfg.defConstant / (this.cfg.defConstant + t.def) * this.takenMultOf(t);
+    dmg = this.natureHit(t, dmg, false);
     dmg = Math.max(1, Math.round(dmg));
     const R = this.sk(a, { name: '꼬리 추가타', type: 'phys' }); R.uses++; R.hits++; R.dmg += dmg; if (dmg > R.max) R.max = dmg;
     this.damage(t, dmg, a, '', true); // 숫자는 아래에서 '꼬리 N'으로 따로 띄운다(일반 공격과 구분)
@@ -243,7 +302,15 @@ export class Battle {
       this.say(`${a.name}의 ${s.name} → ${t.name} 빗나감`, 'dim');
       return;
     }
-    if (!sure && rnd() * 100 < this.evaOf(t)) {
+    const HP = t.side === 'player' ? this.inst.harpy : null;
+    if (HP && this.time >= (t.nextDodge ?? HP.sec)) { // 하피 본능: 정해진 시간마다 공격 하나를 반드시 피한다
+      t.nextDodge = this.time + HP.sec; t.dodged = true;
+      this.sk(a, s).eva++;
+      this.emit('float', { u: t, text: '훌쩍 피함', cls: 'miss' });
+      this.say(`${a.name}의 ${s.name} → ${t.name} 하피 본능으로 피함`, 'dim');
+      return;
+    }
+    if (!sure && !(s.type === 'magic' && t.nature?.key === 'dry') && rnd() * 100 < this.evaOf(t)) {
       this.sk(a, s).eva++;
       this.emit('float', { u: t, text: '회피', cls: 'miss' });
       this.say(`${a.name}의 ${s.name} → ${t.name} 회피`, 'dim');
@@ -257,6 +324,7 @@ export class Battle {
     let dmg = stat * s.power * (a.side === 'player' ? (this.cfg.skillBase?.[base]?.mult ?? 1) : 1) * this.dmgMultOf(a) * (1 - fz(a));
     if (magic && a.bl?.magicMult) dmg *= a.bl.magicMult; // 혈통(스켈레톤): 마법 피해
     if (!magic && base !== 'int' && a.bl?.burst && this.time < a.bl.burst.sec) dmg *= 1 + a.bl.burst.str; // 혈통(고블린 기습): 힘 감소
+    dmg *= this.hitInstinct(a, t);
     if (magic && a.traits.arcane) dmg *= 1 + (a.traits.arcane * this.T.arcane.pct) / 100; // 비전 증폭: 마법 전용
     if (a.traits.hunter && t.hp / t.maxHp <= this.T.hunter.hp / 100) dmg *= 1 + (a.traits.hunter * this.T.hunter.pct) / 100; // 사냥꾼: 약해진 적에게
     const crit = rnd() < Math.min(0.75, this.cfg.critChance + ((a.traits.keen || 0) * this.T.keen.pct) / 100);
@@ -266,9 +334,18 @@ export class Battle {
     dmg *= C / (C + (magic ? t.mdef : t.def) * (1 - fz(t)) * (1 - ign)); // 스킬 고유 pierce(산성 등) + 관통·마력 관통 특성이 무시하는 방어 비율
     dmg *= this.takenMultOf(t);
     if (a.minHitPct) dmg = Math.max(dmg, a.minHitPct * t.maxHp * Math.min(1.5, s.power || 0)); // 적의 최소 타격: 내 최대 체력 비례(초반 1짜리 피해 방지)
+    dmg = this.natureHit(t, dmg, magic);
+    if (t.side === 'player' && this.inst.golem) dmg = Math.min(dmg, (t.maxHp * this.inst.golem.cap) / 100);
     dmg = Math.max(1, Math.round(dmg));
+    if (a.side === 'player') {
+      if (this.inst.insect) t.weakened = (t.weakened || 0) + 1;
+      if (this.inst.naga) for (const x of t.skills) if (!x.queued) x.t = Math.max(0, x.t - this.inst.naga.sec);
+    } else if (this.inst.orc) for (const x of t.skills) x.t += this.inst.orc.sec; // 다 찬 스킬은 다음 계산에서 순서대로 나간다
     { const R = this.sk(a, s); R.hits++; R.dmg += dmg; if (crit) R.crit++; if (dmg > R.max) R.max = dmg; }
     this.damage(t, dmg, a, crit ? 'crit' : '');
+    if (a.side === 'player' && this.inst.ghoul && !t.eaten && t.hp < t.maxHp * 0.5) { // 구울 본능: 적마다 한 번
+      t.eaten = true; this.heal(a, (a.maxHp * this.inst.ghoul.heal) / 100); this.note('구울 본능: 체력 회복');
+    }
     this.say(`${a.name}의 ${s.name} → ${t.name} ${dmg}${crit ? ' (치명타)' : ''}`, a.side === 'player' ? 'mine' : 'theirs');
 
     if (t.traits.counter && t.side === 'player' && !s._counter && !t.dead && !a.dead && this.cfg.counter) { // 12/24 반격(임시 수치): 가장 쿨타임이 짧은 공격 스킬 기준
@@ -413,6 +490,13 @@ export class Battle {
         this.reviveNote(u, u.side === 'player' ? 0 : undefined); // 플레이어는 임의 파츠 대신 불굴 파츠 자신이 손상된다(전투 뒤 main.applyPartDamage)
         return;
       }
+      if (u.side === 'player' && this.inst.skeleton && !u.rebuilt) { // 스켈레톤 본능: 전투마다 한 번 다시 조립
+        u.rebuilt = true; u.hp = Math.max(1, Math.round((u.maxHp * this.inst.skeleton.hp) / 100));
+        this.note(`${u.name} 다시 조립`);
+        this.say(`${u.name}: 다시 조립! 체력 ${this.inst.skeleton.hp}%로 일어섬`, 'big');
+        this.emit('float', { u, text: '다시 조립', cls: 'status' });
+        return;
+      }
       const LV = this.T.lifevessel;
       if (LV && (u.traits.lifevessel || 0) > (u.vesselUsed || 0)) { // 라이프 베슬: 죽을 때 이 전투 동안 전투력 +pct%, 체력 hp%로 부활(파츠는 파손)
         u.vesselUsed = (u.vesselUsed || 0) + 1; u.hp = Math.round(u.maxHp * LV.hp / 100);
@@ -471,8 +555,27 @@ export class Battle {
       if (u.dotAcc >= 1) { const n = Math.floor(u.dotAcc); u.dotAcc -= n; this.damage(u, n, null, 'dot'); }
       if (u.side === 'player') for (const [k, v] of Object.entries(dotKinds)) { const n = Math.round(v); if (n > 0) this.say(`${u.name}: ${{ poison: '독', bleed: '출혈', burn: '점화' }[k] || k} 피해 ${n}`, 'dot'); }
     }
+    if (u.nature?.key === 'regrow' && !u.dots.length) this.heal(u, u.maxHp * u.nature.heal * dt); // 아무는 몸
+    if (u.side === 'player') this.tickInstinct(u, dt);
     if (u.traits.regen) this.heal(u, (u.maxHp * u.traits.regen * this.T.regen.pct) / 100 / 2 * dt); // 2초당 pct%
     if (this.mods.undeadRegenPct && (this.cfg.undeadRaces || []).includes(u.race)) this.heal(u, (u.maxHp * this.mods.undeadRegenPct) / 100 * dt);
+  }
+
+  // 시간에 따라 도는 종족 본능(드라이어드 회복, 트롤 회복, 리자드맨 보호막)
+  tickInstinct(u, dt) {
+    const I = this.inst;
+    if (u.dead) return;
+    if (I.dryad) this.heal(u, ((u.maxHp * I.dryad.regen) / 100) * dt);
+    if (I.troll && !u.regrown && u.hp < u.maxHp * 0.5) {
+      u.regrown = true; this.heal(u, (u.maxHp * I.troll.heal) / 100);
+      this.note('트롤 본능: 체력 회복'); this.emit('float', { u, text: '살이 차오름', cls: 'status' });
+    }
+    if (I.lizard && this.time >= (u.nextScale ?? 0)) {
+      u.nextScale = this.time + 8;
+      const amt = Math.round((u.maxHp * I.lizard.shield) / 100);
+      u.shield = Math.max(u.shield || 0, amt); u.shieldLeft = Math.max(u.shieldLeft || 0, 8);
+      this.emit('float', { u, text: `비늘 ${amt}`, cls: 'status' });
+    }
   }
 
   checkEnd() {

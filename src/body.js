@@ -611,10 +611,46 @@ export function raceBonuses(D, counts) {
   const out = [];
   for (const [race, tiers] of Object.entries(D.config.raceBonus || {})) {
     if (!Array.isArray(tiers)) continue;
-    for (const t of tiers) out.push({ race, ...t, count: counts[race] || 0, on: (counts[race] || 0) >= t.at });
+    const n = counts[race] || 0;
+    for (const t of tiers) {
+      const over = !!t.inst && tiers.some((x) => x.inst && x.at > t.at && n >= x.at); // 본능은 높은 단계가 낮은 단계를 대신한다(더하지 않음)
+      out.push({ race, ...t, count: n, on: n >= t.at && !over, over });
+    }
   }
   return out;
 }
+
+// 층별 배치 벌(config.layoutRule): 이 배치에서 kind 벌에 걸리는 파츠 집합. 작동 중인 파츠만 보고, 몸통·확장 마디는 걸리지 않는다(다른 파츠를 가려 주기는 한다).
+export function layoutHits(D, body, kind) {
+  const hit = new Set();
+  if (!kind || !D.config.layoutRule?.kinds?.[kind]) return hit;
+  const live = connectedSet(D, body), grid = Array.from({ length: body.h }, () => Array(body.w).fill(null));
+  for (const p of live) for (const [dx, dy] of partCells(D, p)) grid[p.y + dy][p.x + dx] = p;
+  const slot = (p) => D.parts[p.id].slot, free = (p) => slot(p) !== 'torso' && slot(p) !== 'joint';
+  if (kind === 'same' || kind === 'diff') {
+    for (let y = 0; y < body.h; y++) for (let x = 0; x < body.w; x++) {
+      const p = grid[y][x];
+      if (!p || !free(p)) continue;
+      for (const [dx, dy] of DIRS) {
+        const q = grid[y + dy]?.[x + dx];
+        if (q && q !== p && free(q) && (slot(p) === slot(q)) === (kind === 'same')) { hit.add(p); break; }
+      }
+    }
+    return hit;
+  }
+  const vertical = kind === 'up' || kind === 'down', back = kind === 'down' || kind === 'right';
+  const lines = vertical ? body.w : body.h, len = vertical ? body.h : body.w;
+  for (let i = 0; i < lines; i++) for (let k = 0; k < len; k++) {
+    const j = back ? len - 1 - k : k, p = vertical ? grid[j][i] : grid[i][j];
+    if (!p) continue;
+    if (free(p)) hit.add(p);
+    break;
+  }
+  return hit;
+}
+
+// 배치 벌에 걸리면 실제로 손해를 보는 파츠인가(스킬이나 꼬리 추가타가 있는 파츠)
+export const layoutHurts = (D, p) => !!D.parts[p.id].skill || partTraits(D, p).includes('tailstrike');
 
 // 플레이어 전투 프로필: 1차 스탯, 파생 수치, 특성 중첩, 스킬 목록
 export function computePlayer(D, body, opts = {}) {
@@ -624,6 +660,7 @@ export function computePlayer(D, body, opts = {}) {
   const skills = [];
   const tails = [], cutters = [];
   let hasLegs = false, arms = 0, legs = 0, mobile = 0;
+  const layHit = layoutHits(D, body, opts.layout), layMult = (p) => (layHit.has(p) ? 1 - cfg.layoutRule.powerLoss : 1); // 층별 배치 벌에 걸린 파츠는 스킬 위력이 준다
   for (const p of activeParts(D, body)) {
     const def = D.parts[p.id];
     for (const [k, v] of Object.entries(partStats(D, p))) stats[k] += v;
@@ -633,11 +670,11 @@ export function computePlayer(D, body, opts = {}) {
     if (def.slot === 'arm') arms++;
     if (cfg.tail && !isBroken(D, p)) { // 꼬리 트레잇(꼬리치기·꼬리자르기)은 그 파츠 단위로 동작 — 전역 중첩에 넣지 않는다
       const pt = partTraits(D, p), st = partStats(D, p);
-      if (pt.includes('tailstrike')) tails.push({ uid: p.uid, name: def.name, power: Object.values(st).reduce((a, v) => a + v, 0) * cfg.tail.statRatio }); // 추가타 위력 = 그 꼬리 능력치 합 × 비율
+      if (pt.includes('tailstrike')) tails.push({ uid: p.uid, name: def.name, power: Object.values(st).reduce((a, v) => a + v, 0) * cfg.tail.statRatio * layMult(p) }); // 추가타 위력 = 그 꼬리 능력치 합 × 비율
       if (pt.includes('tailcut')) cutters.push({ uid: p.uid, name: def.name });
     }
     if (def.skill) {
-      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p));
+      const power = def.skill.power * (1 + cfg.levelSkillBonus * (p.level - 1)) * (cfg.gradeSkillPow?.[def.grade || 'normal'] ?? 1) * Math.max(0, 1 - (cfg.partDamage?.skillLossPerStep ?? 0) * dmgOf(p)) * layMult(p);
       skills.push({ ...def.skill, power, cd: def.skill.cd * skillCdMult(D, p.level), partUid: p.uid, level: p.level, fromArm: def.slot === 'arm', fromTail: def.slot === 'tail' });
     }
   }
@@ -654,13 +691,14 @@ export function computePlayer(D, body, opts = {}) {
     if (Object.keys(gl).length) for (const sk of skills) { sk.bound = { ...(sk.bound || {}) }; for (const [t, n] of Object.entries(gl)) sk.bound[t] = (sk.bound[t] || 0) + n; }
   }
   const NP = !!(opts.noPenalties || opts.noOvergrowth); // 적: 플레이어 전용 패널티(비대화·손꼬임·구조 결함·큰 파츠·이동불가)를 받지 않는다
-  const og = NP ? 0 : overgrowthStacks(D, body);
+  const FREE = !!cfg.noSizePenalty; // 12/26 재설계: 비대화·구조적 결함·손꼬임·큰 파츠 벌을 모두 쓰지 않는다
+  const og = NP || FREE ? 0 : overgrowthStacks(D, body);
   const IN = cfg.instability && !NP ? cfg.instability : null; // 12/25 불안정(칸+팔)이 켜져 있으면 비대화·구조적 결함·손꼬임·큰 파츠 페널티는 불안정 하나로 합쳐진다
   const ogE = IN ? { agi: 0, spi: 0, taken: 0 } : overgrowthEffect(D, og);
   const smallDef = smallDeficit(D, body), SB = cfg.smallBonus || {}, OG = cfg.overgrowth;
   const smE = smallEffect(D, smallStacks(D, smallDef));
   stats.agi += smE.agi - ogE.agi; // 소형화 +민첩, 비대화 -민첩
-  const flawN = NP || IN ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
+  const flawN = NP || IN || FREE ? 0 : Math.max(0, gridPartCount(D, body) - (cfg.structFlaw?.max ?? 99)), flawE = structFlawEffect(D, flawN);
   stats.dur -= flawE.dur;
   stats.spi -= ogE.spi + flawE.spi; // 비대화 단계마다 정신 감소
   if (traits.might && D.traits.might) stats.str = Math.round(stats.str * (1 + (traits.might * D.traits.might.pct) / 100)); // 괴력: 힘을 배율로 올린다
@@ -688,7 +726,7 @@ export function computePlayer(D, body, opts = {}) {
   let heavySpeed = 1, heavyEva = 0, heavyDmg = 0, heavyTaken = 0;
   for (const p of activeParts(D, body)) { const sb = sizeBonus(D, p.id); heavySpeed *= sb.speedMult; heavyEva += sb.evaSub; heavyDmg += sb.dmg; heavyTaken += sb.taken; }
   if (NP) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; }
-  if (IN) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; heavyDmg = 0; }
+  if (IN || FREE) { heavySpeed = 1; heavyEva = 0; heavyTaken = 0; heavyDmg = 0; }
   c.speed *= heavySpeed;
   c.eva = Math.max(0, c.eva - heavyEva);
   c.dmgStacks = equippedAll(D, body).reduce((a, q) => a + dmgOf(q), 0); // 12/24 몸 전체 손상 단계 합(스택)
@@ -705,6 +743,7 @@ export function computePlayer(D, body, opts = {}) {
   // 종족 보너스: 작동 중인 같은 종족 파츠(장기 포함) 수
   const races = raceCounts(D, body);
   const rb = raceBonuses(D, races);
+  const inst = {}; for (const b of rb) if (b.on && b.inst) inst[b.race] = b.inst; // 켜진 종족 본능(전투에서 combat.js가 쓴다)
   let dotRes = 0, bleedRes = 0, multiHit = 0; const fx = {}; // fx: 종족 보너스의 특수 효과(플레이어 전용)
   for (const b of rb.filter((x) => x.on)) {
     for (const k of ['atk', 'matk', 'def', 'mdef', 'maxHp']) if (b[k]) c[k] = Math.round(c[k] * b[k]);
@@ -727,18 +766,18 @@ export function computePlayer(D, body, opts = {}) {
   const healBonus = rb.filter((x) => x.on).reduce((a, b) => a + (b.heal || 0), 0) + stats.vit * (cfg.healPerVit || 0);
   for (const s of skills) s.power *= balance.powerMult;
   // 손꼬임: 팔이 기준(armFree)을 넘은 개수만큼 단계표로 팔 스킬 위력·명중이 누적 감소
-  const tn = NP || IN ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
+  const tn = NP || IN || FREE ? 0 : Math.max(0, arms - (cfg.accuracy?.armFree ?? 3)), tang = armTangle(cfg, tn);
   if (tang.pow) for (const s of skills) if (s.fromArm) s.power *= 1 - tang.pow;
   // 기준보다 많은 팔: 약한 팔 스킬부터 extraArmSkillDiminish씩 약해진다(3번째 팔 ×0.75, 4번째 ×0.56…)
   if (IN?.evaPerPoint) c.eva = Math.max(0, c.eva - instab * IN.evaPerPoint); // 12/25 불안정 1점마다 회피 감소(0 아래로는 내려가지 않는다). 회피를 모은 몸이 불안정의 벌을 피하는 길을 막는다
   balance.delta = { def: c.def - before.def, eva: c.eva - before.eva, speed: c.speed - before.speed };
-  if (!NP && !IN && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
+  if (!NP && !IN && !FREE && arms > (cfg.accuracy?.armFree ?? 3)) traits.tangled = 1; // 손꼬임 자동 부여
   if (!hasLegs && !NP) { const im = D.traits.immobile; traits.immobile = 1; c.eva *= im?.mods?.evaMult ?? 0; c.speed *= im?.mods?.speedMult ?? 0.7; } // 이동불가 특성 자동 부여
   if (og >= cfg.overgrowth.evaZeroAt) c.eva = 0;
   if (og >= cfg.overgrowth.slowAt) c.speed *= cfg.overgrowth.slowMult;
   const detached = body.parts.filter((p) => onBody(body, D, p) && !isOrgan(D, p)).length - connectedSet(D, body).size;
   const bl = BLC ? bloodlineState(D, opts.bloodline, races) : null;
-  return { stats, ...c, ogBase: overgrowthBase(D, body), bleedRes, fx, traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, instab, instabCells: IN ? og : 0, instabArms, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
+  return { stats, ...c, ogBase: overgrowthBase(D, body), bleedRes, fx, inst, raceKinds: Object.keys(races).filter((r) => r !== 'neutral').length, layout: opts.layout || null, layoutHit: [...layHit].filter((p) => layoutHurts(D, p)).map((p) => p.uid), traits, skills, bl, tail: tails.length || cutters.length ? { tails, cutters, cutPct: cfg.tail.cutHpPct } : null, hasLegs, scout: traits.scout || 0, luck: traits.lucky || 0, armAcc: tang.acc, armPow: tang.pow, overgrowth: og, instab, instabCells: IN ? og : 0, instabArms, structFlaw: flawN, partCount: gridPartCount(D, body), smallDeficit: smallDef, equippedCells: equippedCells(D, body), detached, arms, legs, mobile, balance, races, raceBonus: rb, healBonus, healTaken: bl?.healMult ?? 1, dotRes };
 }
 
 // 테스트용 시작 몸: 그 종족의 몸통·머리·팔 2·다리 2(없으면 꼬리 1 또는 날개 2)를 몸통 둘레에 붙이고 장기를 채운다.
