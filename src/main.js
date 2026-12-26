@@ -226,7 +226,7 @@ function prepareStep() {
   S.doors = isEvent(kind) ? null : generateDoors(D, kind, S.fightIndex, S.floor, allowedRaces());
   S.phase = isEvent(kind) ? 'altar' : 'map';
   S.eventKind = isEvent(kind) ? kind.split(':')[1] : null;
-  S.levelPick = false; S.fleshUp = false;
+  S.levelPick = false;
   S.sacMode = false;
   S.sacPick = null;
   S.sacReq = S.eventKind === 'sacrifice' ? rollSacReq() : null;
@@ -518,7 +518,6 @@ function cellClick(g, x, y) {
     } else toast('몸 바깥쪽 점선 칸을 누르세요');
     return;
   }
-  if (S.fleshUp) { if (q) fleshUpgrade(q); return; }
   if (S.levelPick) { if (q) levelPick(q); return; }
   if (sacPhase() && !S.held && !sacBypass && S.sacReq !== -1 && q && sacCandidates().includes(q)) { sacSelect(q); return; } // 제단이 원하는 파츠만 '바칠 후보'로 고르고, 나머지·이미 바친 뒤에는 평소처럼 집어 교체·보관할 수 있다
   if (S.held) {
@@ -657,7 +656,6 @@ function socketTap(g, hostUid, i) {
   const host = gridOf(g).parts.find((p) => p.uid === hostUid);
   if (!host) return;
   const organ = host.organs[i];
-  if (S.fleshUp) { fleshUpgrade(organ || host); return; }
   if (S.levelPick) { levelPick(organ || host); return; }
   if (sacPhase() && !S.held && !sacBypass && S.sacReq !== -1 && organ && sacCandidates().includes(organ)) { sacSelect(organ); return; }
   if (S.unlockMode) { toast('몸 바깥쪽 점선 칸을 누르세요'); return; }
@@ -760,7 +758,7 @@ function commitLoose() {
   S.looseArmed = 0;
   S.held = null;
   S.unlockMode = false;
-  S.levelPick = false; S.fleshUp = false;
+  S.levelPick = false;
   hover = null;
   if (loose.length) toast(`몸에 붙지 않은 파츠 ${loose.length}개가 사라졌어요${saved ? ` (장기 ${saved}개는 빈 소켓으로 옮김)` : ''}`);
 }
@@ -774,36 +772,36 @@ function doSuture() {
   commitLoose();
   nextStep();
 }
-// 단련: 몸통에 이어진 파츠(또는 그 안의 장기) 하나를 골라 레벨 +1
+// 단련: 몸통에 이어진 파츠(또는 그 안의 장기) 하나를 골라 레벨 +1. 공짜 선택(혈통마다 1~2개)을 다 쓰면 살점을 내고 더 올릴 수 있다(config.fleshUpgrade.costs[현재 레벨-1])
+const fleshUpCost = (lv) => { const T = D.config.fleshUpgrade?.costs || []; return T[Math.min(T.length - 1, Math.max(0, (lv || 1) - 1))] ?? 3; };
+const levelNeed = () => D.config.bloodlines?.[blOf()]?.levelPicks || 1;
+const levelPaid = () => (S.lvDone || 0) >= levelNeed(); // 공짜 단련을 다 쓴 뒤: 살점을 내는 단계
+const canPayMore = () => S.flesh >= fleshUpCost(1) && [...connectedSet(D, S.body)].some((h) => [h, ...h.organs].some((o) => o.level < maxLv()));
 function levelPick(q) {
   const live = connectedSet(D, S.body);
   const host = S.body.parts.find((h) => h === q || h.organs.includes(q));
   if (!host || !live.has(host)) { toast('몸통에 직접 닿은(작동하는) 파츠를 고르세요'); return; }
   if (q.level >= maxLv()) { toast('이미 최대 레벨이에요'); return; }
+  const need = levelNeed();
+  if (levelPaid()) { // 살점으로 더 올리기
+    const cost = fleshUpCost(q.level);
+    if (S.flesh < cost) { toast(`살점이 모자라요(필요 ${cost}개, 있는 것 ${S.flesh}개)`); return; }
+    S.flesh -= cost; fleshEv(-cost, 'upgrade'); q.level++; ev('a', 'fup', q.id + ':L' + q.level);
+    toast(`단련: ${D.parts[q.id].name} Lv${q.level} (살점 ${cost}개 사용, 남은 ${S.flesh}개)`);
+    if (!canPayMore()) { S.lvDone = 0; S.lvFirst = null; S.levelPick = false; commitLoose(); nextStep(); return; }
+    render(); return;
+  }
   if (q === S.lvFirst) { toast('이번엔 다른 파츠를 고르세요'); return; }
   q.level++; ev('a', 'lv', q.id + ':L' + q.level);
   toast(`단련: ${D.parts[q.id].name} Lv${q.level}`);
-  const need = D.config.bloodlines?.[blOf()]?.levelPicks || 1;
   S.lvDone = (S.lvDone || 0) + 1;
   const more = [...live].some((h) => [h, ...h.organs].some((o) => o !== q && o !== S.lvFirst && o.level < maxLv()));
   if (S.lvDone < need && more) { S.lvFirst = q; toast(`단련 ${S.lvDone}/${need}: 다른 파츠를 하나 더 고르세요`); render(); return; }
-  S.lvDone = 0; S.lvFirst = null;
+  S.lvFirst = null;
+  if (canPayMore()) { S.lvDone = need; toast(`공짜 단련을 끝냈어요. 살점을 내고 더 올릴 수 있어요(보유 ${S.flesh}개)`); render(); return; }
+  S.lvDone = 0;
   commitLoose();
   nextStep();
-}
-// 살점으로 강화: 몸에 이어진 파츠(또는 그 안의 장기) 하나의 레벨을 살점을 내고 +1 (config.fleshUpgrade.costs[현재 레벨-1], 단련과는 별개로 언제든)
-const fleshUpCost = (lv) => { const T = D.config.fleshUpgrade?.costs || []; return T[Math.min(T.length - 1, Math.max(0, (lv || 1) - 1))] ?? 3; };
-function fleshUpgrade(q) {
-  const live = connectedSet(D, S.body);
-  const host = S.body.parts.find((h) => h === q || h.organs.includes(q));
-  if (!host || !live.has(host)) { toast('몸통에 직접 닿은(작동하는) 파츠를 고르세요'); return; }
-  if (q.level >= maxLv()) { toast('이미 최대 레벨이에요'); return; }
-  const cost = fleshUpCost(q.level);
-  if (S.flesh < cost) { toast(`살점이 모자라요(필요 ${cost}개, 있는 것 ${S.flesh}개)`); return; }
-  S.flesh -= cost; fleshEv(-cost, 'upgrade'); q.level++; ev('a', 'fup', q.id + ':L' + q.level);
-  toast(`강화: ${D.parts[q.id].name} Lv${q.level} (살점 ${cost}개 사용, 남은 ${S.flesh}개)`);
-  if (S.flesh < fleshUpCost(1)) S.fleshUp = false;
-  render();
 }
 function levelFinish() { if (S.lvDone > 0) { S.lvDone = 0; S.lvFirst = null; S.levelPick = false; commitLoose(); nextStep(); } else { S.levelPick = false; render(); } }
 
@@ -1632,7 +1630,7 @@ function guideHtml() {
     sec('몸 만들기', ['몸통에 파츠를 붙여 캐릭터를 만들어요. 파츠의 <b>접합부(🟧 칸)</b>가 몸통에 변으로 직접 닿아야 작동해요. 닿지 않은 파츠는 몸에 있어도 꺼져 있어요.', '전투에서 이기면 전리품 카드 중 하나를 골라요. 카드를 누르면 손에 들고, 칸을 눌러 붙이거나 다른 파츠 위에 놓으면 맞바꿔요. 회전·반전은 아래 도구 줄(키보드 R·F)이에요.', '확정하기 전에는 마음대로 되돌릴 수 있어요. 확정하거나 문에 들어가면 몸에 붙지 않은 파츠는 사라져요.', '같은 종류의 파츠를 겹쳐 놓으면 흡수해서 강해져요(장기는 같은 장기 위에).']),
     sec('싸움', ['스킬은 쿨타임(막대)이 차면 자동으로 나가요. 여러 스킬이 동시에 찼으면 찬 순서대로 하나씩 나가고, 한 스킬을 쓴 뒤 ' + (C.skillGap ?? 0.5) + '초 뒤에 다음 스킬이 나가요.', '명중과 회피가 따로 판정돼요. 치명타는 확률로 터져요.', '팔·머리 같은 파츠마다 스킬이 달려 있어요. 스킬 이름을 누르면 설명이 떠요.']),
     J?.parts?.length && J.chanceByGrade ? sec('확장 마디', [`정예 이상 전투의 보상 카드에 낮은 확률(정예 ${Math.round((J.chanceByGrade.elite || 0) * 100)}%·영웅 ${Math.round((J.chanceByGrade.chief || 0) * 100)}%·초월 ${Math.round((J.chanceByGrade.transcend || 0) * 100)}%)로 1칸짜리 <b>확장 마디</b>가 섞여요.`, '마디의 접합부가 몸통에 닿으면 작동하고, 마디의 바깥 세 변에 다른 파츠의 접합부를 하나 더 붙일 수 있어요(몸에 붙일 자리가 늘어나요).', '마디끼리는 이어 붙지 않아요. 마디는 칸 수에 세지 않아요.']) : sec('중계 관절', [`전투 보상 카드에 ${Math.round((J?.chance ?? 0) * 100)}% 확률로 중계 관절이 섞여요(1칸·2칸·3칸·4칸 모양).`, '관절의 접합부가 몸통에 닿으면 작동하고, 관절 끝의 포트(청록 구멍)에 접합부가 닿은 파츠도 작동해요. 관절끼리는 이어지지 않아요.']),
-    sec('살점·단련', [`살점으로 몸 바깥의 점선 칸을 한 칸씩 이어 붙여 몸을 넓혀요. 살점으로 파츠를 강화할 수도 있어요(레벨당 ${FU.join('·')}개).`, `살점은 기본 ${C.meta.fleshCarryBase}개까지만 다음 방으로 들고 가요. 해금하면 더 들고 가요.`, '성소에서는 봉합(체력 회복)·살점·단련(파츠 레벨 +1) 중 하나를 골라요. 제물의 제단에서는 몸의 파츠를 바쳐 살점이나 체력을 얻어요.', '전리품을 안 고르면 확률로 살점을 얻어요.']),
+    sec('살점·단련', [`살점으로 몸 바깥의 점선 칸을 한 칸씩 이어 붙여 몸을 넓혀요. 단련할 때 공짜 선택을 다 쓰면 살점을 내고 파츠를 더 올릴 수 있어요(레벨당 ${FU.join('·')}개).`, `살점은 기본 ${C.meta.fleshCarryBase}개까지만 다음 방으로 들고 가요. 해금하면 더 들고 가요.`, '성소에서는 봉합(체력 회복)·살점·단련(파츠 레벨 +1) 중 하나를 골라요. 제물의 제단에서는 몸의 파츠를 바쳐 살점이나 체력을 얻어요.', '전리품을 안 고르면 확률로 살점을 얻어요.']),
     ...redesignGuide(),
     C.noSizePenalty ? sec('몸 크기 규칙', [`몸이 커지거나 팔이 많아도 벌은 없어요. 대신 칸을 많이 차지하는 팔일수록 스킬이 세고, 작은 팔은 약한 대신 여러 개 달아 종족 본능을 더 켤 수 있어요.`, `소형화: 장기를 뺀 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요(파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요, 최대 ${og.levelCellCutMax}칸).`]) : sec('몸 크기 규칙', [`큰 파츠: 한 파츠가 5칸 이상이면 받는 피해가 늘어요(${heavy}).`, `비대화: 장기를 뺀 모든 파츠의 칸 합이 ${og.baseCells}칸을 넘으면 ${og.cellsPerStack}칸마다 1단계. 민첩·정신이 깎이고 받는 피해가 늘어요. 파츠 레벨이 ${og.levelCellCut.join('·')}에 닿을 때마다 그 파츠를 1칸 적게 쳐요(파츠당 최대 ${og.levelCellCutMax}칸).`, `소형화: 칸 합이 ${sm.below}칸 미만이면 모자란 ${sm.stepCells}칸마다 1단계(최대 ${sm.maxStacks}단계). 민첩과 회피가 올라가요.`, `구조적 결함: 작동하는 파츠(장기 제외)가 ${sf.max}개를 넘으면 내구·정신이 깎여요.`, '이름표를 누르면 지금 걸린 패널티와 보너스를 자세히 볼 수 있어요.']),
     sec('종족 본능과 시작 종족', ['같은 종족 파츠(장기 포함)를 2개, 4개 모으면 종족 본능이 켜져요. 4개를 모으면 2개짜리 효과 대신 더 센 4개짜리 효과가 켜져요(더하지 않아요). 켤 수 있는 종족 수에는 제한이 없어서, 한 종족을 깊게 모을지 여러 종족을 2개씩 모을지 고를 수 있어요. 장비창 왼쪽에 종족별 단계가 비쳐요.', '시작 종족마다 특성이 하나씩 있어요: ' + ['human', 'goblin', 'orc', 'skeleton'].map((r) => `${RACE_NAMES[r]} — ${bloodlineLines(D, r).join(' / ')}`).join(' · ')]),
@@ -2021,7 +2019,7 @@ function gridHtml(g) {
     else if (plan?.type === 'torso' && plan.tp.dropped.has(q.uid)) hl = ' displace';
     else if (S.held && g === 'body' && D.parts[S.held.id].slot === 'torso' && d.slot === 'torso') hl = ' can-swap';
     else if (S.held && !holdingOrgan && g === 'body') hl = canAbsorb(S.held, q) ? ' can-absorb' : sameKind(S.held, q) ? ' maxed' : zoneFor(D, q) === zoneFor(D, S.held) && findFit(g, S.held, q.x, q.y, q) ? ' can-swap' : '';
-    if ((S.levelPick || S.fleshUp) && g === 'body' && live.has(q)) hl += ' pickable';
+    if (S.levelPick && g === 'body' && live.has(q)) hl += ' pickable';
     let socks = '';
     q.organs.forEach((o, i) => {
       const wide = organSlots(D, o) > 1;
@@ -2111,10 +2109,11 @@ function renderBody() {
   const unlock = S.unlockMode
     ? `<div class="flesh-ov on" title="몸 바깥쪽 점선 칸을 눌러 이어 붙이세요. 비대화는 늘린 칸이 아니라 장착한 파츠가 차지한 칸 수로 정해져요.">🥩 <b>${S.flesh}</b> · 점선 칸을 누르세요 <button data-act="flesh-done">그만</button></div>`
     : editable && S.flesh > 0 && !S.levelPick
-      ? `<div class="flesh-bar flesh-ov${needUse ? ' need' : ''}" title="${needUse ? `넘어가기 전에 ${needUse}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`}">🥩 살점 <b>${S.flesh}</b>${needUse ? ` <span class="warnc">(${needUse}개 사용 필요)</span>` : ''} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button> <button data-act="flesh-up" ${S.held || S.flesh < fleshUpCost(1) ? 'disabled' : ''} title="몸에 붙은 파츠 하나를 골라 살점을 내고 레벨 +1. 필요한 살점은 레벨이 오를수록 늘어요(Lv1→2 ${fleshUpCost(1)}개, Lv2→3 ${fleshUpCost(2)}개 …)">살점으로 강화</button></div>`
+      ? `<div class="flesh-bar flesh-ov${needUse ? ' need' : ''}" title="${needUse ? `넘어가기 전에 ${needUse}개를 써야 해요` : `다음으로 들고 갈 수 있어요(보관 ${fleshCarry()}개)`}">🥩 살점 <b>${S.flesh}</b>${needUse ? ` <span class="warnc">(${needUse}개 사용 필요)</span>` : ''} <button data-act="flesh" ${S.held ? 'disabled' : ''}>칸 늘리기</button> </div>`
       : '';
-  const fupDigest = S.fleshUp ? `<div class="held"><div class="label">살점으로 강화: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). 필요 살점 = 현재 레벨 기준(Lv1→2 ${fleshUpCost(1)}개, Lv2→3 ${fleshUpCost(2)}개, Lv3→4 ${fleshUpCost(3)}개 …). <button data-act="flesh-up-done">그만</button></div></div>` : '';
-  const digest = S.fleshUp ? fupDigest : S.levelPick ? `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">${S.lvDone ? '그만 올리기' : '취소'}</button></div></div>` : '';
+  const digest = S.levelPick ? (levelPaid()
+    ? `<div class="held"><div class="label">단련(살점): 공짜 단련은 끝났어요. 더 올릴 파츠나 장기를 누르면 살점을 써요(Lv1→2 ${fleshUpCost(1)}개, Lv2→3 ${fleshUpCost(2)}개, Lv3→4 ${fleshUpCost(3)}개 …, 보유 ${S.flesh}개). <button data-act="level-cancel">그만 올리기</button></div></div>`
+    : `<div class="held"><div class="label">단련: 레벨을 올릴 몸의 파츠나 장기를 누르세요(점선 표시). <button data-act="level-cancel">${S.lvDone ? '그만 올리기' : '취소'}</button></div></div>`) : '';
   const loose = looseParts().length;
   const traits = Object.entries(p.traits).map(([t, n]) => `<span class="trait" data-trait="${t}" title="${traitDesc(t)}">${D.traits[t].name}${n > 1 ? `×${n}` : ''}</span>`).join('') || '<span class="dim">없음</span>';
   const skills = p.skills.map((s, i) => `<li class="skinfo" data-skill="${i}">${s.name} <span class="dim">${skBase(s)} 기반 ${s.barrier ? `마법 보호막(${s.barrier}초)` : s.type === 'magic' ? '마법' : '물리'} ${Math.round(s.power * 100)}%${s.hits > 1 ? `×${s.hits}` : ''} · ${s.cd}s${(() => { const h = Math.max(D.config.accuracy.min, Math.min(D.config.accuracy.max ?? 100, (s.acc ?? 100) + (p.acc || 0) - (s.fromArm ? p.armAcc || 0 : 0))); return s.sure || s.bound?.sure ? '' : h < 100 ? ` · 명중 ${Math.round(h)}%` : ''; })()}${s.pierce ? ` · 방어 ${Math.round(s.pierce * 100)}% 무시` : ''}${s.extra ? ' · 추가 팔' : ''}${Object.entries(s.bound || {}).map(([t, n]) => ` · ${D.traits[t].name}${n > 1 ? '×' + n : ''}`).join('')}</span></li>`).join('') || '<li class="dim">스킬 없음 (팔이나 머리를 다세요)</li>';
@@ -2342,7 +2341,7 @@ function renderAltar() {
         <div class="env">살점</div><div class="effect">살점 ${D.config.altarFlesh ?? 2}개. 아무 때나 몸 바깥으로 한 칸씩 이어 붙여요</div>
       </button>
       <button class="door ${S.levelPick ? 'sel' : ''}" data-act="levelup" ${busy() ? 'disabled' : ''}>
-        <div class="env">단련</div><div class="effect">몸에 붙은 파츠나 장기 ${D.config.bloodlines?.[blOf()]?.levelPicks || 1}개를 골라 레벨 +1 (최대 Lv${maxLv()}). 레벨마다 양수 스탯 +${D.config.levelFlatBonus ?? 1}, 스킬 위력 +${Math.round(D.config.levelSkillBonus * 100)}%${(D.config.levelSkillCd || []).map(([lv, r]) => `, Lv${lv}부터 쿨타임 -${Math.round(r * 100)}%`).join('')}</div>
+        <div class="env">단련</div><div class="effect">몸에 붙은 파츠나 장기 ${D.config.bloodlines?.[blOf()]?.levelPicks || 1}개를 골라 레벨 +1 (최대 Lv${maxLv()}). 레벨마다 양수 스탯 +${D.config.levelFlatBonus ?? 1}, 스킬 위력 +${Math.round(D.config.levelSkillBonus * 100)}%${(D.config.levelSkillCd || []).map(([lv, r]) => `, Lv${lv}부터 쿨타임 -${Math.round(r * 100)}%`).join('')}. 공짜 선택을 다 쓰면 살점(레벨당 ${(D.config.fleshUpgrade?.costs || []).join('·')}개)을 내고 더 올릴 수 있어요</div>
       </button>
     </div>`;
 }
@@ -2816,8 +2815,6 @@ function bindEvents() {
         'level-cancel': () => levelFinish(),
         flesh: () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh > 0) { S.unlockMode = 'multi'; render(); } },
         'flesh-done': () => { S.unlockMode = false; render(); },
-        'flesh-up': () => { if (S.held) { toast('손에 든 파츠를 먼저 놓으세요'); return; } if (S.flesh < fleshUpCost(1)) { toast(`살점이 모자라요(가장 싼 강화가 ${fleshUpCost(1)}개)`); return; } S.unlockMode = false; S.fleshUp = !S.fleshUp; render(); },
-        'flesh-up-done': () => { S.fleshUp = false; render(); },
         'altar-flesh': () => { if (busy() || !looseGuard() || !fleshGate()) return; S.flesh += D.config.altarFlesh ?? 2; fleshEv(D.config.altarFlesh ?? 2, 'altar'); ev('a', 'fl'); toast(`살점 ${D.config.altarFlesh ?? 2}개를 얻었어요`); commitLoose(); nextStep(); },
         pause: () => { S.paused = !S.paused; renderStageControls(); },
         'tut-next': nextTutStep,
